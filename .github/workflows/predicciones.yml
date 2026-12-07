@@ -28,6 +28,7 @@ jobs:
       - run: pip install -e .
       - name: Descargar datos y predecir
         id: datos
+        if: github.event_name != 'push'  # un push de la web solo redespliega
         # Si falla una fuente (p. ej. ESPN), se publica igualmente lo que sí se ha generado
         # y el run se marca en rojo al final.
         continue-on-error: true
@@ -39,11 +40,13 @@ jobs:
           python -m frp backtest; r3=$?
           exit $(( r1 || r2 || r3 ))
       - name: Comprobar que ninguna clave acaba en la web
+        if: github.event_name != 'push'
         env:
           T: ${{ secrets.FOOTBALL_DATA_ORG_TOKEN }}
         run: |
           if [ -n "$T" ] && grep -rqF -- "$T" site/; then echo "El token aparece en site/"; exit 1; fi
       - name: Guardar datos actualizados
+        if: github.event_name != 'push'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

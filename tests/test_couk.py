@@ -39,3 +39,17 @@ def test_descargar_temporadas_solo_baja_la_actual_si_las_demas_existen(tmp_path)
     descargar_temporadas(["2425", "2526", "2627"], tmp_path, cliente=cliente)
     # la actual y la anterior (por si al cambiar de temporada aún le faltan las últimas jornadas)
     assert pedidas[3:] == ["/mmz4281/2526/SP1.csv", "/mmz4281/2627/SP1.csv"]
+
+
+def test_fallo_de_temporada_anterior_no_aborta(tmp_path, capsys):
+    import httpx
+
+    from frp.datos.couk import descargar_temporadas
+
+    def responder(req):
+        if "/2526/" in req.url.path:
+            return httpx.Response(503, content=b"")
+        return httpx.Response(200, content=MINI.read_bytes())
+    rutas = descargar_temporadas(["2526", "2627"], tmp_path, cliente=httpx.Client(transport=httpx.MockTransport(responder)))
+    assert (tmp_path / "SP1_2627.csv").exists() and len(rutas) == 2
+    assert "2526" in capsys.readouterr().out

@@ -1,6 +1,7 @@
 name: trivy
 on:
   push:
+    branches: [main]
   pull_request:
   schedule:
     - cron: "41 5 * * 1"
@@ -11,8 +12,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Trivy no lee dependencias sin fijar de pyproject.toml: se instala el proyecto y se congela lo instalado.
+      - name: Congelar dependencias instaladas
+        run: |
+          pip install -e .
+          pip freeze --exclude-editable > requirements-ci.txt
+          cat requirements-ci.txt
+      # v0.35.0 fijada por SHA: es la única versión no afectada por el ataque de marzo de 2026
+      # (GHSA-69fq-xp46-6x23); SHA comprobado con `git ls-remote` en el repositorio oficial.
       - name: Vulnerabilidades, secretos y configuración
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # v0.35.0
+        env:
+          TRIVY_DB_REPOSITORY: mirror.gcr.io/aquasec/trivy-db
         with:
           scan-type: fs
           scan-ref: .

@@ -119,7 +119,8 @@ def ajustar(partidos: pd.DataFrame, fecha_ref: date, xi: float = 0.0019, ridge: 
     limites = [(None, None)] * (2 * n + 2) + [(-RHO_LIMITE, RHO_LIMITE)] + [(None, None)] * nc
     res = minimize(objetivo, p0, jac=True, method="L-BFGS-B", bounds=limites)
     # L-BFGS-B a veces para con ABNORMAL_TERMINATION_IN_LNSRCH ya en el óptimo: se acepta si el gradiente es pequeño
-    if not res.success and np.max(np.abs(res.jac)) > TOLERANCIA_GRADIENTE:
+    cerca_del_optimo = np.all(np.isfinite(res.x)) and np.max(np.abs(res.jac)) <= TOLERANCIA_GRADIENTE
+    if not np.all(np.isfinite(res.x)) or (not res.success and not cerca_del_optimo):
         raise RuntimeError(f"Dixon-Coles no converge: {res.message}")
     p = res.x
     at, de = p[:n] - p[:n].mean(), p[n:2 * n] - p[n:2 * n].mean()

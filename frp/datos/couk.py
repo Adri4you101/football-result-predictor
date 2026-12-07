@@ -50,7 +50,12 @@ def descargar_temporadas(temporadas: list[str] = TEMPORADAS, destino: Path = Pat
     for t in temporadas:
         ruta = Path(destino) / f"{liga}_{t}.csv"
         if t in temporadas[-2:] or not ruta.exists():
-            descargar(URL.format(temporada=t, liga=liga), ruta, cliente=cliente)
+            try:
+                descargar(URL.format(temporada=t, liga=liga), ruta, cliente=cliente)
+            except Exception as e:
+                if t == temporadas[-1]:
+                    raise  # la temporada actual es imprescindible
+                print(f"Aviso: no se pudo refrescar {liga} {t} ({type(e).__name__}); se usa la copia guardada")
         rutas.append(ruta)
     return rutas
 

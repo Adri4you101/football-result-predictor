@@ -137,3 +137,21 @@ def test_rechaza_parada_anormal_lejos_del_optimo(monkeypatch):
     df = _simular()
     with pytest.raises(RuntimeError, match="no converge"):
         dc.ajustar(df, fecha_ref=df.fecha.max() + timedelta(days=1))
+
+
+def test_rechaza_parada_anormal_con_nan(monkeypatch):
+    import scipy.optimize as so
+
+    import frp.modelo.dixon_coles as dc
+    real = so.minimize
+
+    def falso(*a, **k):
+        r = real(*a, **k)
+        r.success, r.message = False, "ABNORMAL_TERMINATION_IN_LNSRCH"
+        r.x = np.full_like(r.x, np.nan)
+        r.jac = np.full_like(r.x, np.nan)
+        return r
+    monkeypatch.setattr(dc, "minimize", falso)
+    df = _simular()
+    with pytest.raises(RuntimeError, match="no converge"):
+        dc.ajustar(df, fecha_ref=df.fecha.max() + timedelta(days=1))

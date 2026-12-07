@@ -45,7 +45,7 @@ Fuente: **TheSportsDB** para la Primera RFEF grupo 1 (detalles en `docs/FUENTES.
 - [ ] Pestaña "Bar": exactos del Madrid y del Barça del fin de semana (sábado y domingo) + 1X2 del Cacereño; los tres a la vez, así que se elige el más probable de cada uno.
 
 ## Fase 7 — Calidad
-- [x] **Trivy** en CI (`trivy fs .`: dependencias, secretos, configuración).
+- [x] **Trivy** en CI, fijado por SHA a v0.35.0 (la única versión no afectada por el ataque de marzo de 2026): dependencias congeladas con `pip freeze`, secretos y configuración.
 - [x] Sacar `.DS_Store` y `*.egg-info/` del repo y añadirlos a `.gitignore`.
 - [x] Lista de la web: fecha además del día (la ventana de 10 días puede repetir "sáb 21:00").
 - [x] `predicciones.yml`: `git pull --rebase` antes del push del bot; desplegar también en push a `main` con cambios en `site/`; no publicar `site/test/`.
@@ -55,6 +55,9 @@ Fuente: **TheSportsDB** para la Primera RFEF grupo 1 (detalles en `docs/FUENTES.
 - [x] Cerrar el `httpx.Client`; error claro si una fila de fixtures no tiene hora; "Le saca X pts" con valor sin redondear.
 - [x] ESPN: guardar `_dias_sin_partidos.txt` aunque la descarga se corte.
 - [ ] ESPN: descarga en paralelo para el primer histórico (solo afecta a la primera descarga; poco valor).
+- [ ] (Revisión fase 7) Comprobación de gradiente proyectada cuando rho toca su límite (±0,25); hoy rho ronda −0,05 y no pasa.
+- [ ] (Revisión fase 7) Validar también que un CSV descargado no venga cortado (comparar nº de filas con la copia anterior).
+- [ ] (Revisión fase 7) Web: limpiar la vista al cambiar de pestaña mientras carga (hoy, un instante con datos de la pestaña anterior).
 - [x] Web: comprobar el hash tras `await cargar` (cambio rápido de pestaña).
 - [x] Ajustar el modelo conjunto una sola vez para Champions y Copa.
 - [ ] (Revisión fase 4) Fuerza por liga, no solo nivel de goles: hoy Celtic u Olympiacos salen cerca de la élite porque el nivel de cada liga sube o baja los goles de ambos equipos por igual; probar un desplazamiento de fuerza por liga.

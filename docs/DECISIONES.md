@@ -35,3 +35,5 @@ Formato: fecha — decisión — motivo. Las más nuevas abajo.
 - 2026-12-07 — «Cuotas 1X2 + más/menos 2,5» queda en prueba: se muestra en la web y se mide cada día en el backtest; se decide a final de temporada (~380 partidos).
 - 2026-12-08 — Champions y Copa se ajustan con 10 ligas extranjeras de co.uk además de LaLiga, Champions y Copa (nivel de goles propio por liga). El prior de categoría inferior y el filtro de partidos entre modestos se aplican solo a los equipos que únicamente aparecen en la Copa. — Mejora clara de la log-loss de Champions (0,920 → 0,890).
 - 2026-12-08 — En la fase de liga de Champions, P(empate) a 90' ×0,6 (primero ×0,8; reelegido con validación temporal tras añadir las ligas europeas). — Sobreestimación medida en EMPATES.md.
+- 2026-12-08 — Trivy fijado por SHA (`57a97c7…`, v0.35.0, comprobado con `git ls-remote`): las etiquetas de `trivy-action` fueron reescritas con código malicioso en marzo de 2026 (GHSA-69fq-xp46-6x23). Regla: las acciones de terceros con permisos sensibles, siempre por SHA.
+- 2026-12-08 — Un push de la web solo redespliega; los datos se actualizan en la ejecución diaria o manual.
