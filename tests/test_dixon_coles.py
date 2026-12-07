@@ -44,3 +44,42 @@ def test_ignora_futuro():
     m2 = ajustar(pd.concat([df, futuro], ignore_index=True), fecha_ref=ref)
     assert m1.ataque == pytest.approx(m2.ataque)
     assert m1.rho == pytest.approx(m2.rho)
+
+
+def _con_competicion(df, comp, extra=0.0, seed=7, neutral=False):
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    d = df.copy()
+    d["competicion"] = comp
+    d["neutral"] = neutral
+    if extra:
+        d["goles_local"] = rng.poisson(d["goles_local"] * np.exp(extra) + 0.3 * extra)
+        d["goles_visitante"] = rng.poisson(d["goles_visitante"] * np.exp(extra) + 0.3 * extra)
+    return d
+
+
+def test_nivel_por_competicion():
+    from sinteticos import simular as sim
+    liga = _con_competicion(sim(seed=1), "LaLiga")
+    ucl = _con_competicion(sim(seed=2, temporadas=3), "Champions", extra=0.3)
+    df = pd.concat([liga, ucl], ignore_index=True)
+    m = ajustar(df, fecha_ref=df.fecha.max() + timedelta(days=1), xi=0.0)
+    assert m.nivel["LaLiga"] == 0.0
+    assert 0.15 < m.nivel["Champions"] < 0.45
+
+
+def test_neutral_sin_ventaja():
+    df = _simular()
+    m = ajustar(df, fecha_ref=df.fecha.max() + timedelta(days=1), xi=0.0)
+    lh_n, la_n = lambdas(m, "B", "C", neutral=True)
+    lh, la = lambdas(m, "B", "C")
+    assert lh == pytest.approx(lh_n * np.exp(m.ventaja_local))
+    assert la == pytest.approx(la_n)
+
+
+def test_copa_desconocido_es_inferior():
+    df = _simular()
+    m = ajustar(df, fecha_ref=df.fecha.max() + timedelta(days=1), xi=0.0)
+    lh_copa, la_copa = lambdas(m, "Club de Tercera", "C", competicion="Copa")
+    lh_liga, la_liga = lambdas(m, "Club de Tercera", "C")
+    assert lh_copa < lh_liga and la_copa > la_liga

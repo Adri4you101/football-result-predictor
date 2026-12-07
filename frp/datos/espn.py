@@ -1,8 +1,13 @@
 """JSON no oficiales del scoreboard de ESPN: Champions y Copa del Rey (partidos, resultados, cuotas)."""
+import json
+import math
+import os
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
 
 import httpx
+import pandas as pd
 
 from frp.equipos import EquipoDesconocido, normalizar
 
@@ -122,3 +127,93 @@ def pedir_dia(liga_espn: str, dia: date, cliente: httpx.Client) -> dict:
 
 def partidos_dia(competicion: str, dia: date, cliente: httpx.Client) -> list[PartidoEspn]:
     return parsear_scoreboard(pedir_dia(LIGAS[competicion], dia, cliente), competicion)
+
+
+# ---------------------------------------------------------------- caché e histórico
+DIAS_REFRESCO = 7
+COLUMNAS_DF = ["fecha", "local", "visitante", "goles_local", "goles_visitante", "cuota_1", "cuota_x", "cuota_2",
+               "competicion", "neutral", "ronda", "pierna"]
+
+
+def _recortar(datos: dict) -> dict:
+    """Solo lo que usamos: el JSON completo de ESPN pesa ~100 KB por día."""
+    eventos = []
+    for e in datos.get("events", []):
+        c = e["competitions"][0]
+        comp = {
+            "neutralSite": c.get("neutralSite"),
+            "status": {"type": {"name": c["status"]["type"]["name"]}},
+            "notes": [{"headline": n.get("headline")} for n in c.get("notes") or []],
+            "competitors": [{"homeAway": x["homeAway"], "score": x.get("score"),
+                             **({"shootoutScore": x["shootoutScore"]} if "shootoutScore" in x else {}),
+                             "team": {"displayName": x["team"]["displayName"]}} for x in c["competitors"]],
+        }
+        ml = ((c.get("odds") or [{}])[0] or {}).get("moneyline")
+        if ml:
+            comp["odds"] = [{"moneyline": {k: {p: {"odds": ml[k][p]["odds"]} for p in ("open", "close")
+                                               if (ml[k] or {}).get(p)} for k in ("home", "away", "draw") if ml.get(k)}}]
+        eventos.append({"id": e["id"], "date": e["date"], "season": {"slug": (e.get("season") or {}).get("slug")},
+                        "competitions": [comp]})
+    return {"events": eventos}
+
+
+def _conservar_cuotas(nuevo: dict, anterior: dict) -> dict:
+    """ESPN borra las cuotas al jugarse el partido: se conservan las que ya teníamos."""
+    viejas = {e["id"]: e["competitions"][0]["odds"] for e in anterior.get("events", []) if e["competitions"][0].get("odds")}
+    for e in nuevo["events"]:
+        if not e["competitions"][0].get("odds") and e["id"] in viejas:
+            e["competitions"][0]["odds"] = viejas[e["id"]]
+    return nuevo
+
+
+def descargar_rango(competicion: str, desde: date, hasta: date, carpeta: Path, cliente: httpx.Client,
+                    hoy: date | None = None) -> None:
+    hoy = hoy or datetime.now(timezone.utc).date()
+    destino = Path(carpeta) / competicion
+    destino.mkdir(parents=True, exist_ok=True)
+    indice_vacios = destino / "_dias_sin_partidos.txt"
+    vacios = set(indice_vacios.read_text().split()) if indice_vacios.exists() else set()
+    dia = desde
+    while dia <= hasta:
+        clave = f"{dia:%Y%m%d}"
+        ruta = destino / f"{clave}.json"
+        antiguo = dia < hoy - timedelta(days=DIAS_REFRESCO)
+        if not (antiguo and (ruta.exists() or clave in vacios)):
+            nuevo = _recortar(pedir_dia(LIGAS[competicion], dia, cliente))
+            if ruta.exists():
+                nuevo = _conservar_cuotas(nuevo, json.loads(ruta.read_text()))
+            if nuevo["events"]:
+                tmp = ruta.with_suffix(".tmp")
+                tmp.write_text(json.dumps(nuevo, ensure_ascii=False, separators=(",", ":")))
+                os.replace(tmp, ruta)
+                vacios.discard(clave)
+            elif antiguo or dia < hoy:
+                vacios.add(clave)
+        dia += timedelta(days=1)
+    indice_vacios.write_text("\n".join(sorted(vacios)) + ("\n" if vacios else ""))
+
+
+def cargar(carpeta_competicion: Path) -> list[PartidoEspn]:
+    carpeta = Path(carpeta_competicion)
+    salida: dict[str, PartidoEspn] = {}
+    for ruta in sorted(carpeta.glob("*.json")):
+        for p in parsear_scoreboard(json.loads(ruta.read_text()), carpeta.name):
+            salida[p.id] = p
+    return sorted(salida.values(), key=lambda p: (p.inicio_utc, p.id))
+
+
+def resultado_kicktipp(p: PartidoEspn) -> tuple[int, int]:
+    """Resultado que puntúa Kicktipp en Champions y Copa: prórroga incluida y goles de la tanda sumados."""
+    return p.goles_local + (p.penaltis_local or 0), p.goles_visitante + (p.penaltis_visitante or 0)
+
+
+def a_dataframe(partidos: list[PartidoEspn]) -> pd.DataFrame:
+    """Partidos terminados a los 90' (sin AET/PEN: ESPN no da el marcador a los 90') para ajustar el modelo."""
+    filas = [{
+        "fecha": p.inicio_utc.date(), "local": p.local, "visitante": p.visitante,
+        "goles_local": p.goles_local, "goles_visitante": p.goles_visitante,
+        "cuota_1": p.cuotas[0] if p.cuotas else math.nan, "cuota_x": p.cuotas[1] if p.cuotas else math.nan,
+        "cuota_2": p.cuotas[2] if p.cuotas else math.nan,
+        "competicion": p.competicion, "neutral": p.neutral, "ronda": p.ronda, "pierna": p.pierna,
+    } for p in partidos if p.estado == "FT"]
+    return pd.DataFrame(filas, columns=COLUMNAS_DF)

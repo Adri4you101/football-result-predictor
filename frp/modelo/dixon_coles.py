@@ -1,10 +1,10 @@
 """Modelo Dixon-Coles (1997) con ponderación temporal y penalización L2.
 
-λ_local     = exp(media + ventaja_local + ataque[local] + defensa[visitante])
-λ_visitante = exp(media + ataque[visitante] + defensa[local])
-(defensa positiva = encaja más). Corrección τ en 0-0, 1-0, 0-1 y 1-1.
+λ_local     = exp(media + nivel[comp] + ventaja_local·(no neutral) + ataque[local] + defensa[visitante])
+λ_visitante = exp(media + nivel[comp] + ataque[visitante] + defensa[local])
+(defensa positiva = encaja más; nivel[LaLiga] = 0). Corrección τ en 0-0, 1-0, 0-1 y 1-1.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 
 import numpy as np
@@ -13,6 +13,9 @@ from scipy.optimize import minimize
 from scipy.stats import poisson
 
 RHO_LIMITE = 0.25
+COMPETICION_BASE = "LaLiga"
+# Equipo de Copa sin historial = categoría inferior: (ataque, defensa) por debajo de la media de Primera.
+PRIOR_INFERIOR = (-0.4, 0.4)
 
 
 @dataclass
@@ -22,6 +25,7 @@ class ModeloDC:
     ventaja_local: float
     rho: float
     media: float
+    nivel: dict[str, float] = field(default_factory=lambda: {COMPETICION_BASE: 0.0})
 
 
 def _tau_y_derivadas(x, y, lh, la, rho):
@@ -60,11 +64,18 @@ def ajustar(partidos: pd.DataFrame, fecha_ref: date, xi: float = 0.0019, ridge: 
     y = df["goles_visitante"].to_numpy(dtype=float)
     dias = (pd.Timestamp(fecha_ref) - pd.to_datetime(df["fecha"])).dt.days.to_numpy(dtype=float)
     w = np.exp(-xi * dias)
+    comp_col = df["competicion"].fillna(COMPETICION_BASE) if "competicion" in df else pd.Series(COMPETICION_BASE, index=df.index)
+    otras = sorted(set(comp_col) - {COMPETICION_BASE})
+    cidx = comp_col.map({c: i for i, c in enumerate(otras)}).fillna(-1).astype(int).to_numpy()
+    nc = len(otras)
+    casa = (1.0 - df["neutral"].fillna(False).astype(float).to_numpy()) if "neutral" in df else np.ones(len(df))
+    con_nivel = cidx >= 0
 
     def objetivo(p):
         at, de, mu, home, rho = p[:n], p[n:2 * n], p[2 * n], p[2 * n + 1], p[2 * n + 2]
-        lh = np.exp(mu + home + at[h] + de[a])
-        la = np.exp(mu + at[a] + de[h])
+        niv = np.where(con_nivel, p[2 * n + 3:][np.maximum(cidx, 0)] if nc else 0.0, 0.0)
+        lh = np.exp(mu + niv + home * casa + at[h] + de[a])
+        la = np.exp(mu + niv + at[a] + de[h])
         tau, t_lh, t_la, t_rho = _tau_y_derivadas(x, y, lh, la, rho)
         ll = w * (x * np.log(lh) - lh + y * np.log(la) - la + np.log(np.maximum(tau, 1e-10)))
         g_lh = w * (x - lh + t_lh)
@@ -73,18 +84,20 @@ def ajustar(partidos: pd.DataFrame, fecha_ref: date, xi: float = 0.0019, ridge: 
         grad[:n] = np.bincount(h, g_lh, n) + np.bincount(a, g_la, n)
         grad[n:2 * n] = np.bincount(a, g_lh, n) + np.bincount(h, g_la, n)
         grad[2 * n] = g_lh.sum() + g_la.sum()
-        grad[2 * n + 1] = g_lh.sum()
+        grad[2 * n + 1] = (g_lh * casa).sum()
         grad[2 * n + 2] = (w * t_rho).sum()
+        if nc:
+            grad[2 * n + 3:] = np.bincount(cidx[con_nivel], (g_lh + g_la)[con_nivel], nc)
         f = -ll.sum() + ridge * (at @ at + de @ de)
         grad = -grad
         grad[:n] += 2 * ridge * at
         grad[n:2 * n] += 2 * ridge * de
         return f, grad
 
-    p0 = np.zeros(2 * n + 3)
+    p0 = np.zeros(2 * n + 3 + nc)
     p0[2 * n] = np.log(max((x.mean() + y.mean()) / 2, 0.1))
     p0[2 * n + 1] = 0.25
-    limites = [(None, None)] * (2 * n + 2) + [(-RHO_LIMITE, RHO_LIMITE)]
+    limites = [(None, None)] * (2 * n + 2) + [(-RHO_LIMITE, RHO_LIMITE)] + [(None, None)] * nc
     res = minimize(objetivo, p0, jac=True, method="L-BFGS-B", bounds=limites)
     if not res.success:
         raise RuntimeError(f"Dixon-Coles no converge: {res.message}")
@@ -97,13 +110,23 @@ def ajustar(partidos: pd.DataFrame, fecha_ref: date, xi: float = 0.0019, ridge: 
         ventaja_local=float(p[2 * n + 1]),
         rho=float(p[2 * n + 2]),
         media=float(mu),
+        nivel={COMPETICION_BASE: 0.0, **{c: float(p[2 * n + 3 + i]) for i, c in enumerate(otras)}},
     )
 
 
-def lambdas(modelo: ModeloDC, local: str, visitante: str) -> tuple[float, float]:
-    at, de = modelo.ataque, modelo.defensa
-    lh = np.exp(modelo.media + modelo.ventaja_local + at.get(local, 0.0) + de.get(visitante, 0.0))
-    la = np.exp(modelo.media + at.get(visitante, 0.0) + de.get(local, 0.0))
+def _fuerza(modelo: ModeloDC, equipo: str, competicion: str) -> tuple[float, float]:
+    if equipo in modelo.ataque:
+        return modelo.ataque[equipo], modelo.defensa[equipo]
+    return PRIOR_INFERIOR if competicion == "Copa" else (0.0, 0.0)
+
+
+def lambdas(modelo: ModeloDC, local: str, visitante: str, competicion: str = COMPETICION_BASE,
+            neutral: bool = False) -> tuple[float, float]:
+    at_l, de_l = _fuerza(modelo, local, competicion)
+    at_v, de_v = _fuerza(modelo, visitante, competicion)
+    base = modelo.media + modelo.nivel.get(competicion, 0.0)
+    lh = np.exp(base + (0.0 if neutral else modelo.ventaja_local) + at_l + de_v)
+    la = np.exp(base + at_v + de_l)
     return float(lh), float(la)
 
 
