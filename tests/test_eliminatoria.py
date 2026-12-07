@@ -21,8 +21,8 @@ def test_partido_unico_sin_empates():
     out = matriz_final(m90, 1.3, 1.2, 0)
     assert _empates(out) == pytest.approx(0.0, abs=1e-8)  # solo el borde 15-15 por truncado
     assert out.sum() == pytest.approx(1.0)
-    # las victorias claras a 90' no se tocan
-    assert out[2, 0] == pytest.approx(m90[2, 0])
+    # una victoria a 90' conserva su masa y además recibe la de prórrogas (0-0 + 2-0 en la prórroga)
+    assert out[2, 0] > m90[2, 0]
 
 
 def test_ejemplo_kicktipp():
