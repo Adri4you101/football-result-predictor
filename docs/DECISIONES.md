@@ -23,7 +23,7 @@ Formato: fecha — decisión — motivo. Las más nuevas abajo.
 - 2026-12-07 — Modelo conjunto LaLiga + Champions + Copa con nivel de goles por competición, sin ventaja local en campo neutral y equipos de Copa sin historial como categoría inferior (ataque −0,4, defensa +0,4). LaLiga sigue usando su modelo propio (el medido). — Los equipos españoles enlazan las competiciones.
 - 2026-12-07 — Champions y Copa heredan el peso modelo/cuotas de LaLiga. — ESPN no guarda cuotas pasadas; se calibrará cuando tengamos histórico propio.
 - 2026-12-07 — Copa: solo desde octavos (lo que entra en Kicktipp).
-- 2026-12-07 — Sin ajustes manuales en partidos con posible prórroga. — Falta el espejo JS de la matriz tras penaltis.
+- 2026-12-07 — Sin ajustes manuales en partidos con posible prórroga. — Falta el espejo JS de la matriz tras penaltis. *(Superado el 2026-12-08: espejo JS hecho en la fase 4.)*
 - 2026-12-07 — Partidos con prórroga: el marcador a 90' se reconstruye con los minutos de los goles de ESPN (validado: la suma coincide con el marcador en 30 partidos; las propias puertas se apuntan al beneficiado). — Sin ellos, la Copa casi no tenía empates a 90'.
 - 2026-12-07 — Copa: los equipos que no son de Primera/Champions tienen la penalización L2 centrada en el prior de categoría inferior, y los partidos entre dos de ellos no entran en el ajuste. — Sus goleadas en rondas previas los ponían por encima de equipos de Primera.
 - 2026-12-07 — La ida de una vuelta se busca en la misma ronda y como mucho 60 días antes. — Los cruces se repiten entre temporadas.

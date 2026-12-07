@@ -26,7 +26,7 @@ Fuente elegida: **BSD / Bzzoiro** (detalles en `docs/FUENTES.md`), con ESPN de r
 - [ ] Medir las predicciones propias de BSD como otro modelo "en prueba".
 
 ## Fase 4 — Eliminatorias y Champions a punto (fecha límite: enero)
-- [ ] Espejo JS de `matriz_final` para que los botones de ajuste funcionen en eliminatorias con prórroga.
+- [x] Espejo JS de `matriz_final` para que los botones de ajuste funcionen en eliminatorias con prórroga.
 - [x] Champions fase de liga: P(empate) sobreestimada (20% previsto, 14% real). Multiplicar la diagonal ×0,8 mejora la log-loss fuera de muestra (solo cambia los % mostrados).
 - [ ] Calibrar el peso modelo/cuotas de Champions y Copa con las cuotas que se van guardando.
 - [ ] Ligas extranjeras de co.uk (E0, D1, I1, F1…) en el modelo conjunto para valorar mejor a los rivales europeos (tabla de nombres co.uk ↔ ESPN).

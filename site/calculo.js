@@ -74,3 +74,43 @@ export function top3(m) {
   return m.flatMap((fila, i) => fila.map((p, j) => ({ marcador: [i, j], p })))
     .sort((a, b) => b.p - a.p).slice(0, 3);
 }
+
+// Espejo de frp/modelo/eliminatoria.py: resultado "tras penaltis" (90' + prórroga + goles de la tanda).
+const TANDAS = [[[4, 3], 0.24], [[4, 2], 0.17], [[5, 4], 0.13], [[3, 2], 0.10], [[5, 3], 0.08], [[3, 1], 0.07],
+  [[6, 5], 0.06], [[4, 1], 0.03], [[7, 6], 0.03], [[3, 0], 0.03], [[8, 7], 0.01]];
+const TOTAL_TANDAS = TANDAS.reduce((s, [, f]) => s + f, 0);
+const FRACCION_PRORROGA = 30 / 90;
+const MAX_GOLES_PRORROGA = 6;
+
+// d: diferencia (local − visitante a 90') con la que hay prórroga; null si no puede haberla.
+export function matrizFinal(m90, lh, la, d, max = 15) {
+  const n = max + 1, k = Math.min(m90.length, n);
+  const out = Array.from({ length: n }, () => new Array(n).fill(0));
+  if (d === null || d === undefined) {
+    for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) out[i][j] = m90[i][j];
+    return normalizar(out);
+  }
+  const px = poisson(lh * FRACCION_PRORROGA, MAX_GOLES_PRORROGA);
+  const py = poisson(la * FRACCION_PRORROGA, MAX_GOLES_PRORROGA);
+  const sumar = (a, b, v) => { out[Math.min(a, n - 1)][Math.min(b, n - 1)] += v; };
+  for (let i = 0; i < k; i++) {
+    for (let j = 0; j < k; j++) {
+      const q = m90[i][j];
+      if (q === 0) continue;
+      if (i - j !== d) { out[i][j] += q; continue; }
+      for (let x = 0; x <= MAX_GOLES_PRORROGA; x++) {
+        for (let y = 0; y <= MAX_GOLES_PRORROGA; y++) {
+          const qe = q * px[x] * py[y];
+          const a = i + x, b = j + y;
+          if (x !== y) { sumar(a, b, qe); continue; }
+          for (const [[g, p], f] of TANDAS) {
+            const peso = (qe * f) / TOTAL_TANDAS / 2;
+            sumar(a + g, b + p, peso);
+            sumar(a + p, b + g, peso);
+          }
+        }
+      }
+    }
+  }
+  return normalizar(out);
+}

@@ -139,7 +139,8 @@ def predecir_espn(modelo: ModeloDC, proximos: list, todos: list, peso_modelo: fl
     for p in proximos:
         m90, prorroga, ida, aviso = matriz_partido(modelo, p, todos)
         lh, la = (prorroga[0], prorroga[1]) if prorroga else lambdas(modelo, p.local, p.visitante, p.competicion, p.neutral)
-        eliminatoria = {"tipo": _tipo(p), "ida": f"{ida[0]}-{ida[1]}" if ida else None, "aviso": aviso}
+        eliminatoria = {"tipo": _tipo(p), "ida": f"{ida[0]}-{ida[1]}" if ida else None, "aviso": aviso,
+                        "prorroga": prorroga[2] if prorroga else None}
         salida.append(_entrada(p.id, p.inicio_utc, p.local, p.visitante, None, m90, lh, la, modelo.rho, p.cuotas,
                                peso_modelo, hist, prorroga, eliminatoria, "penaltis", con_empate=False))
     return {"actualizado": _iso(ahora), "competicion": competicion, "partidos": salida}

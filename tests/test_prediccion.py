@@ -86,7 +86,7 @@ def test_json_eliminatoria(contexto):
     d = predecir_espn(modelo, [vuelta, liga, sin_ida], [ida, vuelta, liga, sin_ida], 0.5, df, "Champions", ahora=AHORA)
     assert d["competicion"] == "Champions"
     pv, pl, ps = d["partidos"]
-    assert pv["eliminatoria"] == {"tipo": "vuelta", "ida": "2-1", "aviso": None}
+    assert pv["eliminatoria"] == {"tipo": "vuelta", "ida": "2-1", "aviso": None, "prorroga": 1}
     assert pv["evalua"] == "penaltis"
     assert pv["prob"]["X"] > 0  # en la vuelta se puede "empatar" el partido (no la eliminatoria) salvo con i-j == 1
     assert pl["eliminatoria"]["tipo"] == "liga"
@@ -99,7 +99,7 @@ def test_partido_unico_sin_empate_en_json(contexto):
     df, modelo, _, _ = contexto
     unico = _pe("u", 20, "Fuerte", "B", "round-of-16")
     p = predecir_espn(modelo, [unico], [unico], 0.5, df, "Copa", ahora=AHORA)["partidos"][0]
-    assert p["eliminatoria"]["tipo"] == "unico"
+    assert p["eliminatoria"]["tipo"] == "unico" and p["eliminatoria"]["prorroga"] == 0
     assert p["prob"]["X"] == pytest.approx(0.0, abs=1e-6)
     a, b = map(int, p["mejor"]["marcador"].split("-"))
     assert a != b

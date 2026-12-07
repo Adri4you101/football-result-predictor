@@ -45,3 +45,21 @@ test("formatoHora: UTC a hora de Madrid (invierno y verano)", () => {
   assert.equal(formatoHora("2026-12-08T20:00:00Z"), "mar 21:00");
   assert.equal(formatoHora("2026-08-15T19:00:00Z"), "sáb 21:00");
 });
+
+import { matrizFinal } from "../calculo.js";
+
+test("matrizFinal: paridad con frp.modelo.eliminatoria.matriz_final", () => {
+  const cerca = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} vs ${b}`);
+  const a = matrizFinal(matriz(1.3, 1.2, -0.05), 1.3, 1.2, 0);
+  assert.equal(a.length, 16);
+  cerca(a[2][1], 0.109999887907); cerca(a[5][4], 0.013089119102); cerca(a[1][0], 0.116972423521); cerca(a[8][7], 0.002946544705);
+  let empates = 0;
+  for (let i = 0; i < 16; i++) empates += a[i][i];
+  assert.ok(empates < 1e-8);
+  const b = matrizFinal(matriz(1.6, 1.0, -0.05), 1.6, 1.0, 2);
+  cerca(b[4][1], 0.033543406352); cerca(b[3][0], 0.072017674945); cerca(b[6][3], 0.007307427013); cerca(b[1][1], 0.124779771856);
+  assert.equal(b[3][1], 0);
+  assert.deepEqual(mejorPronostico(a, 9).marcador, [1, 0]);
+  const sinProrroga = matrizFinal(matriz(1.3, 1.2, -0.05), 1.3, 1.2, null);
+  cerca(sinProrroga[1][1], matriz(1.3, 1.2, -0.05)[1][1]);
+});

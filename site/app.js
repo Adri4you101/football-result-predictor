@@ -1,4 +1,4 @@
-import { matriz, mezclar, mejorPronostico, prob1x2, puntosEsperados, top3 } from "./calculo.js";
+import { matriz, matrizFinal, mezclar, mejorPronostico, prob1x2, puntosEsperados, top3 } from "./calculo.js";
 import { formatoFecha, formatoHora, marcadorTexto, pct } from "./formato.js";
 
 // Factores provisionales sobre λ (se calibrarán en la fase 4). propio = λ del equipo, rival = λ del rival.
@@ -20,10 +20,15 @@ const app = document.getElementById("app");
 const estado = { comps: {}, comp: "laliga", datos: null, ajustes: {} };
 
 // Puede haber prórroga (y penaltis): Kicktipp puntúa el resultado final, los ajustes solo valen a 90'.
-const conProrroga = (p) => {
-  const e = p.eliminatoria;
-  return !!e && (e.tipo === "unico" || e.tipo === "final" || (e.tipo === "vuelta" && !!e.ida));
-};
+const conProrroga = (p) => p.eliminatoria?.prorroga !== null && p.eliminatoria?.prorroga !== undefined;
+// Espejo de frp.modelo.eliminatoria: en la fase de liga de Champions los empates a 90' se multiplican por 0,8.
+const FACTOR_EMPATE_LIGA_CHAMPIONS = 0.8;
+
+function ajustarEmpates(m, factor) {
+  const a = m.map((fila, i) => fila.map((v, j) => (i === j ? v * factor : v)));
+  const s = a.flat().reduce((x, y) => x + y, 0);
+  return a.map((fila) => fila.map((v) => v / s));
+}
 const claveAjuste = (p) => `${estado.comp}:${p.id}`;
 
 const leer = (s) => s.split("-").map(Number);
@@ -39,7 +44,7 @@ function implicitas(c) {
 // Recalcula un partido con los ajustes activos. Sin ajustes devuelve lo que trae el JSON.
 function calcular(p) {
   const aj = estado.ajustes[claveAjuste(p)];
-  const activos = !conProrroga(p) && aj && (aj.local.size || aj.visitante.size);
+  const activos = aj && (aj.local.size || aj.visitante.size);
   if (!activos) {
     return { prob: [p.prob["1"], p.prob["X"], p.prob["2"]], top3: p.top3.map((t) => ({ marcador: leer(t.marcador), p: t.p })),
       mejor: leer(p.mejor.marcador), ep: p.mejor.puntos_esperados, masProbable: leer(p.mejor.mas_probable), m: null };
@@ -47,8 +52,8 @@ function calcular(p) {
   let lh = p.lambda.local, la = p.lambda.visitante;
   for (const k of aj.local) { lh *= AJUSTES[k].propio; la *= AJUSTES[k].rival; }
   for (const k of aj.visitante) { la *= AJUSTES[k].propio; lh *= AJUSTES[k].rival; }
-  const m = mezclar(matriz(lh, la, p.rho), implicitas(p.cuotas), p.peso_modelo);
-  const best = mejorPronostico(m), t = top3(m);
+  const m = matrizPartido(p, lh, la);
+  const best = mejorPronostico(m, conProrroga(p) ? 9 : 5), t = top3(m);
   return { prob: prob1x2(m), top3: t, mejor: best.marcador, ep: best.puntosEsperados, masProbable: t[0].marcador, m };
 }
 
@@ -82,7 +87,7 @@ function vistaLista() {
 
 function chips(p, lado) {
   const activos = estado.ajustes[claveAjuste(p)]?.[lado] ?? new Set();
-  const off = conProrroga(p) ? " disabled" : "";
+  const off = "";
   return Object.entries(AJUSTES).map(([k, a]) =>
     `<button class="chip${activos.has(k) ? " on" : ""}" data-lado="${lado}" data-ajuste="${k}"${off}>${a.texto}</button>`).join("");
 }
@@ -134,7 +139,7 @@ function vistaDetalle(id) {
   document.getElementById("titulo").innerHTML = `<span class="volver">‹</span> ${esc(p.local)} – ${esc(p.visitante)}`;
   document.getElementById("subtitulo").textContent = `${COMPS[estado.comp].nombre} · ${formatoHora(p.inicio_utc)}${p.jornada ? ` · Jornada ${p.jornada}` : ""}`;
   let diferencia = "";
-  if (!conProrroga(p) && marcadorTexto(r.mejor) !== marcadorTexto(r.masProbable)) {
+  if (marcadorTexto(r.mejor) !== marcadorTexto(r.masProbable)) {
     const m = r.m ?? matrizDesdeJson(p);
     const dif = r.ep - puntosEsperados(r.masProbable, m);
     diferencia = `<div class="peq">Le saca ${dif.toFixed(2).replace(".", ",")} pts al ${marcadorTexto(r.masProbable)}, aunque el ${marcadorTexto(r.masProbable)} sea más probable</div>`;
@@ -154,7 +159,7 @@ function vistaDetalle(id) {
         <div><b>${esc(p.visitante)}</b> fuera<br>Marca ${num(pv.gf_fuera)} · Encaja ${num(pv.gc_fuera)}<br>${forma(pv.ultimos5)}</div>
       </div></section>
     ${bloqueEnPrueba(p)}
-    <section class="sec"><div class="h">Tus ajustes</div>${conProrroga(p) ? '<div class="peq">En eliminatorias con prórroga los ajustes aún no están disponibles.</div>' : ""}
+    <section class="sec"><div class="h">Tus ajustes</div>${conProrroga(p) ? '<div class="peq">En eliminatorias los ajustes cambian los goles a 90\' y se recalculan prórroga y penaltis.</div>' : ""}
       <div class="peq">${esc(p.local)}</div><div class="chips">${chips(p, "local")}</div>
       <div class="peq">${esc(p.visitante)}</div><div class="chips">${chips(p, "visitante")}</div></section>`;
   app.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => {
@@ -166,8 +171,17 @@ function vistaDetalle(id) {
   }));
 }
 
+// Matriz del resultado que puntúa Kicktipp, como en Python: 90' (+ ajuste de empates en la fase de liga de
+// Champions), mezcla con las cuotas a 90' y, si puede haberla, prórroga y penaltis.
+function matrizPartido(p, lh, la) {
+  let m90 = matriz(lh, la, p.rho);
+  if (estado.comp === "champions" && p.eliminatoria?.tipo === "liga") m90 = ajustarEmpates(m90, FACTOR_EMPATE_LIGA_CHAMPIONS);
+  m90 = mezclar(m90, implicitas(p.cuotas), p.peso_modelo);
+  return conProrroga(p) ? matrizFinal(m90, lh, la, p.eliminatoria.prorroga) : m90;
+}
+
 function matrizDesdeJson(p) {
-  return mezclar(matriz(p.lambda.local, p.lambda.visitante, p.rho), implicitas(p.cuotas), p.peso_modelo);
+  return matrizPartido(p, p.lambda.local, p.lambda.visitante);
 }
 
 // Anchos por CSSOM: el CSP (style-src 'self') bloquea los atributos style en línea.
