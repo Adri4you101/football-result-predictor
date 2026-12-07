@@ -1,7 +1,7 @@
 # Progreso
 
 ## Estado actual
-**Fase:** fase 1 (LaLiga) construida en la rama `fase-1-laliga`, pendiente de revisión final, merge a `main` y de los pasos de Adrián en GitHub.
+**Fase:** fase 1 (LaLiga) terminada y en `main` (2026-12-07). Falta que Adrián active Pages y añada el token para el primer despliegue.
 
 ## Hecho
 - 2026-12-07 — Definición del proyecto con Adrián, bocetos móviles aprobados (lista de jornada + detalle de partido, en verde), documento de diseño escrito y revisado. Repo creado.
@@ -18,7 +18,8 @@
 - 2026-12-07 — Tarea 1: esqueleto Python (`frp`), lectura segura de claves, gitleaks (pre-commit + CI), sonda de fuentes. co.uk comprobado; el resto espera claves.
 
 ## Siguiente
-1. Merge de `fase-1-laliga` a `main` y primer despliegue.
+1. Primer despliegue: lanzar el workflow `predicciones` a mano cuando Pages esté activado.
+2. Arreglos menores pendientes: ver `docs/PENDIENTE.md`.
 2. Ejecutar `scripts/comprobar_fuentes.py` con claves (API-Football, football-data.org, The Odds API) y anotar en `docs/FUENTES.md`.
 3. Plan de la fase 2: Champions (con prórroga y penaltis en eliminatorias) y Copa del Rey (octavos en enero).
 

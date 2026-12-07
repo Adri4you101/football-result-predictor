@@ -1,3 +1,12 @@
 # Pendiente para más adelante
 
 - [ ] Añadir **Trivy** en CI: escaneo de vulnerabilidades de dependencias (`trivy fs .`) y de secretos/configuración del repo.
+
+## Menores de la revisión final de la fase 1
+- [ ] Sacar `.DS_Store` y `*.egg-info/` del repo y añadirlos a `.gitignore`.
+- [ ] Lista: mostrar fecha además del día (la ventana de 10 días puede repetir "sáb 21:00").
+- [ ] `predicciones.yml`: `git pull --rebase` antes del push del bot; desplegar también en push a `main` con cambios en `site/`; no publicar `site/test/`.
+- [ ] Descargar solo la temporada actual + fixtures cada día; `descargar()` con escritura atómica.
+- [ ] Descartar cuotas ≤ 1,0 en `cuotas_proximas` (paridad con JS).
+- [ ] Aceptar `ABNORMAL_TERMINATION_IN_LNSRCH` si el gradiente es pequeño.
+- [ ] Cerrar el `httpx.Client`; error claro si una fila de fixtures no tiene hora; "Le saca X pts" con valor sin redondear.
