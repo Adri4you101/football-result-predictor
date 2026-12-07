@@ -1,4 +1,14 @@
 {
-  "peso_modelo": 0.5,
-  "xi": 0.0019
+  "LaLiga": {
+    "peso_modelo": 0.5,
+    "xi": 0.0019
+  },
+  "Champions": {
+    "peso_modelo": 0.5,
+    "xi": 0.0019
+  },
+  "Copa": {
+    "peso_modelo": 0.5,
+    "xi": 0.0019
+  }
 }

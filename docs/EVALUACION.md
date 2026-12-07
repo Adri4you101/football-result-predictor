@@ -32,3 +32,23 @@ La fila de Adrián no se calcula sobre los mismos partidos: sale de sus estadís
 | 0,8 | 53,2% | 15,3% | 1,81 | 0,976 |
 | 0,9 | 52,9% | 15,3% | 1,80 | 0,978 |
 | 1,0 | 52,4% | 15,0% | 1,78 | 0,980 |
+
+## Champions (resultado tras prórroga y penaltis, como puntúa Kicktipp)
+
+Desde 2024-07-01, 468 partidos. Solo modelo: ESPN no guarda las cuotas de partidos pasados (las vamos guardando desde ahora). Modelo conjunto LaLiga + Champions + Copa con nivel de goles por competición.
+
+| Estrategia | Acierto 1X2 | Exactos | Puntos/partido | Log-loss 1X2 |
+|---|---|---|---|---|
+| Modelo | 59,2% | 7,5% | 1,62 | 0,932 |
+| Fijo: 2-1 al local | 51,1% | 6,6% | 1,41 | 1,099 |
+| Fijo: 1-1 | 15,0% | 5,1% | 0,60 | 1,099 |
+
+## Copa (resultado tras prórroga y penaltis, como puntúa Kicktipp)
+
+Desde 2024-07-01, 34 partidos (solo desde octavos). Solo modelo: ESPN no guarda las cuotas de partidos pasados (las vamos guardando desde ahora). Modelo conjunto LaLiga + Champions + Copa con nivel de goles por competición.
+
+| Estrategia | Acierto 1X2 | Exactos | Puntos/partido | Log-loss 1X2 |
+|---|---|---|---|---|
+| Modelo | 64,7% | 17,6% | 2,15 | 0,711 |
+| Fijo: 2-1 al local | 38,2% | 2,9% | 1,00 | 1,099 |
+| Fijo: 1-1 | 5,9% | 0,0% | 0,18 | 1,099 |

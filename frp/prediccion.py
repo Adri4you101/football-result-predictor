@@ -89,7 +89,7 @@ def predecir(modelo: ModeloDC, partidos: list[Partido], cuotas: dict, peso_model
 
 
 def _tipo(p) -> str:
-    if p.ronda == "league-phase":
+    if p.ronda in ("league-phase", "group-stage"):
         return "liga"
     if p.ronda == "final":
         return "final"

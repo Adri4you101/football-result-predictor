@@ -1,0 +1,1086 @@
+{
+ "actualizado": "2026-12-07T17:59:27Z",
+ "competicion": "Champions",
+ "partidos": [
+  {
+   "id": "401915290",
+   "inicio_utc": "2026-12-08T17:45:00Z",
+   "local": "Viking FK",
+   "visitante": "Feyenoord Rotterdam",
+   "jornada": null,
+   "prob": {
+    "1": 0.4708,
+    "X": 0.2191,
+    "2": 0.3101
+   },
+   "top3": [
+    {
+     "marcador": "1-1",
+     "p": 0.0882
+    },
+    {
+     "marcador": "2-1",
+     "p": 0.081
+    },
+    {
+     "marcador": "2-2",
+     "p": 0.0764
+    }
+   ],
+   "mejor": {
+    "marcador": "2-1",
+    "puntos_esperados": 1.38,
+    "mas_probable": "1-1"
+   },
+   "lambda": {
+    "local": 2.108,
+    "visitante": 1.49
+   },
+   "rho": 0.0936,
+   "peso_modelo": 0.5,
+   "cuotas": {
+    "1": 2.3,
+    "X": 3.9,
+    "2": 2.8
+   },
+   "perfil": {
+    "local": {
+     "gf_casa": 3.5,
+     "gc_casa": 2.0,
+     "ultimos5": "DEDVD"
+    },
+    "visitante": {
+     "gf_fuera": 1.4,
+     "gc_fuera": 2.4,
+     "ultimos5": "DVDDD"
+    }
+   },
+   "eliminatoria": {
+    "tipo": "liga",
+    "ida": null,
+    "aviso": null
+   },
+   "evalua": "penaltis"
+  },
+  {
+   "id": "401915372",
+   "inicio_utc": "2026-12-08T17:45:00Z",
+   "local": "Villarreal",
+   "visitante": "Sabah FK",
+   "jornada": null,
+   "prob": {
+    "1": 0.813,
+    "X": 0.1094,
+    "2": 0.0776
+   },
+   "top3": [
+    {
+     "marcador": "3-0",
+     "p": 0.085
+    },
+    {
+     "marcador": "3-1",
+     "p": 0.0819
+    },
+    {
+     "marcador": "2-0",
+     "p": 0.0795
+    }
+   ],
+   "mejor": {
+    "marcador": "3-1",
+    "puntos_esperados": 2.07,
+    "mas_probable": "3-0"
+   },
+   "lambda": {
+    "local": 3.21,
+    "visitante": 0.964
+   },
+   "rho": 0.0936,
+   "peso_modelo": 0.5,
+   "cuotas": {
+    "1": 1.174,
+    "X": 8.5,
+    "2": 13.0
+   },
+   "perfil": {
+    "local": {
+     "gf_casa": 1.33,
+     "gc_casa": 2.67,
+     "ultimos5": "DVDDV"
+    },
+    "visitante": {
+     "gf_fuera": 0.5,
+     "gc_fuera": 4.0,
+     "ultimos5": "DVDDD"
+    }
+   },
+   "eliminatoria": {
+    "tipo": "liga",
+    "ida": null,
+    "aviso": null
+   },
+   "evalua": "penaltis"
+  },
+  {
+   "id": "401915284",
+   "inicio_utc": "2026-12-08T20:00:00Z",
+   "local": "Bayern Munich",
+   "visitante": "Slavia Prague",
+   "jornada": null,
+   "prob": {
+    "1": 0.8703,
+    "X": 0.0823,
+    "2": 0.0474
+   },
+   "top3": [
+    {
+     "marcador": "3-0",
+     "p": 0.1019
+    },
+    {
+     "marcador": "4-0",
+     "p": 0.0948
+    },
+    {
+     "marcador": "2-0",
+     "p": 0.0822
+    }
+   ],
+   "mejor": {
+    "marcador": "3-0",
+    "puntos_esperados": 2.23,
+    "mas_probable": "3-0"
+   },
+   "lambda": {
+    "local": 3.72,
+    "visitante": 0.68
+   },
+   "rho": 0.0936,
+   "peso_modelo": 0.5,
+   "cuotas": {
+    "1": 1.143,
+    "X": 9.5,
+    "2": 16.0
+   },
+   "perfil": {
+    "local": {
+     "gf_casa": 2.9,
+     "gc_casa": 1.1,
+     "ultimos5": "VEEVD"
+    },
+    "visitante": {
+     "gf_fuera": 0.5,
+     "gc_fuera": 2.33,
+     "ultimos5": "DDEDD"
+    }
+   },
+   "eliminatoria": {
+    "tipo": "liga",
+    "ida": null,
+    "aviso": null
+   },
+   "evalua": "penaltis"
+  },
+  {
+   "id": "401915285",
+   "inicio_utc": "2026-12-08T20:00:00Z",
+   "local": "Barcelona",
+   "visitante": "Manchester City",
+   "jornada": null,
+   "prob": {
+    "1": 0.6303,
+    "X": 0.1622,
+    "2": 0.2075
+   },
+   "top3": [
+    {
+     "marcador": "2-2",
+     "p": 0.0628
+    },
+    {
+     "marcador": "3-1",
+     "p": 0.0596
+    },
+    {
+     "marcador": "4-1",
+     "p": 0.0533
+    }
+   ],
+   "mejor": {
+    "marcador": "3-1",
+    "puntos_esperados": 1.59,
+    "mas_probable": "2-2"
+   },
+   "lambda": {
+    "local": 3.575,
+    "visitante": 1.428
+   },
+   "rho": 0.0936,
+   "peso_modelo": 0.5,
+   "cuotas": {
+    "1": 1.952,
+    "X": 4.5,
+    "2": 3.15
+   },
+   "perfil": {
+    "local": {
+     "gf_casa": 3.5,
+     "gc_casa": 1.3,
+     "ultimos5": "VVDVV"
+    },
+    "visitante": {
+     "gf_fuera": 1.5,
+     "gc_fuera": 2.0,
+     "ultimos5": "VDVVE"
+    }
+   },
+   "eliminatoria": {
+    "tipo": "liga",
+    "ida": null,
+    "aviso": null
+   },
+   "evalua": "penaltis"
+  },
+  {
+   "id": "401915286",
+   "inicio_utc": "2026-12-08T20:00:00Z",
+   "local": "Aston Villa",
+   "visitante": "Paris Saint-Germain",
+   "jornada": null,
+   "prob": {
+    "1": 0.2671,
+    "X": 0.2153,
+    "2": 0.5176
+   },
+   "top3": [
+    {
+     "marcador": "1-1",
+     "p": 0.0887
+    },
+    {
+     "marcador": "1-2",
+     "p": 0.0879
+    },
+    {
+     "marcador": "2-2",
+     "p": 0.0735
+    }
+   ],
+   "mejor": {
+    "marcador": "1-2",
+    "puntos_esperados": 1.51,
+    "mas_probable": "1-1"
+   },
+   "lambda": {
+    "local": 1.414,
+    "visitante": 2.124
+   },
+   "rho": 0.0936,
+   "peso_modelo": 0.5,
+   "cuotas": {
+    "1": 3.5,
+    "X": 4.0,
+    "2": 1.952
+   },
+   "perfil": {
+    "local": {
+     "gf_casa": 2.75,
+     "gc_casa": 0.62,
+     "ultimos5": "VVVDD"
+    },
+    "visitante": {
+     "gf_fuera": 2.9,
+     "gc_fuera": 1.0,
+     "ultimos5": "VVVVE"
+    }
+   },
+   "eliminatoria": {
+    "tipo": "liga",
+    "ida": null,
+    "aviso": null
+   },
+   "evalua": "penaltis"
+  },
+  {
+   "id": "401915287",
+   "inicio_utc": "2026-12-08T20:00:00Z",
+   "local": "Napoli",
+   "visitante": "Club Brugge",
+   "jornada": null,
+   "prob": {
+    "1": 0.4401,
+    "X": 0.2096,
+    "2": 0.3503
+   },
+   "top3": [
+    {
+     "marcador": "2-1",
+     "p": 0.0898
+    },
+    {
+     "marcador": "1-1",
+     "p": 0.0783
+    },
+    {
+     "marcador": "2-2",
+     "p": 0.0769
+    }
+   ],
+   "mejor": {
+    "marcador": "2-1",
+    "puntos_esperados": 1.37,
+    "mas_probable": "2-1"
+   },
+   "lambda": {
+    "local": 1.756,
+    "visitante": 2.027
+   },
+   "rho": 0.0936,
+   "peso_modelo": 0.5,
+   "cuotas": {
+    "1": 1.8,
+    "X": 4.3,
+    "2": 3.9
+   },
+   "perfil": {
+    "local": {
+     "gf_casa": 1.6,
+     "gc_casa": 1.3,
+     "ultimos5": "DDVDE"
+    },
+    "visitante": {
+     "gf_fuera": 1.6,
+     "gc_fuera": 2.5,
+     "ultimos5": "DVVVD"
+    }
+   },
+   "eliminatoria": {
+    "tipo": "liga",
+    "ida": null,
+    "aviso": null
+   },
+   "evalua": "penaltis"
+  },
+  {
+   "id": "401915288",
+   "inicio_utc": "2026-12-08T20:00:00Z",
+   "local": "AS Roma",
+   "visitante": "Sporting CP",
+   "jornada": null,
+   "prob": {
+    "1": 0.5515,
+    "X": 0.2032,
+    "2": 0.2453
+   },
+   "top3": [
+    {
+     "marcador": "2-1",
+     "p": 0.109
+    },
+    {
+     "marcador": "1-0",
+     "p": 0.0967
+    },
+    {
+     "marcador": "1-1",
+     "p": 0.0895
+    }
+   ],
+   "mejor": {
+    "marcador": "2-1",
+    "puntos_esperados": 1.69,
+    "mas_probable": "2-1"
+   },
+   "lambda": {
+    "local": 1.755,
+    "visitante": 1.461
+   },
+   "rho": 0.0936,
+   "peso_modelo": 0.5,
+   "cuotas": {
+    "1": 1.476,
+    "X": 4.9,
+    "2": 6.0
+   },
+   "perfil": {
+    "local": {
+     "gf_casa": 3.5,
+     "gc_casa": 2.0,
+     "ultimos5": "EDVDE"
+    },
+    "visitante": {
+     "gf_fuera": 1.0,
+     "gc_fuera": 1.3,
+     "ultimos5": "VVDVE"
+    }
+   },
+   "eliminatoria": {
+    "tipo": "liga",
+    "ida": null,
+    "aviso": null
+   },
+   "evalua": "penaltis"
+  },
+  {
+   "id": "401915289",
+   "inicio_utc": "2026-12-08T20:00:00Z",
+   "local": "AEK Athens",
+   "visitante": "Galatasaray",
+   "jornada": null,
+   "prob": {
+    "1": 0.319,
+    "X": 0.2386,
+    "2": 0.4424
+   },
+   "top3": [
+    {
+     "marcador": "1-1",
+     "p": 0.1108
+    },
+    {
+     "marcador": "0-1",
+     "p": 0.0881
+    },
+    {
+     "marcador": "1-0",
+     "p": 0.0865
+    }
+   ],
+   "mejor": {
+    "marcador": "0-1",
+    "puntos_esperados": 1.35,
+    "mas_probable": "1-1"
+   },
+   "lambda": {
+    "local": 1.19,
+    "visitante": 1.753
+   },
+   "rho": 0.0936,
+   "peso_modelo": 0.5,
+   "cuotas": {
+    "1": 2.6,
+    "X": 3.65,
+    "2": 2.6
+   },
+   "perfil": {
+    "local": {
+     "gf_casa": 1.5,
+     "gc_casa": 1.5,
+     "ultimos5": "VDDDD"
+    },
+    "visitante": {
+     "gf_fuera": 1.3,
+     "gc_fuera": 2.2,
+     "ultimos5": "DDVVV"
+    }
+   },
+   "eliminatoria": {
+    "tipo": "liga",
+    "ida": null,
+    "aviso": null
+   },
+   "evalua": "penaltis"
+  },
+  {
+   "id": "401915371",
+   "inicio_utc": "2026-12-08T20:00:00Z",
+   "local": "Manchester United",
+   "visitante": "RB Leipzig",
+   "jornada": null,
+   "prob": {
+    "1": 0.518,
+    "X": 0.2085,
+    "2": 0.2735
+   },
+   "top3": [
+    {
+     "marcador": "1-1",
+     "p": 0.0869
+    },
+    {
+     "marcador": "2-1",
+     "p": 0.0868
+    },
+    {
+     "marcador": "2-2",
+     "p": 0.0703
+    }
+   ],
+   "mejor": {
+    "marcador": "2-1",
+    "puntos_esperados": 1.5,
+    "mas_probable": "1-1"
+   },
+   "lambda": {
+    "local": 2.143,
+    "visitante": 1.369
+   },
+   "rho": 0.0936,
+   "peso_modelo": 0.5,
+   "cuotas": {
+    "1": 2.0,
+    "X": 4.2,
+    "2": 3.2
+   },
+   "perfil": {
+    "local": {
+     "gf_casa": 2.0,
+     "gc_casa": 1.2,
+     "ultimos5": "VDDVE"
+    },
+    "visitante": {
+     "gf_fuera": 1.2,
+     "gc_fuera": 2.1,
+     "ultimos5": "DVDDV"
+    }
+   },
+   "eliminatoria": {
+    "tipo": "liga",
+    "ida": null,
+    "aviso": null
+   },
+   "evalua": "penaltis"
+  },
+  {
+   "id": "401915282",
+   "inicio_utc": "2026-12-09T17:45:00Z",
+   "local": "Slovan Bratislava",
+   "visitante": "Shakhtar Donetsk",
+   "jornada": null,
+   "prob": {
+    "1": 0.186,
+    "X": 0.2227,
+    "2": 0.5913
+   },
+   "top3": [
+    {
+     "marcador": "0-1",
+     "p": 0.1508
+    },
+    {
+     "marcador": "0-2",
+     "p": 0.1188
+    },
+    {
+     "marcador": "1-1",
+     "p": 0.1033
+    }
+   ],
+   "mejor": {
+    "marcador": "0-1",
+    "puntos_esperados": 1.9,
+    "mas_probable": "0-1"
+   },
+   "lambda": {
+    "local": 0.78,
+    "visitante": 1.691
+   },
+   "rho": 0.0936,
+   "peso_modelo": 0.5,
+   "cuotas": {
+    "1": 5.0,
+    "X": 4.2,
+    "2": 1.645
+   },
+   "perfil": {
+    "local": {
+     "gf_casa": 0.67,
+     "gc_casa": 3.17,
+     "ultimos5": "DDDDD"
+    },
+    "visitante": {
+     "gf_fuera": 1.22,
+     "gc_fuera": 2.0,
+     "ultimos5": "EVDDD"
+    }
+   },
+   "eliminatoria": {
+    "tipo": "liga",
+    "ida": null,
+    "aviso": null
+   },
+   "evalua": "penaltis"
+  },
+  {
+   "id": "401915283",
+   "inicio_utc": "2026-12-09T17:45:00Z",
+   "local": "Betis",
+   "visitante": "Como",
+   "jornada": null,
+   "prob": {
+    "1": 0.3977,
+    "X": 0.2205,
+    "2": 0.3818
+   },
+   "top3": [
+    {
+     "marcador": "2-2",
+     "p": 0.085
+    },
+    {
+     "marcador": "1-1",
+     "p": 0.0698
+    },
+    {
+     "marcador": "1-2",
+     "p": 0.068
+    }
+   ],
+   "mejor": {
+    "marcador": "2-1",
+    "puntos_esperados": 1.16,
+    "mas_probable": "2-2"
+   },
+   "lambda": {
+    "local": 2.194,
+    "visitante": 2.013
+   },
+   "rho": 0.0936,
+   "peso_modelo": 0.5,
+   "cuotas": {
+    "1": 2.7,
+    "X": 3.8,
+    "2": 2.45
+   },
+   "perfil": {
+    "local": {
+     "gf_casa": 2.0,
+     "gc_casa": 1.0,
+     "ultimos5": "VVVDV"
+    },
+    "visitante": {
+     "gf_fuera": 5.5,
+     "gc_fuera": 2.0,
+     "ultimos5": "VDVVV"
+    }
+   },
+   "eliminatoria": {
+    "tipo": "liga",
+    "ida": null,
+    "aviso": null
+   },
+   "evalua": "penaltis"
+  },
+  {
+   "id": "401915281",
+   "inicio_utc": "2026-12-09T20:00:00Z",
+   "local": "LASK Linz",
+   "visitante": "Fenerbahce",
+   "jornada": null,
+   "prob": {
+    "1": 0.4404,
+    "X": 0.2189,
+    "2": 0.3407
+   },
+   "top3": [
+    {
+     "marcador": "2-2",
+     "p": 0.0826
+    },
+    {
+     "marcador": "1-1",
+     "p": 0.0764
+    },
+    {
+     "marcador": "1-2",
+     "p": 0.0723
+    }
+   ],
+   "mejor": {
+    "marcador": "2-1",
+    "puntos_esperados": 1.25,
+    "mas_probable": "2-2"
+   },
+   "lambda": {
+    "local": 2.369,
+    "visitante": 1.653
+   },
+   "rho": 0.0936,
+   "peso_modelo": 0.5,
+   "cuotas": {
+    "1": 2.85,
+    "X": 3.75,
+    "2": 2.35
+   },
+   "perfil": {
+    "local": {
+     "gf_casa": 3.5,
+     "gc_casa": 3.0,
+     "ultimos5": "DDVVD"
+    },
+    "visitante": {
+     "gf_fuera": 0.5,
+     "gc_fuera": 3.0,
+     "ultimos5": "EDEVV"
+    }
+   },
+   "eliminatoria": {
+    "tipo": "liga",
+    "ida": null,
+    "aviso": null
+   },
+   "evalua": "penaltis"
+  },
+  {
+   "id": "401915365",
+   "inicio_utc": "2026-12-09T20:00:00Z",
+   "local": "VfB Stuttgart",
+   "visitante": "Lille",
+   "jornada": null,
+   "prob": {
+    "1": 0.4571,
+    "X": 0.2296,
+    "2": 0.3133
+   },
+   "top3": [
+    {
+     "marcador": "1-0",
+     "p": 0.1093
+    },
+    {
+     "marcador": "1-1",
+     "p": 0.1069
+    },
+    {
+     "marcador": "2-1",
+     "p": 0.0991
+    }
+   ],
+   "mejor": {
+    "marcador": "1-0",
+    "puntos_esperados": 1.49,
+    "mas_probable": "1-0"
+   },
+   "lambda": {
+    "local": 1.434,
+    "visitante": 1.434
+   },
+   "rho": 0.0936,
+   "peso_modelo": 0.5,
+   "cuotas": {
+    "1": 1.8,
+    "X": 4.1,
+    "2": 3.95
+   },
+   "perfil": {
+    "local": {
+     "gf_casa": 1.83,
+     "gc_casa": 1.67,
+     "ultimos5": "VVEDD"
+    },
+    "visitante": {
+     "gf_fuera": 1.0,
+     "gc_fuera": 1.43,
+     "ultimos5": "DDDEV"
+    }
+   },
+   "eliminatoria": {
+    "tipo": "liga",
+    "ida": null,
+    "aviso": null
+   },
+   "evalua": "penaltis"
+  },
+  {
+   "id": "401915366",
+   "inicio_utc": "2026-12-09T20:00:00Z",
+   "local": "PSV Eindhoven",
+   "visitante": "Atlético de Madrid",
+   "jornada": null,
+   "prob": {
+    "1": 0.2277,
+    "X": 0.1977,
+    "2": 0.5746
+   },
+   "top3": [
+    {
+     "marcador": "1-1",
+     "p": 0.0863
+    },
+    {
+     "marcador": "1-2",
+     "p": 0.0835
+    },
+    {
+     "marcador": "0-2",
+     "p": 0.0752
+    }
+   ],
+   "mejor": {
+    "marcador": "1-2",
+    "puntos_esperados": 1.6,
+    "mas_probable": "1-1"
+   },
+   "lambda": {
+    "local": 1.11,
+    "visitante": 2.369
+   },
+   "rho": 0.0936,
+   "peso_modelo": 0.5,
+   "cuotas": {
+    "1": 3.35,
+    "X": 4.2,
+    "2": 1.952
+   },
+   "perfil": {
+    "local": {
+     "gf_casa": 2.3,
+     "gc_casa": 2.4,
+     "ultimos5": "EDVDD"
+    },
+    "visitante": {
+     "gf_fuera": 1.5,
+     "gc_fuera": 2.0,
+     "ultimos5": "DVEDV"
+    }
+   },
+   "eliminatoria": {
+    "tipo": "liga",
+    "ida": null,
+    "aviso": null
+   },
+   "evalua": "penaltis"
+  },
+  {
+   "id": "401915367",
+   "inicio_utc": "2026-12-09T20:00:00Z",
+   "local": "Arsenal",
+   "visitante": "Real Madrid",
+   "jornada": null,
+   "prob": {
+    "1": 0.4446,
+    "X": 0.2355,
+    "2": 0.3199
+   },
+   "top3": [
+    {
+     "marcador": "1-1",
+     "p": 0.111
+    },
+    {
+     "marcador": "1-0",
+     "p": 0.1087
+    },
+    {
+     "marcador": "2-1",
+     "p": 0.0903
+    }
+   ],
+   "mejor": {
+    "marcador": "1-0",
+    "puntos_esperados": 1.45,
+    "mas_probable": "1-1"
+   },
+   "lambda": {
+    "local": 1.496,
+    "visitante": 1.238
+   },
+   "rho": 0.0936,
+   "peso_modelo": 0.5,
+   "cuotas": {
+    "1": 2.15,
+    "X": 4.0,
+    "2": 3.05
+   },
+   "perfil": {
+    "local": {
+     "gf_casa": 1.9,
+     "gc_casa": 0.5,
+     "ultimos5": "VVEVE"
+    },
+    "visitante": {
+     "gf_fuera": 2.4,
+     "gc_fuera": 2.1,
+     "ultimos5": "VVVVV"
+    }
+   },
+   "eliminatoria": {
+    "tipo": "liga",
+    "ida": null,
+    "aviso": null
+   },
+   "evalua": "penaltis"
+  },
+  {
+   "id": "401915368",
+   "inicio_utc": "2026-12-09T20:00:00Z",
+   "local": "Borussia Dortmund",
+   "visitante": "Internazionale",
+   "jornada": null,
+   "prob": {
+    "1": 0.4111,
+    "X": 0.2365,
+    "2": 0.3524
+   },
+   "top3": [
+    {
+     "marcador": "1-1",
+     "p": 0.1104
+    },
+    {
+     "marcador": "1-0",
+     "p": 0.094
+    },
+    {
+     "marcador": "0-1",
+     "p": 0.0913
+    }
+   ],
+   "mejor": {
+    "marcador": "1-0",
+    "puntos_esperados": 1.32,
+    "mas_probable": "1-1"
+   },
+   "lambda": {
+    "local": 1.538,
+    "visitante": 1.31
+   },
+   "rho": 0.0936,
+   "peso_modelo": 0.5,
+   "cuotas": {
+    "1": 2.5,
+    "X": 3.9,
+    "2": 2.6
+   },
+   "perfil": {
+    "local": {
+     "gf_casa": 2.1,
+     "gc_casa": 1.0,
+     "ultimos5": "VDVVE"
+    },
+    "visitante": {
+     "gf_fuera": 1.9,
+     "gc_fuera": 1.6,
+     "ultimos5": "DDVVV"
+    }
+   },
+   "eliminatoria": {
+    "tipo": "liga",
+    "ida": null,
+    "aviso": null
+   },
+   "evalua": "penaltis"
+  },
+  {
+   "id": "401915369",
+   "inicio_utc": "2026-12-09T20:00:00Z",
+   "local": "Liverpool",
+   "visitante": "FC Porto",
+   "jornada": null,
+   "prob": {
+    "1": 0.6531,
+    "X": 0.1852,
+    "2": 0.1617
+   },
+   "top3": [
+    {
+     "marcador": "2-1",
+     "p": 0.0961
+    },
+    {
+     "marcador": "2-0",
+     "p": 0.0938
+    },
+    {
+     "marcador": "1-0",
+     "p": 0.0901
+    }
+   ],
+   "mejor": {
+    "marcador": "2-1",
+    "puntos_esperados": 1.83,
+    "mas_probable": "2-1"
+   },
+   "lambda": {
+    "local": 2.282,
+    "visitante": 1.024
+   },
+   "rho": 0.0936,
+   "peso_modelo": 0.5,
+   "cuotas": {
+    "1": 1.488,
+    "X": 4.8,
+    "2": 6.0
+   },
+   "perfil": {
+    "local": {
+     "gf_casa": 2.5,
+     "gc_casa": 1.3,
+     "ultimos5": "VVVDV"
+    },
+    "visitante": {
+     "gf_fuera": 2.2,
+     "gc_fuera": 1.4,
+     "ultimos5": "DDDVV"
+    }
+   },
+   "eliminatoria": {
+    "tipo": "liga",
+    "ida": null,
+    "aviso": null
+   },
+   "evalua": "penaltis"
+  },
+  {
+   "id": "401915370",
+   "inicio_utc": "2026-12-09T20:00:00Z",
+   "local": "Lens",
+   "visitante": "Bodo/Glimt",
+   "jornada": null,
+   "prob": {
+    "1": 0.2713,
+    "X": 0.1904,
+    "2": 0.5383
+   },
+   "top3": [
+    {
+     "marcador": "1-1",
+     "p": 0.0778
+    },
+    {
+     "marcador": "2-1",
+     "p": 0.0727
+    },
+    {
+     "marcador": "2-2",
+     "p": 0.0655
+    }
+   ],
+   "mejor": {
+    "marcador": "1-2",
+    "puntos_esperados": 1.42,
+    "mas_probable": "1-1"
+   },
+   "lambda": {
+    "local": 1.097,
+    "visitante": 2.782
+   },
+   "rho": 0.0936,
+   "peso_modelo": 0.5,
+   "cuotas": {
+    "1": 2.3,
+    "X": 3.95,
+    "2": 2.75
+   },
+   "perfil": {
+    "local": {
+     "gf_casa": 1.2,
+     "gc_casa": 2.8,
+     "ultimos5": "VDDDD"
+    },
+    "visitante": {
+     "gf_fuera": 1.71,
+     "gc_fuera": 2.57,
+     "ultimos5": "DVDEV"
+    }
+   },
+   "eliminatoria": {
+    "tipo": "liga",
+    "ida": null,
+    "aviso": null
+   },
+   "evalua": "penaltis"
+  }
+ ]
+}

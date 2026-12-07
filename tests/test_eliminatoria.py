@@ -46,6 +46,7 @@ def test_vuelta_con_ida_2_0():
 
 def test_diferencia_prorroga_casos():
     assert diferencia_prorroga("league-phase", None, None) is None
+    assert diferencia_prorroga("group-stage", None, None) is None  # formato antiguo de Champions
     assert diferencia_prorroga("round-of-16", 1, None) is None  # ida
     assert diferencia_prorroga("round-of-16", None, None) == 0  # partido único
     assert diferencia_prorroga("quarterfinals", 2, None) is None  # vuelta sin ida conocida

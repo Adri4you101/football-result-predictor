@@ -6,6 +6,7 @@ from scipy.stats import poisson
 TANDAS = {(4, 3): 0.24, (4, 2): 0.17, (5, 4): 0.13, (3, 2): 0.10, (5, 3): 0.08, (3, 1): 0.07,
           (6, 5): 0.06, (4, 1): 0.03, (7, 6): 0.03, (3, 0): 0.03, (8, 7): 0.01}
 _TOTAL_TANDAS = sum(TANDAS.values())
+RONDAS_SIN_PRORROGA = {"league-phase", "group-stage"}
 FRACCION_PRORROGA = 30 / 90
 MAX_GOLES_PRORROGA = 6
 
@@ -16,7 +17,7 @@ def diferencia_prorroga(ronda: str, pierna: int | None, ida: tuple[int, int] | N
     `ida` va en la orientación del partido de ida (local de la ida, visitante de la ida); el local de la
     vuelta fue el visitante de la ida.
     """
-    if ronda == "league-phase" or pierna == 1:
+    if ronda in RONDAS_SIN_PRORROGA or pierna == 1:
         return None
     if pierna == 2:
         return None if ida is None else ida[0] - ida[1]
