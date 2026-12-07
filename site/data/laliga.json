@@ -1,13 +1,13 @@
 {
- "actualizado": "2026-12-07T19:25:31Z",
+ "actualizado": "2026-12-07T19:55:50Z",
  "competicion": "LaLiga",
  "partidos": [
   {
-   "id": 2798140830,
+   "id": 564769,
    "inicio_utc": "2026-12-07T20:00:00Z",
    "local": "Sevilla",
    "visitante": "Málaga",
-   "jornada": null,
+   "jornada": 15,
    "prob": {
     "1": 0.6586,
     "X": 0.2074,
@@ -73,6 +73,710 @@
     "marcador": "1-0",
     "puntos_esperados": 1.92
    }
+  },
+  {
+   "id": 564698,
+   "inicio_utc": "2026-12-09T19:00:00Z",
+   "local": "Rayo Vallecano",
+   "visitante": "Athletic Club",
+   "jornada": 8,
+   "prob": {
+    "1": 0.3604,
+    "X": 0.3006,
+    "2": 0.339
+   },
+   "prob_modelo": {
+    "1": 0.3604,
+    "X": 0.3006,
+    "2": 0.339
+   },
+   "top3": [
+    {
+     "marcador": "1-1",
+     "p": 0.1389
+    },
+    {
+     "marcador": "1-0",
+     "p": 0.1189
+    },
+    {
+     "marcador": "0-0",
+     "p": 0.115
+    }
+   ],
+   "mejor": {
+    "marcador": "1-1",
+    "puntos_esperados": 1.32,
+    "mas_probable": "1-1"
+   },
+   "lambda": {
+    "local": 1.124,
+    "visitante": 1.082
+   },
+   "rho": -0.0367,
+   "peso_modelo": 0.5,
+   "cuotas": null,
+   "perfil": {
+    "local": {
+     "gf_casa": 1.6,
+     "gc_casa": 1.2,
+     "ultimos5": "DVDDV"
+    },
+    "visitante": {
+     "gf_fuera": 1.6,
+     "gc_fuera": 2.0,
+     "ultimos5": "VVEDV"
+    }
+   },
+   "eliminatoria": null,
+   "evalua": "90",
+   "empate": {
+    "prob": 0.3006,
+    "nivel": "alto",
+    "puntos_1_1": 1.32,
+    "diferencia_1_1": 0.0
+   },
+   "en_prueba": null
+  },
+  {
+   "id": 564783,
+   "inicio_utc": "2026-12-11T20:00:00Z",
+   "local": "Elche",
+   "visitante": "Sevilla",
+   "jornada": 16,
+   "prob": {
+    "1": 0.4451,
+    "X": 0.2537,
+    "2": 0.3012
+   },
+   "prob_modelo": {
+    "1": 0.4451,
+    "X": 0.2537,
+    "2": 0.3012
+   },
+   "top3": [
+    {
+     "marcador": "1-1",
+     "p": 0.1192
+    },
+    {
+     "marcador": "2-1",
+     "p": 0.092
+    },
+    {
+     "marcador": "1-0",
+     "p": 0.0857
+    }
+   ],
+   "mejor": {
+    "marcador": "2-1",
+    "puntos_esperados": 1.38,
+    "mas_probable": "1-1"
+   },
+   "lambda": {
+    "local": 1.601,
+    "visitante": 1.278
+   },
+   "rho": -0.0367,
+   "peso_modelo": 0.5,
+   "cuotas": null,
+   "perfil": {
+    "local": {
+     "gf_casa": 1.1,
+     "gc_casa": 2.0,
+     "ultimos5": "VDDED"
+    },
+    "visitante": {
+     "gf_fuera": 1.8,
+     "gc_fuera": 1.9,
+     "ultimos5": "VDEEV"
+    }
+   },
+   "eliminatoria": null,
+   "evalua": "90",
+   "empate": {
+    "prob": 0.2537,
+    "nivel": "medio",
+    "puntos_1_1": 1.12,
+    "diferencia_1_1": 0.26
+   },
+   "en_prueba": null
+  },
+  {
+   "id": 564782,
+   "inicio_utc": "2026-12-12T13:00:00Z",
+   "local": "Levante",
+   "visitante": "Alavés",
+   "jornada": 16,
+   "prob": {
+    "1": 0.4014,
+    "X": 0.2702,
+    "2": 0.3284
+   },
+   "prob_modelo": {
+    "1": 0.4014,
+    "X": 0.2702,
+    "2": 0.3284
+   },
+   "top3": [
+    {
+     "marcador": "1-1",
+     "p": 0.1287
+    },
+    {
+     "marcador": "1-0",
+     "p": 0.0958
+    },
+    {
+     "marcador": "2-1",
+     "p": 0.0865
+    }
+   ],
+   "mejor": {
+    "marcador": "1-0",
+    "puntos_esperados": 1.3,
+    "mas_probable": "1-1"
+   },
+   "lambda": {
+    "local": 1.394,
+    "visitante": 1.237
+   },
+   "rho": -0.0367,
+   "peso_modelo": 0.5,
+   "cuotas": null,
+   "perfil": {
+    "local": {
+     "gf_casa": 2.2,
+     "gc_casa": 1.8,
+     "ultimos5": "DDEED"
+    },
+    "visitante": {
+     "gf_fuera": 0.9,
+     "gc_fuera": 1.5,
+     "ultimos5": "EDEVV"
+    }
+   },
+   "eliminatoria": null,
+   "evalua": "90",
+   "empate": {
+    "prob": 0.2702,
+    "nivel": "medio",
+    "puntos_1_1": 1.2,
+    "diferencia_1_1": 0.1
+   },
+   "en_prueba": null
+  },
+  {
+   "id": 564784,
+   "inicio_utc": "2026-12-12T15:15:00Z",
+   "local": "Villarreal",
+   "visitante": "Rayo Vallecano",
+   "jornada": 16,
+   "prob": {
+    "1": 0.5839,
+    "X": 0.2331,
+    "2": 0.183
+   },
+   "prob_modelo": {
+    "1": 0.5839,
+    "X": 0.2331,
+    "2": 0.183
+   },
+   "top3": [
+    {
+     "marcador": "1-1",
+     "p": 0.111
+    },
+    {
+     "marcador": "1-0",
+     "p": 0.1109
+    },
+    {
+     "marcador": "2-0",
+     "p": 0.1058
+    }
+   ],
+   "mejor": {
+    "marcador": "1-0",
+    "puntos_esperados": 1.74,
+    "mas_probable": "1-1"
+   },
+   "lambda": {
+    "local": 1.843,
+    "visitante": 0.932
+   },
+   "rho": -0.0367,
+   "peso_modelo": 0.5,
+   "cuotas": null,
+   "perfil": {
+    "local": {
+     "gf_casa": 2.2,
+     "gc_casa": 1.3,
+     "ultimos5": "VDVDV"
+    },
+    "visitante": {
+     "gf_fuera": 1.2,
+     "gc_fuera": 1.6,
+     "ultimos5": "DVDDV"
+    }
+   },
+   "eliminatoria": null,
+   "evalua": "90",
+   "empate": {
+    "prob": 0.2331,
+    "nivel": "medio",
+    "puntos_1_1": 1.03,
+    "diferencia_1_1": 0.71
+   },
+   "en_prueba": null
+  },
+  {
+   "id": 564779,
+   "inicio_utc": "2026-12-12T17:30:00Z",
+   "local": "Málaga",
+   "visitante": "Barcelona",
+   "jornada": 16,
+   "prob": {
+    "1": 0.0542,
+    "X": 0.0995,
+    "2": 0.8463
+   },
+   "prob_modelo": {
+    "1": 0.0542,
+    "X": 0.0995,
+    "2": 0.8463
+   },
+   "top3": [
+    {
+     "marcador": "0-3",
+     "p": 0.094
+    },
+    {
+     "marcador": "0-2",
+     "p": 0.083
+    },
+    {
+     "marcador": "0-4",
+     "p": 0.08
+    }
+   ],
+   "mejor": {
+    "marcador": "0-3",
+    "puntos_esperados": 2.16,
+    "mas_probable": "0-3"
+   },
+   "lambda": {
+    "local": 0.844,
+    "visitante": 3.401
+   },
+   "rho": -0.0367,
+   "peso_modelo": 0.5,
+   "cuotas": null,
+   "perfil": {
+    "local": {
+     "gf_casa": 1.29,
+     "gc_casa": 2.29,
+     "ultimos5": "EDDDD"
+    },
+    "visitante": {
+     "gf_fuera": 3.2,
+     "gc_fuera": 1.2,
+     "ultimos5": "VVVVV"
+    }
+   },
+   "eliminatoria": null,
+   "evalua": "90",
+   "empate": {
+    "prob": 0.0995,
+    "nivel": "bajo",
+    "puntos_1_1": 0.43,
+    "diferencia_1_1": 1.73
+   },
+   "en_prueba": null
+  },
+  {
+   "id": 564785,
+   "inicio_utc": "2026-12-12T20:00:00Z",
+   "local": "Betis",
+   "visitante": "Racing de Santander",
+   "jornada": 16,
+   "prob": {
+    "1": 0.6719,
+    "X": 0.1708,
+    "2": 0.1573
+   },
+   "prob_modelo": {
+    "1": 0.6719,
+    "X": 0.1708,
+    "2": 0.1573
+   },
+   "top3": [
+    {
+     "marcador": "2-1",
+     "p": 0.0873
+    },
+    {
+     "marcador": "3-1",
+     "p": 0.0785
+    },
+    {
+     "marcador": "2-0",
+     "p": 0.0682
+    }
+   ],
+   "mejor": {
+    "marcador": "2-1",
+    "puntos_esperados": 1.81,
+    "mas_probable": "2-1"
+   },
+   "lambda": {
+    "local": 2.697,
+    "visitante": 1.279
+   },
+   "rho": -0.0367,
+   "peso_modelo": 0.5,
+   "cuotas": null,
+   "perfil": {
+    "local": {
+     "gf_casa": 1.9,
+     "gc_casa": 1.1,
+     "ultimos5": "EVVED"
+    },
+    "visitante": {
+     "gf_fuera": 1.29,
+     "gc_fuera": 2.86,
+     "ultimos5": "VDVVV"
+    }
+   },
+   "eliminatoria": null,
+   "evalua": "90",
+   "empate": {
+    "prob": 0.1708,
+    "nivel": "bajo",
+    "puntos_1_1": 0.71,
+    "diferencia_1_1": 1.09
+   },
+   "en_prueba": null
+  },
+  {
+   "id": 564787,
+   "inicio_utc": "2026-12-13T13:00:00Z",
+   "local": "Atlético de Madrid",
+   "visitante": "Valencia",
+   "jornada": 16,
+   "prob": {
+    "1": 0.6666,
+    "X": 0.2091,
+    "2": 0.1243
+   },
+   "prob_modelo": {
+    "1": 0.6666,
+    "X": 0.2091,
+    "2": 0.1243
+   },
+   "top3": [
+    {
+     "marcador": "2-0",
+     "p": 0.1301
+    },
+    {
+     "marcador": "1-0",
+     "p": 0.1269
+    },
+    {
+     "marcador": "1-1",
+     "p": 0.0991
+    }
+   ],
+   "mejor": {
+    "marcador": "1-0",
+    "puntos_esperados": 1.96,
+    "mas_probable": "2-0"
+   },
+   "lambda": {
+    "local": 1.994,
+    "visitante": 0.733
+   },
+   "rho": -0.0367,
+   "peso_modelo": 0.5,
+   "cuotas": null,
+   "perfil": {
+    "local": {
+     "gf_casa": 1.7,
+     "gc_casa": 1.0,
+     "ultimos5": "VDVVD"
+    },
+    "visitante": {
+     "gf_fuera": 1.2,
+     "gc_fuera": 1.1,
+     "ultimos5": "DVDVE"
+    }
+   },
+   "eliminatoria": null,
+   "evalua": "90",
+   "empate": {
+    "prob": 0.2091,
+    "nivel": "bajo",
+    "puntos_1_1": 0.92,
+    "diferencia_1_1": 1.04
+   },
+   "en_prueba": null
+  },
+  {
+   "id": 564781,
+   "inicio_utc": "2026-12-13T15:15:00Z",
+   "local": "Deportivo de La Coruña",
+   "visitante": "Athletic Club",
+   "jornada": 16,
+   "prob": {
+    "1": 0.3349,
+    "X": 0.276,
+    "2": 0.3891
+   },
+   "prob_modelo": {
+    "1": 0.3349,
+    "X": 0.276,
+    "2": 0.3891
+   },
+   "top3": [
+    {
+     "marcador": "1-1",
+     "p": 0.1315
+    },
+    {
+     "marcador": "0-1",
+     "p": 0.0997
+    },
+    {
+     "marcador": "1-0",
+     "p": 0.0907
+    }
+   ],
+   "mejor": {
+    "marcador": "0-1",
+    "puntos_esperados": 1.29,
+    "mas_probable": "1-1"
+   },
+   "lambda": {
+    "local": 1.215,
+    "visitante": 1.33
+   },
+   "rho": -0.0367,
+   "peso_modelo": 0.5,
+   "cuotas": null,
+   "perfil": {
+    "local": {
+     "gf_casa": 1.29,
+     "gc_casa": 1.57,
+     "ultimos5": "DVEDD"
+    },
+    "visitante": {
+     "gf_fuera": 1.6,
+     "gc_fuera": 2.0,
+     "ultimos5": "VVEDV"
+    }
+   },
+   "eliminatoria": null,
+   "evalua": "90",
+   "empate": {
+    "prob": 0.276,
+    "nivel": "medio",
+    "puntos_1_1": 1.22,
+    "diferencia_1_1": 0.06
+   },
+   "en_prueba": null
+  },
+  {
+   "id": 564786,
+   "inicio_utc": "2026-12-13T17:30:00Z",
+   "local": "Real Sociedad",
+   "visitante": "Getafe",
+   "jornada": 16,
+   "prob": {
+    "1": 0.4862,
+    "X": 0.2843,
+    "2": 0.2295
+   },
+   "prob_modelo": {
+    "1": 0.4862,
+    "X": 0.2843,
+    "2": 0.2295
+   },
+   "top3": [
+    {
+     "marcador": "1-0",
+     "p": 0.1416
+    },
+    {
+     "marcador": "1-1",
+     "p": 0.1309
+    },
+    {
+     "marcador": "0-0",
+     "p": 0.1103
+    }
+   ],
+   "mejor": {
+    "marcador": "1-0",
+    "puntos_esperados": 1.65,
+    "mas_probable": "1-0"
+   },
+   "lambda": {
+    "local": 1.384,
+    "visitante": 0.863
+   },
+   "rho": -0.0367,
+   "peso_modelo": 0.5,
+   "cuotas": null,
+   "perfil": {
+    "local": {
+     "gf_casa": 1.5,
+     "gc_casa": 2.1,
+     "ultimos5": "DVDDD"
+    },
+    "visitante": {
+     "gf_fuera": 0.1,
+     "gc_fuera": 1.5,
+     "ultimos5": "DVDDE"
+    }
+   },
+   "eliminatoria": null,
+   "evalua": "90",
+   "empate": {
+    "prob": 0.2843,
+    "nivel": "alto",
+    "puntos_1_1": 1.25,
+    "diferencia_1_1": 0.4
+   },
+   "en_prueba": null
+  },
+  {
+   "id": 564780,
+   "inicio_utc": "2026-12-13T20:00:00Z",
+   "local": "Real Madrid",
+   "visitante": "Osasuna",
+   "jornada": 16,
+   "prob": {
+    "1": 0.7739,
+    "X": 0.1496,
+    "2": 0.0765
+   },
+   "prob_modelo": {
+    "1": 0.7739,
+    "X": 0.1496,
+    "2": 0.0765
+   },
+   "top3": [
+    {
+     "marcador": "2-0",
+     "p": 0.1266
+    },
+    {
+     "marcador": "3-0",
+     "p": 0.108
+    },
+    {
+     "marcador": "1-0",
+     "p": 0.0965
+    }
+   ],
+   "mejor": {
+    "marcador": "2-0",
+    "puntos_esperados": 2.15,
+    "mas_probable": "2-0"
+   },
+   "lambda": {
+    "local": 2.558,
+    "visitante": 0.694
+   },
+   "rho": -0.0367,
+   "peso_modelo": 0.5,
+   "cuotas": null,
+   "perfil": {
+    "local": {
+     "gf_casa": 2.8,
+     "gc_casa": 0.9,
+     "ultimos5": "VVVDV"
+    },
+    "visitante": {
+     "gf_fuera": 1.0,
+     "gc_fuera": 2.5,
+     "ultimos5": "DDEVE"
+    }
+   },
+   "eliminatoria": null,
+   "evalua": "90",
+   "empate": {
+    "prob": 0.1496,
+    "nivel": "bajo",
+    "puntos_1_1": 0.66,
+    "diferencia_1_1": 1.49
+   },
+   "en_prueba": null
+  },
+  {
+   "id": 564778,
+   "inicio_utc": "2026-12-14T20:00:00Z",
+   "local": "Espanyol",
+   "visitante": "Celta",
+   "jornada": 16,
+   "prob": {
+    "1": 0.3717,
+    "X": 0.3018,
+    "2": 0.3265
+   },
+   "prob_modelo": {
+    "1": 0.3717,
+    "X": 0.3018,
+    "2": 0.3265
+   },
+   "top3": [
+    {
+     "marcador": "1-1",
+     "p": 0.1389
+    },
+    {
+     "marcador": "1-0",
+     "p": 0.1228
+    },
+    {
+     "marcador": "0-0",
+     "p": 0.1172
+    }
+   ],
+   "mejor": {
+    "marcador": "1-0",
+    "puntos_esperados": 1.33,
+    "mas_probable": "1-1"
+   },
+   "lambda": {
+    "local": 1.138,
+    "visitante": 1.049
+   },
+   "rho": -0.0367,
+   "peso_modelo": 0.5,
+   "cuotas": null,
+   "perfil": {
+    "local": {
+     "gf_casa": 0.9,
+     "gc_casa": 1.0,
+     "ultimos5": "DVEVE"
+    },
+    "visitante": {
+     "gf_fuera": 0.5,
+     "gc_fuera": 1.0,
+     "ultimos5": "EDEDD"
+    }
+   },
+   "eliminatoria": null,
+   "evalua": "90",
+   "empate": {
+    "prob": 0.3018,
+    "nivel": "alto",
+    "puntos_1_1": 1.32,
+    "diferencia_1_1": 0.01
+   },
+   "en_prueba": null
   }
  ]
 }
