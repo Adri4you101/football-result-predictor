@@ -23,3 +23,10 @@
 ## De la investigación de empates
 - [ ] Champions fase de liga: P(X) sobreestimada (20% previsto, 14% real). Multiplicar la diagonal ×0,8 mejora la log-loss fuera de muestra sin cambiar pronósticos (solo los % mostrados).
 - [ ] Repetir `experimentos/empates/correcciones.py` con 2026/27 completa: el sesgo 0-0 arriba / 1-1 abajo (z ≈ ±3) podría empezar a pagar con dos temporadas de selección.
+
+## Fase 3 (alineaciones + Telegram) — decidido dejarlo para después (2026-12-07)
+- [ ] Fuente de alineaciones: **BSD / Bzzoiro** (ver `docs/FUENTES.md`): once **previsto** para los pronósticos de principio de semana y once **confirmado** (~75' antes) para el aviso. ESPN como respaldo. Pasos de Adrián: registrarse en sports.bzzoiro.com (gratis, sin tarjeta), poner `BZZOIRO_API_KEY` en `.env` y en los secretos de Actions.
+- [ ] Probar con la clave: endpoints `/api/v2/events/`, `/events/{id}/lineups/` (`lineup_status`: predicted/confirmed), `/events/{id}/odds/`, `/events/{id}/prediction/`; rondas de Copa cubiertas; tabla de nombres de equipos BSD ↔ canónicos.
+- [ ] "Once habitual" por equipo y ajuste de λ por titulares ausentes.
+- [ ] Bot de Telegram (@BotFather: token + chat id) y cron externo (cron-job.org) que lance `workflow_dispatch` cada 10' en la hora previa a cada partido (token de GitHub de permisos mínimos, fuera del repo).
+- [ ] Medir las predicciones propias de BSD como otro candidato "en prueba", igual que "cuotas 1X2 + más/menos 2,5".

@@ -23,6 +23,7 @@
 - 2026-12-07 — Mejoras de las investigaciones: la web enseña el 1X2 de las cuotas (mejor calibrado), un indicador de riesgo de empate en LaLiga (bajo <23% / medio / alto ≥28%, con lo que cuesta poner 1-1) y el pronóstico del modelo en prueba «cuotas 1X2 + más/menos 2,5»; su seguimiento frente a producción se actualiza cada día en `docs/EVALUACION.md`.
 
 ## Siguiente
+- **Fase 3 aparcada por decisión de Adrián (2026-12-07)**; plan y fuente elegida (BSD/Bzzoiro) en `docs/PENDIENTE.md`.
 1. Web: indicador «riesgo de empate» (bajo < 23%, medio 23–28%, alto ≥ 28% con la P(X) de la mezcla) y puntos esperados del mejor empate. Ver `docs/investigacion/EMPATES.md`.
 2. Arreglos menores pendientes: ver `docs/PENDIENTE.md`.
 2. Ejecutar `scripts/comprobar_fuentes.py` con claves (API-Football, football-data.org, The Odds API) y anotar en `docs/FUENTES.md`.
