@@ -7,7 +7,7 @@ from zoneinfo import ZoneInfo
 
 import httpx
 
-from frp.datos.couk import extraer_cuotas, descargar, leer_csv_couk
+from frp.datos.couk import descargar, extraer_cuotas, extraer_cuotas_goles, leer_csv_couk
 from frp.equipos import normalizar
 
 URL_PARTIDOS = "https://api.football-data.org/v4/competitions/{comp}/matches"
@@ -78,3 +78,12 @@ def partidos_de_fixtures(ruta_fixtures_csv: Path, liga: str = "SP1") -> list[Par
         clave = f"{f.Date}|{local}|{visitante}".encode()
         partidos.append(Partido(zlib.crc32(clave), local_dt.astimezone(timezone.utc), local, visitante, None))
     return sorted(partidos, key=lambda p: (p.inicio_utc, p.id))
+
+
+def cuotas_goles_proximas(ruta_fixtures_csv: Path, liga: str = "SP1") -> dict[tuple[str, str], tuple[float, float]]:
+    """(cuota más de 2,5, cuota menos de 2,5) de los próximos partidos."""
+    df = leer_csv_couk(Path(ruta_fixtures_csv).read_bytes())
+    df = df[df["Div"] == liga]
+    cuotas = extraer_cuotas_goles(df)
+    return {(normalizar(f["HomeTeam"]), normalizar(f["AwayTeam"])): tuple(float(x) for x in cuotas.loc[idx])
+            for idx, f in df.iterrows() if not cuotas.loc[idx].isna().any()}

@@ -29,3 +29,7 @@ Formato: fecha — decisión — motivo. Las más nuevas abajo.
 - 2026-12-07 — La ida de una vuelta se busca en la misma ronda y como mucho 60 días antes. — Los cruces se repiten entre temporadas.
 - 2026-12-07 — En el workflow, si falla una fuente se publica igualmente lo generado y el run se marca en rojo al final.
 - 2026-12-07 — No corregir los empates del modelo ni la regla de máximos puntos esperados. — P(X) calibrada en media; 9 correcciones (inflar diagonal, k00/k11, rho fijo, Poisson bivariante, P(X) de cuotas, recalibración, umbrales) sin mejora fuera de muestra distinguible del ruido (mejor: +0,06 [−0,11, +0,22] pts/partido en 521 partidos). Ver `docs/investigacion/EMPATES.md`.
+- 2026-12-07 — El modelo no cambia tras las investigaciones (ninguna alternativa ni corrección de empates mejora fuera de ruido). — `docs/investigacion/MODELOS.md` y `EMPATES.md`.
+- 2026-12-07 — La web enseña el 1X2 de las cuotas cuando las hay (sin prórroga) y el de la mezcla queda en `prob_modelo`; el marcador recomendado sigue saliendo de la mezcla. — Mejor log-loss del mercado en 901 partidos.
+- 2026-12-07 — Indicador de riesgo de empate solo en LaLiga (en Champions los empates salen sobrestimados y los niveles no valen).
+- 2026-12-07 — «Cuotas 1X2 + más/menos 2,5» queda en prueba: se muestra en la web y se mide cada día en el backtest; se decide a final de temporada (~380 partidos).

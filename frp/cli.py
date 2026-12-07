@@ -72,6 +72,27 @@ def _fila(nombre: str, r) -> str:
             f"{r.puntos_medios:.2f} | {r.log_loss:.3f} |").replace(".", ",")
 
 
+def _seccion_en_prueba(seleccion, prueba, peso: float) -> list[str]:
+    """Seguimiento del modelo candidato «cuotas 1X2 + más/menos 2,5» (docs/investigacion/MODELOS.md)."""
+    from frp.evaluacion import evaluar_en_prueba
+    lineas = [
+        "## En prueba: cuotas 1X2 + más/menos 2,5 goles",
+        "",
+        "Candidato de la comparativa de modelos. Se sigue en los mismos partidos que producción (los que tienen "
+        "cuotas de goles) hasta final de temporada; se cambia solo si la ventaja se mantiene con ~380 partidos.",
+        "",
+        "| Temporada | Partidos | En prueba (pts/partido) | Producción (pts/partido) | Diferencia |",
+        "|---|---|---|---|---|",
+    ]
+    for nombre, preds in (("2025/26", seleccion), ("2026/27", prueba)):
+        en_prueba, produccion = evaluar_en_prueba(preds, peso)
+        if en_prueba.n:
+            dif = en_prueba.puntos_medios - produccion.puntos_medios
+            lineas.append(f"| {nombre} | {en_prueba.n} | {en_prueba.puntos_medios:.2f} | {produccion.puntos_medios:.2f} | "
+                          f"{dif:+.2f} |".replace(".", ","))
+    return lineas + [""]
+
+
 def _secciones_espn(xi: float) -> list[str]:
     from frp.datos.espn import cargar
     from frp.evaluacion import evaluar, evaluar_fijo, predicciones_espn
@@ -144,6 +165,7 @@ def cmd_backtest() -> None:
         *[_fila(f"{w:.1f}", r) for w, r in res_sel.items()],
         "",
     ]
+    lineas += _seccion_en_prueba(seleccion, prueba, peso)
     lineas += _secciones_espn(xi)
     EVALUACION.write_text("\n".join(lineas))
     print(f"Peso elegido en 2025/26: {peso:.1f}. Fuera de muestra (2026/27): "
@@ -154,7 +176,7 @@ def _predecir_laliga(ahora, hist, cfg) -> int:
     from datetime import timedelta
 
     from frp.config import clave
-    from frp.datos.fdorg import cuotas_proximas, partidos_de_fixtures, proximos_partidos
+    from frp.datos.fdorg import cuotas_goles_proximas, cuotas_proximas, partidos_de_fixtures, proximos_partidos
     from frp.modelo.dixon_coles import ajustar
     from frp.prediccion import escribir_json_atomico, predecir
 
@@ -162,7 +184,8 @@ def _predecir_laliga(ahora, hist, cfg) -> int:
     partidos = proximos_partidos(token) if token else partidos_de_fixtures(RAW / "fixtures.csv")
     partidos = [p for p in partidos if p.inicio_utc > ahora - timedelta(hours=2)]
     modelo = ajustar(hist, fecha_ref=ahora.date(), xi=cfg["xi"])  # solo LaLiga: es el modelo medido en el backtest
-    datos = predecir(modelo, partidos, cuotas_proximas(RAW / "fixtures.csv"), cfg["peso_modelo"], hist, ahora=ahora)
+    datos = predecir(modelo, partidos, cuotas_proximas(RAW / "fixtures.csv"), cfg["peso_modelo"], hist, ahora=ahora,
+                     cuotas_goles=cuotas_goles_proximas(RAW / "fixtures.csv"))
     escribir_json_atomico(datos, SALIDA)
     return len(partidos)
 

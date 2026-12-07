@@ -33,7 +33,8 @@ jobs:
         run: |
           python -m frp actualizar; r1=$?
           python -m frp predecir; r2=$?
-          exit $(( r1 || r2 ))
+          python -m frp backtest; r3=$?
+          exit $(( r1 || r2 || r3 ))
       - name: Comprobar que ninguna clave acaba en la web
         env:
           T: ${{ secrets.FOOTBALL_DATA_ORG_TOKEN }}
@@ -43,7 +44,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ site/data/
+          git add data/ site/data/ docs/EVALUACION.md
           git diff --cached --quiet || (git commit -m "datos: actualización diaria" && git push)
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

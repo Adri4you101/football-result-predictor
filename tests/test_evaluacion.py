@@ -103,3 +103,13 @@ def test_buscar_ida_coge_la_de_esta_eliminatoria():
     vuelta = _espn("x", date(2026, 3, 17), "Manchester City", "Real Madrid", None, None, ronda="round-of-16", pierna=2)
     assert buscar_ida([vieja, otra_ronda, buena, vuelta], vuelta) == (3, 0)
     assert buscar_ida([vieja, vuelta], vuelta) is None
+
+
+def test_evaluar_en_prueba_solo_partidos_con_cuotas_de_goles():
+    from frp.evaluacion import Prediccion, evaluar_en_prueba
+    from frp.modelo.dixon_coles import matriz
+    base = matriz(1.4, 1.1, -0.05)
+    con = Prediccion(None, "A", "B", base, (0.45, 0.27, 0.28), (1, 0), p_mas25=0.5)
+    sin = Prediccion(None, "C", "D", base, (0.45, 0.27, 0.28), (2, 2))
+    prueba, produccion = evaluar_en_prueba([con, sin], peso_modelo=0.5)
+    assert prueba.n == 1 and produccion.n == 1  # misma muestra para comparar en pareja

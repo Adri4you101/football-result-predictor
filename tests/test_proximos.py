@@ -40,3 +40,8 @@ def test_partidos_de_fixtures_hora_uk_a_utc():
     assert ps[("Sevilla", "Betis")].inicio_utc == datetime(2026, 8, 15, 19, 0, tzinfo=timezone.utc)  # BST
     a, b = partidos_de_fixtures(FIX / "fixtures_mini.csv"), partidos_de_fixtures(FIX / "fixtures_mini.csv")
     assert [p.id for p in a] == [p.id for p in b]  # id estable
+
+
+def test_cuotas_goles_proximas():
+    from frp.datos.fdorg import cuotas_goles_proximas
+    assert cuotas_goles_proximas(FIX / "fixtures_mini.csv") == {("Barcelona", "Atlético de Madrid"): (1.70, 2.15)}

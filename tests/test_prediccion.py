@@ -30,8 +30,16 @@ def test_esquema_y_probabilidades(contexto):
     assert d["actualizado"] == "2026-12-08T06:17:00Z" and d["competicion"] == "LaLiga"
     p = d["partidos"][0]
     assert set(p) == {"id", "inicio_utc", "local", "visitante", "jornada", "prob", "top3", "mejor",
-                      "lambda", "rho", "peso_modelo", "cuotas", "perfil", "eliminatoria", "evalua"}
+                      "lambda", "rho", "peso_modelo", "cuotas", "perfil", "eliminatoria", "evalua",
+                      "prob_modelo", "empate", "en_prueba"}
     assert p["eliminatoria"] is None and p["evalua"] == "90"
+    # el 1X2 que se enseña es el de las cuotas (mejor calibrado); el de la mezcla queda en prob_modelo
+    from frp.modelo.mercado import prob_implicitas
+    assert [p["prob"][k] for k in ("1", "X", "2")] == pytest.approx(prob_implicitas(1.3, 5.5, 9.0), abs=1e-4)
+    assert sum(p["prob_modelo"].values()) == pytest.approx(1.0, abs=1e-6)
+    e = p["empate"]
+    assert set(e) == {"prob", "nivel", "puntos_1_1", "diferencia_1_1"}
+    assert e["nivel"] in ("bajo", "medio", "alto") and e["diferencia_1_1"] >= 0
     assert p["inicio_utc"] == "2026-12-12T20:00:00Z"
     assert sum(p["prob"].values()) == pytest.approx(1.0, abs=1e-6)
     ps = [t["p"] for t in p["top3"]]
@@ -47,7 +55,7 @@ def test_esquema_y_probabilidades(contexto):
 def test_sin_cuotas_usa_solo_modelo(contexto):
     df, modelo, partidos, cuotas = contexto
     p = predecir(modelo, partidos, cuotas, 0.5, df, ahora=AHORA)["partidos"][1]
-    assert p["cuotas"] is None
+    assert p["cuotas"] is None and p["en_prueba"] is None
     lh, la = lambdas(modelo, "C", "B")
     esperado = prob_1x2(matriz(lh, la, modelo.rho))
     assert [p["prob"][k] for k in ("1", "X", "2")] == pytest.approx(esperado, abs=1e-4)
@@ -95,3 +103,19 @@ def test_partido_unico_sin_empate_en_json(contexto):
     assert p["prob"]["X"] == pytest.approx(0.0, abs=1e-6)
     a, b = map(int, p["mejor"]["marcador"].split("-"))
     assert a != b
+
+
+def test_en_prueba_con_cuotas_de_goles(contexto):
+    df, modelo, partidos, cuotas = contexto
+    d = predecir(modelo, partidos, cuotas, 0.5, df, ahora=AHORA, cuotas_goles={("Fuerte", "Debil"): (1.6, 2.3)})
+    e = d["partidos"][0]["en_prueba"]
+    assert set(e) == {"modelo", "marcador", "puntos_esperados"}
+    assert e["modelo"] == "cuotas 1X2 + más/menos 2,5"
+
+
+def test_espn_sin_indicador_de_empate(contexto):
+    from frp.prediccion import predecir_espn
+    df, modelo, _, _ = contexto
+    liga = _pe("c", 16, "B", "C", "league-phase", cuotas=(2.0, 3.4, 3.6))
+    p = predecir_espn(modelo, [liga], [liga], 0.5, df, "Champions", ahora=AHORA)["partidos"][0]
+    assert p["empate"] is None  # en Champions los niveles no están calibrados

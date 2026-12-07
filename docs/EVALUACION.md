@@ -33,6 +33,15 @@ La fila de Adrián no se calcula sobre los mismos partidos: sale de sus estadís
 | 0,9 | 52,9% | 15,3% | 1,80 | 0,978 |
 | 1,0 | 52,4% | 15,0% | 1,78 | 0,980 |
 
+## En prueba: cuotas 1X2 + más/menos 2,5 goles
+
+Candidato de la comparativa de modelos. Se sigue en los mismos partidos que producción (los que tienen cuotas de goles) hasta final de temporada; se cambia solo si la ventaja se mantiene con ~380 partidos.
+
+| Temporada | Partidos | En prueba (pts/partido) | Producción (pts/partido) | Diferencia |
+|---|---|---|---|---|
+| 2025/26 | 380 | 1,79 | 1,84 | -0,05 |
+| 2026/27 | 141 | 2,04 | 1,79 | +0,26 |
+
 ## Champions (resultado tras prórroga y penaltis, como puntúa Kicktipp)
 
 Desde 2024-07-01, 468 partidos. Solo modelo: ESPN no guarda las cuotas de partidos pasados (las vamos guardando desde ahora). Modelo conjunto LaLiga + Champions + Copa con nivel de goles por competición.

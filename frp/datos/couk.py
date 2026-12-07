@@ -10,7 +10,8 @@ from frp.equipos import normalizar
 
 URL = "https://www.football-data.co.uk/mmz4281/{temporada}/{liga}.csv"
 TEMPORADAS = ["2324", "2425", "2526", "2627"]
-COLUMNAS = ["fecha", "local", "visitante", "goles_local", "goles_visitante", "cuota_1", "cuota_x", "cuota_2"]
+COLUMNAS = ["fecha", "local", "visitante", "goles_local", "goles_visitante", "cuota_1", "cuota_x", "cuota_2",
+            "cuota_mas25", "cuota_menos25"]
 # Solo cuotas previas que también existen en producción (fixtures.csv trae Avg y B365; nunca cierre de Pinnacle)
 _PREFERENCIA_CUOTAS = ["Avg", "B365"]
 
@@ -56,6 +57,19 @@ def extraer_cuotas(df: pd.DataFrame) -> pd.DataFrame:
     return salida
 
 
+def extraer_cuotas_goles(df: pd.DataFrame) -> pd.DataFrame:
+    """Cuotas de más/menos 2,5 goles (media previa; si falta, Bet365)."""
+    salida = pd.DataFrame(index=df.index, columns=["cuota_mas25", "cuota_menos25"], dtype=float)
+    for pref in ("Avg", "B365"):
+        cols = [f"{pref}>2.5", f"{pref}<2.5"]
+        if not all(c in df.columns for c in cols):
+            continue
+        bloque = df[cols].apply(pd.to_numeric, errors="coerce")
+        faltan = salida.isna().any(axis=1) & bloque.notna().all(axis=1)
+        salida.loc[faltan] = bloque.loc[faltan].to_numpy()
+    return salida
+
+
 def cargar_partidos(rutas: list[Path]) -> pd.DataFrame:
     partes = []
     for ruta in rutas:
@@ -70,7 +84,7 @@ def cargar_partidos(rutas: list[Path]) -> pd.DataFrame:
             "goles_local": df["FTHG"].astype(int),
             "goles_visitante": df["FTAG"].astype(int),
         })
-        partes.append(pd.concat([p, extraer_cuotas(df)], axis=1))
+        partes.append(pd.concat([p, extraer_cuotas(df), extraer_cuotas_goles(df)], axis=1))
     if not partes:
         return pd.DataFrame(columns=COLUMNAS)
     return pd.concat(partes, ignore_index=True)[COLUMNAS].sort_values("fecha", kind="stable").reset_index(drop=True)

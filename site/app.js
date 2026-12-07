@@ -75,7 +75,7 @@ function vistaLista() {
     return `<a class="partido" href="#/${estado.comp}/p/${encodeURIComponent(p.id)}">
       <div class="fila"><span class="equipos">${esc(p.local)} – ${esc(p.visitante)}</span><span class="pick">${marcadorTexto(r.mejor)}</span></div>
       ${barra(r.prob)}
-      <div class="meta">${formatoHora(p.inicio_utc)}${tipo ? ` · ${tipo}` : ""}${p.cuotas ? "" : '<span class="etq">sin cuotas</span>'}</div>
+      <div class="meta">${formatoHora(p.inicio_utc)}${tipo ? ` · ${tipo}` : ""}${p.cuotas ? "" : '<span class="etq">sin cuotas</span>'}${p.empate && p.empate.nivel === "alto" ? '<span class="etq emp">empate probable</span>' : ""}</div>
     </a>`;
   }).join("");
 }
@@ -85,6 +85,32 @@ function chips(p, lado) {
   const off = conProrroga(p) ? " disabled" : "";
   return Object.entries(AJUSTES).map(([k, a]) =>
     `<button class="chip${activos.has(k) ? " on" : ""}" data-lado="${lado}" data-ajuste="${k}"${off}>${a.texto}</button>`).join("");
+}
+
+const TEXTO_NIVEL = { bajo: "Bajo", medio: "Medio", alto: "Alto" };
+const EMPATES_REALES = { bajo: "11%", medio: "28%", alto: "33%" };
+
+function bloqueEmpate(p) {
+  const e = p.empate;
+  if (!e) return "";
+  const gratis = e.diferencia_1_1 <= 0.05;
+  return `<section class="sec"><div class="h">Riesgo de empate</div>
+    <div class="fila"><b class="nivel ${e.nivel}">${TEXTO_NIVEL[e.nivel]}</b><span>${pct(e.prob)} de empate</span></div>
+    <div class="peq">En LaLiga, los partidos de nivel ${e.nivel} acaban en empate un ${EMPATES_REALES[e.nivel]} de las veces.</div>
+    <div class="peq">El 1-1 daría ${num(e.puntos_1_1.toFixed(2))} pts de media${gratis
+      ? " — prácticamente lo mismo que el recomendado: si te pide empate, ponlo."
+      : ` (${num(e.diferencia_1_1.toFixed(2))} menos que el recomendado).`}</div>
+    <div class="peq">${marcadorTexto(calcular(p).mejor) === "0-0"
+      ? "Ojo: recomienda 0-0, pero el 0-0 sale menos de lo que se espera y el 1-1 más. Si la diferencia es pequeña, el 1-1 es igual de razonable."
+      : "Si pones empate, mejor 1-1 que 0-0: el 0-0 sale menos de lo que se espera."}</div></section>`;
+}
+
+function bloqueEnPrueba(p) {
+  const e = p.en_prueba;
+  if (!e) return "";
+  return `<section class="sec"><div class="h">Modelo en prueba</div>
+    <div class="fila"><span>${esc(e.modelo)}</span><b>${e.marcador}</b></div>
+    <div class="peq">≈ ${num(e.puntos_esperados.toFixed(2))} pts de media. Se está siguiendo hasta final de temporada; aún no es fiable.</div></section>`;
 }
 
 function bloqueEliminatoria(p) {
@@ -115,10 +141,11 @@ function vistaDetalle(id) {
   }
   const pl = p.perfil.local, pv = p.perfil.visitante;
   app.innerHTML = `${bloqueEliminatoria(p)}
-    <section class="sec"><div class="h">1X2${["unico", "final"].includes(p.eliminatoria?.tipo) ? " (quién pasa)" : conProrroga(p) ? " (del partido, prórroga incluida)" : ""}</div>${barra(r.prob, true)}
+    <section class="sec"><div class="h">1X2${["unico", "final"].includes(p.eliminatoria?.tipo) ? " (quién pasa)" : conProrroga(p) ? " (del partido, prórroga incluida)" : r.m ? " · ajustado" : p.cuotas ? " · según las cuotas" : " · según el modelo"}</div>${barra(r.prob, true)}
       <div class="meta">${p.cuotas ? `Cuotas: ${num(p.cuotas["1"])} · ${num(p.cuotas["X"])} · ${num(p.cuotas["2"])} · peso modelo ${num(p.peso_modelo)}` : "Sin cuotas: solo el modelo"}</div></section>
     <section class="sec"><div class="h">Mejor para Kicktipp</div>
       <div class="mejor"><div class="fila"><b>${marcadorTexto(r.mejor)}</b><span>≈ ${r.ep.toFixed(2).replace(".", ",")} pts de media</span></div>${diferencia}</div></section>
+    ${bloqueEmpate(p)}
     <section class="sec"><div class="h">3 resultados más probables</div>
       ${r.top3.map((t) => `<div class="marc"><span>${marcadorTexto(t.marcador)}</span><span>${pct(t.p)}</span></div>`).join("")}</section>
     <section class="sec"><div class="h">Perfil (últimos 10 en casa / fuera)</div>
@@ -126,6 +153,7 @@ function vistaDetalle(id) {
         <div><b>${esc(p.local)}</b> en casa<br>Marca ${num(pl.gf_casa)} · Encaja ${num(pl.gc_casa)}<br>${forma(pl.ultimos5)}</div>
         <div><b>${esc(p.visitante)}</b> fuera<br>Marca ${num(pv.gf_fuera)} · Encaja ${num(pv.gc_fuera)}<br>${forma(pv.ultimos5)}</div>
       </div></section>
+    ${bloqueEnPrueba(p)}
     <section class="sec"><div class="h">Tus ajustes</div>${conProrroga(p) ? '<div class="peq">En eliminatorias con prórroga los ajustes aún no están disponibles.</div>' : ""}
       <div class="peq">${esc(p.local)}</div><div class="chips">${chips(p, "local")}</div>
       <div class="peq">${esc(p.visitante)}</div><div class="chips">${chips(p, "visitante")}</div></section>`;

@@ -20,6 +20,8 @@
 - 2026-12-07 — Tarea 2: puntuación Kicktipp y mejor pronóstico por puntos esperados (desempate: más probable, menos goles).
 - 2026-12-07 — Tarea 1: esqueleto Python (`frp`), lectura segura de claves, gitleaks (pre-commit + CI), sonda de fuentes. co.uk comprobado; el resto espera claves.
 
+- 2026-12-07 — Mejoras de las investigaciones: la web enseña el 1X2 de las cuotas (mejor calibrado), un indicador de riesgo de empate en LaLiga (bajo <23% / medio / alto ≥28%, con lo que cuesta poner 1-1) y el pronóstico del modelo en prueba «cuotas 1X2 + más/menos 2,5»; su seguimiento frente a producción se actualiza cada día en `docs/EVALUACION.md`.
+
 ## Siguiente
 1. Web: indicador «riesgo de empate» (bajo < 23%, medio 23–28%, alto ≥ 28% con la P(X) de la mezcla) y puntos esperados del mejor empate. Ver `docs/investigacion/EMPATES.md`.
 2. Arreglos menores pendientes: ver `docs/PENDIENTE.md`.

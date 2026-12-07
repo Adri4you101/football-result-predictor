@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-07T18:11:42Z",
+ "actualizado": "2026-12-07T18:43:41Z",
  "competicion": "Champions",
  "partidos": [
   {
@@ -9,6 +9,11 @@
    "visitante": "Feyenoord Rotterdam",
    "jornada": null,
    "prob": {
+    "1": 0.4147,
+    "X": 0.2446,
+    "2": 0.3407
+   },
+   "prob_modelo": {
     "1": 0.49,
     "X": 0.2211,
     "2": 0.2889
@@ -60,7 +65,9 @@
     "ida": null,
     "aviso": null
    },
-   "evalua": "penaltis"
+   "evalua": "penaltis",
+   "empate": null,
+   "en_prueba": null
   },
   {
    "id": "401915372",
@@ -69,6 +76,11 @@
    "visitante": "Sabah FK",
    "jornada": null,
    "prob": {
+    "1": 0.8141,
+    "X": 0.1124,
+    "2": 0.0735
+   },
+   "prob_modelo": {
     "1": 0.7936,
     "X": 0.1213,
     "2": 0.0851
@@ -120,7 +132,9 @@
     "ida": null,
     "aviso": null
    },
-   "evalua": "penaltis"
+   "evalua": "penaltis",
+   "empate": null,
+   "en_prueba": null
   },
   {
    "id": "401915284",
@@ -129,6 +143,11 @@
    "visitante": "Slavia Prague",
    "jornada": null,
    "prob": {
+    "1": 0.8391,
+    "X": 0.101,
+    "2": 0.0599
+   },
+   "prob_modelo": {
     "1": 0.8771,
     "X": 0.0797,
     "2": 0.0432
@@ -180,7 +199,9 @@
     "ida": null,
     "aviso": null
    },
-   "evalua": "penaltis"
+   "evalua": "penaltis",
+   "empate": null,
+   "en_prueba": null
   },
   {
    "id": "401915285",
@@ -189,6 +210,11 @@
    "visitante": "Manchester City",
    "jornada": null,
    "prob": {
+    "1": 0.487,
+    "X": 0.2112,
+    "2": 0.3018
+   },
+   "prob_modelo": {
     "1": 0.6155,
     "X": 0.1699,
     "2": 0.2146
@@ -240,7 +266,9 @@
     "ida": null,
     "aviso": null
    },
-   "evalua": "penaltis"
+   "evalua": "penaltis",
+   "empate": null,
+   "en_prueba": null
   },
   {
    "id": "401915286",
@@ -249,6 +277,11 @@
    "visitante": "Paris Saint-Germain",
    "jornada": null,
    "prob": {
+    "1": 0.2726,
+    "X": 0.2385,
+    "2": 0.4889
+   },
+   "prob_modelo": {
     "1": 0.2799,
     "X": 0.2266,
     "2": 0.4935
@@ -300,7 +333,9 @@
     "ida": null,
     "aviso": null
    },
-   "evalua": "penaltis"
+   "evalua": "penaltis",
+   "empate": null,
+   "en_prueba": null
   },
   {
    "id": "401915287",
@@ -309,6 +344,11 @@
    "visitante": "Club Brugge",
    "jornada": null,
    "prob": {
+    "1": 0.5319,
+    "X": 0.2226,
+    "2": 0.2455
+   },
+   "prob_modelo": {
     "1": 0.4503,
     "X": 0.2157,
     "2": 0.334
@@ -360,7 +400,9 @@
     "ida": null,
     "aviso": null
    },
-   "evalua": "penaltis"
+   "evalua": "penaltis",
+   "empate": null,
+   "en_prueba": null
   },
   {
    "id": "401915288",
@@ -369,6 +411,11 @@
    "visitante": "Sporting CP",
    "jornada": null,
    "prob": {
+    "1": 0.6463,
+    "X": 0.1947,
+    "2": 0.159
+   },
+   "prob_modelo": {
     "1": 0.5514,
     "X": 0.21,
     "2": 0.2386
@@ -420,7 +467,9 @@
     "ida": null,
     "aviso": null
    },
-   "evalua": "penaltis"
+   "evalua": "penaltis",
+   "empate": null,
+   "en_prueba": null
   },
   {
    "id": "401915289",
@@ -429,6 +478,11 @@
    "visitante": "Galatasaray",
    "jornada": null,
    "prob": {
+    "1": 0.3687,
+    "X": 0.2626,
+    "2": 0.3687
+   },
+   "prob_modelo": {
     "1": 0.34,
     "X": 0.2517,
     "2": 0.4083
@@ -480,7 +534,9 @@
     "ida": null,
     "aviso": null
    },
-   "evalua": "penaltis"
+   "evalua": "penaltis",
+   "empate": null,
+   "en_prueba": null
   },
   {
    "id": "401915371",
@@ -489,6 +545,11 @@
    "visitante": "RB Leipzig",
    "jornada": null,
    "prob": {
+    "1": 0.4863,
+    "X": 0.226,
+    "2": 0.2877
+   },
+   "prob_modelo": {
     "1": 0.5384,
     "X": 0.2107,
     "2": 0.2509
@@ -540,7 +601,9 @@
     "ida": null,
     "aviso": null
    },
-   "evalua": "penaltis"
+   "evalua": "penaltis",
+   "empate": null,
+   "en_prueba": null
   },
   {
    "id": "401915282",
@@ -549,6 +612,11 @@
    "visitante": "Shakhtar Donetsk",
    "jornada": null,
    "prob": {
+    "1": 0.1912,
+    "X": 0.2276,
+    "2": 0.5812
+   },
+   "prob_modelo": {
     "1": 0.189,
     "X": 0.2347,
     "2": 0.5763
@@ -600,7 +668,9 @@
     "ida": null,
     "aviso": null
    },
-   "evalua": "penaltis"
+   "evalua": "penaltis",
+   "empate": null,
+   "en_prueba": null
   },
   {
    "id": "401915283",
@@ -609,6 +679,11 @@
    "visitante": "Como",
    "jornada": null,
    "prob": {
+    "1": 0.3598,
+    "X": 0.2509,
+    "2": 0.3893
+   },
+   "prob_modelo": {
     "1": 0.358,
     "X": 0.2249,
     "2": 0.4171
@@ -660,7 +735,9 @@
     "ida": null,
     "aviso": null
    },
-   "evalua": "penaltis"
+   "evalua": "penaltis",
+   "empate": null,
+   "en_prueba": null
   },
   {
    "id": "401915281",
@@ -669,6 +746,11 @@
    "visitante": "Fenerbahce",
    "jornada": null,
    "prob": {
+    "1": 0.3364,
+    "X": 0.2557,
+    "2": 0.4079
+   },
+   "prob_modelo": {
     "1": 0.451,
     "X": 0.2221,
     "2": 0.3269
@@ -720,7 +802,9 @@
     "ida": null,
     "aviso": null
    },
-   "evalua": "penaltis"
+   "evalua": "penaltis",
+   "empate": null,
+   "en_prueba": null
   },
   {
    "id": "401915365",
@@ -729,6 +813,11 @@
    "visitante": "Lille",
    "jornada": null,
    "prob": {
+    "1": 0.5278,
+    "X": 0.2317,
+    "2": 0.2405
+   },
+   "prob_modelo": {
     "1": 0.4713,
     "X": 0.2364,
     "2": 0.2923
@@ -780,7 +869,9 @@
     "ida": null,
     "aviso": null
    },
-   "evalua": "penaltis"
+   "evalua": "penaltis",
+   "empate": null,
+   "en_prueba": null
   },
   {
    "id": "401915366",
@@ -789,6 +880,11 @@
    "visitante": "Atlético de Madrid",
    "jornada": null,
    "prob": {
+    "1": 0.2846,
+    "X": 0.227,
+    "2": 0.4884
+   },
+   "prob_modelo": {
     "1": 0.2567,
     "X": 0.2176,
     "2": 0.5257
@@ -840,7 +936,9 @@
     "ida": null,
     "aviso": null
    },
-   "evalua": "penaltis"
+   "evalua": "penaltis",
+   "empate": null,
+   "en_prueba": null
   },
   {
    "id": "401915367",
@@ -849,6 +947,11 @@
    "visitante": "Real Madrid",
    "jornada": null,
    "prob": {
+    "1": 0.4459,
+    "X": 0.2397,
+    "2": 0.3144
+   },
+   "prob_modelo": {
     "1": 0.4799,
     "X": 0.2404,
     "2": 0.2797
@@ -900,7 +1003,9 @@
     "ida": null,
     "aviso": null
    },
-   "evalua": "penaltis"
+   "evalua": "penaltis",
+   "empate": null,
+   "en_prueba": null
   },
   {
    "id": "401915368",
@@ -909,6 +1014,11 @@
    "visitante": "Internazionale",
    "jornada": null,
    "prob": {
+    "1": 0.3842,
+    "X": 0.2463,
+    "2": 0.3695
+   },
+   "prob_modelo": {
     "1": 0.4142,
     "X": 0.2439,
     "2": 0.3419
@@ -960,7 +1070,9 @@
     "ida": null,
     "aviso": null
    },
-   "evalua": "penaltis"
+   "evalua": "penaltis",
+   "empate": null,
+   "en_prueba": null
   },
   {
    "id": "401915369",
@@ -969,6 +1081,11 @@
    "visitante": "FC Porto",
    "jornada": null,
    "prob": {
+    "1": 0.6418,
+    "X": 0.199,
+    "2": 0.1592
+   },
+   "prob_modelo": {
     "1": 0.6571,
     "X": 0.1904,
     "2": 0.1525
@@ -1020,7 +1137,9 @@
     "ida": null,
     "aviso": null
    },
-   "evalua": "penaltis"
+   "evalua": "penaltis",
+   "empate": null,
+   "en_prueba": null
   },
   {
    "id": "401915370",
@@ -1029,6 +1148,11 @@
    "visitante": "Bodo/Glimt",
    "jornada": null,
    "prob": {
+    "1": 0.4135,
+    "X": 0.2407,
+    "2": 0.3458
+   },
+   "prob_modelo": {
     "1": 0.2882,
     "X": 0.2057,
     "2": 0.5061
@@ -1080,7 +1204,9 @@
     "ida": null,
     "aviso": null
    },
-   "evalua": "penaltis"
+   "evalua": "penaltis",
+   "empate": null,
+   "en_prueba": null
   }
  ]
 }

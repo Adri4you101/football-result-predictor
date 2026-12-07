@@ -8,7 +8,7 @@ import pandas as pd
 
 from frp.kicktipp import Marcador, mejor_pronostico, puntos
 from frp.modelo.dixon_coles import ajustar, lambdas, matriz
-from frp.modelo.mercado import Prob1X2, mezclar, prob_1x2, prob_implicitas
+from frp.modelo.mercado import Prob1X2, matriz_mercado_goles, mezclar, prob_1x2, prob_implicitas, prob_mas25
 
 PESOS = tuple(i / 10 for i in range(11))
 
@@ -31,6 +31,7 @@ class Prediccion:
     p_mercado: Prob1X2 | None
     real: Marcador
     prorroga: tuple[float, float, int] | None = None  # (λ local, λ visitante, diferencia) si puede haber prórroga
+    p_mas25: float | None = None  # P(más de 2,5 goles) de las cuotas, para el modelo en prueba
 
 
 def _signo(m: Marcador) -> int:
@@ -69,7 +70,8 @@ def predicciones(partidos: pd.DataFrame, desde: date, xi: float = 0.0019) -> lis
             lh, la = lambdas(modelo, f.local, f.visitante)
             salida.append(Prediccion(f.fecha, f.local, f.visitante, matriz(lh, la, modelo.rho),
                                      prob_implicitas(f.cuota_1, f.cuota_x, f.cuota_2),
-                                     (int(f.goles_local), int(f.goles_visitante))))
+                                     (int(f.goles_local), int(f.goles_visitante)),
+                                     p_mas25=prob_mas25(getattr(f, "cuota_mas25", None), getattr(f, "cuota_menos25", None))))
     return salida
 
 
@@ -87,6 +89,15 @@ def evaluar(preds: list[Prediccion], peso_modelo: float) -> Resumen:
         picks.append(mejor_pronostico(m)[0])
         probs.append(prob_1x2(m))
     return resumir(picks, probs, [p.real for p in preds])
+
+
+def evaluar_en_prueba(preds: list[Prediccion], peso_modelo: float) -> tuple[Resumen, Resumen]:
+    """Modelo en prueba «cuotas 1X2 + más/menos 2,5» frente a producción, en los mismos partidos
+    (solo los que tienen cuotas de goles)."""
+    con = [(p, matriz_mercado_goles(p.p_mercado, p.p_mas25)) for p in preds]
+    con = [(p, m) for p, m in con if m is not None]
+    prueba = resumir([mejor_pronostico(m)[0] for _, m in con], [prob_1x2(m) for _, m in con], [p.real for p, _ in con])
+    return prueba, evaluar([p for p, _ in con], peso_modelo)
 
 
 def evaluar_ingenuo(preds: list[Prediccion]) -> Resumen:
