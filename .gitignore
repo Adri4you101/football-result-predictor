@@ -5,3 +5,6 @@ __pycache__/
 .env
 data/privado/
 .claude/
+.DS_Store
+*.egg-info/
+*.tmp

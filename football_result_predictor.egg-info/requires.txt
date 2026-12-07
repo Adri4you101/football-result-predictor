@@ -1,7 +1,0 @@
-numpy
-scipy
-pandas
-httpx
-
-[dev]
-pytest
