@@ -1,0 +1,3 @@
+# Solo para experimentos/modelos (no forman parte de frp). Instalar con:
+#   .venv/bin/pip install -e '.[dev]' -r experimentos/modelos/requirements.txt
+statsmodels>=0.14   # SARIMAX
