@@ -1,0 +1,10 @@
+README.md
+pyproject.toml
+football_result_predictor.egg-info/PKG-INFO
+football_result_predictor.egg-info/SOURCES.txt
+football_result_predictor.egg-info/dependency_links.txt
+football_result_predictor.egg-info/requires.txt
+football_result_predictor.egg-info/top_level.txt
+frp/__init__.py
+tests/test_cli.py
+tests/test_config.py

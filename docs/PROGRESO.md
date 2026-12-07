@@ -1,17 +1,19 @@
 # Progreso
 
 ## Estado actual
-**Fase:** diseño aprobado → toca escribir el plan de construcción (fase 0 + fase 1).
+**Fase:** ejecutando el plan `docs/superpowers/plans/2026-12-07-fase-0-1-laliga.md` en la rama `fase-1-laliga`.
 
 ## Hecho
 - 2026-12-07 — Definición del proyecto con Adrián, bocetos móviles aprobados (lista de jornada + detalle de partido, en verde), documento de diseño escrito y revisado. Repo creado.
+- 2026-12-07 — Tarea 1: esqueleto Python (`frp`), lectura segura de claves, gitleaks (pre-commit + CI), sonda de fuentes. co.uk comprobado; el resto espera claves.
 
 ## Siguiente
-1. Plan de construcción en `docs/superpowers/plans/`.
+1. Tareas 2-10 del plan.
 2. Fase 0: comprobar fuentes con claves gratuitas (API-Football: temporadas, Copa, alineaciones agrupadas; football-data.org; football-data.co.uk; The Odds API). Resultado en `docs/FUENTES.md`.
 3. Fase 1: versión usable de LaLiga.
 
 ## Bloqueos / pendiente de Adrián
+- Para ejecutar la sonda con claves: copiar `.env.example` a `.env` y rellenar; luego `.venv/bin/python scripts/comprobar_fuentes.py`.
 - (Hecho) Repo en GitHub: https://github.com/Adri4you101/football-result-predictor
 - Claves gratuitas: API-Football, football-data.org, The Odds API, bot de Telegram (fase 3).
 - Comprobar con una eliminatoria pasada si su Kicktipp suma los goles de la tanda de penaltis al marcador.
