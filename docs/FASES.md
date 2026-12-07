@@ -1,0 +1,68 @@
+# Hoja de ruta por fases
+
+Fuente única de lo que queda por hacer. Cada fase se retoma diciendo su nombre ("fase 3", "porra del bar"…).
+Al empezar una fase: escribir su plan en `docs/superpowers/plans/` y moverla a "En curso" en `docs/PROGRESO.md`.
+
+| Fase | Qué | Estado | Cuándo |
+|---|---|---|---|
+| 1 | LaLiga: modelo, recomendación Kicktipp, web, despliegue diario | ✅ Hecha (2026-12-07) | — |
+| 2 | Champions y Copa con prórroga y penaltis | ✅ Hecha (2026-12-07) | — |
+| 3 | Alineaciones (previstas y confirmadas) + avisos a Telegram | Aparcada | Cuando decida Adrián |
+| 4 | Eliminatorias y Champions a punto | Pendiente | **Antes de los octavos de Copa (enero) y de las eliminatorias de Champions (febrero)** |
+| 5 | Registro de tus pronósticos y comparación automática | Pendiente | — |
+| 6 | Porra del bar (Madrid + Barça exactos + 1X2 del Cacereño) | Pendiente | — |
+| 7 | Calidad: seguridad (Trivy) y deuda técnica | Pendiente | Cuando haya hueco |
+| X | Previa del partido estilo Flashscore | Idea a futuro | — |
+
+---
+
+## Fase 3 — Alineaciones + Telegram
+Fuente elegida: **BSD / Bzzoiro** (detalles en `docs/FUENTES.md`), con ESPN de respaldo.
+- [ ] Adrián: registrarse en sports.bzzoiro.com (gratis, sin tarjeta); `BZZOIRO_API_KEY` en `.env` y en los secretos de Actions.
+- [ ] Probar con la clave: `/api/v2/events/`, `/events/{id}/lineups/` (`lineup_status`: predicted/confirmed), `/events/{id}/odds/`, `/events/{id}/prediction/`; rondas de Copa cubiertas; tabla de nombres BSD ↔ canónicos.
+- [ ] "Once habitual" por equipo (minutos y titularidades) y ajuste de λ por titulares ausentes, usando el once **previsto** al principio de semana y el **confirmado** ~1 h antes.
+- [ ] Bot de Telegram (@BotFather: token + chat id) con aviso cuando sale el once y cambia el marcador recomendado.
+- [ ] Cron externo (cron-job.org) que lance `workflow_dispatch` cada 10' solo en la hora previa a cada partido (token de GitHub de permisos mínimos, fuera del repo).
+- [ ] Medir las predicciones propias de BSD como otro modelo "en prueba".
+
+## Fase 4 — Eliminatorias y Champions a punto (fecha límite: enero)
+- [ ] Espejo JS de `matriz_final` para que los botones de ajuste funcionen en eliminatorias con prórroga.
+- [ ] Champions fase de liga: P(empate) sobreestimada (20% previsto, 14% real). Multiplicar la diagonal ×0,8 mejora la log-loss fuera de muestra (solo cambia los % mostrados).
+- [ ] Calibrar el peso modelo/cuotas de Champions y Copa con las cuotas que se van guardando.
+- [ ] Ligas extranjeras de co.uk (E0, D1, I1, F1…) en el modelo conjunto para valorar mejor a los rivales europeos (tabla de nombres co.uk ↔ ESPN).
+- [ ] Comprobar en directo los octavos de Copa (enero) y la primera eliminatoria de Champions (febrero): ida, vuelta, prórroga y penaltis en la web.
+
+## Fase 5 — Registro de pronósticos y comparación
+- [ ] Apuntar en la web lo que pones en Kicktipp (los datos personales quedan fuera del repo público).
+- [ ] Comparación automática tú vs modelo vs "en prueba" por jornada y competición (hoy se hace a mano con `data/privado/mis_pronosticos.csv`).
+- [ ] Calibrar los factores de los botones de ajuste con el registro.
+- [ ] **Final de temporada:** decidir si "cuotas 1X2 + más/menos 2,5" sustituye a producción (seguimiento diario en `docs/EVALUACION.md`) y repetir `experimentos/empates/correcciones.py` con 2026/27 completa (sesgo 0-0 arriba / 1-1 abajo).
+
+## Fase 6 — Porra del bar
+Fuente: **TheSportsDB** para la Primera RFEF grupo 1 (detalles en `docs/FUENTES.md`).
+- [ ] Bajar la temporada jornada a jornada con `eventsround` respetando ~30 req/min; caché en `data/raw/rfef/`; comprobar temporadas anteriores y la zona horaria de `strTime`.
+- [ ] Modelo para el 1X2 del Cacereño: Dixon-Coles solo con la Primera RFEF grupo 1 (sin cuotas).
+- [ ] Pestaña "Bar": exactos del Madrid y del Barça del fin de semana (sábado y domingo) + 1X2 del Cacereño; los tres a la vez, así que se elige el más probable de cada uno.
+
+## Fase 7 — Calidad
+- [ ] **Trivy** en CI (`trivy fs .`: dependencias, secretos, configuración).
+- [ ] Sacar `.DS_Store` y `*.egg-info/` del repo y añadirlos a `.gitignore`.
+- [ ] Lista de la web: fecha además del día (la ventana de 10 días puede repetir "sáb 21:00").
+- [ ] `predicciones.yml`: `git pull --rebase` antes del push del bot; desplegar también en push a `main` con cambios en `site/`; no publicar `site/test/`.
+- [ ] Descargar cada día solo la temporada actual + fixtures; `descargar()` con escritura atómica.
+- [ ] Descartar cuotas ≤ 1,0 en `cuotas_proximas` (paridad con JS).
+- [ ] Aceptar `ABNORMAL_TERMINATION_IN_LNSRCH` si el gradiente es pequeño.
+- [ ] Cerrar el `httpx.Client`; error claro si una fila de fixtures no tiene hora; "Le saca X pts" con valor sin redondear.
+- [ ] ESPN: descarga en paralelo para el primer histórico; guardar `_dias_sin_partidos.txt` aunque la descarga se corte.
+- [ ] Web: comprobar el hash tras `await cargar` (cambio rápido de pestaña).
+- [ ] Ajustar el modelo conjunto una sola vez para Champions y Copa.
+
+## Fase X — Previa del partido estilo Flashscore
+Idea: en el detalle de cada partido, una previa escrita como las de Flashscore, **generada por nosotros a partir de datos** (sin copiar textos de Flashscore/Opta ni hacer scraping). Ejemplo de referencia: la previa Sevilla–Málaga que pasó Adrián (estructura, no contenido).
+- [ ] **Titular**: situación de cada equipo (posición, racha, objetivo).
+- [ ] **Forma actual**: últimos resultados, rachas (sin ganar, sin perder, en casa/fuera), comparativa con temporadas anteriores, partidos de Copa entre semana.
+- [ ] **Historial (H2H)**: últimos enfrentamientos, rachas en ese campo.
+- [ ] **Estadísticas y rachas destacadas**: goles por parte, tiros a puerta, márgenes de victoria, córners (necesita estadísticas por partido: BSD las tiene).
+- [ ] **Jugadores clave y bajas** (BSD: estadísticas de jugadores y disponibilidad).
+- [ ] **Probabilidad de victoria** con nuestro 1X2 y la recomendación Kicktipp.
+- [ ] Generación del texto con plantillas que eligen los datos más llamativos (sin coste; nada de LLM de pago).

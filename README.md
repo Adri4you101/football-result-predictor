@@ -74,12 +74,16 @@ Con tan pocos partidos, ±0,1 puntos por partido es ruido.
 
 🚧 En construcción. El avance está en [`docs/PROGRESO.md`](docs/PROGRESO.md) y las decisiones en [`docs/DECISIONES.md`](docs/DECISIONES.md).
 
-- [x] Diseño
-- [x] Comprobación de fuentes de datos (co.uk; el resto, pendiente de claves)
-- [x] Primera versión: LaLiga
-- [x] Champions y Copa del Rey (con prórroga y penaltis como puntúa Kicktipp)
-- [ ] Alineaciones automáticas + avisos
-- [ ] Registro y comparación
+- [x] Fase 1: LaLiga
+- [x] Fase 2: Champions y Copa del Rey (con prórroga y penaltis como puntúa Kicktipp)
+- [ ] Fase 3: alineaciones + avisos a Telegram
+- [ ] Fase 4: eliminatorias a punto
+- [ ] Fase 5: registro de pronósticos y comparación
+- [ ] Fase 6: porra del bar
+- [ ] Fase 7: calidad
+- [ ] Fase X: previa del partido
+
+Detalle en [`docs/FASES.md`](docs/FASES.md).
 
 ## Stack
 

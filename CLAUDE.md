@@ -6,6 +6,7 @@ Copiloto personal para la porra de Kicktipp de Adrián (LaLiga, Champions, Copa 
 1. Lee `docs/PROGRESO.md` (dónde estamos y qué toca).
 2. Lee `docs/DECISIONES.md` antes de replantear algo ya decidido.
 3. El diseño completo está en `docs/superpowers/specs/2026-12-07-porra-predictor-design.md`.
+4. Lo pendiente, por fases, está en `docs/FASES.md`.
 
 ## Al terminar cada tarea
 - Actualiza `docs/PROGRESO.md` (y `docs/DECISIONES.md` / `docs/FUENTES.md` si aplica) **en el mismo commit**.
