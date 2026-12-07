@@ -1,0 +1,64 @@
+"""Calendario de football-data.org y cuotas de próximos partidos (fixtures.csv de co.uk)."""
+from dataclasses import dataclass
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+import httpx
+
+from frp.datos.couk import extraer_cuotas, descargar, leer_csv_couk
+from frp.equipos import normalizar
+
+URL_PARTIDOS = "https://api.football-data.org/v4/competitions/{comp}/matches"
+URL_FIXTURES = "https://www.football-data.co.uk/fixtures.csv"
+ESTADOS_PENDIENTES = {"SCHEDULED", "TIMED"}
+
+
+@dataclass(frozen=True)
+class Partido:
+    id: int
+    inicio_utc: datetime
+    local: str
+    visitante: str
+    jornada: int | None
+
+
+def proximos_partidos(token: str, dias: int = 10, cliente: httpx.Client | None = None,
+                      competicion: str = "PD", hoy: date | None = None) -> list[Partido]:
+    hoy = hoy or datetime.now(timezone.utc).date()
+    params = {"dateFrom": hoy.isoformat(), "dateTo": (hoy + timedelta(days=dias)).isoformat()}
+    c = cliente or httpx.Client(timeout=30)
+    try:
+        r = c.get(URL_PARTIDOS.format(comp=competicion), params=params, headers={"X-Auth-Token": token})
+    except httpx.HTTPError as e:  # sin URL ni cabeceras en el mensaje
+        raise RuntimeError(f"football-data.org: error de red ({type(e).__name__})") from None
+    if r.status_code != 200:
+        raise RuntimeError(f"football-data.org: HTTP {r.status_code}")
+    partidos = []
+    for m in r.json()["matches"]:
+        if m["status"] not in ESTADOS_PENDIENTES:
+            continue
+        partidos.append(Partido(
+            id=int(m["id"]),
+            inicio_utc=datetime.fromisoformat(m["utcDate"].replace("Z", "+00:00")),
+            local=normalizar(m["homeTeam"]["name"]),
+            visitante=normalizar(m["awayTeam"]["name"]),
+            jornada=m.get("matchday"),
+        ))
+    return sorted(partidos, key=lambda p: (p.inicio_utc, p.id))
+
+
+def descargar_fixtures(destino: Path = Path("data/raw/fixtures.csv")) -> Path:
+    return descargar(URL_FIXTURES, destino)
+
+
+def cuotas_proximas(ruta_fixtures_csv: Path, liga: str = "SP1") -> dict[tuple[str, str], tuple[float, float, float]]:
+    df = leer_csv_couk(Path(ruta_fixtures_csv).read_bytes())
+    df = df[df["Div"] == liga]
+    cuotas = extraer_cuotas(df)
+    salida = {}
+    for idx, fila in df.iterrows():
+        c = cuotas.loc[idx]
+        if c.isna().any():
+            continue
+        salida[(normalizar(fila["HomeTeam"]), normalizar(fila["AwayTeam"]))] = tuple(float(x) for x in c)
+    return salida

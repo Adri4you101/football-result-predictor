@@ -43,7 +43,7 @@ def _fecha(texto: str) -> date:
     raise ValueError(f"Fecha no reconocida: {texto!r}")
 
 
-def _cuotas(df: pd.DataFrame) -> pd.DataFrame:
+def extraer_cuotas(df: pd.DataFrame) -> pd.DataFrame:
     salida = pd.DataFrame(index=df.index, columns=["cuota_1", "cuota_x", "cuota_2"], dtype=float)
     for pref in _PREFERENCIA_CUOTAS:
         cols = [f"{pref}H", f"{pref}D", f"{pref}A"]
@@ -69,7 +69,7 @@ def cargar_partidos(rutas: list[Path]) -> pd.DataFrame:
             "goles_local": df["FTHG"].astype(int),
             "goles_visitante": df["FTAG"].astype(int),
         })
-        partes.append(pd.concat([p, _cuotas(df)], axis=1))
+        partes.append(pd.concat([p, extraer_cuotas(df)], axis=1))
     if not partes:
         return pd.DataFrame(columns=COLUMNAS)
     return pd.concat(partes, ignore_index=True)[COLUMNAS].sort_values("fecha", kind="stable").reset_index(drop=True)

@@ -1,0 +1,8 @@
+{"matches": [
+  {"id": 501, "utcDate": "2026-12-12T20:00:00Z", "status": "TIMED", "matchday": 16,
+   "homeTeam": {"name": "FC Barcelona"}, "awayTeam": {"name": "Club Atlético de Madrid"}},
+  {"id": 502, "utcDate": "2026-12-13T15:15:00Z", "status": "SCHEDULED", "matchday": 16,
+   "homeTeam": {"name": "Real Sociedad de Fútbol"}, "awayTeam": {"name": "Real Madrid CF"}},
+  {"id": 503, "utcDate": "2026-12-13T17:30:00Z", "status": "POSTPONED", "matchday": 16,
+   "homeTeam": {"name": "Sevilla FC"}, "awayTeam": {"name": "Real Betis Balompié"}}
+]}
