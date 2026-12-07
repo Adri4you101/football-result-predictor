@@ -18,6 +18,7 @@ URL = "https://www.thesportsdb.com/api/v1/json/123/eventsround.php"
 LIGA = 5086
 COMPETICION = "RFEF1"
 DIAS_REFRESCO = 10
+DIAS_ADELANTO = 14  # jornadas futuras: solo se refrescan las de las próximas 2 semanas
 _CAMPOS = ["idEvent", "strTimestamp", "strHomeTeam", "strAwayTeam", "intHomeScore", "intAwayScore", "intRound",
            "strStatus"]
 
@@ -49,8 +50,11 @@ def _hay_que_pedir(eventos: list | None, hoy: date) -> bool:
     if eventos is None:
         return True  # jornada nunca consultada
     for e in eventos:
-        if _int(e.get("intHomeScore")) is None or _inicio(e).date() >= hoy - timedelta(days=DIAS_REFRESCO):
-            return True  # partidos sin resultado o recientes (pueden corregirse)
+        dia = _inicio(e).date()
+        if hoy - timedelta(days=DIAS_REFRESCO) <= dia <= hoy + timedelta(days=DIAS_ADELANTO):
+            return True  # recientes (pueden corregirse) o próximos (horarios)
+        if _int(e.get("intHomeScore")) is None and dia < hoy:
+            return True  # ya jugado y aún sin resultado
     return False
 
 

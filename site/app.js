@@ -84,7 +84,8 @@ function vistaBar() {
       ? `<div class="peq">${esc(a.aviso || "Sin partido")}</div>`
       : `<div class="fila"><span class="equipos">${esc(p.local)} – ${esc(p.visitante)}</span><span class="pick">${esc(a.pronostico)}</span></div>
          <div class="meta">${formatoDiaHora(p.inicio_utc)} · ${que} · ${pct(a.prob)} de acertarlo</div>
-         ${a.prob_1x2 ? barra([a.prob_1x2["1"], a.prob_1x2["X"], a.prob_1x2["2"]]) : ""}`;
+         ${a.prob_1x2 ? barra([a.prob_1x2["1"], a.prob_1x2["X"], a.prob_1x2["2"]]) : ""}
+         ${a.acierto_historico ? `<div class="peq">Ojo: esta temporada el modelo ha acertado el ${pct(a.acierto_historico.modelo)} del 1X2 en esta liga; poner siempre que gana el local, el ${pct(a.acierto_historico.siempre_local)}. Aquí tu intuición vale tanto como el modelo.</div>` : ""}`;
     return `<section class="sec"><div class="h">${esc(a.equipo)}</div>${cuerpo}</section>`;
   }).join("");
   const conjunta = d.prob_conjunta === null ? "—"

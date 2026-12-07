@@ -50,3 +50,12 @@ def test_reintenta_si_hay_limite(tmp_path):
     c = httpx.Client(transport=httpx.MockTransport(lambda req: respuestas.pop(0)))
     descargar_rfef("2026-2027", tmp_path, c, rondas=[15], pausa=0, espera_429=0, hoy=date(2026, 12, 8))
     assert len(cargar_rfef(tmp_path)) == 3
+
+
+def test_jornadas_lejanas_no_se_refrescan(tmp_path):
+    llamadas = []
+    c = _cliente(llamadas)
+    descargar_rfef("2026-2027", tmp_path, c, rondas=[16], pausa=0, hoy=date(2026, 11, 1))
+    llamadas.clear()
+    descargar_rfef("2026-2027", tmp_path, c, rondas=[16], pausa=0, hoy=date(2026, 11, 1))
+    assert llamadas == []  # la jornada 16 (13-dic) queda a más de 2 semanas: no hace falta volver a pedirla

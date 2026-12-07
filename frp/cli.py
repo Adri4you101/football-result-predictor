@@ -125,23 +125,32 @@ def _seccion_en_prueba(seleccion, prueba, peso: float) -> list[str]:
     return lineas + [""]
 
 
-def _seccion_rfef(xi: float) -> list[str]:
-    """Porra del bar: ¿cuánto acierta el 1X2 del modelo de la Primera RFEF grupo 1?"""
+def acierto_rfef(xi: float) -> dict | None:
+    """Acierto 1X2 del modelo de la Primera RFEF con validación temporal, frente a «siempre gana el local»."""
     import numpy as np
 
     from frp.evaluacion import predicciones
     from frp.modelo.mercado import prob_1x2
     if not RFEF.exists():
-        return []
+        return None
     _, df = datos_rfef()
     if len(df) < 100:
-        return []
+        return None
     desde = sorted(df["fecha"])[100]  # las primeras ~10 jornadas solo para empezar a ajustar
     preds = predicciones(df, desde=desde, xi=xi)
     signo = lambda m: 0 if m[0] > m[1] else 1 if m[0] == m[1] else 2  # noqa: E731
     reales = [signo(p.real) for p in preds]
-    modelo = np.mean([int(np.argmax(prob_1x2(p.matriz))) == r for p, r in zip(preds, reales)])
-    local = np.mean([r == 0 for r in reales])
+    return {"desde": desde.isoformat(), "n": len(preds),
+            "modelo": round(float(np.mean([int(np.argmax(prob_1x2(p.matriz))) == r for p, r in zip(preds, reales)])), 4),
+            "siempre_local": round(float(np.mean([r == 0 for r in reales])), 4)}
+
+
+def _seccion_rfef(xi: float) -> list[str]:
+    """Porra del bar: ¿cuánto acierta el 1X2 del modelo de la Primera RFEF grupo 1?"""
+    a = acierto_rfef(xi)
+    if a is None:
+        return []
+    desde, preds, modelo, local = date.fromisoformat(a["desde"]), [None] * a["n"], a["modelo"], a["siempre_local"]
     return [
         "## Porra del bar: 1X2 de la Primera RFEF grupo 1",
         "",
@@ -284,7 +293,8 @@ def _predecir_bar(ahora, hist, cfg) -> int:
     rfef, df_rfef = datos_rfef()
     datos = construir_bar(partidos, ajustar(hist, fecha_ref=ahora.date(), xi=cfg["xi"]),
                           cuotas_proximas(RAW / "fixtures.csv"), cfg["peso_modelo"],
-                          rfef, ajustar(df_rfef, fecha_ref=ahora.date(), xi=cfg["xi"]), ahora)
+                          rfef, ajustar(df_rfef, fecha_ref=ahora.date(), xi=cfg["xi"]), ahora,
+                          acierto_rfef=acierto_rfef(cfg["xi"]))
     escribir_json_atomico(datos, SALIDA.with_name("bar.json"))
     return sum(a["pronostico"] is not None for a in datos["apuestas"])
 

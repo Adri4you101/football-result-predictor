@@ -10,7 +10,7 @@ Al empezar una fase: escribir su plan en `docs/superpowers/plans/` y moverla a "
 | 3 | Alineaciones (previstas y confirmadas) + avisos a Telegram | Aparcada | Cuando decida Adrián |
 | 4 | Eliminatorias y Champions a punto | ✅ Hecha (2026-12-08), salvo calibrar el peso con cuotas y la prueba en directo | **Antes de los octavos de Copa (enero) y de las eliminatorias de Champions (febrero)** |
 | 5 | Registro de tus pronósticos y comparación automática | Pendiente | — |
-| 6 | Porra del bar (Madrid + Barça exactos + 1X2 del Cacereño) | **En curso** (rama `fase-6-bar`) | — |
+| 6 | Porra del bar (Madrid + Barça exactos + 1X2 del Cacereño) | ✅ Hecha (2026-12-08); el modelo del Cacereño aún no supera a «siempre local» | — |
 | 7 | Calidad: seguridad (Trivy) y deuda técnica | ✅ Hecha (2026-12-08), salvo 3 mejoras opcionales | — |
 | X | Previa del partido estilo Flashscore | Idea a futuro | — |
 
@@ -40,9 +40,11 @@ Fuente elegida: **BSD / Bzzoiro** (detalles en `docs/FUENTES.md`), con ESPN de r
 
 ## Fase 6 — Porra del bar
 Fuente: **TheSportsDB** para la Primera RFEF grupo 1 (detalles en `docs/FUENTES.md`).
-- [ ] Bajar la temporada jornada a jornada con `eventsround` respetando ~30 req/min; caché en `data/raw/rfef/`; comprobar temporadas anteriores y la zona horaria de `strTime`.
-- [ ] Modelo para el 1X2 del Cacereño: Dixon-Coles solo con la Primera RFEF grupo 1 (sin cuotas).
-- [ ] Pestaña "Bar": exactos del Madrid y del Barça del fin de semana (sábado y domingo) + 1X2 del Cacereño; los tres a la vez, así que se elige el más probable de cada uno.
+- [x] Bajar la temporada jornada a jornada con `eventsround` respetando ~30 req/min; caché en `data/raw/rfef/`; comprobar temporadas anteriores y la zona horaria de `strTime`.
+- [x] Modelo para el 1X2 del Cacereño: Dixon-Coles solo con la Primera RFEF grupo 1 (sin cuotas).
+- [x] Pestaña "Bar": exactos del Madrid y del Barça del fin de semana (sábado y domingo) + 1X2 del Cacereño; los tres a la vez, así que se elige el más probable de cada uno.
+
+- [ ] Mejorar el 1X2 del Cacereño (hoy 41,8% frente a 44,0% de «siempre local»): más histórico (la 2025-26 viene incompleta), ventaja local propia de la liga, o simplemente recomendar «1» salvo favorito claro.
 
 ## Fase 7 — Calidad
 - [x] **Trivy** en CI, fijado por SHA a v0.35.0 (la única versión no afectada por el ataque de marzo de 2026): dependencias congeladas con `pip freeze`, secretos y configuración.

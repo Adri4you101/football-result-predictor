@@ -1,0 +1,48 @@
+{
+ "actualizado": "2026-12-07T20:15:56Z",
+ "finde": {
+  "sabado": "2026-12-12",
+  "domingo": "2026-12-13"
+ },
+ "apuestas": [
+  {
+   "equipo": "Real Madrid",
+   "partido": null,
+   "tipo": "exacto",
+   "pronostico": null,
+   "prob": null,
+   "aviso": "No juega en LaLiga este sábado ni domingo"
+  },
+  {
+   "equipo": "Barcelona",
+   "partido": null,
+   "tipo": "exacto",
+   "pronostico": null,
+   "prob": null,
+   "aviso": "No juega en LaLiga este sábado ni domingo"
+  },
+  {
+   "equipo": "Cacereño",
+   "partido": {
+    "local": "Racing Club de Ferrol",
+    "visitante": "Cacereño",
+    "inicio_utc": "2026-12-13T11:00:00Z"
+   },
+   "tipo": "1X2",
+   "pronostico": "1",
+   "prob": 0.4474,
+   "prob_1x2": {
+    "1": 0.4474,
+    "X": 0.32,
+    "2": 0.2327
+   },
+   "acierto_historico": {
+    "desde": "2026-08-31",
+    "n": 141,
+    "modelo": 0.4184,
+    "siempre_local": 0.4397
+   }
+  }
+ ],
+ "prob_conjunta": null
+}

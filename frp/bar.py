@@ -57,7 +57,7 @@ def prediccion_bar(apuestas: list[dict], finde: tuple[date, date], ahora: dateti
 
 
 def construir_bar(partidos_laliga, modelo_laliga, cuotas: dict, peso_modelo: float, partidos_rfef, modelo_rfef,
-                  ahora: datetime) -> dict:
+                  ahora: datetime, acierto_rfef: dict | None = None) -> dict:
     """Las tres apuestas del fin de semana. Madrid y Barça: matriz de LaLiga mezclada con las cuotas (como la web);
     Cacereño: Dixon-Coles de la Primera RFEF grupo 1 (sin cuotas)."""
     from frp.modelo.dixon_coles import lambdas, matriz
@@ -86,5 +86,6 @@ def construir_bar(partidos_laliga, modelo_laliga, cuotas: dict, peso_modelo: flo
         pron, prob = apuesta_1x2(probs)
         apuestas.append({"equipo": CACERENO, "partido": info_partido(p), "tipo": "1X2", "pronostico": pron,
                          "prob": round(prob, 4),
-                         "prob_1x2": {k: round(v, 4) for k, v in zip(("1", "X", "2"), probs)}})
+                         "prob_1x2": {k: round(v, 4) for k, v in zip(("1", "X", "2"), probs)},
+                         "acierto_historico": acierto_rfef})
     return prediccion_bar(apuestas, finde, ahora)
