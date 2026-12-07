@@ -85,7 +85,7 @@ function vistaBar() {
       : `<div class="fila"><span class="equipos">${esc(p.local)} – ${esc(p.visitante)}</span><span class="pick">${esc(a.pronostico)}</span></div>
          <div class="meta">${formatoDiaHora(p.inicio_utc)} · ${que} · ${pct(a.prob)} de acertarlo</div>
          ${a.prob_1x2 ? barra([a.prob_1x2["1"], a.prob_1x2["X"], a.prob_1x2["2"]]) : ""}
-         ${a.acierto_historico ? `<div class="peq">Ojo: esta temporada el modelo ha acertado el ${pct(a.acierto_historico.modelo)} del 1X2 en esta liga; poner siempre que gana el local, el ${pct(a.acierto_historico.siempre_local)}. Aquí tu intuición vale tanto como el modelo.</div>` : ""}`;
+         ${a.acierto_historico && a.acierto_historico.modelo <= a.acierto_historico.siempre_local ? `<div class="peq">Ojo: esta temporada el modelo ha acertado el ${pct(a.acierto_historico.modelo)} del 1X2 en esta liga; poner siempre que gana el local, el ${pct(a.acierto_historico.siempre_local)}. Aquí tu intuición vale tanto como el modelo.</div>` : ""}`;
     return `<section class="sec"><div class="h">${esc(a.equipo)}</div>${cuerpo}</section>`;
   }).join("");
   const conjunta = d.prob_conjunta === null ? "—"
@@ -97,7 +97,7 @@ function vistaBar() {
 }
 
 function vistaLista() {
-  if (estado.comp === "bar") return vistaBar();
+  if (estado.comp === "bar") return vistaBar();  // la pestaña del bar no tiene vista de detalle
   const comp = COMPS[estado.comp];
   document.getElementById("titulo").textContent = `Jornada · ${comp.nombre}`;
   const ps = estado.datos.partidos;
@@ -253,7 +253,7 @@ async function enrutar() {
   estado.datos = datos;
   document.getElementById("pie").textContent = estado.datos.actualizado
     ? `Actualizado: ${formatoFecha(estado.datos.actualizado)} · Probabilidades, no certezas` : "";
-  id ? vistaDetalle(decodeURIComponent(id)) : vistaLista();
+  id && comp !== "bar" ? vistaDetalle(decodeURIComponent(id)) : vistaLista();
   aplicarAnchos();
   window.scrollTo(0, 0);
 }

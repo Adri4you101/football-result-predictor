@@ -136,8 +136,11 @@ def acierto_rfef(xi: float) -> dict | None:
     _, df = datos_rfef()
     if len(df) < 100:
         return None
-    desde = sorted(df["fecha"])[100]  # las primeras ~10 jornadas solo para empezar a ajustar
+    hoy = datetime.now(timezone.utc).date()
+    desde = date(int(temporada_rfef(hoy)[:4]), 7, 1)  # se mide solo la temporada actual (lo que dice la web)
     preds = predicciones(df, desde=desde, xi=xi)
+    if len(preds) < 30:
+        return None
     signo = lambda m: 0 if m[0] > m[1] else 1 if m[0] == m[1] else 2  # noqa: E731
     reales = [signo(p.real) for p in preds]
     return {"desde": desde.isoformat(), "n": len(preds),
@@ -150,11 +153,11 @@ def _seccion_rfef(xi: float) -> list[str]:
     a = acierto_rfef(xi)
     if a is None:
         return []
-    desde, preds, modelo, local = date.fromisoformat(a["desde"]), [None] * a["n"], a["modelo"], a["siempre_local"]
+    desde, n, modelo, local = date.fromisoformat(a["desde"]), a["n"], a["modelo"], a["siempre_local"]
     return [
         "## Porra del bar: 1X2 de la Primera RFEF grupo 1",
         "",
-        f"Validación temporal desde {desde.isoformat()} ({len(preds)} partidos). Modelo Dixon-Coles solo con esa liga "
+        f"Validación temporal desde {desde.isoformat()} ({n} partidos). Modelo Dixon-Coles solo con esa liga "
         "(sin cuotas). Se apuesta el resultado más probable.",
         "",
         "| Estrategia | Acierto 1X2 |",
@@ -288,13 +291,19 @@ def _predecir_bar(ahora, hist, cfg) -> int:
     from frp.modelo.dixon_coles import ajustar
     from frp.prediccion import escribir_json_atomico
 
+    from datetime import timedelta
     token = clave("FOOTBALL_DATA_ORG_TOKEN")
     partidos = proximos_partidos(token) if token else partidos_de_fixtures(RAW / "fixtures.csv")
-    rfef, df_rfef = datos_rfef()
+    partidos = [p for p in partidos if p.inicio_utc > ahora - timedelta(hours=2)]
+    try:  # si la Primera RFEF falla, Madrid y Barça siguen saliendo
+        rfef, df_rfef = datos_rfef()
+        modelo_rfef, acierto = ajustar(df_rfef, fecha_ref=ahora.date(), xi=cfg["xi"]), acierto_rfef(cfg["xi"])
+    except Exception as e:
+        print(f"Bar: sin datos de la Primera RFEF ({type(e).__name__}: {e})")
+        rfef, modelo_rfef, acierto = [], None, None
     datos = construir_bar(partidos, ajustar(hist, fecha_ref=ahora.date(), xi=cfg["xi"]),
                           cuotas_proximas(RAW / "fixtures.csv"), cfg["peso_modelo"],
-                          rfef, ajustar(df_rfef, fecha_ref=ahora.date(), xi=cfg["xi"]), ahora,
-                          acierto_rfef=acierto_rfef(cfg["xi"]))
+                          rfef, modelo_rfef, ahora, acierto_rfef=acierto)
     escribir_json_atomico(datos, SALIDA.with_name("bar.json"))
     return sum(a["pronostico"] is not None for a in datos["apuestas"])
 

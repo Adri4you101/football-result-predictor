@@ -69,7 +69,7 @@ def construir_bar(partidos_laliga, modelo_laliga, cuotas: dict, peso_modelo: flo
         p = partido_en_finde(partidos_laliga, equipo, finde)
         if p is None:
             apuestas.append({"equipo": equipo, "partido": None, "tipo": "exacto", "pronostico": None, "prob": None,
-                             "aviso": "No juega en LaLiga este sábado ni domingo"})
+                             "aviso": "Sin partido pendiente en LaLiga este sábado o domingo (o ya se ha jugado)"})
             continue
         c = cuotas.get((p.local, p.visitante))
         m = mezclar(matriz(*lambdas(modelo_laliga, p.local, p.visitante), modelo_laliga.rho),
@@ -77,15 +77,25 @@ def construir_bar(partidos_laliga, modelo_laliga, cuotas: dict, peso_modelo: flo
         pron, prob = apuesta_exacto(m)
         apuestas.append({"equipo": equipo, "partido": info_partido(p), "tipo": "exacto", "pronostico": pron,
                          "prob": round(prob, 4)})
-    p = partido_en_finde([x for x in partidos_rfef if not x.terminado], CACERENO, finde)
-    if p is None:
-        apuestas.append({"equipo": CACERENO, "partido": None, "tipo": "1X2", "pronostico": None, "prob": None,
-                         "aviso": "No juega este sábado ni domingo"})
-    else:
-        probs = prob_1x2(matriz(*lambdas(modelo_rfef, p.local, p.visitante), modelo_rfef.rho))
-        pron, prob = apuesta_1x2(probs)
-        apuestas.append({"equipo": CACERENO, "partido": info_partido(p), "tipo": "1X2", "pronostico": pron,
-                         "prob": round(prob, 4),
-                         "prob_1x2": {k: round(v, 4) for k, v in zip(("1", "X", "2"), probs)},
-                         "acierto_historico": acierto_rfef})
+    apuestas.append(_apuesta_cacereno(partidos_rfef, modelo_rfef, finde, acierto_rfef))
     return prediccion_bar(apuestas, finde, ahora)
+
+
+def _apuesta_cacereno(partidos_rfef, modelo_rfef, finde, acierto_rfef) -> dict:
+    from frp.modelo.dixon_coles import lambdas, matriz
+    from frp.modelo.mercado import prob_1x2
+
+    base = {"equipo": CACERENO, "partido": None, "tipo": "1X2", "pronostico": None, "prob": None}
+    if modelo_rfef is None:
+        return base | {"aviso": "Sin datos de la Primera RFEF hoy (fallo de la fuente)"}
+    p = partido_en_finde(partidos_rfef, CACERENO, finde)
+    if p is None:
+        return base | {"aviso": "Sin partido este sábado o domingo"}
+    if p.terminado:
+        return base | {"partido": info_partido(p),
+                       "aviso": f"Ya jugado: {p.local} {p.goles_local}-{p.goles_visitante} {p.visitante}"}
+    probs = prob_1x2(matriz(*lambdas(modelo_rfef, p.local, p.visitante), modelo_rfef.rho))
+    pron, prob = apuesta_1x2(probs)
+    return base | {"partido": info_partido(p), "pronostico": pron, "prob": round(prob, 4),
+                   "prob_1x2": {k: round(v, 4) for k, v in zip(("1", "X", "2"), probs)},
+                   "acierto_historico": acierto_rfef}

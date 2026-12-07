@@ -71,3 +71,35 @@ def test_construir_bar_con_modelos():
     assert barca["prob"] > 0 and cac["tipo"] == "1X2" and cac["pronostico"] in ("1", "X", "2")
     assert set(cac["prob_1x2"]) == {"1", "X", "2"}
     assert d["prob_conjunta"] == pytest.approx(madrid["prob"] * barca["prob"] * cac["prob"], rel=1e-3)
+
+
+def test_cacereno_ya_jugado_y_aviso_honesto():
+    from datetime import timedelta
+
+    from sinteticos import simular
+
+    from frp.bar import construir_bar
+    from frp.datos.rfef import PartidoRfef
+    from frp.modelo.dixon_coles import ajustar
+    df = simular()
+    m = ajustar(df, fecha_ref=df.fecha.max() + timedelta(days=1))
+    rfef = [PartidoRfef("9", _utc(2026, 12, 12, 11), "B", "Cacereño", 1, 2, 16)]
+    d = construir_bar([], m, {}, 0.5, rfef, m, _utc(2026, 12, 13, 6))  # domingo: el sábado ya se jugó
+    madrid, _, cac = d["apuestas"]
+    assert cac["aviso"] == "Ya jugado: B 1-2 Cacereño" and cac["pronostico"] is None
+    assert "sin partido pendiente" in madrid["aviso"].lower()
+
+
+def test_bar_sin_datos_rfef_mantiene_madrid_y_barca():
+    from datetime import timedelta
+
+    from sinteticos import simular
+
+    from frp.bar import construir_bar
+    from frp.modelo.dixon_coles import ajustar
+    df = simular()
+    m = ajustar(df, fecha_ref=df.fecha.max() + timedelta(days=1))
+    laliga = [Partido(1, _utc(2026, 12, 12, 20), "Fuerte", "Real Madrid", 16)]
+    d = construir_bar(laliga, m, {}, 0.5, [], None, _utc(2026, 12, 8, 6))
+    assert d["apuestas"][0]["pronostico"] is not None
+    assert "sin datos" in d["apuestas"][2]["aviso"].lower()

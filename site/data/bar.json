@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-07T20:15:56Z",
+ "actualizado": "2026-12-07T20:20:12Z",
  "finde": {
   "sabado": "2026-12-12",
   "domingo": "2026-12-13"
@@ -11,7 +11,7 @@
    "tipo": "exacto",
    "pronostico": null,
    "prob": null,
-   "aviso": "No juega en LaLiga este sábado ni domingo"
+   "aviso": "Sin partido pendiente en LaLiga este sábado o domingo (o ya se ha jugado)"
   },
   {
    "equipo": "Barcelona",
@@ -19,7 +19,7 @@
    "tipo": "exacto",
    "pronostico": null,
    "prob": null,
-   "aviso": "No juega en LaLiga este sábado ni domingo"
+   "aviso": "Sin partido pendiente en LaLiga este sábado o domingo (o ya se ha jugado)"
   },
   {
    "equipo": "Cacereño",
@@ -37,10 +37,10 @@
     "2": 0.2327
    },
    "acierto_historico": {
-    "desde": "2026-08-31",
-    "n": 141,
-    "modelo": 0.4184,
-    "siempre_local": 0.4397
+    "desde": "2026-07-01",
+    "n": 150,
+    "modelo": 0.4133,
+    "siempre_local": 0.4333
    }
   }
  ],

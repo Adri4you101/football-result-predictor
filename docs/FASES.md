@@ -44,7 +44,10 @@ Fuente: **TheSportsDB** para la Primera RFEF grupo 1 (detalles en `docs/FUENTES.
 - [x] Modelo para el 1X2 del Cacereño: Dixon-Coles solo con la Primera RFEF grupo 1 (sin cuotas).
 - [x] Pestaña "Bar": exactos del Madrid y del Barça del fin de semana (sábado y domingo) + 1X2 del Cacereño; los tres a la vez, así que se elige el más probable de cada uno.
 
-- [ ] Mejorar el 1X2 del Cacereño (hoy 41,8% frente a 44,0% de «siempre local»): más histórico (la 2025-26 viene incompleta), ventaja local propia de la liga, o simplemente recomendar «1» salvo favorito claro.
+- [ ] (Revisión fase 6) Avisar si el nombre «Cacereño» deja de aparecer en la temporada (TheSportsDB podría renombrarlo).
+- [ ] (Revisión fase 6) Cachear el ajuste de LaLiga y el backtest de la RFEF (hoy se repiten en `predecir` y `backtest`).
+- [ ] (Revisión fase 6) Segunda referencia del plan para la RFEF («el resultado más frecuente hasta la fecha»).
+- [ ] Mejorar el 1X2 del Cacereño (hoy 41,3% frente a 43,3% de «siempre local», temporada 2026/27): más histórico (la 2025-26 viene incompleta), ventaja local propia de la liga, o simplemente recomendar «1» salvo favorito claro.
 
 ## Fase 7 — Calidad
 - [x] **Trivy** en CI, fijado por SHA a v0.35.0 (la única versión no afectada por el ataque de marzo de 2026): dependencias congeladas con `pip freeze`, secretos y configuración.

@@ -19,6 +19,7 @@ LIGA = 5086
 COMPETICION = "RFEF1"
 DIAS_REFRESCO = 10
 DIAS_ADELANTO = 14  # jornadas futuras: solo se refrescan las de las próximas 2 semanas
+DIAS_REINTENTO_VACIA = 7  # una jornada vacía (calendario aún no publicado) se vuelve a pedir a la semana
 _CAMPOS = ["idEvent", "strTimestamp", "strHomeTeam", "strAwayTeam", "intHomeScore", "intAwayScore", "intRound",
            "strStatus"]
 
@@ -46,9 +47,11 @@ def _inicio(e: dict) -> datetime:
     return datetime.fromisoformat(e["strTimestamp"]).replace(tzinfo=timezone.utc)
 
 
-def _hay_que_pedir(eventos: list | None, hoy: date) -> bool:
+def _hay_que_pedir(eventos: list | None, hoy: date, consultada: str | None = None) -> bool:
     if eventos is None:
         return True  # jornada nunca consultada
+    if not eventos:  # vacía: puede que el calendario aún no esté publicado
+        return consultada is None or (hoy - date.fromisoformat(consultada)).days >= DIAS_REINTENTO_VACIA
     for e in eventos:
         dia = _inicio(e).date()
         if hoy - timedelta(days=DIAS_REFRESCO) <= dia <= hoy + timedelta(days=DIAS_ADELANTO):
@@ -63,7 +66,8 @@ def _pedir(cliente: httpx.Client, params: dict, espera_429: float, intentos: int
         resp = cliente.get(URL, params=params)
         if resp.status_code != 429:
             return resp
-        time.sleep(espera_429 * (k + 1))  # límite de peticiones: esperar y reintentar
+        if k < intentos - 1:
+            time.sleep(espera_429 * (k + 1))  # límite de peticiones: esperar y reintentar
     return resp
 
 
@@ -72,10 +76,11 @@ def descargar_rfef(temporada: str, carpeta: Path, cliente: httpx.Client, rondas=
     hoy = hoy or datetime.now(timezone.utc).date()
     ruta = Path(carpeta) / f"{temporada}.json"
     datos = json.loads(ruta.read_text()) if ruta.exists() else {"rondas": {}}
+    datos.setdefault("consultas", {})
     pedidas = 0
     try:
         for r in rondas:
-            if not _hay_que_pedir(datos["rondas"].get(str(r)), hoy):
+            if not _hay_que_pedir(datos["rondas"].get(str(r)), hoy, datos["consultas"].get(str(r))):
                 continue
             if pedidas:
                 time.sleep(pausa)
@@ -85,6 +90,7 @@ def descargar_rfef(temporada: str, carpeta: Path, cliente: httpx.Client, rondas=
                 raise RuntimeError(f"TheSportsDB jornada {r}: HTTP {resp.status_code}")
             eventos = resp.json().get("events") or []
             datos["rondas"][str(r)] = [{k: e.get(k) for k in _CAMPOS} for e in eventos]
+            datos["consultas"][str(r)] = hoy.isoformat()
     finally:  # lo ya descargado se guarda aunque se corte a medias
         ruta.parent.mkdir(parents=True, exist_ok=True)
         tmp = ruta.with_suffix(".tmp")
@@ -98,6 +104,8 @@ def cargar_rfef(carpeta: Path) -> list[PartidoRfef]:
     for ruta in sorted(Path(carpeta).glob("*.json")):
         for r, eventos in json.loads(ruta.read_text())["rondas"].items():
             for e in eventos:
+                if not e.get("strTimestamp"):
+                    continue  # sin fecha: no se puede situar en un fin de semana
                 partidos[e["idEvent"]] = PartidoRfef(
                     id=str(e["idEvent"]), inicio_utc=_inicio(e), local=e["strHomeTeam"].strip(),
                     visitante=e["strAwayTeam"].strip(), goles_local=_int(e.get("intHomeScore")),
