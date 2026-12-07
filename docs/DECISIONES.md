@@ -14,3 +14,4 @@ Formato: fecha — decisión — motivo. Las más nuevas abajo.
 - 2026-12-07 — Web pública. — Sus amigos no son técnicos y Kicktipp oculta los pronósticos hasta el cierre.
 - 2026-12-07 — Ajustes manuales como algo secundario. — Las alineaciones automáticas cubren casi todo.
 - 2026-12-07 — Memoria del proyecto en ficheros .md (CLAUDE.md, PROGRESO, DECISIONES, FUENTES). — Retomar sin repetir contexto.
+- 2026-12-07 — Dixon-Coles propio en vez de penaltyblog, con término `media` y penalización L2 `ridge=2.0` (prior ~ sd 0,7 en escala log). — Control total para la prórroga y los penaltis más adelante; el ridge del plan (0,05) apenas regularizaba.

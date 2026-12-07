@@ -5,6 +5,7 @@
 
 ## Hecho
 - 2026-12-07 — Definición del proyecto con Adrián, bocetos móviles aprobados (lista de jornada + detalle de partido, en verde), documento de diseño escrito y revisado. Repo creado.
+- 2026-12-07 — Tarea 5: modelo Dixon-Coles propio (gradiente analítico, ~10 ms por ajuste). Con datos reales: ventaja local 0,25, rho −0,04, Barça el mejor ataque.
 - 2026-12-07 — Tarea 4: próximos partidos de football-data.org (descarta aplazados) y cuotas de `fixtures.csv`.
 - 2026-12-07 — Tarea 3: carga del histórico co.uk (1.281 partidos de LaLiga 2023/24–2026/27, todos con cuotas) y normalización de nombres de equipos.
 - 2026-12-07 — Tarea 2: puntuación Kicktipp y mejor pronóstico por puntos esperados (desempate: más probable, menos goles).
