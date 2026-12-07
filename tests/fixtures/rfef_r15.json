@@ -1,0 +1,43 @@
+{
+ "events": [
+  {
+   "idEvent": "2582015",
+   "strTimestamp": "2026-12-06T17:15:00",
+   "dateEvent": "2026-12-06",
+   "strTime": "17:15:00",
+   "strHomeTeam": "Cacereño",
+   "strAwayTeam": "Real Unión",
+   "intHomeScore": "0",
+   "intAwayScore": "2",
+   "intRound": "15",
+   "strStatus": "FT",
+   "strSeason": "2026-2027"
+  },
+  {
+   "idEvent": "2582011",
+   "strTimestamp": "2026-12-05T17:45:00",
+   "dateEvent": "2026-12-05",
+   "strTime": "17:45:00",
+   "strHomeTeam": "Cultural Leonesa",
+   "strAwayTeam": "Racing Club de Ferrol",
+   "intHomeScore": "3",
+   "intAwayScore": "0",
+   "intRound": "15",
+   "strStatus": "FT",
+   "strSeason": "2026-2027"
+  },
+  {
+   "idEvent": "2582014",
+   "strTimestamp": "2026-12-05T15:30:00",
+   "dateEvent": "2026-12-05",
+   "strTime": "15:30:00",
+   "strHomeTeam": "Barakaldo",
+   "strAwayTeam": "Athletic Bilbao B",
+   "intHomeScore": "1",
+   "intAwayScore": "3",
+   "intRound": "15",
+   "strStatus": "FT",
+   "strSeason": "2026-2027"
+  }
+ ]
+}
