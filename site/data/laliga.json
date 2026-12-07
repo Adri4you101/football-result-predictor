@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-07T20:23:29Z",
+ "actualizado": "2026-12-07T20:26:50Z",
  "competicion": "LaLiga",
  "partidos": [
   {
@@ -81,9 +81,9 @@
     ],
     "h2h": null,
     "datos": [
-     "El Sevilla concede 3,1 tiros a puerta por partido en casa (liga: 4,7).",
-     "El Sevilla: 3 de sus 7 partidos en casa con más de 2,5 goles.",
-     "El Málaga promedia 2,3 tiros a puerta por partido fuera de casa (liga: 4,7).",
+     "El Sevilla concede 3,1 tiros a puerta por partido en casa (media de los visitantes: 4,2).",
+     "El Sevilla promedia 4,4 córners por partido en casa (media de los locales: 5,5).",
+     "El Málaga promedia 2,3 tiros a puerta por partido fuera de casa (media de los visitantes: 4,2).",
      "El Málaga: 2 de sus 7 partidos fuera de casa con más de 2,5 goles."
     ],
     "probabilidad": "Victoria del Sevilla 66%, empate 21%, victoria del Málaga 13%."

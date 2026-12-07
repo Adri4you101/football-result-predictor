@@ -85,62 +85,96 @@ def _num(x: float, dec: int = 1) -> str:
     return f"{x:.{dec}f}".replace(".", ",")
 
 
+# Artículo de cada equipo ("la Real Sociedad"); por defecto masculino ("el Sevilla").
+_FEMENINOS = {"Real Sociedad"}
+
+
+def el(e: str, mayuscula: bool = False) -> str:
+    a = "la" if e in _FEMENINOS else "el"
+    return f"{a.capitalize() if mayuscula else a} {e}"
+
+
+def del_(e: str) -> str:
+    return f"de la {e}" if e in _FEMENINOS else f"del {e}"
+
+
+def al(e: str) -> str:
+    return f"a la {e}" if e in _FEMENINOS else f"al {e}"
+
+
+def temporada_csv(d) -> str:
+    """Código de temporada de co.uk ("2627") de una fecha (la temporada empieza en julio)."""
+    a = d.year if d.month >= 7 else d.year - 1
+    return f"{a % 100:02d}{(a + 1) % 100:02d}"
+
+
 def datos_destacados(df: pd.DataFrame, equipo: str, donde: str, maximo: int = 2) -> list[str]:
-    """Las estadísticas más llamativas del equipo (en casa o fuera) frente a la media de la liga."""
+    """Las estadísticas más llamativas del equipo (en casa o fuera) frente a la media de la liga en ese mismo papel
+    (los locales con los locales, los visitantes con los visitantes)."""
     ps = _partidos(df, equipo, donde)
     if len(ps) < 2:
         return []
     lugar = "en casa" if donde == "casa" else "fuera de casa"
     propio = "local" if donde == "casa" else "visitante"
     ajeno = "visitante" if donde == "casa" else "local"
+    papel = "los locales" if donde == "casa" else "los visitantes"
+    rival = "los visitantes" if donde == "casa" else "los locales"
+    El, del_eq = el(equipo, True), del_(equipo)
+    peso_muestra = min(1.0, len(ps) / 4)  # con 2-3 partidos los datos "raros" pesan menos
     total = df["goles_local"] + df["goles_visitante"]
     tot_eq = ps["goles_local"] + ps["goles_visitante"]
     candidatos = []  # (rareza, frase)
     media, eq = total.mean(), tot_eq.mean()
     candidatos.append((abs(eq - media) / max(total.std(), 0.5),
-                       f"En los partidos del {equipo} {lugar} se marcan {_num(eq)} goles de media (liga: {_num(media)})."))
+                       f"En los partidos {del_eq} {lugar} se marcan {_num(eq)} goles de media (liga: {_num(media)})."))
     mas25_liga, mas25 = (total > 2.5).mean(), (tot_eq > 2.5).mean()
     candidatos.append((abs(mas25 - mas25_liga) * 2.5,
-                       f"El {equipo}: {round(mas25 * len(ps))} de sus {len(ps)} partidos {lugar} con más de 2,5 goles."))
+                       f"{El}: {round(mas25 * len(ps))} de sus {len(ps)} partidos {lugar} con más de 2,5 goles."))
     ambos_liga = ((df["goles_local"] > 0) & (df["goles_visitante"] > 0)).mean()
     ambos = ((ps["goles_local"] > 0) & (ps["goles_visitante"] > 0)).mean()
     candidatos.append((abs(ambos - ambos_liga) * 2.5,
-                       f"En los partidos del {equipo} {lugar} marcaron los dos equipos {round(ambos * len(ps))} de {len(ps)} veces."))
-    segunda = tot_eq.sum() - (ps["ht_local"] + ps["ht_visitante"]).sum()
-    if tot_eq.sum() >= 4 and not np.isnan(segunda):
-        frac = segunda / tot_eq.sum()
-        liga = (total.sum() - (df["ht_local"] + df["ht_visitante"]).sum()) / max(total.sum(), 1)
+                       f"En los partidos {del_eq} {lugar} marcaron los dos equipos {round(ambos * len(ps))} de "
+                       f"{len(ps)} veces."))
+    if ps[["ht_local", "ht_visitante"]].notna().all().all() and tot_eq.sum() >= 4:
+        frac = (tot_eq.sum() - (ps["ht_local"] + ps["ht_visitante"]).sum()) / tot_eq.sum()
+        validos = df[["ht_local", "ht_visitante"]].notna().all(axis=1)
+        tot_liga = total[validos].sum()
+        liga = (tot_liga - (df.loc[validos, "ht_local"] + df.loc[validos, "ht_visitante"]).sum()) / max(tot_liga, 1)
         candidatos.append((abs(frac - liga) * 3,
-                           f"En los partidos del {equipo} {lugar}, el {round(frac * 100)}% de los goles llegan en la segunda parte."))
+                           f"En los partidos {del_eq} {lugar}, el {round(frac * 100)}% de los goles llegan en la "
+                           f"segunda parte (liga: {round(liga * 100)}%)."))
     for col, texto in (("apuerta", "tiros a puerta"), ("corners", "córners")):
         valores = ps[f"{col}_{propio}"]
         if valores.notna().all():
-            liga = pd.concat([df[f"{col}_local"], df[f"{col}_visitante"]]).mean()
+            liga = df[f"{col}_{propio}"].mean()
             candidatos.append((abs(valores.mean() - liga) / max(liga, 1) * 2.5,
-                               f"El {equipo} promedia {_num(valores.mean())} {texto} por partido {lugar} (liga: {_num(liga)})."))
-            rivales = ps[f"{col}_{ajeno}"]
-            if col == "apuerta" and rivales.notna().all():
-                candidatos.append((abs(rivales.mean() - liga) / max(liga, 1) * 2.5,
-                                   f"El {equipo} concede {_num(rivales.mean())} tiros a puerta por partido {lugar} (liga: {_num(liga)})."))
-    candidatos.sort(key=lambda c: c[0], reverse=True)
+                               f"{El} promedia {_num(valores.mean())} {texto} por partido {lugar} "
+                               f"(media de {papel}: {_num(liga)})."))
+        rivales = ps[f"{col}_{ajeno}"]
+        if col == "apuerta" and rivales.notna().all():
+            liga = df[f"{col}_{ajeno}"].mean()
+            candidatos.append((abs(rivales.mean() - liga) / max(liga, 1) * 2.5,
+                               f"{El} concede {_num(rivales.mean())} tiros a puerta por partido {lugar} "
+                               f"(media de {rival}: {_num(liga)})."))
+    candidatos.sort(key=lambda c: c[0] * peso_muestra, reverse=True)
     return [frase for _, frase in candidatos[:maximo]]
 
 
 # ------------------------------------------------------------------------------------------------ textos
-_NOMBRE = {"V": "victoria", "E": "empate", "D": "derrota"}
-
-
 def _texto_forma(df: pd.DataFrame, equipo: str, donde: str, tabla: pd.DataFrame) -> str:
     fila = tabla.set_index("equipo").loc[equipo] if equipo in set(tabla["equipo"]) else None
+    El = el(equipo, True)
     partes = []
     if fila is not None:
         pos = int(fila["pos"])
-        partes.append(f"El {equipo} es {'líder' if pos == 1 else f'{pos}º'} con {int(fila['pts'])} puntos en "
-                      f"{int(fila['pj'])} partidos ({int(fila['gf'])} goles a favor y {int(fila['gc'])} en contra).")
+        partes.append(f"{El} es {'líder' if pos == 1 else f'{pos}º'} con {_plural(int(fila['pts']), 'punto')} en "
+                      f"{_plural(int(fila['pj']), 'partido')} ({_plural(int(fila['gf']), 'gol', 'goles')} a favor y "
+                      f"{int(fila['gc'])} en contra).")
     f = forma(df, equipo)
     if f:
         v, e, d = f.count("V"), f.count("E"), f.count("D")
-        partes.append(f"En sus últimos {len(f)} partidos suma {_plural(v, 'victoria')}, {_plural(e, 'empate')} y "
+        ultimos = "su último partido" if len(f) == 1 else f"sus últimos {len(f)} partidos"
+        partes.append(f"En {ultimos} suma {_plural(v, 'victoria')}, {_plural(e, 'empate')} y "
                       f"{_plural(d, 'derrota')} ({f}).")
     lugar = "en casa" if donde == "casa" else "fuera"
     for tipo, plantilla in (("victorias", "Lleva {n} victorias seguidas{l}."),
@@ -158,19 +192,23 @@ def _texto_h2h(df_todo: pd.DataFrame, local: str, visitante: str) -> str | None:
     hs = h2h(df_todo, local, visitante)
     if not hs:
         return None
+    ultimo = hs[0]
+    marcador = (f"{ultimo['local']} {int(ultimo['goles_local'])}-{int(ultimo['goles_visitante'])} "
+                f"{ultimo['visitante']}")
+    if len(hs) == 1:
+        return f"Solo se han enfrentado una vez en las últimas temporadas: {marcador}."
+
     def gana(x, equipo):
         propios, ajenos = ((x["goles_local"], x["goles_visitante"]) if x["local"] == equipo
                            else (x["goles_visitante"], x["goles_local"]))
         return propios > ajenos
     gana_l = sum(gana(x, local) for x in hs)
     gana_v = sum(gana(x, visitante) for x in hs)
-    ultimo = hs[0]
-    texto = (f"En sus últimos {len(hs)} enfrentamientos, el {local} ganó {gana_l}, el {visitante} {gana_v} y hubo "
-             f"{_plural(len(hs) - gana_l - gana_v, 'empate')}. El más reciente: {ultimo['local']} {int(ultimo['goles_local'])}-"
-             f"{int(ultimo['goles_visitante'])} {ultimo['visitante']}.")
+    texto = (f"En sus últimos {len(hs)} enfrentamientos, {el(local)} ganó {gana_l}, {el(visitante)} {gana_v} y hubo "
+             f"{_plural(len(hs) - gana_l - gana_v, 'empate')}. El más reciente: {marcador}.")
     en_casa = [x for x in hs if x["local"] == local]
     if len(en_casa) >= 2 and all(x["goles_local"] > x["goles_visitante"] for x in en_casa):
-        texto += f" El {local} ganó los {len(en_casa)} últimos disputados en su campo."
+        texto += f" {el(local, True)} ganó los {len(en_casa)} últimos disputados en su campo."
     return texto
 
 
@@ -179,18 +217,18 @@ def generar_previa(local: str, visitante: str, df_todo: pd.DataFrame, df_tempora
     tabla = clasificacion(df_temporada) if len(df_temporada) else pd.DataFrame(columns=["equipo"])
     pos = tabla.set_index("equipo")["pos"].to_dict() if len(tabla) else {}
     if local in pos and visitante in pos:
-        titular = f"El {local} ({pos[local]}º) recibe al {visitante} ({pos[visitante]}º)"
+        titular = f"{el(local, True)} ({pos[local]}º) recibe {al(visitante)} ({pos[visitante]}º)"
         favorito = local if prob_1x2[0] > prob_1x2[2] else visitante
-        titular += f"; el {favorito} parte como favorito." if abs(prob_1x2[0] - prob_1x2[2]) > 0.15 else \
+        titular += f"; {el(favorito)} parte como favorito." if abs(prob_1x2[0] - prob_1x2[2]) > 0.15 else \
             "; partido muy igualado."
     else:
-        titular = f"El {local} recibe al {visitante}."
+        titular = f"{el(local, True)} recibe {al(visitante)}."
     p1, px, p2 = prob_1x2
     return {
         "titular": titular,
         "forma": [_texto_forma(df_temporada, local, "casa", tabla), _texto_forma(df_temporada, visitante, "fuera", tabla)],
         "h2h": _texto_h2h(df_todo, local, visitante),
         "datos": datos_destacados(df_temporada, local, "casa") + datos_destacados(df_temporada, visitante, "fuera"),
-        "probabilidad": f"Victoria del {local} {round(p1 * 100)}%, empate {round(px * 100)}%, "
-                        f"victoria del {visitante} {round(p2 * 100)}%.",
+        "probabilidad": f"Victoria {del_(local)} {round(p1 * 100)}%, empate {round(px * 100)}%, "
+                        f"victoria {del_(visitante)} {round(p2 * 100)}%.",
     }

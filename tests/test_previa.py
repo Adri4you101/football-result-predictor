@@ -71,3 +71,28 @@ def test_textos_con_plurales_y_nombre_del_equipo(temporada):
     p = generar_previa("B", "D", temporada, temporada, (0.4, 0.3, 0.3))
     assert "1 victoria," in p["forma"][0] and "1 empate y" in p["forma"][0] and "2 derrotas" in p["forma"][0]
     assert all(d.startswith(("El B", "El D", "En los partidos del")) for d in p["datos"])
+
+
+def test_media_de_liga_separa_locales_y_visitantes(temporada):
+    t = temporada.copy()
+    t["apuerta_local"], t["apuerta_visitante"] = 6, 2  # locales tiran mucho más que visitantes
+    t.loc[t.local == "D", "apuerta_local"] = 9
+    datos = datos_destacados(t, "D", "casa", maximo=6)
+    frase = next(d for d in datos if "tiros a puerta por partido en casa" in d and "promedia" in d)
+    assert "media de los locales: 6,8" in frase  # (6·6 + 9·2) / 8 = 6,75
+
+
+def test_un_solo_enfrentamiento_y_articulos():
+    from frp.previa import _texto_h2h, generar_previa
+    t = pd.DataFrame([_p(0, "Real Sociedad", "B", 1, 0), _p(1, "B", "C", 0, 0)])
+    assert _texto_h2h(t, "Real Sociedad", "B").startswith("Solo se han enfrentado una vez")
+    p = generar_previa("Real Sociedad", "B", t, t, (0.6, 0.25, 0.15))
+    texto = " ".join([p["titular"], *p["forma"], p["probabilidad"], *p["datos"]])
+    assert "El Real Sociedad" not in texto and "del Real Sociedad" not in texto and "al Real Sociedad" not in texto
+    assert p["titular"].startswith("La Real Sociedad") and "victoria de la real sociedad" in p["probabilidad"].lower()
+    assert "con 3 puntos en 1 partido (1 gol a favor y 0 en contra)" in p["forma"][0]
+
+
+def test_temporada_distinta_no_da_previa_de_la_anterior():
+    from frp.previa import temporada_csv
+    assert temporada_csv(date(2027, 8, 20)) == "2728" and temporada_csv(date(2027, 3, 1)) == "2627"

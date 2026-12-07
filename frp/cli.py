@@ -286,17 +286,21 @@ def _predecir_espn(comp, ahora, entreno, cfg, modelo=None) -> int:
 
 
 def _anadir_previas(datos: dict) -> None:
-    """Previa estilo Flashscore (fase X) en cada partido de LaLiga; si falla, el JSON sale sin previa."""
+    """Previa estilo Flashscore (fase X) en cada partido de LaLiga; si falla, el partido sale sin previa."""
     try:
-        from frp.previa import cargar_estadisticas, generar_previa
-        rutas = sorted(RAW.glob("SP1_*.csv"))
-        todo = cargar_estadisticas(rutas)
-        temporada = todo[todo["temporada"] == rutas[-1].stem.split("_")[-1]]
-        for p in datos["partidos"]:
+        from frp.previa import cargar_estadisticas, generar_previa, temporada_csv
+        todo = cargar_estadisticas(sorted(RAW.glob("SP1_*.csv")))
+        # solo la temporada en curso: si aún no hay CSV de la nueva, mejor sin tabla que con la del año pasado
+        temporada = todo[todo["temporada"] == temporada_csv(datetime.now(timezone.utc).date())]
+    except Exception as e:
+        print(f"Previa: no se han podido cargar los datos ({type(e).__name__}: {e})")
+        return
+    for p in datos["partidos"]:
+        try:
             prob = (p["prob"]["1"], p["prob"]["X"], p["prob"]["2"])
             p["previa"] = generar_previa(p["local"], p["visitante"], todo, temporada, prob)
-    except Exception as e:
-        print(f"Previa: no se ha podido generar ({type(e).__name__}: {e})")
+        except Exception as e:
+            print(f"Previa {p['local']}-{p['visitante']}: ERROR {type(e).__name__}: {e}")
 
 
 def _predecir_bar(ahora, hist, cfg) -> int:

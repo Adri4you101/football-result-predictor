@@ -77,6 +77,9 @@ Idea: en el detalle de cada partido, una previa escrita como las de Flashscore, 
 - [x] **Historial (H2H)**: últimos enfrentamientos, rachas en ese campo.
 - [x] **Estadísticas y rachas destacadas** en LaLiga con los CSV de co.uk (goles por parte, tiros a puerta, córners, más de 2,5, ambos marcan).
 - [ ] Previa también para Champions y Copa (necesita estadísticas por partido: BSD).
+- [ ] (Revisión fase X) Desempate de la clasificación por enfrentamiento directo cuando se hayan jugado ida y vuelta (hoy: puntos, diferencia, goles).
+- [ ] (Revisión fase X) Dar más variedad a los datos destacados (hoy predominan tiros a puerta y córners) y redactar mejor rachas que parecen contradictorias ("4 sin ganar" y "5 sin perder fuera").
+- [ ] (Revisión fase X) Ordinal femenino ("la Real Sociedad es 6.ª") y test de JS de `bloquePrevia` (escape, sin H2H, sin datos).
 - [ ] **Jugadores clave y bajas** (BSD: estadísticas de jugadores y disponibilidad).
 - [x] **Probabilidad de victoria** con nuestro 1X2 y la recomendación Kicktipp.
 - [x] Generación del texto con plantillas que eligen los datos más llamativos (sin coste; nada de LLM de pago).
