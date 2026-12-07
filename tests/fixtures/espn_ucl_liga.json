@@ -1,0 +1,196 @@
+{
+ "events": [
+  {
+   "id": "401915283",
+   "date": "2026-12-09T17:45Z",
+   "season": {
+    "slug": "league-phase"
+   },
+   "competitions": [
+    {
+     "neutralSite": null,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED"
+      }
+     },
+     "notes": [],
+     "competitors": [
+      {
+       "homeAway": "home",
+       "score": "0",
+       "team": {
+        "displayName": "Real Betis"
+       }
+      },
+      {
+       "homeAway": "away",
+       "score": "0",
+       "team": {
+        "displayName": "Como"
+       }
+      }
+     ],
+     "odds": [
+      {
+       "moneyline": {
+        "home": {
+         "open": {
+          "odds": "+165"
+         },
+         "close": {
+          "odds": "+170"
+         }
+        },
+        "away": {
+         "open": {
+          "odds": "+140"
+         },
+         "close": {
+          "odds": "+145"
+         }
+        },
+        "draw": {
+         "open": {
+          "odds": "+270"
+         },
+         "close": {
+          "odds": "+280"
+         }
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401915282",
+   "date": "2026-12-09T17:45Z",
+   "season": {
+    "slug": "league-phase"
+   },
+   "competitions": [
+    {
+     "neutralSite": null,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED"
+      }
+     },
+     "notes": [],
+     "competitors": [
+      {
+       "homeAway": "home",
+       "score": "0",
+       "team": {
+        "displayName": "Slovan Bratislava"
+       }
+      },
+      {
+       "homeAway": "away",
+       "score": "0",
+       "team": {
+        "displayName": "Shakhtar Donetsk"
+       }
+      }
+     ],
+     "odds": [
+      {
+       "moneyline": {
+        "home": {
+         "open": {
+          "odds": "+300"
+         },
+         "close": {
+          "odds": "+400"
+         }
+        },
+        "away": {
+         "open": {
+          "odds": "-130"
+         },
+         "close": {
+          "odds": "-155"
+         }
+        },
+        "draw": {
+         "open": {
+          "odds": "+285"
+         },
+         "close": {
+          "odds": "+320"
+         }
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401915367",
+   "date": "2026-12-09T20:00Z",
+   "season": {
+    "slug": "league-phase"
+   },
+   "competitions": [
+    {
+     "neutralSite": null,
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED"
+      }
+     },
+     "notes": [],
+     "competitors": [
+      {
+       "homeAway": "home",
+       "score": "0",
+       "team": {
+        "displayName": "Arsenal"
+       }
+      },
+      {
+       "homeAway": "away",
+       "score": "0",
+       "team": {
+        "displayName": "Real Madrid"
+       }
+      }
+     ],
+     "odds": [
+      {
+       "moneyline": {
+        "home": {
+         "open": {
+          "odds": "-105"
+         },
+         "close": {
+          "odds": "+115"
+         }
+        },
+        "away": {
+         "open": {
+          "odds": "+240"
+         },
+         "close": {
+          "odds": "+205"
+         }
+        },
+        "draw": {
+         "open": {
+          "odds": "+280"
+         },
+         "close": {
+          "odds": "+300"
+         }
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

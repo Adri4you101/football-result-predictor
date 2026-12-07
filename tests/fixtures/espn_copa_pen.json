@@ -1,0 +1,78 @@
+{
+ "events": [
+  {
+   "id": "401846961",
+   "date": "2026-01-13T20:00Z",
+   "season": {
+    "slug": "round-of-16"
+   },
+   "competitions": [
+    {
+     "neutralSite": null,
+     "status": {
+      "type": {
+       "name": "STATUS_FINAL_AET"
+      }
+     },
+     "notes": [],
+     "competitors": [
+      {
+       "homeAway": "home",
+       "score": "3",
+       "team": {
+        "displayName": "Cultural Leonesa"
+       }
+      },
+      {
+       "homeAway": "away",
+       "score": "4",
+       "team": {
+        "displayName": "Athletic Club"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401846958",
+   "date": "2026-01-13T20:00Z",
+   "season": {
+    "slug": "round-of-16"
+   },
+   "competitions": [
+    {
+     "neutralSite": null,
+     "status": {
+      "type": {
+       "name": "STATUS_FINAL_PEN"
+      }
+     },
+     "notes": [
+      {
+       "headline": "Real Sociedad advance 4-3 on penalties"
+      }
+     ],
+     "competitors": [
+      {
+       "homeAway": "home",
+       "score": "2",
+       "shootoutScore": 4,
+       "team": {
+        "displayName": "Real Sociedad"
+       }
+      },
+      {
+       "homeAway": "away",
+       "score": "2",
+       "shootoutScore": 3,
+       "team": {
+        "displayName": "Osasuna"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "events": [
+  {
+   "id": "401858765",
+   "date": "2026-02-25T20:00Z",
+   "season": {
+    "slug": "knockout-round-playoffs"
+   },
+   "competitions": [
+    {
+     "neutralSite": null,
+     "status": {
+      "type": {
+       "name": "STATUS_FINAL_AET"
+      }
+     },
+     "notes": [
+      {
+       "headline": "2nd Leg - Galatasaray advance 7-5 on aggregate"
+      }
+     ],
+     "competitors": [
+      {
+       "homeAway": "home",
+       "score": "3",
+       "team": {
+        "displayName": "Juventus"
+       }
+      },
+      {
+       "homeAway": "away",
+       "score": "2",
+       "team": {
+        "displayName": "Galatasaray"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
