@@ -151,12 +151,16 @@ def buscar_ida(partidos: list, vuelta) -> tuple[int, int] | None:
 
 def matriz_partido(modelo, p, todos: list):
     """(matriz a 90', parámetros de prórroga o None, ida, aviso) de un partido ESPN."""
-    from frp.modelo.eliminatoria import diferencia_prorroga
+    from frp.modelo.eliminatoria import (FACTOR_EMPATE_LIGA_CHAMPIONS, RONDAS_SIN_PRORROGA, ajustar_empates,
+                                         diferencia_prorroga)
     lh, la = lambdas(modelo, p.local, p.visitante, competicion=p.competicion, neutral=p.neutral)
     ida = buscar_ida(todos, p) if p.pierna == 2 else None
     aviso = "Ida desconocida: predicción solo a 90'" if p.pierna == 2 and ida is None else None
     d = diferencia_prorroga(p.ronda, p.pierna, ida)
-    return matriz(lh, la, modelo.rho), (None if d is None else (lh, la, d)), ida, aviso
+    m90 = matriz(lh, la, modelo.rho)
+    if p.competicion == "Champions" and p.ronda in RONDAS_SIN_PRORROGA:
+        m90 = ajustar_empates(m90, FACTOR_EMPATE_LIGA_CHAMPIONS)
+    return m90, (None if d is None else (lh, la, d)), ida, aviso
 
 
 def predicciones_espn(entrenamiento: pd.DataFrame, partidos: list, desde: date,

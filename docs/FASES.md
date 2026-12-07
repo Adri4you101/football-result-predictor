@@ -8,7 +8,7 @@ Al empezar una fase: escribir su plan en `docs/superpowers/plans/` y moverla a "
 | 1 | LaLiga: modelo, recomendación Kicktipp, web, despliegue diario | ✅ Hecha (2026-12-07) | — |
 | 2 | Champions y Copa con prórroga y penaltis | ✅ Hecha (2026-12-07) | — |
 | 3 | Alineaciones (previstas y confirmadas) + avisos a Telegram | Aparcada | Cuando decida Adrián |
-| 4 | Eliminatorias y Champions a punto | Pendiente | **Antes de los octavos de Copa (enero) y de las eliminatorias de Champions (febrero)** |
+| 4 | Eliminatorias y Champions a punto | **En curso** (rama `fase-4-eliminatorias`) | **Antes de los octavos de Copa (enero) y de las eliminatorias de Champions (febrero)** |
 | 5 | Registro de tus pronósticos y comparación automática | Pendiente | — |
 | 6 | Porra del bar (Madrid + Barça exactos + 1X2 del Cacereño) | Pendiente | — |
 | 7 | Calidad: seguridad (Trivy) y deuda técnica | Pendiente | Cuando haya hueco |
@@ -27,7 +27,7 @@ Fuente elegida: **BSD / Bzzoiro** (detalles en `docs/FUENTES.md`), con ESPN de r
 
 ## Fase 4 — Eliminatorias y Champions a punto (fecha límite: enero)
 - [ ] Espejo JS de `matriz_final` para que los botones de ajuste funcionen en eliminatorias con prórroga.
-- [ ] Champions fase de liga: P(empate) sobreestimada (20% previsto, 14% real). Multiplicar la diagonal ×0,8 mejora la log-loss fuera de muestra (solo cambia los % mostrados).
+- [x] Champions fase de liga: P(empate) sobreestimada (20% previsto, 14% real). Multiplicar la diagonal ×0,8 mejora la log-loss fuera de muestra (solo cambia los % mostrados).
 - [ ] Calibrar el peso modelo/cuotas de Champions y Copa con las cuotas que se van guardando.
 - [ ] Ligas extranjeras de co.uk (E0, D1, I1, F1…) en el modelo conjunto para valorar mejor a los rivales europeos (tabla de nombres co.uk ↔ ESPN).
 - [ ] Comprobar en directo los octavos de Copa (enero) y la primera eliminatoria de Champions (febrero): ida, vuelta, prórroga y penaltis en la web.

@@ -51,3 +51,14 @@ def test_diferencia_prorroga_casos():
     assert diferencia_prorroga("round-of-16", None, None) == 0  # partido único
     assert diferencia_prorroga("quarterfinals", 2, None) is None  # vuelta sin ida conocida
     assert diferencia_prorroga("final", None, None) == 0
+
+
+def test_ajustar_empates():
+    from frp.modelo.eliminatoria import ajustar_empates
+    m = matriz(1.4, 1.1, -0.05)
+    a = ajustar_empates(m, 0.8)
+    assert a.sum() == pytest.approx(1.0)
+    k = (1 - np.trace(m)) / (1 - np.trace(m) + 0.8 * np.trace(m))
+    assert np.trace(a) == pytest.approx(0.8 * np.trace(m) / (1 - np.trace(m) + 0.8 * np.trace(m)))
+    assert a[2, 0] / a[0, 1] == pytest.approx(m[2, 0] / m[0, 1])
+    assert a[2, 0] == pytest.approx(m[2, 0] * k / (1 - np.trace(m)))

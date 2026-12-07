@@ -22,6 +22,8 @@
 
 - 2026-12-07 — Mejoras de las investigaciones: la web enseña el 1X2 de las cuotas (mejor calibrado), un indicador de riesgo de empate en LaLiga (bajo <23% / medio / alto ≥28%, con lo que cuesta poner 1-1) y el pronóstico del modelo en prueba «cuotas 1X2 + más/menos 2,5»; su seguimiento frente a producción se actualiza cada día en `docs/EVALUACION.md`.
 
+- 2026-12-08 — Fase 4, tarea 1: empates de la fase de liga de Champions ×0,8 (backtest Champions: log-loss 0,927 → 0,919, 1X2 59,8% → 60,0%, puntos igual 1,61).
+
 ## Siguiente
 - Hoja de ruta por fases en `docs/FASES.md` (2026-12-07): 3 alineaciones + Telegram (aparcada), 4 eliminatorias a punto (antes de enero), 5 registro de pronósticos, 6 porra del bar, 7 calidad, X previa estilo Flashscore.
 1. Web: indicador «riesgo de empate» (bajo < 23%, medio 23–28%, alto ≥ 28% con la P(X) de la mezcla) y puntos esperados del mejor empate. Ver `docs/investigacion/EMPATES.md`.

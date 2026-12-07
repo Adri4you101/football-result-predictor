@@ -7,6 +7,9 @@ TANDAS = {(4, 3): 0.24, (4, 2): 0.17, (5, 4): 0.13, (3, 2): 0.10, (5, 3): 0.08, 
           (6, 5): 0.06, (4, 1): 0.03, (7, 6): 0.03, (3, 0): 0.03, (8, 7): 0.01}
 _TOTAL_TANDAS = sum(TANDAS.values())
 RONDAS_SIN_PRORROGA = {"league-phase", "group-stage"}
+# En la fase de liga de Champions el modelo sobreestima los empates (20% previsto, 14% real en 2024-2026);
+# ×0,8 mejora la log-loss fuera de muestra (docs/investigacion/EMPATES.md).
+FACTOR_EMPATE_LIGA_CHAMPIONS = 0.8
 FRACCION_PRORROGA = 30 / 90
 MAX_GOLES_PRORROGA = 6
 
@@ -56,3 +59,10 @@ def matriz_final(m90: np.ndarray, lh: float, la: float, prorroga_si_diferencia: 
                             out[min(a + sa, n - 1), min(b + sb, n - 1)] += peso
     # la masa de prórroga más allá de MAX_GOLES_PRORROGA es despreciable (<1e-6)
     return out / out.sum()
+
+
+def ajustar_empates(m: np.ndarray, factor: float) -> np.ndarray:
+    """Multiplica la diagonal (empates) por `factor` y renormaliza."""
+    a = m.copy()
+    np.fill_diagonal(a, np.diag(a) * factor)
+    return a / a.sum()

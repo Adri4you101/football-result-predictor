@@ -48,7 +48,7 @@ Desde 2024-07-01, 468 partidos. Solo modelo: ESPN no guarda las cuotas de partid
 
 | Estrategia | Acierto 1X2 | Exactos | Puntos/partido | Log-loss 1X2 |
 |---|---|---|---|---|
-| Modelo | 59,8% | 6,6% | 1,61 | 0,927 |
+| Modelo | 60,0% | 6,6% | 1,61 | 0,919 |
 | Fijo: 2-1 al local | 51,1% | 6,6% | 1,41 | 1,099 |
 | Fijo: 1-1 | 15,0% | 5,1% | 0,60 | 1,099 |
 

@@ -113,3 +113,15 @@ def test_evaluar_en_prueba_solo_partidos_con_cuotas_de_goles():
     sin = Prediccion(None, "C", "D", base, (0.45, 0.27, 0.28), (2, 2))
     prueba, produccion = evaluar_en_prueba([con, sin], peso_modelo=0.5)
     assert prueba.n == 1 and produccion.n == 1  # misma muestra para comparar en pareja
+
+
+def test_champions_liga_con_menos_empates():
+    from frp.evaluacion import matriz_partido
+    from frp.modelo.dixon_coles import ajustar
+    df = simular()
+    modelo = ajustar(df, fecha_ref=df.fecha.max() + timedelta(days=1))
+    liga = _espn("l", df.fecha.max() + timedelta(days=5), "B", "C", None, None, ronda="league-phase", estado="SCHEDULED")
+    ida = _espn("i", df.fecha.max() + timedelta(days=5), "B", "C", None, None, ronda="round-of-16", pierna=1, estado="SCHEDULED")
+    m_liga, _, _, _ = matriz_partido(modelo, liga, [])
+    m_ida, _, _, _ = matriz_partido(modelo, ida, [])
+    assert np.trace(m_liga) == pytest.approx(0.8 * np.trace(m_ida) / (1 - 0.2 * np.trace(m_ida)))
