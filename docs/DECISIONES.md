@@ -16,3 +16,5 @@ Formato: fecha — decisión — motivo. Las más nuevas abajo.
 - 2026-12-07 — Memoria del proyecto en ficheros .md (CLAUDE.md, PROGRESO, DECISIONES, FUENTES). — Retomar sin repetir contexto.
 - 2026-12-07 — Dixon-Coles propio en vez de penaltyblog, con término `media` y penalización L2 `ridge=2.0` (prior ~ sd 0,7 en escala log). — Control total para la prórroga y los penaltis más adelante; el ridge del plan (0,05) apenas regularizaba.
 - 2026-12-07 — Calendario de respaldo con `fixtures.csv` de co.uk cuando no hay token de football-data.org (horas del Reino Unido convertidas a UTC; id estable por CRC32). — Que la web funcione ya, sin esperar claves.
+- 2026-12-07 — Factores provisionales de los chips sobre λ: falta su goleador ×0,85 (propio); falta defensa clave ×1,10 (rival); rotación ×0,92 propio y ×1,05 rival; sin nada en juego ×0,95 propio y ×1,05 rival. — Calibrar en la fase 4 con el registro.
+- 2026-12-07 — Web estática sin framework (HTML + módulos ES), con los cálculos duplicados en `site/calculo.js` y un test de paridad con Python. — Sin paso de compilación; los chips recalculan en el móvil.
