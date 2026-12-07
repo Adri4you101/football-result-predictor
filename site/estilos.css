@@ -35,3 +35,7 @@ main { background: #fff; }
 .vacio { padding: 40px 16px; text-align: center; color: var(--gris); }
 .pie { font-size: 12px; color: var(--gris); text-align: center; padding: 14px 16px calc(env(safe-area-inset-bottom) + 14px); }
 .volver { font-size: 13px; opacity: .85; }
+.aviso { font-size: 12px; background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; border-radius: 10px; padding: 8px 10px; }
+.aviso.ojo { background: #fef3c7; border-color: #fde68a; color: #92400e; }
+.chip:disabled { opacity: .45; cursor: not-allowed; }
+.mt { margin-top: 6px; }
