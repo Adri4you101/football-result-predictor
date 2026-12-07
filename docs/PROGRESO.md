@@ -4,6 +4,7 @@
 **Fase:** fase 1 (LaLiga) en producción desde 2026-12-07: https://adri4you101.github.io/football-result-predictor/ (workflow `predicciones` diario 06:17 UTC, con token de football-data.org).
 
 ## Hecho
+- 2026-12-07 — Comparativa de modelos (rama de experimentos, `experimentos/modelos/`, informe en `docs/investigacion/MODELOS.md`): walk-forward semanal 2024/25–2026/27 con línea base, Dixon-Coles, mercado (1X2 y 1X2 + más/menos 2,5), Poisson bivariante, binomial negativa, SARIMAX y ensemble. Nada supera significativamente a la mezcla actual (las tres temporadas: mejor alternativa +0,03 pts/partido, IC [−0,06; +0,12]); el 1X2 del mercado solo sí está mejor calibrado. Bivariante y binomial negativa degeneran en Poisson; SARIMAX peor. ML/DL/bayesiano descartados por Adrián. Sin cambios en `frp/`.
 - 2026-12-07 — Definición del proyecto con Adrián, bocetos móviles aprobados (lista de jornada + detalle de partido, en verde), documento de diseño escrito y revisado. Repo creado.
 - 2026-12-07 — Fase 2 (rama `fase-2-champions-copa`): Champions y Copa desde ESPN, modelo conjunto, prórroga y penaltis como Kicktipp (goles de la tanda suman). Backtest tras penaltis: Champions 468 partidos, 59,8% 1X2, 1,61 pts/partido (fijo 2-1: 1,41); Copa desde octavos 34 partidos, 2,26 pts/partido (muestra pequeña). Tras la revisión: ESPN aislado (no tumba LaLiga), ida correcta por ronda y fecha, marcador a 90' de las prórrogas reconstruido con los minutos de los goles, modestos de Copa con prior de categoría inferior y sin sus partidos entre ellos.
 - 2026-12-07 — Revisión final: el backtest usaba cuotas de cierre de Pinnacle (no disponibles en producción) y elegía y medía el peso sobre los mismos partidos. Corregido: cuotas `Avg`; peso elegido en 2025/26 (0,5) y medido fuera de muestra en 2026/27: 56,0% 1X2, 13,5% exactos, 1,79 pts/partido (solo cuotas 1,86; ingenuo 1,74).
@@ -22,6 +23,7 @@
 2. Arreglos menores pendientes: ver `docs/PENDIENTE.md`.
 2. Ejecutar `scripts/comprobar_fuentes.py` con claves (API-Football, football-data.org, The Odds API) y anotar en `docs/FUENTES.md`.
 3. Plan de la fase 2: Champions (con prórroga y penaltis en eliminatorias) y Copa del Rey (octavos en enero).
+4. Decidir (Adrián) si se registra en paralelo el pronóstico «mercado 1X2 + más/menos 2,5» para revisarlo a final de temporada (propuesta en `docs/investigacion/MODELOS.md`).
 
 ## Bloqueos / pendiente de Adrián
 - Para ejecutar la sonda con claves: copiar `.env.example` a `.env` y rellenar; luego `.venv/bin/python scripts/comprobar_fuentes.py`.
