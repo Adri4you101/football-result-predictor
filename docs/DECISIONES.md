@@ -28,3 +28,4 @@ Formato: fecha — decisión — motivo. Las más nuevas abajo.
 - 2026-12-07 — Copa: los equipos que no son de Primera/Champions tienen la penalización L2 centrada en el prior de categoría inferior, y los partidos entre dos de ellos no entran en el ajuste. — Sus goleadas en rondas previas los ponían por encima de equipos de Primera.
 - 2026-12-07 — La ida de una vuelta se busca en la misma ronda y como mucho 60 días antes. — Los cruces se repiten entre temporadas.
 - 2026-12-07 — En el workflow, si falla una fuente se publica igualmente lo generado y el run se marca en rojo al final.
+- 2026-12-07 — No corregir los empates del modelo ni la regla de máximos puntos esperados. — P(X) calibrada en media; 9 correcciones (inflar diagonal, k00/k11, rho fijo, Poisson bivariante, P(X) de cuotas, recalibración, umbrales) sin mejora fuera de muestra distinguible del ruido (mejor: +0,06 [−0,11, +0,22] pts/partido en 521 partidos). Ver `docs/investigacion/EMPATES.md`.

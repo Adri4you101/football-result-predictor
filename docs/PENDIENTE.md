@@ -19,3 +19,7 @@
 - [ ] (Revisión fase 2) Guardar `_dias_sin_partidos.txt` aunque la descarga se corte a medias.
 - [ ] (Revisión fase 2) Web: comprobar el hash tras `await cargar` (cambio rápido de pestaña).
 - [ ] (Revisión fase 2) Ajustar el modelo conjunto una sola vez para Champions y Copa.
+
+## De la investigación de empates
+- [ ] Champions fase de liga: P(X) sobreestimada (20% previsto, 14% real). Multiplicar la diagonal ×0,8 mejora la log-loss fuera de muestra sin cambiar pronósticos (solo los % mostrados).
+- [ ] Repetir `experimentos/empates/correcciones.py` con 2026/27 completa: el sesgo 0-0 arriba / 1-1 abajo (z ≈ ±3) podría empezar a pagar con dos temporadas de selección.
