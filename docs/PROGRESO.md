@@ -1,7 +1,7 @@
 # Progreso
 
 ## Estado actual
-**Fase:** fase 1 (LaLiga) terminada y en `main` (2026-12-07). Falta que Adrián active Pages y añada el token para el primer despliegue.
+**Fase:** fase 1 (LaLiga) en producción desde 2026-12-07: https://adri4you101.github.io/football-result-predictor/ (workflow `predicciones` diario 06:17 UTC, con token de football-data.org).
 
 ## Hecho
 - 2026-12-07 — Definición del proyecto con Adrián, bocetos móviles aprobados (lista de jornada + detalle de partido, en verde), documento de diseño escrito y revisado. Repo creado.
@@ -18,7 +18,6 @@
 - 2026-12-07 — Tarea 1: esqueleto Python (`frp`), lectura segura de claves, gitleaks (pre-commit + CI), sonda de fuentes. co.uk comprobado; el resto espera claves.
 
 ## Siguiente
-1. Primer despliegue: lanzar el workflow `predicciones` a mano cuando Pages esté activado.
 2. Arreglos menores pendientes: ver `docs/PENDIENTE.md`.
 2. Ejecutar `scripts/comprobar_fuentes.py` con claves (API-Football, football-data.org, The Odds API) y anotar en `docs/FUENTES.md`.
 3. Plan de la fase 2: Champions (con prórroga y penaltis en eliminatorias) y Copa del Rey (octavos en enero).
@@ -27,7 +26,7 @@
 - Para ejecutar la sonda con claves: copiar `.env.example` a `.env` y rellenar; luego `.venv/bin/python scripts/comprobar_fuentes.py`.
 - (Hecho) Repo en GitHub: https://github.com/Adri4you101/football-result-predictor
 - Claves gratuitas: API-Football, football-data.org, The Odds API, bot de Telegram (fase 3).
-- En GitHub: Settings → Pages → Source: GitHub Actions; Settings → Secrets → Actions: `FOOTBALL_DATA_ORG_TOKEN`; Settings → Code security: Secret scanning + Push protection.
+- (Hecho) Pages, secreto `FOOTBALL_DATA_ORG_TOKEN`, Secret Protection + Push protection y CodeQL activados en GitHub.
 - Comprobar con una eliminatoria pasada si su Kicktipp suma los goles de la tanda de penaltis al marcador.
 
 ## Línea base de Adrián (Kicktipp, a 2026-12-07)
