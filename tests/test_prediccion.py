@@ -30,7 +30,8 @@ def test_esquema_y_probabilidades(contexto):
     assert d["actualizado"] == "2026-12-08T06:17:00Z" and d["competicion"] == "LaLiga"
     p = d["partidos"][0]
     assert set(p) == {"id", "inicio_utc", "local", "visitante", "jornada", "prob", "top3", "mejor",
-                      "lambda", "rho", "peso_modelo", "cuotas", "perfil"}
+                      "lambda", "rho", "peso_modelo", "cuotas", "perfil", "eliminatoria", "evalua"}
+    assert p["eliminatoria"] is None and p["evalua"] == "90"
     assert p["inicio_utc"] == "2026-12-12T20:00:00Z"
     assert sum(p["prob"].values()) == pytest.approx(1.0, abs=1e-6)
     ps = [t["p"] for t in p["top3"]]
@@ -59,3 +60,38 @@ def test_escritura_atomica_conserva_anterior(tmp_path):
         escribir_json_atomico({"malo": object()}, ruta)
     assert json.loads(ruta.read_text()) == {"ok": 1}
     assert not ruta.with_suffix(".tmp").exists()
+
+
+def _pe(id_, dia, local, visit, ronda, pierna=None, estado="SCHEDULED", gl=None, gv=None, cuotas=None, neutral=False):
+    from frp.datos.espn import PartidoEspn
+    return PartidoEspn(id_, "Champions", datetime(2026, 12, dia, 20, 0, tzinfo=timezone.utc), local, visit, ronda, pierna,
+                       neutral, estado, gl, gv, None, None, cuotas)
+
+
+def test_json_eliminatoria(contexto):
+    from frp.prediccion import predecir_espn
+    df, modelo, _, _ = contexto
+    ida = _pe("a", 1, "Fuerte", "Debil", "round-of-16", 1, "FT", 2, 1)
+    vuelta = _pe("b", 15, "Debil", "Fuerte", "round-of-16", 2, cuotas=(3.0, 3.5, 2.3))
+    liga = _pe("c", 16, "B", "C", "league-phase")
+    sin_ida = _pe("d", 16, "D", "E", "quarterfinals", 2)
+    d = predecir_espn(modelo, [vuelta, liga, sin_ida], [ida, vuelta, liga, sin_ida], 0.5, df, "Champions", ahora=AHORA)
+    assert d["competicion"] == "Champions"
+    pv, pl, ps = d["partidos"]
+    assert pv["eliminatoria"] == {"tipo": "vuelta", "ida": "2-1", "aviso": None}
+    assert pv["evalua"] == "penaltis"
+    assert pv["prob"]["X"] > 0  # en la vuelta se puede "empatar" el partido (no la eliminatoria) salvo con i-j == 1
+    assert pl["eliminatoria"]["tipo"] == "liga"
+    assert ps["eliminatoria"]["aviso"] is not None
+    assert set(pv) >= {"id", "inicio_utc", "local", "visitante", "prob", "top3", "mejor", "lambda", "rho", "cuotas", "perfil"}
+
+
+def test_partido_unico_sin_empate_en_json(contexto):
+    from frp.prediccion import predecir_espn
+    df, modelo, _, _ = contexto
+    unico = _pe("u", 20, "Fuerte", "B", "round-of-16")
+    p = predecir_espn(modelo, [unico], [unico], 0.5, df, "Copa", ahora=AHORA)["partidos"][0]
+    assert p["eliminatoria"]["tipo"] == "unico"
+    assert p["prob"]["X"] == pytest.approx(0.0, abs=1e-6)
+    a, b = map(int, p["mejor"]["marcador"].split("-"))
+    assert a != b

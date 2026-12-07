@@ -102,6 +102,11 @@ def evaluar_ingenuo(preds: list[Prediccion]) -> Resumen:
     return resumir(picks, probs, [p.real for p in preds])
 
 
+def evaluar_fijo(preds: list[Prediccion], marcador: Marcador) -> Resumen:
+    """Referencia: poner siempre el mismo marcador (probabilidades uniformes para el log-loss)."""
+    return resumir([marcador] * len(preds), [(1 / 3, 1 / 3, 1 / 3)] * len(preds), [p.real for p in preds])
+
+
 def backtest(partidos: pd.DataFrame, desde: date, peso_modelo: float, xi: float = 0.0019) -> Resumen:
     return evaluar(predicciones(partidos, desde, xi), peso_modelo)
 

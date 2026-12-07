@@ -7,6 +7,10 @@ RAW = Path("data/raw")
 CONFIG = Path("data/config.json")
 EVALUACION = Path("docs/EVALUACION.md")
 SALIDA = Path("site/data/laliga.json")
+ESPN = RAW / "espn"
+INICIO_ESPN = {"Champions": date(2023, 7, 1), "Copa": date(2023, 10, 1)}
+RONDAS_KICKTIPP = {"Champions": None, "Copa": {"round-of-16", "quarterfinals", "semifinals", "final"}}
+INICIO_BACKTEST_ESPN = date(2024, 7, 1)
 INICIO_BACKTEST = date(2025, 7, 1)  # temporada 2025/26: se elige el peso
 CORTE_EVALUACION = date(2026, 7, 1)  # temporada 2026/27: se mide, sin haber elegido nada con ella
 
@@ -26,20 +30,72 @@ def historico():
 
 
 def leer_config() -> dict:
-    return json.loads(CONFIG.read_text()) if CONFIG.exists() else {"peso_modelo": 0.5, "xi": 0.0019}
+    from frp.config import config_modelo
+    return config_modelo(CONFIG)["LaLiga"]
+
+
+def entrenamiento():
+    """LaLiga (co.uk) + Champions y Copa (ESPN, solo partidos terminados a los 90')."""
+    import pandas as pd
+
+    from frp.datos.espn import a_dataframe, cargar
+    liga = historico().assign(competicion="LaLiga", neutral=False)
+    espn = [a_dataframe(cargar(ESPN / c)) for c in INICIO_ESPN if (ESPN / c).exists()]
+    return pd.concat([liga, *[e for e in espn if len(e)]], ignore_index=True)
 
 
 def cmd_actualizar() -> None:
     from frp.datos.couk import descargar_temporadas
     from frp.datos.fdorg import descargar_fixtures
+    import httpx
+
+    from frp.datos.espn import descargar_rango
     rutas = descargar_temporadas(destino=RAW)
     descargar_fixtures(RAW / "fixtures.csv")
     print(f"Descargadas {len(rutas)} temporadas y fixtures.csv")
+    hoy = datetime.now(timezone.utc).date()
+    from datetime import timedelta
+    with httpx.Client(timeout=30) as cliente:
+        for comp, inicio in INICIO_ESPN.items():
+            descargar_rango(comp, inicio, hoy + timedelta(days=10), ESPN, cliente)
+            print(f"ESPN {comp}: al día")
 
 
 def _fila(nombre: str, r) -> str:
     return (f"| {nombre} | {r.acierto_1x2:.1%} | {r.acierto_exacto:.1%} | "
             f"{r.puntos_medios:.2f} | {r.log_loss:.3f} |").replace(".", ",")
+
+
+def _secciones_espn(xi: float) -> list[str]:
+    from frp.datos.espn import cargar
+    from frp.evaluacion import evaluar, evaluar_fijo, predicciones_espn
+    entreno = entrenamiento()
+    lineas = []
+    for comp in INICIO_ESPN:
+        if not (ESPN / comp).exists():
+            continue
+        todos = cargar(ESPN / comp)
+        rondas = RONDAS_KICKTIPP[comp]
+        todos_k = [p for p in todos if rondas is None or p.ronda in rondas]
+        preds = predicciones_espn(entreno, todos_k, desde=INICIO_BACKTEST_ESPN, xi=xi)
+        if not preds:
+            continue
+        lineas += [
+            f"## {comp} (resultado tras prórroga y penaltis, como puntúa Kicktipp)",
+            "",
+            f"Desde {INICIO_BACKTEST_ESPN.isoformat()}, {len(preds)} partidos"
+            + (" (solo desde octavos)" if rondas else "") + ". Solo modelo: ESPN no guarda las cuotas de partidos "
+            "pasados (las vamos guardando desde ahora). Modelo conjunto LaLiga + Champions + Copa con nivel de goles "
+            "por competición.",
+            "",
+            "| Estrategia | Acierto 1X2 | Exactos | Puntos/partido | Log-loss 1X2 |",
+            "|---|---|---|---|---|",
+            _fila("Modelo", evaluar(preds, 1.0)),
+            _fila("Fijo: 2-1 al local", evaluar_fijo(preds, (2, 1))),
+            _fila("Fijo: 1-1", evaluar_fijo(preds, (1, 1))),
+            "",
+        ]
+    return lineas
 
 
 def cmd_backtest() -> None:
@@ -48,7 +104,8 @@ def cmd_backtest() -> None:
     preds = predicciones(historico(), desde=INICIO_BACKTEST, xi=xi)
     seleccion, prueba = dividir(preds, CORTE_EVALUACION)
     peso, res_sel = elegir_peso(seleccion)
-    CONFIG.write_text(json.dumps({"peso_modelo": peso, "xi": xi}, indent=2) + "\n")
+    # Champions/Copa: ESPN no guarda cuotas históricas, así que heredan el peso de LaLiga
+    CONFIG.write_text(json.dumps({c: {"peso_modelo": peso, "xi": xi} for c in ("LaLiga", *INICIO_ESPN)}, indent=2) + "\n")
     hoy = datetime.now(timezone.utc).date().isoformat()
     lineas = [
         "# Evaluación del modelo (LaLiga)",
@@ -81,12 +138,13 @@ def cmd_backtest() -> None:
         *[_fila(f"{w:.1f}", r) for w, r in res_sel.items()],
         "",
     ]
+    lineas += _secciones_espn(xi)
     EVALUACION.write_text("\n".join(lineas))
     print(f"Peso elegido en 2025/26: {peso:.1f}. Fuera de muestra (2026/27): "
           f"{evaluar(prueba, peso).puntos_medios:.2f} pts/partido. Ver {EVALUACION}")
 
 
-def cmd_predecir() -> None:
+def _predecir_laliga(ahora, hist, entreno, cfg) -> int:
     from datetime import timedelta
 
     from frp.config import clave
@@ -94,21 +152,49 @@ def cmd_predecir() -> None:
     from frp.modelo.dixon_coles import ajustar
     from frp.prediccion import escribir_json_atomico, predecir
 
-    ahora = datetime.now(timezone.utc)
-    hist = historico()
-    cfg = leer_config()
     token = clave("FOOTBALL_DATA_ORG_TOKEN")
-    if token:
-        partidos = proximos_partidos(token)
-        fuente = "football-data.org"
-    else:
-        partidos = partidos_de_fixtures(RAW / "fixtures.csv")
-        fuente = "fixtures.csv (sin FOOTBALL_DATA_ORG_TOKEN)"
+    partidos = proximos_partidos(token) if token else partidos_de_fixtures(RAW / "fixtures.csv")
     partidos = [p for p in partidos if p.inicio_utc > ahora - timedelta(hours=2)]
-    modelo = ajustar(hist, fecha_ref=ahora.date(), xi=cfg.get("xi", 0.0019))
+    modelo = ajustar(hist, fecha_ref=ahora.date(), xi=cfg["xi"])  # solo LaLiga: es el modelo medido en el backtest
     datos = predecir(modelo, partidos, cuotas_proximas(RAW / "fixtures.csv"), cfg["peso_modelo"], hist, ahora=ahora)
     escribir_json_atomico(datos, SALIDA)
-    print(f"{len(partidos)} partidos ({fuente}) → {SALIDA}")
+    return len(partidos)
+
+
+def _predecir_espn(comp, ahora, entreno, cfg) -> int:
+    from datetime import timedelta
+
+    from frp.datos.espn import cargar
+    from frp.modelo.dixon_coles import ajustar
+    from frp.prediccion import escribir_json_atomico, predecir_espn
+
+    todos = cargar(ESPN / comp)
+    rondas = RONDAS_KICKTIPP[comp]
+    proximos = [p for p in todos if p.inicio_utc > ahora - timedelta(hours=2) and not p.terminado
+                and p.inicio_utc < ahora + timedelta(days=10) and (rondas is None or p.ronda in rondas)]
+    modelo = ajustar(entreno, fecha_ref=ahora.date(), xi=cfg["xi"])
+    datos = predecir_espn(modelo, proximos, todos, cfg["peso_modelo"], entreno[entreno["competicion"] == comp],
+                          comp, ahora=ahora)
+    escribir_json_atomico(datos, SALIDA.with_name(f"{comp.lower()}.json"))
+    return len(proximos)
+
+
+def cmd_predecir() -> int:
+    from frp.config import config_modelo
+    ahora = datetime.now(timezone.utc)
+    hist = historico()
+    entreno = entrenamiento()
+    cfg = config_modelo(CONFIG)
+    fallos = 0
+    tareas = [("LaLiga", lambda: _predecir_laliga(ahora, hist, entreno, cfg["LaLiga"]))]
+    tareas += [(c, lambda c=c: _predecir_espn(c, ahora, entreno, cfg[c])) for c in INICIO_ESPN]
+    for comp, tarea in tareas:
+        try:
+            print(f"{comp}: {tarea()} partidos")
+        except Exception as e:  # cada competición por separado: un fallo no tumba las demás
+            fallos += 1
+            print(f"{comp}: ERROR {type(e).__name__}: {e} (se conserva el JSON anterior)")
+    return 1 if fallos else 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -116,7 +202,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.comando == "actualizar":
         cmd_actualizar()
     elif args.comando == "predecir":
-        cmd_predecir()
+        return cmd_predecir()
     elif args.comando == "backtest":
         cmd_backtest()
     return 0
