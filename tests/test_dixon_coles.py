@@ -83,3 +83,28 @@ def test_copa_desconocido_es_inferior():
     lh_copa, la_copa = lambdas(m, "Club de Tercera", "C", competicion="Copa")
     lh_liga, la_liga = lambdas(m, "Club de Tercera", "C")
     assert lh_copa < lh_liga and la_copa > la_liga
+
+
+def test_modesto_de_copa_sigue_por_debajo_de_primera():
+    df = _con_competicion(_simular(), "LaLiga")
+    dia = df.fecha.max()
+    copa = pd.DataFrame([
+        (dia + timedelta(days=1), "M1", "M2", 3, 0), (dia + timedelta(days=2), "M1", "M3", 2, 0),
+        (dia + timedelta(days=3), "M2", "M3", 1, 1),
+    ], columns=["fecha", "local", "visitante", "goles_local", "goles_visitante"]).assign(
+        cuota_1=np.nan, cuota_x=np.nan, cuota_2=np.nan, competicion="Copa", neutral=False)
+    datos = pd.concat([df, copa], ignore_index=True)
+    m = ajustar(datos, fecha_ref=dia + timedelta(days=4), xi=0.0)
+    lh, la = lambdas(m, "M1", "C", competicion="Copa")
+    assert lh < la  # aun jugando en casa, el modesto espera menos goles que un equipo medio de Primera
+
+
+def test_goleadas_entre_modestos_no_inflan():
+    df = _con_competicion(_simular(), "LaLiga")
+    dia = df.fecha.max()
+    filas = [(dia + timedelta(days=k + 1), "M1", f"Debilisimo{k}", 6, 0) for k in range(8)]
+    filas.append((dia + timedelta(days=20), "M1", "C", 0, 1))
+    copa = pd.DataFrame(filas, columns=["fecha", "local", "visitante", "goles_local", "goles_visitante"]).assign(
+        cuota_1=np.nan, cuota_x=np.nan, cuota_2=np.nan, competicion="Copa", neutral=False)
+    m = ajustar(pd.concat([df, copa], ignore_index=True), fecha_ref=dia + timedelta(days=30), xi=0.0)
+    assert m.ataque["M1"] < 0  # ocho goleadas a equipos aún más modestos no lo hacen mejor que la media de Primera

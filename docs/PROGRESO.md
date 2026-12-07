@@ -5,7 +5,7 @@
 
 ## Hecho
 - 2026-12-07 — Definición del proyecto con Adrián, bocetos móviles aprobados (lista de jornada + detalle de partido, en verde), documento de diseño escrito y revisado. Repo creado.
-- 2026-12-07 — Fase 2 (rama `fase-2-champions-copa`): Champions y Copa desde ESPN, modelo conjunto, prórroga y penaltis como Kicktipp (goles de la tanda suman). Backtest tras penaltis: Champions 468 partidos, 59,2% 1X2, 1,62 pts/partido (fijo 2-1: 1,41); Copa desde octavos 34 partidos, 2,15 pts/partido (muestra pequeña).
+- 2026-12-07 — Fase 2 (rama `fase-2-champions-copa`): Champions y Copa desde ESPN, modelo conjunto, prórroga y penaltis como Kicktipp (goles de la tanda suman). Backtest tras penaltis: Champions 468 partidos, 59,8% 1X2, 1,61 pts/partido (fijo 2-1: 1,41); Copa desde octavos 34 partidos, 2,26 pts/partido (muestra pequeña). Tras la revisión: ESPN aislado (no tumba LaLiga), ida correcta por ronda y fecha, marcador a 90' de las prórrogas reconstruido con los minutos de los goles, modestos de Copa con prior de categoría inferior y sin sus partidos entre ellos.
 - 2026-12-07 — Revisión final: el backtest usaba cuotas de cierre de Pinnacle (no disponibles en producción) y elegía y medía el peso sobre los mismos partidos. Corregido: cuotas `Avg`; peso elegido en 2025/26 (0,5) y medido fuera de muestra en 2026/27: 56,0% 1X2, 13,5% exactos, 1,79 pts/partido (solo cuotas 1,86; ingenuo 1,74).
 - 2026-12-07 — Tarea 10: workflows `tests`, `seguridad` (gitleaks) y `predicciones` (diario 06:17 UTC + manual → GitHub Pages).
 - 2026-12-07 — Tarea 9: web móvil en `site/` (lista + detalle + chips de ajuste), sin compilación, con CSP estricto. Probada a 390×844.

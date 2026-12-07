@@ -91,3 +91,15 @@ def test_config_formato_antiguo(tmp_path):
     assert c["LaLiga"] == {"peso_modelo": 0.4, "xi": 0.002}
     assert c["Champions"]["peso_modelo"] == 0.4 and c["Copa"]["peso_modelo"] == 0.4
     assert config_modelo(tmp_path / "no_existe.json")["LaLiga"]["peso_modelo"] == 0.5
+
+
+def test_buscar_ida_coge_la_de_esta_eliminatoria():
+    from datetime import date
+
+    from frp.evaluacion import buscar_ida
+    vieja = _espn("v", date(2024, 3, 5), "Real Madrid", "Manchester City", 3, 3, ronda="quarterfinals", pierna=1)
+    otra_ronda = _espn("o", date(2026, 2, 17), "Real Madrid", "Manchester City", 1, 1, ronda="knockout-round-playoffs", pierna=1)
+    buena = _espn("b", date(2026, 3, 10), "Real Madrid", "Manchester City", 3, 0, ronda="round-of-16", pierna=1)
+    vuelta = _espn("x", date(2026, 3, 17), "Manchester City", "Real Madrid", None, None, ronda="round-of-16", pierna=2)
+    assert buscar_ida([vieja, otra_ronda, buena, vuelta], vuelta) == (3, 0)
+    assert buscar_ida([vieja, vuelta], vuelta) is None

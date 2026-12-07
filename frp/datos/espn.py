@@ -32,6 +32,7 @@ class PartidoEspn:
     penaltis_local: int | None
     penaltis_visitante: int | None
     cuotas: tuple[float, float, float] | None
+    goles90: tuple[int, int] | None = None  # en partidos con prórroga, reconstruido con los minutos de los goles
 
     @property
     def terminado(self) -> bool:
@@ -111,6 +112,7 @@ def parsear_scoreboard(datos: dict, competicion: str) -> list[PartidoEspn]:
             penaltis_local=_int(h.get("shootoutScore")),
             penaltis_visitante=_int(a.get("shootoutScore")),
             cuotas=_cuotas(comp),
+            goles90=tuple(comp["goles90"]) if comp.get("goles90") else None,
         ))
     return salida
 
@@ -135,6 +137,32 @@ COLUMNAS_DF = ["fecha", "local", "visitante", "goles_local", "goles_visitante", 
                "competicion", "neutral", "ronda", "pierna"]
 
 
+def _minuto(texto: str) -> int:
+    """"45'+3'" -> 45, "112'" -> 112."""
+    return int(texto.split("'")[0])
+
+
+def _goles_90(c: dict) -> list[int] | None:
+    """Marcador a los 90' (con descuento) a partir de los goles con minuto. ESPN apunta los goles en propia
+    puerta al equipo beneficiado (comprobado: la suma coincide con el marcador en 30 partidos)."""
+    detalles = c.get("details")
+    if not detalles:
+        return None
+    ids = {x["homeAway"]: x["team"].get("id") for x in c["competitors"]}
+    goles = {"home": 0, "away": 0}
+    for d in detalles:
+        if not d.get("scoringPlay") or d.get("shootout"):
+            continue
+        try:
+            if _minuto(d["clock"]["displayValue"]) > 90:
+                continue
+        except (KeyError, ValueError):
+            return None
+        lado = "home" if d.get("team", {}).get("id") == ids["home"] else "away"
+        goles[lado] += 1
+    return [goles["home"], goles["away"]]
+
+
 def _recortar(datos: dict) -> dict:
     """Solo lo que usamos: el JSON completo de ESPN pesa ~100 KB por día."""
     eventos = []
@@ -146,12 +174,17 @@ def _recortar(datos: dict) -> dict:
             "notes": [{"headline": n.get("headline")} for n in c.get("notes") or []],
             "competitors": [{"homeAway": x["homeAway"], "score": x.get("score"),
                              **({"shootoutScore": x["shootoutScore"]} if "shootoutScore" in x else {}),
-                             "team": {"displayName": x["team"]["displayName"]}} for x in c["competitors"]],
+                             "team": {"id": x["team"].get("id"), "displayName": x["team"]["displayName"]}} for x in c["competitors"]],
         }
         ml = ((c.get("odds") or [{}])[0] or {}).get("moneyline")
         if ml:
             comp["odds"] = [{"moneyline": {k: {p: {"odds": ml[k][p]["odds"]} for p in ("open", "close")
-                                               if (ml[k] or {}).get(p)} for k in ("home", "away", "draw") if ml.get(k)}}]
+                                               if ((ml[k] or {}).get(p) or {}).get("odds")}
+                                           for k in ("home", "away", "draw") if ml.get(k)}}]
+        if c["status"]["type"]["name"] in ("STATUS_FINAL_AET", "STATUS_FINAL_PEN"):
+            g90 = _goles_90(c)
+            if g90 is not None:
+                comp["goles90"] = g90
         eventos.append({"id": e["id"], "date": e["date"], "season": {"slug": (e.get("season") or {}).get("slug")},
                         "competitions": [comp]})
     return {"events": eventos}
@@ -208,12 +241,19 @@ def resultado_kicktipp(p: PartidoEspn) -> tuple[int, int]:
 
 
 def a_dataframe(partidos: list[PartidoEspn]) -> pd.DataFrame:
-    """Partidos terminados a los 90' (sin AET/PEN: ESPN no da el marcador a los 90') para ajustar el modelo."""
+    """Resultados a los 90' para ajustar el modelo: los FT tal cual y los AET/PEN con su marcador a 90'
+    reconstruido (si no se pudo reconstruir, se descartan)."""
     filas = [{
         "fecha": p.inicio_utc.date(), "local": p.local, "visitante": p.visitante,
         "goles_local": p.goles_local, "goles_visitante": p.goles_visitante,
         "cuota_1": p.cuotas[0] if p.cuotas else math.nan, "cuota_x": p.cuotas[1] if p.cuotas else math.nan,
         "cuota_2": p.cuotas[2] if p.cuotas else math.nan,
         "competicion": p.competicion, "neutral": p.neutral, "ronda": p.ronda, "pierna": p.pierna,
-    } for p in partidos if p.estado == "FT"]
+    } for p in partidos if p.estado == "FT"] + [{
+        "fecha": p.inicio_utc.date(), "local": p.local, "visitante": p.visitante,
+        "goles_local": p.goles90[0], "goles_visitante": p.goles90[1],
+        "cuota_1": p.cuotas[0] if p.cuotas else math.nan, "cuota_x": p.cuotas[1] if p.cuotas else math.nan,
+        "cuota_2": p.cuotas[2] if p.cuotas else math.nan,
+        "competicion": p.competicion, "neutral": p.neutral, "ronda": p.ronda, "pierna": p.pierna,
+    } for p in partidos if p.estado in ("AET", "PEN") and p.goles90]
     return pd.DataFrame(filas, columns=COLUMNAS_DF)

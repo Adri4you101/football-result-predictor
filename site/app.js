@@ -115,7 +115,7 @@ function vistaDetalle(id) {
   }
   const pl = p.perfil.local, pv = p.perfil.visitante;
   app.innerHTML = `${bloqueEliminatoria(p)}
-    <section class="sec"><div class="h">1X2${conProrroga(p) ? " (quién pasa)" : ""}</div>${barra(r.prob, true)}
+    <section class="sec"><div class="h">1X2${["unico", "final"].includes(p.eliminatoria?.tipo) ? " (quién pasa)" : conProrroga(p) ? " (del partido, prórroga incluida)" : ""}</div>${barra(r.prob, true)}
       <div class="meta">${p.cuotas ? `Cuotas: ${num(p.cuotas["1"])} · ${num(p.cuotas["X"])} · ${num(p.cuotas["2"])} · peso modelo ${num(p.peso_modelo)}` : "Sin cuotas: solo el modelo"}</div></section>
     <section class="sec"><div class="h">Mejor para Kicktipp</div>
       <div class="mejor"><div class="fila"><b>${marcadorTexto(r.mejor)}</b><span>≈ ${r.ep.toFixed(2).replace(".", ",")} pts de media</span></div>${diferencia}</div></section>

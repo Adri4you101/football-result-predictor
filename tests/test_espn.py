@@ -42,14 +42,21 @@ def test_americana_a_decimal(ml, dec):
     assert americana_a_decimal(ml) == pytest.approx(dec)
 
 
-@pytest.mark.parametrize("espn,canonico", [
-    ("Atlético Madrid", "Atlético de Madrid"), ("Athletic Club", "Athletic Club"), ("Real Betis", "Betis"),
-    ("Racing Santander", "Racing de Santander"), ("Deportivo La Coruña", "Deportivo de La Coruña"),
-    ("Celta Vigo", "Celta"), ("Espanyol", "Espanyol"), ("Rayo Vallecano", "Rayo Vallecano"),
-    ("Real Sociedad", "Real Sociedad"), ("Alavés", "Alavés"), ("Real Oviedo", "Oviedo"),
-])
-def test_nombres_espanoles_espn(espn, canonico):
-    assert nombre_equipo(espn) == canonico
+# Los 29 nombres que usa ESPN para los equipos de LaLiga 2023/24-2026/27 (sacados de su scoreboard esp.1).
+NOMBRES_ESPN_LALIGA = ['Alavés', 'Almería', 'Athletic Club', 'Atlético Madrid', 'Barcelona', 'Celta Vigo', 'Cádiz', 'Deportivo', 'Elche', 'Espanyol', 'Getafe', 'Girona', 'Granada', 'Las Palmas', 'Leganés', 'Levante', 'Mallorca', 'Málaga', 'Osasuna', 'Racing Santander', 'Rayo Vallecano', 'Real Betis', 'Real Madrid', 'Real Oviedo', 'Real Sociedad', 'Real Valladolid', 'Sevilla', 'Valencia', 'Villarreal']
+
+
+@pytest.mark.parametrize("espn", NOMBRES_ESPN_LALIGA)
+def test_nombres_espanoles_espn(espn):
+    from frp.equipos import ALIAS, _clave
+    assert _clave(espn) in ALIAS, f"{espn} se trataría como un equipo distinto"
+    assert nombre_equipo(espn) == ALIAS[_clave(espn)]
+
+
+def test_nombres_espn_canonicos_concretos():
+    assert nombre_equipo("Atlético Madrid") == "Atlético de Madrid"
+    assert nombre_equipo("Real Betis") == "Betis"
+    assert nombre_equipo("Deportivo") == "Deportivo de La Coruña"
 
 
 def test_extranjero_se_queda_igual():

@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-07T17:59:27Z",
+ "actualizado": "2026-12-07T18:06:43Z",
  "competicion": "Champions",
  "partidos": [
   {
@@ -9,34 +9,34 @@
    "visitante": "Feyenoord Rotterdam",
    "jornada": null,
    "prob": {
-    "1": 0.4708,
-    "X": 0.2191,
-    "2": 0.3101
+    "1": 0.49,
+    "X": 0.2211,
+    "2": 0.2889
    },
    "top3": [
     {
      "marcador": "1-1",
-     "p": 0.0882
+     "p": 0.0896
     },
     {
      "marcador": "2-1",
-     "p": 0.081
+     "p": 0.0794
     },
     {
      "marcador": "2-2",
-     "p": 0.0764
+     "p": 0.0726
     }
    ],
    "mejor": {
     "marcador": "2-1",
-    "puntos_esperados": 1.38,
+    "puntos_esperados": 1.4,
     "mas_probable": "1-1"
    },
    "lambda": {
-    "local": 2.108,
-    "visitante": 1.49
+    "local": 2.255,
+    "visitante": 1.417
    },
-   "rho": 0.0936,
+   "rho": 0.0142,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 2.3,
@@ -69,34 +69,34 @@
    "visitante": "Sabah FK",
    "jornada": null,
    "prob": {
-    "1": 0.813,
-    "X": 0.1094,
-    "2": 0.0776
+    "1": 0.7936,
+    "X": 0.1213,
+    "2": 0.0851
    },
    "top3": [
     {
-     "marcador": "3-0",
-     "p": 0.085
-    },
-    {
      "marcador": "3-1",
-     "p": 0.0819
+     "p": 0.0846
     },
     {
-     "marcador": "2-0",
-     "p": 0.0795
+     "marcador": "2-1",
+     "p": 0.0843
+    },
+    {
+     "marcador": "3-0",
+     "p": 0.0828
     }
    ],
    "mejor": {
     "marcador": "3-1",
-    "puntos_esperados": 2.07,
-    "mas_probable": "3-0"
+    "puntos_esperados": 2.05,
+    "mas_probable": "3-1"
    },
    "lambda": {
-    "local": 3.21,
-    "visitante": 0.964
+    "local": 3.012,
+    "visitante": 1.022
    },
-   "rho": 0.0936,
+   "rho": 0.0142,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 1.174,
@@ -129,22 +129,22 @@
    "visitante": "Slavia Prague",
    "jornada": null,
    "prob": {
-    "1": 0.8703,
-    "X": 0.0823,
-    "2": 0.0474
+    "1": 0.8771,
+    "X": 0.0797,
+    "2": 0.0432
    },
    "top3": [
     {
      "marcador": "3-0",
-     "p": 0.1019
+     "p": 0.0971
     },
     {
      "marcador": "4-0",
-     "p": 0.0948
+     "p": 0.096
     },
     {
-     "marcador": "2-0",
-     "p": 0.0822
+     "marcador": "5-0",
+     "p": 0.076
     }
    ],
    "mejor": {
@@ -153,10 +153,10 @@
     "mas_probable": "3-0"
    },
    "lambda": {
-    "local": 3.72,
-    "visitante": 0.68
+    "local": 3.955,
+    "visitante": 0.67
    },
-   "rho": 0.0936,
+   "rho": 0.0142,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 1.143,
@@ -189,9 +189,9 @@
    "visitante": "Manchester City",
    "jornada": null,
    "prob": {
-    "1": 0.6303,
-    "X": 0.1622,
-    "2": 0.2075
+    "1": 0.6155,
+    "X": 0.1699,
+    "2": 0.2146
    },
    "top3": [
     {
@@ -200,23 +200,23 @@
     },
     {
      "marcador": "3-1",
-     "p": 0.0596
+     "p": 0.0606
     },
     {
-     "marcador": "4-1",
-     "p": 0.0533
+     "marcador": "2-1",
+     "p": 0.0529
     }
    ],
    "mejor": {
     "marcador": "3-1",
-    "puntos_esperados": 1.59,
+    "puntos_esperados": 1.56,
     "mas_probable": "2-2"
    },
    "lambda": {
-    "local": 3.575,
-    "visitante": 1.428
+    "local": 3.436,
+    "visitante": 1.486
    },
-   "rho": 0.0936,
+   "rho": 0.0142,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 1.952,
@@ -249,34 +249,34 @@
    "visitante": "Paris Saint-Germain",
    "jornada": null,
    "prob": {
-    "1": 0.2671,
-    "X": 0.2153,
-    "2": 0.5176
+    "1": 0.2799,
+    "X": 0.2266,
+    "2": 0.4935
    },
    "top3": [
     {
      "marcador": "1-1",
-     "p": 0.0887
+     "p": 0.096
     },
     {
      "marcador": "1-2",
-     "p": 0.0879
+     "p": 0.0907
     },
     {
      "marcador": "2-2",
-     "p": 0.0735
+     "p": 0.0709
     }
    ],
    "mejor": {
     "marcador": "1-2",
-    "puntos_esperados": 1.51,
+    "puntos_esperados": 1.47,
     "mas_probable": "1-1"
    },
    "lambda": {
-    "local": 1.414,
-    "visitante": 2.124
+    "local": 1.468,
+    "visitante": 1.984
    },
-   "rho": 0.0936,
+   "rho": 0.0142,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 3.5,
@@ -309,34 +309,34 @@
    "visitante": "Club Brugge",
    "jornada": null,
    "prob": {
-    "1": 0.4401,
-    "X": 0.2096,
-    "2": 0.3503
+    "1": 0.4503,
+    "X": 0.2157,
+    "2": 0.334
    },
    "top3": [
     {
      "marcador": "2-1",
-     "p": 0.0898
+     "p": 0.0894
     },
     {
      "marcador": "1-1",
-     "p": 0.0783
+     "p": 0.0804
     },
     {
      "marcador": "2-2",
-     "p": 0.0769
+     "p": 0.0753
     }
    ],
    "mejor": {
     "marcador": "2-1",
-    "puntos_esperados": 1.37,
+    "puntos_esperados": 1.38,
     "mas_probable": "2-1"
    },
    "lambda": {
-    "local": 1.756,
-    "visitante": 2.027
+    "local": 1.855,
+    "visitante": 1.991
    },
-   "rho": 0.0936,
+   "rho": 0.0142,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 1.8,
@@ -369,34 +369,34 @@
    "visitante": "Sporting CP",
    "jornada": null,
    "prob": {
-    "1": 0.5515,
-    "X": 0.2032,
-    "2": 0.2453
+    "1": 0.5514,
+    "X": 0.21,
+    "2": 0.2386
    },
    "top3": [
     {
      "marcador": "2-1",
-     "p": 0.109
-    },
-    {
-     "marcador": "1-0",
-     "p": 0.0967
+     "p": 0.1093
     },
     {
      "marcador": "1-1",
-     "p": 0.0895
+     "p": 0.0924
+    },
+    {
+     "marcador": "1-0",
+     "p": 0.0842
     }
    ],
    "mejor": {
     "marcador": "2-1",
-    "puntos_esperados": 1.69,
+    "puntos_esperados": 1.68,
     "mas_probable": "2-1"
    },
    "lambda": {
-    "local": 1.755,
-    "visitante": 1.461
+    "local": 1.8,
+    "visitante": 1.472
    },
-   "rho": 0.0936,
+   "rho": 0.0142,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 1.476,
@@ -429,34 +429,34 @@
    "visitante": "Galatasaray",
    "jornada": null,
    "prob": {
-    "1": 0.319,
-    "X": 0.2386,
-    "2": 0.4424
+    "1": 0.34,
+    "X": 0.2517,
+    "2": 0.4083
    },
    "top3": [
     {
      "marcador": "1-1",
-     "p": 0.1108
+     "p": 0.1175
+    },
+    {
+     "marcador": "1-2",
+     "p": 0.0836
     },
     {
      "marcador": "0-1",
-     "p": 0.0881
-    },
-    {
-     "marcador": "1-0",
-     "p": 0.0865
+     "p": 0.0813
     }
    ],
    "mejor": {
-    "marcador": "0-1",
-    "puntos_esperados": 1.35,
+    "marcador": "1-2",
+    "puntos_esperados": 1.27,
     "mas_probable": "1-1"
    },
    "lambda": {
-    "local": 1.19,
-    "visitante": 1.753
+    "local": 1.302,
+    "visitante": 1.609
    },
-   "rho": 0.0936,
+   "rho": 0.0142,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 2.6,
@@ -470,8 +470,8 @@
      "ultimos5": "VDDDD"
     },
     "visitante": {
-     "gf_fuera": 1.3,
-     "gc_fuera": 2.2,
+     "gf_fuera": 1.0,
+     "gc_fuera": 2.3,
      "ultimos5": "DDVVV"
     }
    },
@@ -489,34 +489,34 @@
    "visitante": "RB Leipzig",
    "jornada": null,
    "prob": {
-    "1": 0.518,
-    "X": 0.2085,
-    "2": 0.2735
+    "1": 0.5332,
+    "X": 0.211,
+    "2": 0.2558
    },
    "top3": [
     {
      "marcador": "1-1",
-     "p": 0.0869
+     "p": 0.089
     },
     {
      "marcador": "2-1",
-     "p": 0.0868
+     "p": 0.0852
     },
     {
      "marcador": "2-2",
-     "p": 0.0703
+     "p": 0.0664
     }
    ],
    "mejor": {
     "marcador": "2-1",
-    "puntos_esperados": 1.5,
+    "puntos_esperados": 1.52,
     "mas_probable": "1-1"
    },
    "lambda": {
-    "local": 2.143,
-    "visitante": 1.369
+    "local": 2.257,
+    "visitante": 1.303
    },
-   "rho": 0.0936,
+   "rho": 0.0142,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 2.0,
@@ -549,34 +549,34 @@
    "visitante": "Shakhtar Donetsk",
    "jornada": null,
    "prob": {
-    "1": 0.186,
-    "X": 0.2227,
-    "2": 0.5913
+    "1": 0.189,
+    "X": 0.2347,
+    "2": 0.5763
    },
    "top3": [
     {
      "marcador": "0-1",
-     "p": 0.1508
+     "p": 0.1436
     },
     {
      "marcador": "0-2",
-     "p": 0.1188
+     "p": 0.1164
     },
     {
      "marcador": "1-1",
-     "p": 0.1033
+     "p": 0.1098
     }
    ],
    "mejor": {
     "marcador": "0-1",
-    "puntos_esperados": 1.9,
+    "puntos_esperados": 1.85,
     "mas_probable": "0-1"
    },
    "lambda": {
-    "local": 0.78,
-    "visitante": 1.691
+    "local": 0.815,
+    "visitante": 1.641
    },
-   "rho": 0.0936,
+   "rho": 0.0142,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 5.0,
@@ -609,34 +609,34 @@
    "visitante": "Como",
    "jornada": null,
    "prob": {
-    "1": 0.3977,
-    "X": 0.2205,
-    "2": 0.3818
+    "1": 0.3558,
+    "X": 0.2258,
+    "2": 0.4184
    },
    "top3": [
     {
      "marcador": "2-2",
-     "p": 0.085
+     "p": 0.0823
     },
     {
      "marcador": "1-1",
-     "p": 0.0698
+     "p": 0.0743
     },
     {
      "marcador": "1-2",
-     "p": 0.068
+     "p": 0.069
     }
    ],
    "mejor": {
-    "marcador": "2-1",
-    "puntos_esperados": 1.16,
+    "marcador": "1-2",
+    "puntos_esperados": 1.22,
     "mas_probable": "2-2"
    },
    "lambda": {
-    "local": 2.194,
-    "visitante": 2.013
+    "local": 1.975,
+    "visitante": 2.211
    },
-   "rho": 0.0936,
+   "rho": 0.0142,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 2.7,
@@ -669,34 +669,34 @@
    "visitante": "Fenerbahce",
    "jornada": null,
    "prob": {
-    "1": 0.4404,
-    "X": 0.2189,
-    "2": 0.3407
+    "1": 0.451,
+    "X": 0.2221,
+    "2": 0.3269
    },
    "top3": [
     {
-     "marcador": "2-2",
-     "p": 0.0826
+     "marcador": "1-1",
+     "p": 0.0799
     },
     {
-     "marcador": "1-1",
-     "p": 0.0764
+     "marcador": "2-2",
+     "p": 0.0788
     },
     {
      "marcador": "1-2",
-     "p": 0.0723
+     "p": 0.0728
     }
    ],
    "mejor": {
     "marcador": "2-1",
-    "puntos_esperados": 1.25,
-    "mas_probable": "2-2"
+    "puntos_esperados": 1.27,
+    "mas_probable": "1-1"
    },
    "lambda": {
-    "local": 2.369,
-    "visitante": 1.653
+    "local": 2.443,
+    "visitante": 1.592
    },
-   "rho": 0.0936,
+   "rho": 0.0142,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 2.85,
@@ -729,34 +729,34 @@
    "visitante": "Lille",
    "jornada": null,
    "prob": {
-    "1": 0.4571,
-    "X": 0.2296,
-    "2": 0.3133
+    "1": 0.4713,
+    "X": 0.2364,
+    "2": 0.2923
    },
    "top3": [
     {
-     "marcador": "1-0",
-     "p": 0.1093
-    },
-    {
      "marcador": "1-1",
-     "p": 0.1069
+     "p": 0.1096
     },
     {
      "marcador": "2-1",
-     "p": 0.0991
+     "p": 0.1003
+    },
+    {
+     "marcador": "1-0",
+     "p": 0.0941
     }
    ],
    "mejor": {
-    "marcador": "1-0",
-    "puntos_esperados": 1.49,
-    "mas_probable": "1-0"
+    "marcador": "2-1",
+    "puntos_esperados": 1.48,
+    "mas_probable": "1-1"
    },
    "lambda": {
-    "local": 1.434,
-    "visitante": 1.434
+    "local": 1.556,
+    "visitante": 1.397
    },
-   "rho": 0.0936,
+   "rho": 0.0142,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 1.8,
@@ -789,34 +789,34 @@
    "visitante": "Atlético de Madrid",
    "jornada": null,
    "prob": {
-    "1": 0.2277,
-    "X": 0.1977,
-    "2": 0.5746
+    "1": 0.2567,
+    "X": 0.2176,
+    "2": 0.5257
    },
    "top3": [
     {
      "marcador": "1-1",
-     "p": 0.0863
+     "p": 0.0963
     },
     {
      "marcador": "1-2",
-     "p": 0.0835
+     "p": 0.0903
     },
     {
      "marcador": "0-2",
-     "p": 0.0752
+     "p": 0.072
     }
    ],
    "mejor": {
     "marcador": "1-2",
-    "puntos_esperados": 1.6,
+    "puntos_esperados": 1.53,
     "mas_probable": "1-1"
    },
    "lambda": {
-    "local": 1.11,
-    "visitante": 2.369
+    "local": 1.255,
+    "visitante": 2.07
    },
-   "rho": 0.0936,
+   "rho": 0.0142,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 3.35,
@@ -825,8 +825,8 @@
    },
    "perfil": {
     "local": {
-     "gf_casa": 2.3,
-     "gc_casa": 2.4,
+     "gf_casa": 2.1,
+     "gc_casa": 2.5,
      "ultimos5": "EDVDD"
     },
     "visitante": {
@@ -849,34 +849,34 @@
    "visitante": "Real Madrid",
    "jornada": null,
    "prob": {
-    "1": 0.4446,
-    "X": 0.2355,
-    "2": 0.3199
+    "1": 0.4799,
+    "X": 0.2404,
+    "2": 0.2797
    },
    "top3": [
     {
      "marcador": "1-1",
-     "p": 0.111
+     "p": 0.1142
     },
     {
      "marcador": "1-0",
-     "p": 0.1087
+     "p": 0.1038
     },
     {
      "marcador": "2-1",
-     "p": 0.0903
+     "p": 0.0897
     }
    ],
    "mejor": {
     "marcador": "1-0",
-    "puntos_esperados": 1.45,
+    "puntos_esperados": 1.5,
     "mas_probable": "1-1"
    },
    "lambda": {
-    "local": 1.496,
-    "visitante": 1.238
+    "local": 1.655,
+    "visitante": 1.061
    },
-   "rho": 0.0936,
+   "rho": 0.0142,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 2.15,
@@ -909,34 +909,34 @@
    "visitante": "Internazionale",
    "jornada": null,
    "prob": {
-    "1": 0.4111,
-    "X": 0.2365,
-    "2": 0.3524
+    "1": 0.4142,
+    "X": 0.2439,
+    "2": 0.3419
    },
    "top3": [
     {
      "marcador": "1-1",
-     "p": 0.1104
+     "p": 0.1139
+    },
+    {
+     "marcador": "2-1",
+     "p": 0.0852
     },
     {
      "marcador": "1-0",
-     "p": 0.094
-    },
-    {
-     "marcador": "0-1",
-     "p": 0.0913
+     "p": 0.0832
     }
    ],
    "mejor": {
-    "marcador": "1-0",
-    "puntos_esperados": 1.32,
+    "marcador": "2-1",
+    "puntos_esperados": 1.29,
     "mas_probable": "1-1"
    },
    "lambda": {
-    "local": 1.538,
-    "visitante": 1.31
+    "local": 1.597,
+    "visitante": 1.306
    },
-   "rho": 0.0936,
+   "rho": 0.0142,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 2.5,
@@ -969,34 +969,34 @@
    "visitante": "FC Porto",
    "jornada": null,
    "prob": {
-    "1": 0.6531,
-    "X": 0.1852,
-    "2": 0.1617
+    "1": 0.6571,
+    "X": 0.1904,
+    "2": 0.1525
    },
    "top3": [
     {
-     "marcador": "2-1",
-     "p": 0.0961
-    },
-    {
      "marcador": "2-0",
-     "p": 0.0938
+     "p": 0.0986
     },
     {
-     "marcador": "1-0",
-     "p": 0.0901
+     "marcador": "2-1",
+     "p": 0.0954
+    },
+    {
+     "marcador": "1-1",
+     "p": 0.0879
     }
    ],
    "mejor": {
     "marcador": "2-1",
     "puntos_esperados": 1.83,
-    "mas_probable": "2-1"
+    "mas_probable": "2-0"
    },
    "lambda": {
-    "local": 2.282,
-    "visitante": 1.024
+    "local": 2.292,
+    "visitante": 0.967
    },
-   "rho": 0.0936,
+   "rho": 0.0142,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 1.488,
@@ -1005,13 +1005,13 @@
    },
    "perfil": {
     "local": {
-     "gf_casa": 2.5,
-     "gc_casa": 1.3,
+     "gf_casa": 2.3,
+     "gc_casa": 1.4,
      "ultimos5": "VVVDV"
     },
     "visitante": {
-     "gf_fuera": 2.2,
-     "gc_fuera": 1.4,
+     "gf_fuera": 1.83,
+     "gc_fuera": 1.33,
      "ultimos5": "DDDVV"
     }
    },
@@ -1029,34 +1029,34 @@
    "visitante": "Bodo/Glimt",
    "jornada": null,
    "prob": {
-    "1": 0.2713,
-    "X": 0.1904,
-    "2": 0.5383
+    "1": 0.2882,
+    "X": 0.2057,
+    "2": 0.5061
    },
    "top3": [
     {
      "marcador": "1-1",
-     "p": 0.0778
+     "p": 0.0843
     },
     {
      "marcador": "2-1",
-     "p": 0.0727
+     "p": 0.0764
     },
     {
-     "marcador": "2-2",
-     "p": 0.0655
+     "marcador": "1-2",
+     "p": 0.0692
     }
    ],
    "mejor": {
     "marcador": "1-2",
-    "puntos_esperados": 1.42,
+    "puntos_esperados": 1.38,
     "mas_probable": "1-1"
    },
    "lambda": {
-    "local": 1.097,
-    "visitante": 2.782
+    "local": 1.217,
+    "visitante": 2.568
    },
-   "rho": 0.0936,
+   "rho": 0.0142,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 2.3,
@@ -1070,8 +1070,8 @@
      "ultimos5": "VDDDD"
     },
     "visitante": {
-     "gf_fuera": 1.71,
-     "gc_fuera": 2.57,
+     "gf_fuera": 1.5,
+     "gc_fuera": 2.62,
      "ultimos5": "DVDEV"
     }
    },

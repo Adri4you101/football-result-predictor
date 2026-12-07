@@ -53,6 +53,12 @@ def _tau_y_derivadas(x, y, lh, la, rho):
 
 def ajustar(partidos: pd.DataFrame, fecha_ref: date, xi: float = 0.0019, ridge: float = 2.0) -> ModeloDC:
     df = partidos[pd.to_datetime(partidos["fecha"]) < pd.Timestamp(fecha_ref)]
+    if "competicion" in df:
+        # Partidos de Copa entre dos equipos que no son de Primera ni de Champions: no dicen nada de cómo
+        # rendirán contra uno de Primera y, con goleadas en rondas previas, inflan a los modestos.
+        primera = df["competicion"].fillna(COMPETICION_BASE).isin([COMPETICION_BASE, "Champions"])
+        conocidos = set(df.loc[primera, "local"]) | set(df.loc[primera, "visitante"])
+        df = df[primera | df["local"].isin(conocidos) | df["visitante"].isin(conocidos)]
     if df.empty:
         raise ValueError("No hay partidos anteriores a fecha_ref para ajustar el modelo")
     equipos = sorted(set(df["local"]) | set(df["visitante"]))
@@ -70,6 +76,13 @@ def ajustar(partidos: pd.DataFrame, fecha_ref: date, xi: float = 0.0019, ridge: 
     nc = len(otras)
     casa = (1.0 - df["neutral"].fillna(False).astype(float).to_numpy()) if "neutral" in df else np.ones(len(df))
     con_nivel = cidx >= 0
+    # Equipos que solo aparecen en Copa (categorías inferiores): la penalización L2 los atrae hacia
+    # PRIOR_INFERIOR en vez de hacia la media, para que dos victorias contra otros modestos no los
+    # pongan por encima de un equipo de Primera.
+    de_primera = set(df.loc[comp_col.isin([COMPETICION_BASE, "Champions"]), "local"]) | set(
+        df.loc[comp_col.isin([COMPETICION_BASE, "Champions"]), "visitante"])
+    obj_at = np.array([0.0 if e in de_primera else PRIOR_INFERIOR[0] for e in equipos])
+    obj_de = np.array([0.0 if e in de_primera else PRIOR_INFERIOR[1] for e in equipos])
 
     def objetivo(p):
         at, de, mu, home, rho = p[:n], p[n:2 * n], p[2 * n], p[2 * n + 1], p[2 * n + 2]
@@ -88,13 +101,15 @@ def ajustar(partidos: pd.DataFrame, fecha_ref: date, xi: float = 0.0019, ridge: 
         grad[2 * n + 2] = (w * t_rho).sum()
         if nc:
             grad[2 * n + 3:] = np.bincount(cidx[con_nivel], (g_lh + g_la)[con_nivel], nc)
-        f = -ll.sum() + ridge * (at @ at + de @ de)
+        da, dd = at - obj_at, de - obj_de
+        f = -ll.sum() + ridge * (da @ da + dd @ dd)
         grad = -grad
-        grad[:n] += 2 * ridge * at
-        grad[n:2 * n] += 2 * ridge * de
+        grad[:n] += 2 * ridge * da
+        grad[n:2 * n] += 2 * ridge * dd
         return f, grad
 
     p0 = np.zeros(2 * n + 3 + nc)
+    p0[:n], p0[n:2 * n] = obj_at, obj_de
     p0[2 * n] = np.log(max((x.mean() + y.mean()) / 2, 0.1))
     p0[2 * n + 1] = 0.25
     limites = [(None, None)] * (2 * n + 2) + [(-RHO_LIMITE, RHO_LIMITE)] + [(None, None)] * nc

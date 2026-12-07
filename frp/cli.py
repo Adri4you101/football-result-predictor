@@ -44,7 +44,7 @@ def entrenamiento():
     return pd.concat([liga, *[e for e in espn if len(e)]], ignore_index=True)
 
 
-def cmd_actualizar() -> None:
+def cmd_actualizar() -> int:
     from frp.datos.couk import descargar_temporadas
     from frp.datos.fdorg import descargar_fixtures
     import httpx
@@ -55,10 +55,16 @@ def cmd_actualizar() -> None:
     print(f"Descargadas {len(rutas)} temporadas y fixtures.csv")
     hoy = datetime.now(timezone.utc).date()
     from datetime import timedelta
+    fallos = 0
     with httpx.Client(timeout=30) as cliente:
         for comp, inicio in INICIO_ESPN.items():
-            descargar_rango(comp, inicio, hoy + timedelta(days=10), ESPN, cliente)
-            print(f"ESPN {comp}: al día")
+            try:  # ESPN es no oficial: si falla, LaLiga sigue
+                descargar_rango(comp, inicio, hoy + timedelta(days=10), ESPN, cliente)
+                print(f"ESPN {comp}: al día")
+            except Exception as e:
+                fallos += 1
+                print(f"ESPN {comp}: ERROR {type(e).__name__}: {e}")
+    return 1 if fallos else 0
 
 
 def _fila(nombre: str, r) -> str:
@@ -144,7 +150,7 @@ def cmd_backtest() -> None:
           f"{evaluar(prueba, peso).puntos_medios:.2f} pts/partido. Ver {EVALUACION}")
 
 
-def _predecir_laliga(ahora, hist, entreno, cfg) -> int:
+def _predecir_laliga(ahora, hist, cfg) -> int:
     from datetime import timedelta
 
     from frp.config import clave
@@ -183,11 +189,17 @@ def cmd_predecir() -> int:
     from frp.config import config_modelo
     ahora = datetime.now(timezone.utc)
     hist = historico()
-    entreno = entrenamiento()
     cfg = config_modelo(CONFIG)
     fallos = 0
-    tareas = [("LaLiga", lambda: _predecir_laliga(ahora, hist, entreno, cfg["LaLiga"]))]
-    tareas += [(c, lambda c=c: _predecir_espn(c, ahora, entreno, cfg[c])) for c in INICIO_ESPN]
+    entreno_cache = {}
+
+    def entreno():  # solo Champions/Copa lo necesitan; si falla, LaLiga ya está escrita
+        if "df" not in entreno_cache:
+            entreno_cache["df"] = entrenamiento()
+        return entreno_cache["df"]
+
+    tareas = [("LaLiga", lambda: _predecir_laliga(ahora, hist, cfg["LaLiga"]))]
+    tareas += [(c, lambda c=c: _predecir_espn(c, ahora, entreno(), cfg[c])) for c in INICIO_ESPN]
     for comp, tarea in tareas:
         try:
             print(f"{comp}: {tarea()} partidos")
@@ -200,7 +212,7 @@ def cmd_predecir() -> int:
 def main(argv: list[str] | None = None) -> int:
     args = construir_parser().parse_args(argv)
     if args.comando == "actualizar":
-        cmd_actualizar()
+        return cmd_actualizar()
     elif args.comando == "predecir":
         return cmd_predecir()
     elif args.comando == "backtest":

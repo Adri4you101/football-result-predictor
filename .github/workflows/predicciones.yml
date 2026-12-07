@@ -24,9 +24,16 @@ jobs:
           cache: pip
       - run: pip install -e .
       - name: Descargar datos y predecir
+        id: datos
+        # Si falla una fuente (p. ej. ESPN), se publica igualmente lo que sí se ha generado
+        # y el run se marca en rojo al final.
+        continue-on-error: true
         env:
           FOOTBALL_DATA_ORG_TOKEN: ${{ secrets.FOOTBALL_DATA_ORG_TOKEN }}
-        run: python -m frp actualizar && python -m frp predecir
+        run: |
+          python -m frp actualizar; r1=$?
+          python -m frp predecir; r2=$?
+          exit $(( r1 || r2 ))
       - name: Comprobar que ninguna clave acaba en la web
         env:
           T: ${{ secrets.FOOTBALL_DATA_ORG_TOKEN }}
@@ -44,3 +51,8 @@ jobs:
           path: site
       - id: desplegar
         uses: actions/deploy-pages@v4
+      - name: Marcar el run como fallido si alguna fuente falló
+        if: steps.datos.outcome == 'failure'
+        run: |
+          echo "::error::Alguna fuente o competición falló; revisa el paso 'Descargar datos y predecir'"
+          exit 1

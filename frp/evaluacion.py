@@ -122,13 +122,20 @@ def dividir(preds: list[Prediccion], corte: date) -> tuple[list[Prediccion], lis
     return [p for p in preds if p.fecha < corte], [p for p in preds if p.fecha >= corte]
 
 
+DIAS_MAX_IDA = 60
+
+
 def buscar_ida(partidos: list, vuelta) -> tuple[int, int] | None:
-    """Resultado de la ida (orientación de la ida) para una vuelta; None si no está."""
-    for p in partidos:
-        if (p.competicion == vuelta.competicion and p.pierna == 1 and p.local == vuelta.visitante
-                and p.visitante == vuelta.local and p.inicio_utc < vuelta.inicio_utc and p.goles_local is not None):
-            return p.goles_local, p.goles_visitante
-    return None
+    """Resultado de la ida (orientación de la ida) de ESTA eliminatoria: misma ronda, los mismos dos
+    equipos con los papeles cambiados y como mucho DIAS_MAX_IDA antes. La más reciente si hubiera varias."""
+    candidatas = [p for p in partidos
+                  if p.competicion == vuelta.competicion and p.pierna == 1 and p.ronda == vuelta.ronda
+                  and p.local == vuelta.visitante and p.visitante == vuelta.local and p.goles_local is not None
+                  and timedelta(0) < vuelta.inicio_utc - p.inicio_utc <= timedelta(days=DIAS_MAX_IDA)]
+    if not candidatas:
+        return None
+    ida = max(candidatas, key=lambda p: p.inicio_utc)
+    return ida.goles_local, ida.goles_visitante
 
 
 def matriz_partido(modelo, p, todos: list):
