@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-07T18:51:30Z",
+ "actualizado": "2026-12-07T19:08:58Z",
  "competicion": "Champions",
  "partidos": [
   {
@@ -14,34 +14,34 @@
     "2": 0.3407
    },
    "prob_modelo": {
-    "1": 0.49,
-    "X": 0.2211,
-    "2": 0.2889
+    "1": 0.4017,
+    "X": 0.216,
+    "2": 0.3823
    },
    "top3": [
     {
      "marcador": "1-1",
-     "p": 0.0896
+     "p": 0.0865
     },
     {
      "marcador": "2-1",
-     "p": 0.0794
+     "p": 0.0835
     },
     {
-     "marcador": "2-2",
-     "p": 0.0726
+     "marcador": "1-2",
+     "p": 0.0762
     }
    ],
    "mejor": {
     "marcador": "2-1",
-    "puntos_esperados": 1.4,
+    "puntos_esperados": 1.25,
     "mas_probable": "1-1"
    },
    "lambda": {
-    "local": 2.255,
-    "visitante": 1.417
+    "local": 1.783,
+    "visitante": 1.867
    },
-   "rho": 0.0142,
+   "rho": -0.0363,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 2.3,
@@ -63,7 +63,8 @@
    "eliminatoria": {
     "tipo": "liga",
     "ida": null,
-    "aviso": null
+    "aviso": null,
+    "prorroga": null
    },
    "evalua": "penaltis",
    "empate": null,
@@ -81,34 +82,34 @@
     "2": 0.0735
    },
    "prob_modelo": {
-    "1": 0.7936,
-    "X": 0.1213,
+    "1": 0.8035,
+    "X": 0.1114,
     "2": 0.0851
    },
    "top3": [
     {
      "marcador": "3-1",
-     "p": 0.0846
+     "p": 0.0858
     },
     {
      "marcador": "2-1",
-     "p": 0.0843
+     "p": 0.0845
     },
     {
      "marcador": "3-0",
-     "p": 0.0828
+     "p": 0.0825
     }
    ],
    "mejor": {
     "marcador": "3-1",
-    "puntos_esperados": 2.05,
+    "puntos_esperados": 2.07,
     "mas_probable": "3-1"
    },
    "lambda": {
-    "local": 3.012,
-    "visitante": 1.022
+    "local": 3.046,
+    "visitante": 1.039
    },
-   "rho": 0.0142,
+   "rho": -0.0363,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 1.174,
@@ -130,7 +131,8 @@
    "eliminatoria": {
     "tipo": "liga",
     "ida": null,
-    "aviso": null
+    "aviso": null,
+    "prorroga": null
    },
    "evalua": "penaltis",
    "empate": null,
@@ -148,34 +150,34 @@
     "2": 0.0599
    },
    "prob_modelo": {
-    "1": 0.8771,
-    "X": 0.0797,
-    "2": 0.0432
+    "1": 0.8728,
+    "X": 0.0809,
+    "2": 0.0463
    },
    "top3": [
     {
      "marcador": "3-0",
-     "p": 0.0971
+     "p": 0.1049
     },
     {
      "marcador": "4-0",
-     "p": 0.096
+     "p": 0.0957
     },
     {
-     "marcador": "5-0",
-     "p": 0.076
+     "marcador": "2-0",
+     "p": 0.0862
     }
    ],
    "mejor": {
     "marcador": "3-0",
-    "puntos_esperados": 2.23,
+    "puntos_esperados": 2.25,
     "mas_probable": "3-0"
    },
    "lambda": {
-    "local": 3.955,
-    "visitante": 0.67
+    "local": 3.651,
+    "visitante": 0.676
    },
-   "rho": 0.0142,
+   "rho": -0.0363,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 1.143,
@@ -197,7 +199,8 @@
    "eliminatoria": {
     "tipo": "liga",
     "ida": null,
-    "aviso": null
+    "aviso": null,
+    "prorroga": null
    },
    "evalua": "penaltis",
    "empate": null,
@@ -215,34 +218,34 @@
     "2": 0.3018
    },
    "prob_modelo": {
-    "1": 0.6155,
-    "X": 0.1699,
-    "2": 0.2146
+    "1": 0.5447,
+    "X": 0.1821,
+    "2": 0.2732
    },
    "top3": [
     {
+     "marcador": "2-1",
+     "p": 0.072
+    },
+    {
      "marcador": "2-2",
-     "p": 0.0628
+     "p": 0.0646
     },
     {
      "marcador": "3-1",
-     "p": 0.0606
-    },
-    {
-     "marcador": "2-1",
-     "p": 0.0529
+     "p": 0.0639
     }
    ],
    "mejor": {
-    "marcador": "3-1",
-    "puntos_esperados": 1.56,
-    "mas_probable": "2-2"
+    "marcador": "2-1",
+    "puntos_esperados": 1.49,
+    "mas_probable": "2-1"
    },
    "lambda": {
-    "local": 3.436,
-    "visitante": 1.486
+    "local": 2.66,
+    "visitante": 1.704
    },
-   "rho": 0.0142,
+   "rho": -0.0363,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 1.952,
@@ -264,7 +267,8 @@
    "eliminatoria": {
     "tipo": "liga",
     "ida": null,
-    "aviso": null
+    "aviso": null,
+    "prorroga": null
    },
    "evalua": "penaltis",
    "empate": null,
@@ -282,34 +286,34 @@
     "2": 0.4889
    },
    "prob_modelo": {
-    "1": 0.2799,
-    "X": 0.2266,
-    "2": 0.4935
+    "1": 0.2808,
+    "X": 0.2115,
+    "2": 0.5077
    },
    "top3": [
     {
-     "marcador": "1-1",
-     "p": 0.096
-    },
-    {
      "marcador": "1-2",
-     "p": 0.0907
+     "p": 0.092
     },
     {
-     "marcador": "2-2",
-     "p": 0.0709
+     "marcador": "1-1",
+     "p": 0.0889
+    },
+    {
+     "marcador": "2-1",
+     "p": 0.0672
     }
    ],
    "mejor": {
     "marcador": "1-2",
-    "puntos_esperados": 1.47,
-    "mas_probable": "1-1"
+    "puntos_esperados": 1.5,
+    "mas_probable": "1-2"
    },
    "lambda": {
-    "local": 1.468,
-    "visitante": 1.984
+    "local": 1.479,
+    "visitante": 2.04
    },
-   "rho": 0.0142,
+   "rho": -0.0363,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 3.5,
@@ -331,7 +335,8 @@
    "eliminatoria": {
     "tipo": "liga",
     "ida": null,
-    "aviso": null
+    "aviso": null,
+    "prorroga": null
    },
    "evalua": "penaltis",
    "empate": null,
@@ -349,34 +354,34 @@
     "2": 0.2455
    },
    "prob_modelo": {
-    "1": 0.4503,
-    "X": 0.2157,
-    "2": 0.334
+    "1": 0.4633,
+    "X": 0.2096,
+    "2": 0.3271
    },
    "top3": [
     {
      "marcador": "2-1",
-     "p": 0.0894
+     "p": 0.1002
     },
     {
      "marcador": "1-1",
-     "p": 0.0804
+     "p": 0.0901
     },
     {
-     "marcador": "2-2",
-     "p": 0.0753
+     "marcador": "1-2",
+     "p": 0.0696
     }
    ],
    "mejor": {
     "marcador": "2-1",
-    "puntos_esperados": 1.38,
+    "puntos_esperados": 1.45,
     "mas_probable": "2-1"
    },
    "lambda": {
-    "local": 1.855,
-    "visitante": 1.991
+    "local": 1.675,
+    "visitante": 1.707
    },
-   "rho": 0.0142,
+   "rho": -0.0363,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 1.8,
@@ -398,7 +403,8 @@
    "eliminatoria": {
     "tipo": "liga",
     "ida": null,
-    "aviso": null
+    "aviso": null,
+    "prorroga": null
    },
    "evalua": "penaltis",
    "empate": null,
@@ -416,22 +422,22 @@
     "2": 0.159
    },
    "prob_modelo": {
-    "1": 0.5514,
-    "X": 0.21,
-    "2": 0.2386
+    "1": 0.5428,
+    "X": 0.1963,
+    "2": 0.2609
    },
    "top3": [
     {
      "marcador": "2-1",
-     "p": 0.1093
+     "p": 0.1125
     },
     {
      "marcador": "1-1",
-     "p": 0.0924
+     "p": 0.0856
     },
     {
      "marcador": "1-0",
-     "p": 0.0842
+     "p": 0.077
     }
    ],
    "mejor": {
@@ -440,10 +446,10 @@
     "mas_probable": "2-1"
    },
    "lambda": {
-    "local": 1.8,
-    "visitante": 1.472
+    "local": 1.749,
+    "visitante": 1.575
    },
-   "rho": 0.0142,
+   "rho": -0.0363,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 1.476,
@@ -465,7 +471,8 @@
    "eliminatoria": {
     "tipo": "liga",
     "ida": null,
-    "aviso": null
+    "aviso": null,
+    "prorroga": null
    },
    "evalua": "penaltis",
    "empate": null,
@@ -483,34 +490,34 @@
     "2": 0.3687
    },
    "prob_modelo": {
-    "1": 0.34,
-    "X": 0.2517,
-    "2": 0.4083
+    "1": 0.4131,
+    "X": 0.2322,
+    "2": 0.3547
    },
    "top3": [
     {
      "marcador": "1-1",
-     "p": 0.1175
+     "p": 0.1043
+    },
+    {
+     "marcador": "2-1",
+     "p": 0.0851
     },
     {
      "marcador": "1-2",
-     "p": 0.0836
-    },
-    {
-     "marcador": "0-1",
-     "p": 0.0813
+     "p": 0.0833
     }
    ],
    "mejor": {
-    "marcador": "1-2",
+    "marcador": "2-1",
     "puntos_esperados": 1.27,
     "mas_probable": "1-1"
    },
    "lambda": {
-    "local": 1.302,
-    "visitante": 1.609
+    "local": 1.725,
+    "visitante": 1.465
    },
-   "rho": 0.0142,
+   "rho": -0.0363,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 2.6,
@@ -532,7 +539,8 @@
    "eliminatoria": {
     "tipo": "liga",
     "ida": null,
-    "aviso": null
+    "aviso": null,
+    "prorroga": null
    },
    "evalua": "penaltis",
    "empate": null,
@@ -550,34 +558,34 @@
     "2": 0.2877
    },
    "prob_modelo": {
-    "1": 0.5384,
-    "X": 0.2107,
-    "2": 0.2509
+    "1": 0.4639,
+    "X": 0.2062,
+    "2": 0.3299
    },
    "top3": [
     {
-     "marcador": "1-1",
-     "p": 0.0889
-    },
-    {
      "marcador": "2-1",
-     "p": 0.0861
+     "p": 0.0903
     },
     {
-     "marcador": "2-2",
-     "p": 0.0663
+     "marcador": "1-1",
+     "p": 0.0823
+    },
+    {
+     "marcador": "1-2",
+     "p": 0.0696
     }
    ],
    "mejor": {
     "marcador": "2-1",
-    "puntos_esperados": 1.53,
-    "mas_probable": "1-1"
+    "puntos_esperados": 1.41,
+    "mas_probable": "2-1"
    },
    "lambda": {
-    "local": 2.257,
-    "visitante": 1.303
+    "local": 1.916,
+    "visitante": 1.751
    },
-   "rho": 0.0142,
+   "rho": -0.0363,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 1.952,
@@ -599,7 +607,8 @@
    "eliminatoria": {
     "tipo": "liga",
     "ida": null,
-    "aviso": null
+    "aviso": null,
+    "prorroga": null
    },
    "evalua": "penaltis",
    "empate": null,
@@ -617,34 +626,34 @@
     "2": 0.5812
    },
    "prob_modelo": {
-    "1": 0.189,
-    "X": 0.2347,
-    "2": 0.5763
+    "1": 0.1676,
+    "X": 0.2146,
+    "2": 0.6178
    },
    "top3": [
     {
      "marcador": "0-1",
-     "p": 0.1436
+     "p": 0.153
     },
     {
      "marcador": "0-2",
-     "p": 0.1164
+     "p": 0.1346
     },
     {
      "marcador": "1-1",
-     "p": 0.1098
+     "p": 0.0979
     }
    ],
    "mejor": {
     "marcador": "0-1",
-    "puntos_esperados": 1.85,
+    "puntos_esperados": 1.96,
     "mas_probable": "0-1"
    },
    "lambda": {
-    "local": 0.815,
-    "visitante": 1.641
+    "local": 0.668,
+    "visitante": 1.717
    },
-   "rho": 0.0142,
+   "rho": -0.0363,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 5.0,
@@ -666,7 +675,8 @@
    "eliminatoria": {
     "tipo": "liga",
     "ida": null,
-    "aviso": null
+    "aviso": null,
+    "prorroga": null
    },
    "evalua": "penaltis",
    "empate": null,
@@ -684,34 +694,34 @@
     "2": 0.3893
    },
    "prob_modelo": {
-    "1": 0.358,
-    "X": 0.2249,
-    "2": 0.4171
+    "1": 0.3596,
+    "X": 0.2267,
+    "2": 0.4137
    },
    "top3": [
     {
-     "marcador": "2-2",
-     "p": 0.082
-    },
-    {
      "marcador": "1-1",
-     "p": 0.074
+     "p": 0.1015
     },
     {
      "marcador": "1-2",
-     "p": 0.0688
+     "p": 0.0871
+    },
+    {
+     "marcador": "2-1",
+     "p": 0.0827
     }
    ],
    "mejor": {
     "marcador": "1-2",
-    "puntos_esperados": 1.21,
-    "mas_probable": "2-2"
+    "puntos_esperados": 1.29,
+    "mas_probable": "1-1"
    },
    "lambda": {
-    "local": 1.975,
-    "visitante": 2.211
+    "local": 1.511,
+    "visitante": 1.687
    },
-   "rho": 0.0142,
+   "rho": -0.0363,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 2.65,
@@ -733,7 +743,8 @@
    "eliminatoria": {
     "tipo": "liga",
     "ida": null,
-    "aviso": null
+    "aviso": null,
+    "prorroga": null
    },
    "evalua": "penaltis",
    "empate": null,
@@ -751,34 +762,34 @@
     "2": 0.4079
    },
    "prob_modelo": {
-    "1": 0.451,
-    "X": 0.2221,
-    "2": 0.3269
+    "1": 0.3393,
+    "X": 0.2144,
+    "2": 0.4463
    },
    "top3": [
     {
      "marcador": "1-1",
-     "p": 0.0799
-    },
-    {
-     "marcador": "2-2",
-     "p": 0.0788
+     "p": 0.0753
     },
     {
      "marcador": "1-2",
-     "p": 0.0728
+     "p": 0.0747
+    },
+    {
+     "marcador": "2-2",
+     "p": 0.0745
     }
    ],
    "mejor": {
-    "marcador": "2-1",
-    "puntos_esperados": 1.27,
+    "marcador": "1-2",
+    "puntos_esperados": 1.3,
     "mas_probable": "1-1"
    },
    "lambda": {
-    "local": 2.443,
-    "visitante": 1.592
+    "local": 1.855,
+    "visitante": 2.212
    },
-   "rho": 0.0142,
+   "rho": -0.0363,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 2.85,
@@ -800,7 +811,8 @@
    "eliminatoria": {
     "tipo": "liga",
     "ida": null,
-    "aviso": null
+    "aviso": null,
+    "prorroga": null
    },
    "evalua": "penaltis",
    "empate": null,
@@ -818,34 +830,34 @@
     "2": 0.2405
    },
    "prob_modelo": {
-    "1": 0.4713,
-    "X": 0.2364,
-    "2": 0.2923
+    "1": 0.4923,
+    "X": 0.2243,
+    "2": 0.2834
    },
    "top3": [
     {
      "marcador": "1-1",
-     "p": 0.1096
+     "p": 0.1058
     },
     {
      "marcador": "2-1",
-     "p": 0.1003
+     "p": 0.1032
     },
     {
      "marcador": "1-0",
-     "p": 0.0941
+     "p": 0.0994
     }
    ],
    "mejor": {
     "marcador": "2-1",
-    "puntos_esperados": 1.48,
+    "puntos_esperados": 1.54,
     "mas_probable": "1-1"
    },
    "lambda": {
-    "local": 1.556,
-    "visitante": 1.397
+    "local": 1.552,
+    "visitante": 1.277
    },
-   "rho": 0.0142,
+   "rho": -0.0363,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 1.8,
@@ -867,7 +879,8 @@
    "eliminatoria": {
     "tipo": "liga",
     "ida": null,
-    "aviso": null
+    "aviso": null,
+    "prorroga": null
    },
    "evalua": "penaltis",
    "empate": null,
@@ -885,34 +898,34 @@
     "2": 0.4884
    },
    "prob_modelo": {
-    "1": 0.2567,
-    "X": 0.2176,
-    "2": 0.5257
+    "1": 0.3506,
+    "X": 0.2085,
+    "2": 0.4409
    },
    "top3": [
     {
-     "marcador": "1-1",
-     "p": 0.0963
-    },
-    {
      "marcador": "1-2",
-     "p": 0.0903
+     "p": 0.0925
     },
     {
-     "marcador": "0-2",
-     "p": 0.072
+     "marcador": "1-1",
+     "p": 0.0853
+    },
+    {
+     "marcador": "2-1",
+     "p": 0.0716
     }
    ],
    "mejor": {
     "marcador": "1-2",
-    "puntos_esperados": 1.53,
-    "mas_probable": "1-1"
+    "puntos_esperados": 1.37,
+    "mas_probable": "1-2"
    },
    "lambda": {
-    "local": 1.255,
-    "visitante": 2.07
+    "local": 1.814,
+    "visitante": 1.76
    },
-   "rho": 0.0142,
+   "rho": -0.0363,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 3.35,
@@ -934,7 +947,8 @@
    "eliminatoria": {
     "tipo": "liga",
     "ida": null,
-    "aviso": null
+    "aviso": null,
+    "prorroga": null
    },
    "evalua": "penaltis",
    "empate": null,
@@ -952,34 +966,34 @@
     "2": 0.3144
    },
    "prob_modelo": {
-    "1": 0.4799,
-    "X": 0.2404,
-    "2": 0.2797
+    "1": 0.4883,
+    "X": 0.2239,
+    "2": 0.2878
    },
    "top3": [
     {
      "marcador": "1-1",
-     "p": 0.1142
-    },
-    {
-     "marcador": "1-0",
-     "p": 0.1038
+     "p": 0.1059
     },
     {
      "marcador": "2-1",
-     "p": 0.0897
+     "p": 0.0934
+    },
+    {
+     "marcador": "1-0",
+     "p": 0.0923
     }
    ],
    "mejor": {
-    "marcador": "1-0",
-    "puntos_esperados": 1.5,
+    "marcador": "2-1",
+    "puntos_esperados": 1.48,
     "mas_probable": "1-1"
    },
    "lambda": {
-    "local": 1.655,
-    "visitante": 1.061
+    "local": 1.71,
+    "visitante": 1.134
    },
-   "rho": 0.0142,
+   "rho": -0.0363,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 2.15,
@@ -1001,7 +1015,8 @@
    "eliminatoria": {
     "tipo": "liga",
     "ida": null,
-    "aviso": null
+    "aviso": null,
+    "prorroga": null
    },
    "evalua": "penaltis",
    "empate": null,
@@ -1019,34 +1034,34 @@
     "2": 0.3695
    },
    "prob_modelo": {
-    "1": 0.4142,
-    "X": 0.2439,
-    "2": 0.3419
+    "1": 0.3795,
+    "X": 0.2253,
+    "2": 0.3952
    },
    "top3": [
     {
      "marcador": "1-1",
-     "p": 0.1139
+     "p": 0.1014
     },
     {
      "marcador": "2-1",
-     "p": 0.0852
+     "p": 0.086
     },
     {
-     "marcador": "1-0",
-     "p": 0.0832
+     "marcador": "1-2",
+     "p": 0.0851
     }
    ],
    "mejor": {
-    "marcador": "2-1",
-    "puntos_esperados": 1.29,
+    "marcador": "1-2",
+    "puntos_esperados": 1.24,
     "mas_probable": "1-1"
    },
    "lambda": {
-    "local": 1.597,
-    "visitante": 1.306
+    "local": 1.533,
+    "visitante": 1.636
    },
-   "rho": 0.0142,
+   "rho": -0.0363,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 2.5,
@@ -1068,7 +1083,8 @@
    "eliminatoria": {
     "tipo": "liga",
     "ida": null,
-    "aviso": null
+    "aviso": null,
+    "prorroga": null
    },
    "evalua": "penaltis",
    "empate": null,
@@ -1086,34 +1102,34 @@
     "2": 0.1592
    },
    "prob_modelo": {
-    "1": 0.6571,
-    "X": 0.1904,
-    "2": 0.1525
+    "1": 0.5495,
+    "X": 0.2092,
+    "2": 0.2413
    },
    "top3": [
     {
-     "marcador": "2-0",
-     "p": 0.0986
+     "marcador": "1-0",
+     "p": 0.1153
     },
     {
      "marcador": "2-1",
-     "p": 0.0954
+     "p": 0.115
     },
     {
      "marcador": "1-1",
-     "p": 0.0879
+     "p": 0.0991
     }
    ],
    "mejor": {
-    "marcador": "2-1",
-    "puntos_esperados": 1.83,
-    "mas_probable": "2-0"
+    "marcador": "1-0",
+    "puntos_esperados": 1.72,
+    "mas_probable": "1-0"
    },
    "lambda": {
-    "local": 2.292,
-    "visitante": 0.967
+    "local": 1.527,
+    "visitante": 1.248
    },
-   "rho": 0.0142,
+   "rho": -0.0363,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 1.488,
@@ -1135,7 +1151,8 @@
    "eliminatoria": {
     "tipo": "liga",
     "ida": null,
-    "aviso": null
+    "aviso": null,
+    "prorroga": null
    },
    "evalua": "penaltis",
    "empate": null,
@@ -1153,34 +1170,34 @@
     "2": 0.3458
    },
    "prob_modelo": {
-    "1": 0.2882,
-    "X": 0.2057,
-    "2": 0.5061
+    "1": 0.4136,
+    "X": 0.2191,
+    "2": 0.3673
    },
    "top3": [
     {
      "marcador": "1-1",
-     "p": 0.0843
+     "p": 0.0948
     },
     {
      "marcador": "2-1",
-     "p": 0.0764
+     "p": 0.0879
     },
     {
      "marcador": "1-2",
-     "p": 0.0692
+     "p": 0.0803
     }
    ],
    "mejor": {
-    "marcador": "1-2",
-    "puntos_esperados": 1.38,
+    "marcador": "2-1",
+    "puntos_esperados": 1.29,
     "mas_probable": "1-1"
    },
    "lambda": {
-    "local": 1.217,
-    "visitante": 2.568
+    "local": 1.706,
+    "visitante": 1.649
    },
-   "rho": 0.0142,
+   "rho": -0.0363,
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 2.3,
@@ -1202,7 +1219,8 @@
    "eliminatoria": {
     "tipo": "liga",
     "ida": null,
-    "aviso": null
+    "aviso": null,
+    "prorroga": null
    },
    "evalua": "penaltis",
    "empate": null,

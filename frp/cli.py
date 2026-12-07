@@ -34,14 +34,20 @@ def leer_config() -> dict:
     return config_modelo(CONFIG)["LaLiga"]
 
 
-def entrenamiento():
-    """LaLiga (co.uk) + Champions y Copa (ESPN, solo partidos terminados a los 90')."""
+EUROPA = RAW / "europa"
+
+
+def entrenamiento(incluir_europa: bool = True):
+    """LaLiga (co.uk) + Champions y Copa (ESPN, resultados a 90') + ligas extranjeras (co.uk), para valorar
+    mejor a los rivales europeos."""
     import pandas as pd
 
     from frp.datos.espn import a_dataframe, cargar
+    from frp.datos.europa import cargar_europa
     liga = historico().assign(competicion="LaLiga", neutral=False)
     espn = [a_dataframe(cargar(ESPN / c)) for c in INICIO_ESPN if (ESPN / c).exists()]
-    return pd.concat([liga, *[e for e in espn if len(e)]], ignore_index=True)
+    europa = [cargar_europa(sorted(EUROPA.glob("*.csv")))] if incluir_europa and EUROPA.exists() else []
+    return pd.concat([liga, *[e for e in espn + europa if len(e)]], ignore_index=True)
 
 
 def cmd_actualizar() -> int:
@@ -50,9 +56,17 @@ def cmd_actualizar() -> int:
     import httpx
 
     from frp.datos.espn import descargar_rango
+    from frp.datos.europa import descargar_europa
     rutas = descargar_temporadas(destino=RAW)
     descargar_fixtures(RAW / "fixtures.csv")
     print(f"Descargadas {len(rutas)} temporadas y fixtures.csv")
+    fallos_europa = 0
+    try:
+        descargar_europa(EUROPA)
+        print("Ligas europeas: al día")
+    except Exception as e:  # no imprescindible: el modelo sigue con lo que haya en caché
+        fallos_europa = 1
+        print(f"Ligas europeas: ERROR {type(e).__name__}: {e}")
     hoy = datetime.now(timezone.utc).date()
     from datetime import timedelta
     fallos = 0
@@ -64,7 +78,7 @@ def cmd_actualizar() -> int:
             except Exception as e:
                 fallos += 1
                 print(f"ESPN {comp}: ERROR {type(e).__name__}: {e}")
-    return 1 if fallos else 0
+    return 1 if (fallos or fallos_europa) else 0
 
 
 def _fila(nombre: str, r) -> str:

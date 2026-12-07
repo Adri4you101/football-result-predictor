@@ -24,6 +24,7 @@
 
 - 2026-12-08 — Fase 4, tarea 1: empates de la fase de liga de Champions ×0,8 (backtest Champions: log-loss 0,927 → 0,919, 1X2 59,8% → 60,0%, puntos igual 1,61).
 - 2026-12-08 — Fase 4, tarea 2: espejo JS de la matriz tras prórroga y penaltis (paridad exacta con Python); los botones de ajuste ya funcionan en eliminatorias; el JSON lleva `eliminatoria.prorroga`.
+- 2026-12-08 — Fase 4, tarea 3: 10 ligas extranjeras de co.uk (E0, D1, I1, F1, N1, P1, B1, T1, SC0, G1; 2023/24-2026/27) en el modelo conjunto, con tabla de nombres ESPN ↔ co.uk a mano. Backtest de Champions tras penaltis (468 partidos): 1X2 60,0% → 61,5%, exactos 6,6% → 7,7%, puntos 1,61 → 1,68, log-loss 0,920 → 0,890. Copa: log-loss 0,662 → 0,654 (34 partidos, puntos dentro del ruido).
 
 ## Siguiente
 - Hoja de ruta por fases en `docs/FASES.md` (2026-12-07): 3 alineaciones + Telegram (aparcada), 4 eliminatorias a punto (antes de enero), 5 registro de pronósticos, 6 porra del bar, 7 calidad, X previa estilo Flashscore.

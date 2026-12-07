@@ -33,3 +33,5 @@ Formato: fecha — decisión — motivo. Las más nuevas abajo.
 - 2026-12-07 — La web enseña el 1X2 de las cuotas cuando las hay (sin prórroga) y el de la mezcla queda en `prob_modelo`; el marcador recomendado sigue saliendo de la mezcla. — Mejor log-loss del mercado en 901 partidos.
 - 2026-12-07 — Indicador de riesgo de empate solo en LaLiga (en Champions los empates salen sobrestimados y los niveles no valen).
 - 2026-12-07 — «Cuotas 1X2 + más/menos 2,5» queda en prueba: se muestra en la web y se mide cada día en el backtest; se decide a final de temporada (~380 partidos).
+- 2026-12-08 — Champions y Copa se ajustan con 10 ligas extranjeras de co.uk además de LaLiga, Champions y Copa (nivel de goles propio por liga). El prior de categoría inferior y el filtro de partidos entre modestos se aplican solo a los equipos que únicamente aparecen en la Copa. — Mejora clara de la log-loss de Champions (0,920 → 0,890).
+- 2026-12-08 — En la fase de liga de Champions, P(empate) a 90' ×0,8. — Sobreestimación medida en EMPATES.md; log-loss 0,927 → 0,919.

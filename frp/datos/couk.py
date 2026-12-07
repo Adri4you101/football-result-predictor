@@ -70,7 +70,7 @@ def extraer_cuotas_goles(df: pd.DataFrame) -> pd.DataFrame:
     return salida
 
 
-def cargar_partidos(rutas: list[Path]) -> pd.DataFrame:
+def cargar_partidos(rutas: list[Path], normalizador=normalizar) -> pd.DataFrame:
     partes = []
     for ruta in rutas:
         df = leer_csv_couk(Path(ruta).read_bytes())
@@ -79,8 +79,8 @@ def cargar_partidos(rutas: list[Path]) -> pd.DataFrame:
             continue
         p = pd.DataFrame({
             "fecha": df["Date"].map(_fecha),
-            "local": df["HomeTeam"].map(normalizar),
-            "visitante": df["AwayTeam"].map(normalizar),
+            "local": df["HomeTeam"].map(normalizador),
+            "visitante": df["AwayTeam"].map(normalizador),
             "goles_local": df["FTHG"].astype(int),
             "goles_visitante": df["FTAG"].astype(int),
         })

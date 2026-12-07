@@ -56,9 +56,11 @@ def ajustar(partidos: pd.DataFrame, fecha_ref: date, xi: float = 0.0019, ridge: 
     if "competicion" in df:
         # Partidos de Copa entre dos equipos que no son de Primera ni de Champions: no dicen nada de cómo
         # rendirán contra uno de Primera y, con goleadas en rondas previas, inflan a los modestos.
-        primera = df["competicion"].fillna(COMPETICION_BASE).isin([COMPETICION_BASE, "Champions"])
+        comp = df["competicion"].fillna(COMPETICION_BASE)
+        primera = comp.isin([COMPETICION_BASE, "Champions"])
         conocidos = set(df.loc[primera, "local"]) | set(df.loc[primera, "visitante"])
-        df = df[primera | df["local"].isin(conocidos) | df["visitante"].isin(conocidos)]
+        # el filtro es solo para la Copa: las ligas extranjeras se quedan enteras
+        df = df[(comp != "Copa") | df["local"].isin(conocidos) | df["visitante"].isin(conocidos)]
     if df.empty:
         raise ValueError("No hay partidos anteriores a fecha_ref para ajustar el modelo")
     equipos = sorted(set(df["local"]) | set(df["visitante"]))
@@ -79,18 +81,19 @@ def ajustar(partidos: pd.DataFrame, fecha_ref: date, xi: float = 0.0019, ridge: 
     # Equipos que solo aparecen en Copa (categorías inferiores): la penalización L2 los atrae hacia
     # PRIOR_INFERIOR en vez de hacia la media, para que dos victorias contra otros modestos no los
     # pongan por encima de un equipo de Primera.
-    de_primera = set(df.loc[comp_col.isin([COMPETICION_BASE, "Champions"]), "local"]) | set(
-        df.loc[comp_col.isin([COMPETICION_BASE, "Champions"]), "visitante"])
+    # (equipos que solo aparecen en la Copa; los de ligas extranjeras no son "inferiores")
+    de_primera = set(df.loc[comp_col != "Copa", "local"]) | set(df.loc[comp_col != "Copa", "visitante"])
     obj_at = np.array([0.0 if e in de_primera else PRIOR_INFERIOR[0] for e in equipos])
     obj_de = np.array([0.0 if e in de_primera else PRIOR_INFERIOR[1] for e in equipos])
 
     def objetivo(p):
         at, de, mu, home, rho = p[:n], p[n:2 * n], p[2 * n], p[2 * n + 1], p[2 * n + 2]
         niv = np.where(con_nivel, p[2 * n + 3:][np.maximum(cidx, 0)] if nc else 0.0, 0.0)
-        lh = np.exp(mu + niv + home * casa + at[h] + de[a])
-        la = np.exp(mu + niv + at[a] + de[h])
+        eta_h = mu + niv + home * casa + at[h] + de[a]
+        eta_a = mu + niv + at[a] + de[h]
+        lh, la = np.exp(eta_h), np.exp(eta_a)
         tau, t_lh, t_la, t_rho = _tau_y_derivadas(x, y, lh, la, rho)
-        ll = w * (x * np.log(lh) - lh + y * np.log(la) - la + np.log(np.maximum(tau, 1e-10)))
+        ll = w * (x * eta_h - lh + y * eta_a - la + np.log(np.maximum(tau, 1e-10)))  # log λ = η: sin log(0)
         g_lh = w * (x - lh + t_lh)
         g_la = w * (y - la + t_la)
         grad = np.zeros_like(p)
