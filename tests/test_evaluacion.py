@@ -48,3 +48,46 @@ def test_dividir_separa_por_fecha_sin_solapar():
     assert len(antes) + len(despues) == len(preds)
     assert all(p.fecha < corte for p in antes) and all(p.fecha >= corte for p in despues)
     assert antes and despues
+
+
+def _espn(id_, dia, local, visit, gl, gv, ronda="round-of-16", pierna=None, estado="FT", pl=None, pv=None):
+    from datetime import datetime, timezone
+
+    from frp.datos.espn import PartidoEspn
+    return PartidoEspn(id_, "Champions", datetime.combine(dia, datetime.min.time(), tzinfo=timezone.utc).replace(hour=20),
+                       local, visit, ronda, pierna, False, estado, gl, gv, pl, pv, None)
+
+
+def test_eliminatorias_usa_ida_y_puntua_tras_penaltis():
+    from frp.evaluacion import predicciones_espn
+    df = simular()
+    fin = df.fecha.max()
+    ida = _espn("1", fin + timedelta(days=10), "Fuerte", "Debil", 2, 0, pierna=1)
+    vuelta = _espn("2", fin + timedelta(days=17), "Debil", "Fuerte", 2, 0, pierna=2, estado="PEN", pl=3, pv=4)
+    preds = predicciones_espn(df, [ida, vuelta], desde=fin + timedelta(days=1))
+    assert [p.real for p in preds] == [(2, 0), (5, 4)]  # 2-0 + tanda 3-4
+    from frp.evaluacion import matriz_evaluada
+    m_vuelta = matriz_evaluada(preds[1], 1.0)
+    assert m_vuelta[2, 0] == 0  # el local de la vuelta igualaba el global con 2-0: va a prórroga
+    assert np.trace(matriz_evaluada(preds[0], 1.0)) > 0  # en la ida sí puede haber empate
+    assert preds[0].prorroga is None
+
+
+def test_mezcla_antes_de_prorroga():
+    from frp.evaluacion import Prediccion, matriz_evaluada
+    from frp.modelo.dixon_coles import matriz
+    p = Prediccion(None, "A", "B", matriz(1.3, 1.2, -0.05), (0.3, 0.4, 0.3), (1, 0), (1.3, 1.2, 0))
+    m = matriz_evaluada(p, 0.0)
+    assert np.trace(m) == pytest.approx(0.0, abs=1e-8)  # partido único: sin empates tras penaltis
+
+
+def test_config_formato_antiguo(tmp_path):
+    import json
+
+    from frp.config import config_modelo
+    ruta = tmp_path / "config.json"
+    ruta.write_text(json.dumps({"peso_modelo": 0.4, "xi": 0.002}))
+    c = config_modelo(ruta)
+    assert c["LaLiga"] == {"peso_modelo": 0.4, "xi": 0.002}
+    assert c["Champions"]["peso_modelo"] == 0.4 and c["Copa"]["peso_modelo"] == 0.4
+    assert config_modelo(tmp_path / "no_existe.json")["LaLiga"]["peso_modelo"] == 0.5

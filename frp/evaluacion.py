@@ -30,6 +30,7 @@ class Prediccion:
     matriz: np.ndarray
     p_mercado: Prob1X2 | None
     real: Marcador
+    prorroga: tuple[float, float, int] | None = None  # (λ local, λ visitante, diferencia) si puede haber prórroga
 
 
 def _signo(m: Marcador) -> int:
@@ -72,10 +73,17 @@ def predicciones(partidos: pd.DataFrame, desde: date, xi: float = 0.0019) -> lis
     return salida
 
 
+def matriz_evaluada(p: Prediccion, peso_modelo: float) -> np.ndarray:
+    """Mezcla con el mercado a 90' (las cuotas son de 1X2 a 90') y después aplica prórroga y penaltis."""
+    from frp.modelo.eliminatoria import matriz_final
+    m = mezclar(p.matriz, p.p_mercado, peso_modelo)
+    return matriz_final(m, *p.prorroga) if p.prorroga else m
+
+
 def evaluar(preds: list[Prediccion], peso_modelo: float) -> Resumen:
     picks, probs = [], []
     for p in preds:
-        m = mezclar(p.matriz, p.p_mercado, peso_modelo)
+        m = matriz_evaluada(p, peso_modelo)
         picks.append(mejor_pronostico(m)[0])
         probs.append(prob_1x2(m))
     return resumir(picks, probs, [p.real for p in preds])
@@ -107,3 +115,41 @@ def elegir_peso(preds: list[Prediccion], pesos=PESOS) -> tuple[float, dict[float
 def dividir(preds: list[Prediccion], corte: date) -> tuple[list[Prediccion], list[Prediccion]]:
     """Separa en (antes de corte, desde corte): elegir el peso con unos partidos y medir con otros."""
     return [p for p in preds if p.fecha < corte], [p for p in preds if p.fecha >= corte]
+
+
+def buscar_ida(partidos: list, vuelta) -> tuple[int, int] | None:
+    """Resultado de la ida (orientación de la ida) para una vuelta; None si no está."""
+    for p in partidos:
+        if (p.competicion == vuelta.competicion and p.pierna == 1 and p.local == vuelta.visitante
+                and p.visitante == vuelta.local and p.inicio_utc < vuelta.inicio_utc and p.goles_local is not None):
+            return p.goles_local, p.goles_visitante
+    return None
+
+
+def matriz_partido(modelo, p, todos: list):
+    """(matriz a 90', parámetros de prórroga o None, ida, aviso) de un partido ESPN."""
+    from frp.modelo.eliminatoria import diferencia_prorroga
+    lh, la = lambdas(modelo, p.local, p.visitante, competicion=p.competicion, neutral=p.neutral)
+    ida = buscar_ida(todos, p) if p.pierna == 2 else None
+    aviso = "Ida desconocida: predicción solo a 90'" if p.pierna == 2 and ida is None else None
+    d = diferencia_prorroga(p.ronda, p.pierna, ida)
+    return matriz(lh, la, modelo.rho), (None if d is None else (lh, la, d)), ida, aviso
+
+
+def predicciones_espn(entrenamiento: pd.DataFrame, partidos: list, desde: date,
+                      xi: float = 0.0019) -> list[Prediccion]:
+    """Como `predicciones`, para Champions/Copa: resultado real tras prórroga y penaltis."""
+    from frp.datos.espn import resultado_kicktipp
+    df = entrenamiento.copy()
+    df["fecha"] = pd.to_datetime(df["fecha"]).dt.date
+    objetivo = [p for p in partidos if p.terminado and p.inicio_utc.date() >= desde]
+    salida, por_semana = [], {}
+    for p in objetivo:
+        por_semana.setdefault(_lunes(p.inicio_utc.date()), []).append(p)
+    for lunes in sorted(por_semana):
+        modelo = ajustar(df, fecha_ref=lunes, xi=xi)
+        for p in por_semana[lunes]:
+            m90, prorroga, _, _ = matriz_partido(modelo, p, partidos)
+            salida.append(Prediccion(p.inicio_utc.date(), p.local, p.visitante, m90,
+                                     prob_implicitas(*p.cuotas) if p.cuotas else None, resultado_kicktipp(p), prorroga))
+    return salida

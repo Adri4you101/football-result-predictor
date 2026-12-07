@@ -19,3 +19,17 @@ def _leer_env_file(ruta: Path) -> dict[str, str]:
 def clave(nombre: str) -> str | None:
     valor = os.environ.get(nombre) or _leer_env_file(Path.cwd() / ".env").get(nombre)
     return valor or None
+
+
+COMPETICIONES = ("LaLiga", "Champions", "Copa")
+_POR_DEFECTO = {"peso_modelo": 0.5, "xi": 0.0019}
+
+
+def config_modelo(ruta: Path) -> dict[str, dict]:
+    """Parámetros por competición. Acepta el formato antiguo (un solo bloque) y lo aplica a todas."""
+    import json
+    datos = json.loads(Path(ruta).read_text()) if Path(ruta).exists() else {}
+    if "peso_modelo" in datos:
+        datos = {c: dict(datos) for c in COMPETICIONES}
+    base = datos.get("LaLiga", _POR_DEFECTO)
+    return {c: {**_POR_DEFECTO, **base, **datos.get(c, {})} for c in COMPETICIONES}
