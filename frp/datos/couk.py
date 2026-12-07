@@ -1,0 +1,75 @@
+"""Histórico de football-data.co.uk: resultados y cuotas."""
+import io
+from datetime import date, datetime
+from pathlib import Path
+
+import httpx
+import pandas as pd
+
+from frp.equipos import normalizar
+
+URL = "https://www.football-data.co.uk/mmz4281/{temporada}/{liga}.csv"
+TEMPORADAS = ["2324", "2425", "2526", "2627"]
+COLUMNAS = ["fecha", "local", "visitante", "goles_local", "goles_visitante", "cuota_1", "cuota_x", "cuota_2"]
+_PREFERENCIA_CUOTAS = ["PSC", "PS", "Avg", "B365"]
+
+
+def leer_csv_couk(contenido: bytes) -> pd.DataFrame:
+    """Los CSV de co.uk empiezan con BOM UTF-8 y el resto es latin-1."""
+    if contenido.startswith(b"\xef\xbb\xbf"):
+        contenido = contenido[3:]
+    return pd.read_csv(io.StringIO(contenido.decode("latin-1")))
+
+
+def descargar(url: str, destino: Path) -> Path:
+    r = httpx.get(url, timeout=30, follow_redirects=True)
+    r.raise_for_status()
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_bytes(r.content)
+    return destino
+
+
+def descargar_temporadas(temporadas: list[str] = TEMPORADAS, destino: Path = Path("data/raw"),
+                         liga: str = "SP1") -> list[Path]:
+    return [descargar(URL.format(temporada=t, liga=liga), destino / f"{liga}_{t}.csv") for t in temporadas]
+
+
+def _fecha(texto: str) -> date:
+    for fmt in ("%d/%m/%Y", "%d/%m/%y"):
+        try:
+            return datetime.strptime(texto.strip(), fmt).date()
+        except ValueError:
+            continue
+    raise ValueError(f"Fecha no reconocida: {texto!r}")
+
+
+def _cuotas(df: pd.DataFrame) -> pd.DataFrame:
+    salida = pd.DataFrame(index=df.index, columns=["cuota_1", "cuota_x", "cuota_2"], dtype=float)
+    for pref in _PREFERENCIA_CUOTAS:
+        cols = [f"{pref}H", f"{pref}D", f"{pref}A"]
+        if not all(c in df.columns for c in cols):
+            continue
+        bloque = df[cols].apply(pd.to_numeric, errors="coerce")
+        faltan = salida.isna().any(axis=1) & bloque.notna().all(axis=1)
+        salida.loc[faltan] = bloque.loc[faltan].to_numpy()
+    return salida
+
+
+def cargar_partidos(rutas: list[Path]) -> pd.DataFrame:
+    partes = []
+    for ruta in rutas:
+        df = leer_csv_couk(Path(ruta).read_bytes())
+        df = df.dropna(subset=["HomeTeam", "AwayTeam", "FTHG", "FTAG"])
+        if df.empty:
+            continue
+        p = pd.DataFrame({
+            "fecha": df["Date"].map(_fecha),
+            "local": df["HomeTeam"].map(normalizar),
+            "visitante": df["AwayTeam"].map(normalizar),
+            "goles_local": df["FTHG"].astype(int),
+            "goles_visitante": df["FTAG"].astype(int),
+        })
+        partes.append(pd.concat([p, _cuotas(df)], axis=1))
+    if not partes:
+        return pd.DataFrame(columns=COLUMNAS)
+    return pd.concat(partes, ignore_index=True)[COLUMNAS].sort_values("fecha", kind="stable").reset_index(drop=True)
