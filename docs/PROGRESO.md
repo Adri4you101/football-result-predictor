@@ -1,10 +1,11 @@
 # Progreso
 
 ## Estado actual
-**Fase:** ejecutando el plan `docs/superpowers/plans/2026-12-07-fase-0-1-laliga.md` en la rama `fase-1-laliga`.
+**Fase:** fase 1 (LaLiga) construida en la rama `fase-1-laliga`, pendiente de revisión final, merge a `main` y de los pasos de Adrián en GitHub.
 
 ## Hecho
 - 2026-12-07 — Definición del proyecto con Adrián, bocetos móviles aprobados (lista de jornada + detalle de partido, en verde), documento de diseño escrito y revisado. Repo creado.
+- 2026-12-07 — Tarea 10: workflows `tests`, `seguridad` (gitleaks) y `predicciones` (diario 06:17 UTC + manual → GitHub Pages).
 - 2026-12-07 — Tarea 9: web móvil en `site/` (lista + detalle + chips de ajuste), sin compilación, con CSP estricto. Probada a 390×844.
 - 2026-12-07 — Tarea 8: `python -m frp predecir` genera `site/data/laliga.json` (escritura atómica). Sin token usa `fixtures.csv` como calendario de respaldo (solo la semana en curso); con token, football-data.org (10 días).
 - 2026-12-07 — Tarea 7: backtest temporal sobre 521 partidos (desde jul-2025). Mezcla 50/50 modelo-mercado: 53,7% 1X2, 14,8% exactos, 1,80 pts/partido (ingenuo 1,70; Adrián ≈1,8 estimado). Ver `docs/EVALUACION.md`.
@@ -16,14 +17,15 @@
 - 2026-12-07 — Tarea 1: esqueleto Python (`frp`), lectura segura de claves, gitleaks (pre-commit + CI), sonda de fuentes. co.uk comprobado; el resto espera claves.
 
 ## Siguiente
-1. Tareas 2-10 del plan.
-2. Fase 0: comprobar fuentes con claves gratuitas (API-Football: temporadas, Copa, alineaciones agrupadas; football-data.org; football-data.co.uk; The Odds API). Resultado en `docs/FUENTES.md`.
-3. Fase 1: versión usable de LaLiga.
+1. Merge de `fase-1-laliga` a `main` y primer despliegue.
+2. Ejecutar `scripts/comprobar_fuentes.py` con claves (API-Football, football-data.org, The Odds API) y anotar en `docs/FUENTES.md`.
+3. Plan de la fase 2: Champions (con prórroga y penaltis en eliminatorias) y Copa del Rey (octavos en enero).
 
 ## Bloqueos / pendiente de Adrián
 - Para ejecutar la sonda con claves: copiar `.env.example` a `.env` y rellenar; luego `.venv/bin/python scripts/comprobar_fuentes.py`.
 - (Hecho) Repo en GitHub: https://github.com/Adri4you101/football-result-predictor
 - Claves gratuitas: API-Football, football-data.org, The Odds API, bot de Telegram (fase 3).
+- En GitHub: Settings → Pages → Source: GitHub Actions; Settings → Secrets → Actions: `FOOTBALL_DATA_ORG_TOKEN`; Settings → Code security: Secret scanning + Push protection.
 - Comprobar con una eliminatoria pasada si su Kicktipp suma los goles de la tanda de penaltis al marcador.
 
 ## Línea base de Adrián (Kicktipp, a 2026-12-07)

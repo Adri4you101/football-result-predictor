@@ -10,6 +10,8 @@ LaLiga · Champions League · Copa del Rey
 ![python](https://img.shields.io/badge/python-3.12-15803d)
 ![coste](https://img.shields.io/badge/coste-0%20%E2%82%AC-15803d)
 
+**[Abrir la web →](https://adri4you101.github.io/football-result-predictor/)**
+
 </div>
 
 ---
@@ -56,15 +58,22 @@ un empate acertado da como mínimo 3 puntos y una victoria con solo el signo, 2.
 
 ## Sobre la precisión
 
-Nada de cifras mágicas. Como referencia, acertar el 1X2 un 50-55% de las veces y el resultado exacto un ~10% ya es nivel de casa de apuestas. Aquí la precisión **se mide** con partidos reales y validación temporal, y se publica tal cual.
+Nada de cifras mágicas: la precisión **se mide** con partidos reales y validación temporal (cada semana el modelo solo ve partidos anteriores), y se publica tal cual en [`docs/EVALUACION.md`](docs/EVALUACION.md).
+
+Primera medición, LaLiga desde julio de 2025 (521 partidos):
+
+| | Acierto 1X2 | Exactos | Puntos/partido |
+|---|:-:|:-:|:-:|
+| Modelo + cuotas | 53,7% | 14,8% | 1,80 |
+| Ingenuo (2-1 al favorito) | 54,3% | 11,5% | 1,70 |
 
 ## Estado
 
 🚧 En construcción. El avance está en [`docs/PROGRESO.md`](docs/PROGRESO.md) y las decisiones en [`docs/DECISIONES.md`](docs/DECISIONES.md).
 
 - [x] Diseño
-- [ ] Comprobación de fuentes de datos
-- [ ] Primera versión: LaLiga
+- [x] Comprobación de fuentes de datos (co.uk; el resto, pendiente de claves)
+- [x] Primera versión: LaLiga
 - [ ] Champions y Copa del Rey
 - [ ] Alineaciones automáticas + avisos
 - [ ] Registro y comparación
