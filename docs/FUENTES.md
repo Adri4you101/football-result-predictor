@@ -4,7 +4,7 @@ Estado comprobado de cada fuente. "Sin verificar" = solo investigado en la web, 
 
 | Fuente | Para qué | Límite gratis | Estado |
 |---|---|---|---|
-| API-Football | Alineaciones (oficiales y pasadas), Copa del Rey, Primera RFEF | 100 req/día, 10/min | Sin verificar: temporadas cubiertas, Copa, varios ids por llamada |
+| API-Football | Estadísticas por partido, jugadores, lesiones, alineaciones, predicciones, cuotas; cubre Copa y Primera RFEF | 100 req/día | **Evaluada 2026-12-08: descartada por ahora.** Varias fuentes indican que el plan gratis solo da las temporadas 2022-2024 (error de plan al pedir 2025/2026); la guía oficial solo dice "temporadas recientes". Sin la temporada actual no sirve para predecir; para estadísticas avanzadas gratis, BSD (fase 3). Para confirmarlo: clave gratis en `.env` y `scripts/comprobar_fuentes.py`. |
 | football-data.org | Calendario LaLiga (10 días) | 10 req/min | **En uso** desde 2026-12-07 (secreto de Actions). No tiene Copa ni cuotas. |
 | football-data.co.uk (CSV) | Histórico LaLiga con cuotas; `fixtures.csv` con próximos partidos | Gratis, sin clave | **Comprobado 2026-12-07.** `2627/SP1.csv`: 141 partidos hasta el 02/12, cuotas `AvgH/D/A` y `B365*` (ya no trae Pinnacle `PS*`). `fixtures.csv`: partidos de la semana en curso con cuotas `Avg*`, hora (Reino Unido) incluida; los de la jornada siguiente aparecen unos días antes. Ojo: el fichero empieza con BOM UTF-8 y el resto es latin-1. Nombres cortos: `Ath Madrid`, `Ath Bilbao`, `Espanol`, `La Coruna`, `Santander`, `Vallecano`, `Sociedad`. |
 | The Odds API | Cuotas previas LaLiga / Champions | ~500 créditos/mes | Sin verificar |
