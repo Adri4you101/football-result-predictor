@@ -108,3 +108,32 @@ def test_goleadas_entre_modestos_no_inflan():
         cuota_1=np.nan, cuota_x=np.nan, cuota_2=np.nan, competicion="Copa", neutral=False)
     m = ajustar(pd.concat([df, copa], ignore_index=True), fecha_ref=dia + timedelta(days=30), xi=0.0)
     assert m.ataque["M1"] < 0  # ocho goleadas a equipos aún más modestos no lo hacen mejor que la media de Primera
+
+
+def _falso_minimize(gradiente):
+    import scipy.optimize as so
+    real = so.minimize
+
+    def falso(*a, **k):
+        r = real(*a, **k)
+        r.success = False
+        r.message = "ABNORMAL_TERMINATION_IN_LNSRCH"
+        r.jac = np.full_like(r.x, gradiente)
+        return r
+    return falso
+
+
+def test_acepta_parada_anormal_con_gradiente_pequeno(monkeypatch):
+    import frp.modelo.dixon_coles as dc
+    monkeypatch.setattr(dc, "minimize", _falso_minimize(1e-6))
+    df = _simular()
+    m = dc.ajustar(df, fecha_ref=df.fecha.max() + timedelta(days=1))
+    assert m.ataque["Fuerte"] > m.ataque["Debil"]
+
+
+def test_rechaza_parada_anormal_lejos_del_optimo(monkeypatch):
+    import frp.modelo.dixon_coles as dc
+    monkeypatch.setattr(dc, "minimize", _falso_minimize(5.0))
+    df = _simular()
+    with pytest.raises(RuntimeError, match="no converge"):
+        dc.ajustar(df, fecha_ref=df.fecha.max() + timedelta(days=1))

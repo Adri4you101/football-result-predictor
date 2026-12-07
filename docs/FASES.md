@@ -11,7 +11,7 @@ Al empezar una fase: escribir su plan en `docs/superpowers/plans/` y moverla a "
 | 4 | Eliminatorias y Champions a punto | ✅ Hecha (2026-12-08), salvo calibrar el peso con cuotas y la prueba en directo | **Antes de los octavos de Copa (enero) y de las eliminatorias de Champions (febrero)** |
 | 5 | Registro de tus pronósticos y comparación automática | Pendiente | — |
 | 6 | Porra del bar (Madrid + Barça exactos + 1X2 del Cacereño) | Pendiente | — |
-| 7 | Calidad: seguridad (Trivy) y deuda técnica | Pendiente | Cuando haya hueco |
+| 7 | Calidad: seguridad (Trivy) y deuda técnica | ✅ Hecha (2026-12-08), salvo 3 mejoras opcionales | — |
 | X | Previa del partido estilo Flashscore | Idea a futuro | — |
 
 ---
@@ -45,20 +45,21 @@ Fuente: **TheSportsDB** para la Primera RFEF grupo 1 (detalles en `docs/FUENTES.
 - [ ] Pestaña "Bar": exactos del Madrid y del Barça del fin de semana (sábado y domingo) + 1X2 del Cacereño; los tres a la vez, así que se elige el más probable de cada uno.
 
 ## Fase 7 — Calidad
-- [ ] **Trivy** en CI (`trivy fs .`: dependencias, secretos, configuración).
-- [ ] Sacar `.DS_Store` y `*.egg-info/` del repo y añadirlos a `.gitignore`.
-- [ ] Lista de la web: fecha además del día (la ventana de 10 días puede repetir "sáb 21:00").
-- [ ] `predicciones.yml`: `git pull --rebase` antes del push del bot; desplegar también en push a `main` con cambios en `site/`; no publicar `site/test/`.
-- [ ] Descargar cada día solo la temporada actual + fixtures; `descargar()` con escritura atómica.
-- [ ] Descartar cuotas ≤ 1,0 en `cuotas_proximas` (paridad con JS).
-- [ ] Aceptar `ABNORMAL_TERMINATION_IN_LNSRCH` si el gradiente es pequeño.
-- [ ] Cerrar el `httpx.Client`; error claro si una fila de fixtures no tiene hora; "Le saca X pts" con valor sin redondear.
-- [ ] ESPN: descarga en paralelo para el primer histórico; guardar `_dias_sin_partidos.txt` aunque la descarga se corte.
-- [ ] Web: comprobar el hash tras `await cargar` (cambio rápido de pestaña).
-- [ ] Ajustar el modelo conjunto una sola vez para Champions y Copa.
+- [x] **Trivy** en CI (`trivy fs .`: dependencias, secretos, configuración).
+- [x] Sacar `.DS_Store` y `*.egg-info/` del repo y añadirlos a `.gitignore`.
+- [x] Lista de la web: fecha además del día (la ventana de 10 días puede repetir "sáb 21:00").
+- [x] `predicciones.yml`: `git pull --rebase` antes del push del bot; desplegar también en push a `main` con cambios en `site/`; no publicar `site/test/`.
+- [x] Descargar cada día solo la temporada actual + fixtures; `descargar()` con escritura atómica.
+- [x] Descartar cuotas ≤ 1,0 en `cuotas_proximas` (paridad con JS).
+- [x] Aceptar `ABNORMAL_TERMINATION_IN_LNSRCH` si el gradiente es pequeño.
+- [x] Cerrar el `httpx.Client`; error claro si una fila de fixtures no tiene hora; "Le saca X pts" con valor sin redondear.
+- [x] ESPN: guardar `_dias_sin_partidos.txt` aunque la descarga se corte.
+- [ ] ESPN: descarga en paralelo para el primer histórico (solo afecta a la primera descarga; poco valor).
+- [x] Web: comprobar el hash tras `await cargar` (cambio rápido de pestaña).
+- [x] Ajustar el modelo conjunto una sola vez para Champions y Copa.
 - [ ] (Revisión fase 4) Fuerza por liga, no solo nivel de goles: hoy Celtic u Olympiacos salen cerca de la élite porque el nivel de cada liga sube o baja los goles de ambos equipos por igual; probar un desplazamiento de fuerza por liga.
-- [ ] (Revisión fase 4) Cambio de temporada: al añadir "2728" a `TEMPORADAS_EUROPA`, refrescar también la anterior unos días para no perder las últimas jornadas.
-- [ ] (Revisión fase 4) Reforzar `test_filtro_de_copa_no_quita_ligas_extranjeras` (equipo solo de Copa junto a equipos de liga extranjera) y `test_ajustar_empates` (no repetir la fórmula de la implementación).
+- [x] (Revisión fase 4) Cambio de temporada: al añadir "2728" a `TEMPORADAS_EUROPA`, refrescar también la anterior unos días para no perder las últimas jornadas.
+- [x] (Revisión fase 4) Reforzar `test_filtro_de_copa_no_quita_ligas_extranjeras` (equipo solo de Copa junto a equipos de liga extranjera) y `test_ajustar_empates` (no repetir la fórmula de la implementación).
 - [ ] (Revisión fase 4) Vigilar el tamaño del repo por los CSV europeos que se actualizan cada día.
 
 ## Fase X — Previa del partido estilo Flashscore

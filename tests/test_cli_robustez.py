@@ -24,3 +24,21 @@ def test_predecir_laliga_aunque_falle_entrenamiento_espn(monkeypatch):
     monkeypatch.setattr(cli, "entrenamiento", falla)
     assert cli.cmd_predecir() == 1
     assert hechos == ["hist"]
+
+
+def test_modelo_conjunto_se_ajusta_una_vez(monkeypatch, tmp_path):
+    import frp.datos.espn as espn
+    import frp.modelo.dixon_coles as dc
+    import frp.prediccion as pred
+    from sinteticos import simular
+    df = simular().assign(competicion="LaLiga", neutral=False)
+    llamadas = []
+    real = dc.ajustar
+    monkeypatch.setattr(dc, "ajustar", lambda *a, **k: llamadas.append(1) or real(*a, **k))
+    monkeypatch.setattr(cli, "historico", lambda: df)
+    monkeypatch.setattr(cli, "entrenamiento", lambda: df)
+    monkeypatch.setattr(cli, "_predecir_laliga", lambda ahora, hist, cfg: 0)
+    monkeypatch.setattr(espn, "cargar", lambda carpeta: [])
+    monkeypatch.setattr(pred, "escribir_json_atomico", lambda datos, ruta: None)
+    assert cli.cmd_predecir() == 0
+    assert len(llamadas) == 1  # Champions y Copa comparten el mismo ajuste

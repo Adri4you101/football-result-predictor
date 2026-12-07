@@ -206,24 +206,26 @@ def descargar_rango(competicion: str, desde: date, hasta: date, carpeta: Path, c
     destino.mkdir(parents=True, exist_ok=True)
     indice_vacios = destino / "_dias_sin_partidos.txt"
     vacios = set(indice_vacios.read_text().split()) if indice_vacios.exists() else set()
-    dia = desde
-    while dia <= hasta:
-        clave = f"{dia:%Y%m%d}"
-        ruta = destino / f"{clave}.json"
-        antiguo = dia < hoy - timedelta(days=DIAS_REFRESCO)
-        if not (antiguo and (ruta.exists() or clave in vacios)):
-            nuevo = _recortar(pedir_dia(LIGAS[competicion], dia, cliente))
-            if ruta.exists():
-                nuevo = _conservar_cuotas(nuevo, json.loads(ruta.read_text()))
-            if nuevo["events"]:
-                tmp = ruta.with_suffix(".tmp")
-                tmp.write_text(json.dumps(nuevo, ensure_ascii=False, separators=(",", ":")))
-                os.replace(tmp, ruta)
-                vacios.discard(clave)
-            elif antiguo or dia < hoy:
-                vacios.add(clave)
-        dia += timedelta(days=1)
-    indice_vacios.write_text("\n".join(sorted(vacios)) + ("\n" if vacios else ""))
+    try:
+        dia = desde
+        while dia <= hasta:
+            clave = f"{dia:%Y%m%d}"
+            ruta = destino / f"{clave}.json"
+            antiguo = dia < hoy - timedelta(days=DIAS_REFRESCO)
+            if not (antiguo and (ruta.exists() or clave in vacios)):
+                nuevo = _recortar(pedir_dia(LIGAS[competicion], dia, cliente))
+                if ruta.exists():
+                    nuevo = _conservar_cuotas(nuevo, json.loads(ruta.read_text()))
+                if nuevo["events"]:
+                    tmp = ruta.with_suffix(".tmp")
+                    tmp.write_text(json.dumps(nuevo, ensure_ascii=False, separators=(",", ":")))
+                    os.replace(tmp, ruta)
+                    vacios.discard(clave)
+                elif antiguo or dia < hoy:
+                    vacios.add(clave)
+            dia += timedelta(days=1)
+    finally:  # el índice se guarda aunque la descarga se corte a medias
+        indice_vacios.write_text("\n".join(sorted(vacios)) + ("\n" if vacios else ""))
 
 
 def cargar(carpeta_competicion: Path) -> list[PartidoEspn]:

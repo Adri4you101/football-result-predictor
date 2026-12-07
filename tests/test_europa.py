@@ -89,3 +89,32 @@ def test_cargar_europa_salta_ficheros_ilegibles(tmp_path, capsys):
     malo.write_text("<html>error</html>")
     df = cargar_europa([FIX / "E0_mini.csv", malo])
     assert len(df) == 2 and "D1_2627" in capsys.readouterr().out
+
+
+def test_descargar_europa_refresca_tambien_la_anterior(tmp_path):
+    from frp.datos.europa import descargar_europa
+    bueno = (FIX / "E0_mini.csv").read_bytes()
+    pedidas = []
+
+    def responder(req):
+        import httpx
+        pedidas.append(req.url.path)
+        return httpx.Response(200, content=bueno)
+    import httpx
+    c = httpx.Client(transport=httpx.MockTransport(responder))
+    descargar_europa(tmp_path, temporadas=["2425", "2526", "2627"], ligas=["E0"], cliente=c)
+    descargar_europa(tmp_path, temporadas=["2425", "2526", "2627"], ligas=["E0"], cliente=c)
+    assert pedidas[3:] == ["/mmz4281/2526/E0.csv", "/mmz4281/2627/E0.csv"]
+
+
+def test_equipo_solo_de_copa_recibe_el_prior_y_los_de_liga_extranjera_no():
+    from frp.modelo.dixon_coles import PRIOR_INFERIOR, ajustar, lambdas
+    liga = simular().assign(competicion="LaLiga", neutral=False)
+    dia = liga.fecha.max()
+    filas = [(dia + timedelta(days=k), f"X{k % 4}", f"X{(k + 1) % 4}", 1, 1, "E0") for k in range(1, 13)]
+    filas.append((dia + timedelta(days=20), "Modesto", "C", 1, 1, "Copa"))
+    extra = pd.DataFrame(filas, columns=["fecha", "local", "visitante", "goles_local", "goles_visitante", "competicion"]
+                         ).assign(cuota_1=np.nan, cuota_x=np.nan, cuota_2=np.nan, neutral=False)
+    m = ajustar(pd.concat([liga, extra], ignore_index=True), fecha_ref=dia + timedelta(days=30), xi=0.0)
+    assert m.ataque["Modesto"] < PRIOR_INFERIOR[0] + 0.3  # atraído hacia el prior de categoría inferior
+    assert all(abs(m.ataque[f"X{k}"]) < 0.3 for k in range(4))  # liga extranjera: hacia la media, no al prior

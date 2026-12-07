@@ -55,10 +55,8 @@ def test_diferencia_prorroga_casos():
 
 def test_ajustar_empates():
     from frp.modelo.eliminatoria import ajustar_empates
-    m = matriz(1.4, 1.1, -0.05)
-    a = ajustar_empates(m, 0.8)
+    m = np.full((3, 3), 1 / 9)  # 3 empates y 6 no empates, todos 1/9
+    a = ajustar_empates(m, 0.5)
+    # empates: 3 x 0,5/9 = 1/6; no empates: 6/9 = 4/6 -> total 5/6; renormalizado: empate 1/15 cada uno, resto 2/15
+    assert a[0, 0] == pytest.approx(1 / 15) and a[1, 0] == pytest.approx(2 / 15)
     assert a.sum() == pytest.approx(1.0)
-    k = (1 - np.trace(m)) / (1 - np.trace(m) + 0.8 * np.trace(m))
-    assert np.trace(a) == pytest.approx(0.8 * np.trace(m) / (1 - np.trace(m) + 0.8 * np.trace(m)))
-    assert a[2, 0] / a[0, 1] == pytest.approx(m[2, 0] / m[0, 1])
-    assert a[2, 0] == pytest.approx(m[2, 0] * k / (1 - np.trace(m)))

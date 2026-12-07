@@ -1,5 +1,5 @@
 import { matriz, matrizFinal, mezclar, mejorPronostico, prob1x2, puntosEsperados, top3 } from "./calculo.js";
-import { formatoFecha, formatoHora, marcadorTexto, pct } from "./formato.js";
+import { formatoDiaHora, formatoFecha, formatoHora, marcadorTexto, pct } from "./formato.js";
 
 // Factores provisionales sobre λ (se calibrarán en la fase 4). propio = λ del equipo, rival = λ del rival.
 const AJUSTES = {
@@ -80,7 +80,7 @@ function vistaLista() {
     return `<a class="partido" href="#/${estado.comp}/p/${encodeURIComponent(p.id)}">
       <div class="fila"><span class="equipos">${esc(p.local)} – ${esc(p.visitante)}</span><span class="pick">${marcadorTexto(r.mejor)}</span></div>
       ${barra(r.prob)}
-      <div class="meta">${formatoHora(p.inicio_utc)}${tipo ? ` · ${tipo}` : ""}${p.cuotas ? "" : '<span class="etq">sin cuotas</span>'}${p.empate && p.empate.nivel === "alto" ? '<span class="etq emp">empate probable</span>' : ""}</div>
+      <div class="meta">${formatoDiaHora(p.inicio_utc)}${tipo ? ` · ${tipo}` : ""}${p.cuotas ? "" : '<span class="etq">sin cuotas</span>'}${p.empate && p.empate.nivel === "alto" ? '<span class="etq emp">empate probable</span>' : ""}</div>
     </a>`;
   }).join("");
 }
@@ -136,7 +136,7 @@ function vistaDetalle(id) {
   if (!p) { location.hash = `#/${estado.comp}`; return; }
   const r = calcular(p);
   document.getElementById("titulo").innerHTML = `<span class="volver">‹</span> ${esc(p.local)} – ${esc(p.visitante)}`;
-  document.getElementById("subtitulo").textContent = `${COMPS[estado.comp].nombre} · ${formatoHora(p.inicio_utc)}${p.jornada ? ` · Jornada ${p.jornada}` : ""}`;
+  document.getElementById("subtitulo").textContent = `${COMPS[estado.comp].nombre} · ${formatoDiaHora(p.inicio_utc)}${p.jornada ? ` · Jornada ${p.jornada}` : ""}`;
   let diferencia = "";
   if (marcadorTexto(r.mejor) !== marcadorTexto(r.masProbable)) {
     const m = r.m ?? matrizDesdeJson(p);
@@ -198,7 +198,10 @@ async function cargar(comp) {
   return estado.comps[comp];
 }
 
+let navegacion = 0; // evita pintar datos de una pestaña anterior si se cambia rápido mientras carga
+
 async function enrutar() {
+  const esta = ++navegacion;
   // #/<comp> o #/<comp>/p/<id>; #/p/<id> antiguo = LaLiga
   const h = location.hash.replace(/^#\/?/, "");
   const partes = h.split("/");
@@ -206,12 +209,16 @@ async function enrutar() {
   let id = partes[0] === "p" ? partes[1] : partes[1] === "p" ? partes[2] : null;
   estado.comp = comp;
   document.querySelectorAll(".tab[data-comp]").forEach((t) => t.classList.toggle("on", t.dataset.comp === comp));
+  let datos;
   try {
-    estado.datos = await cargar(comp);
+    datos = await cargar(comp);
   } catch (e) {
+    if (esta !== navegacion) return;
     app.innerHTML = `<div class="vacio">No se han podido cargar las predicciones (${esc(e.message)}).</div>`;
     return;
   }
+  if (esta !== navegacion) return; // el usuario ya está en otra pestaña
+  estado.datos = datos;
   document.getElementById("pie").textContent = estado.datos.actualizado
     ? `Actualizado: ${formatoFecha(estado.datos.actualizado)} · Probabilidades, no certezas` : "";
   id ? vistaDetalle(decodeURIComponent(id)) : vistaLista();

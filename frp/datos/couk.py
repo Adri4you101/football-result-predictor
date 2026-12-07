@@ -43,8 +43,16 @@ def descargar(url: str, destino: Path, cliente: httpx.Client | None = None) -> P
 
 
 def descargar_temporadas(temporadas: list[str] = TEMPORADAS, destino: Path = Path("data/raw"),
-                         liga: str = "SP1") -> list[Path]:
-    return [descargar(URL.format(temporada=t, liga=liga), destino / f"{liga}_{t}.csv") for t in temporadas]
+                         liga: str = "SP1", cliente: httpx.Client | None = None) -> list[Path]:
+    """La temporada actual y la anterior se bajan siempre (al cambiar de temporada a la anterior aún le pueden
+    faltar las últimas jornadas); las demás solo si faltan."""
+    rutas = []
+    for t in temporadas:
+        ruta = Path(destino) / f"{liga}_{t}.csv"
+        if t in temporadas[-2:] or not ruta.exists():
+            descargar(URL.format(temporada=t, liga=liga), ruta, cliente=cliente)
+        rutas.append(ruta)
+    return rutas
 
 
 def _fecha(texto: str) -> date:

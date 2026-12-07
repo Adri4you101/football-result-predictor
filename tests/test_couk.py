@@ -22,3 +22,20 @@ def test_cargar_partidos_fechas_y_cuotas():
     assert df.iloc[1].cuota_1 == 1.32
     assert df.iloc[2].cuota_1 == 1.5  # solo B365
     assert math.isnan(df.iloc[3].cuota_1)
+
+
+def test_descargar_temporadas_solo_baja_la_actual_si_las_demas_existen(tmp_path):
+    import httpx
+
+    from frp.datos.couk import descargar_temporadas
+    pedidas = []
+
+    def responder(req):
+        pedidas.append(req.url.path)
+        return httpx.Response(200, content=MINI.read_bytes())
+    cliente = httpx.Client(transport=httpx.MockTransport(responder))
+    descargar_temporadas(["2425", "2526", "2627"], tmp_path, cliente=cliente)
+    assert len(pedidas) == 3
+    descargar_temporadas(["2425", "2526", "2627"], tmp_path, cliente=cliente)
+    # la actual y la anterior (por si al cambiar de temporada aún le faltan las últimas jornadas)
+    assert pedidas[3:] == ["/mmz4281/2526/SP1.csv", "/mmz4281/2627/SP1.csv"]

@@ -63,3 +63,10 @@ test("matrizFinal: paridad con frp.modelo.eliminatoria.matriz_final", () => {
   const sinProrroga = matrizFinal(matriz(1.3, 1.2, -0.05), 1.3, 1.2, null);
   cerca(sinProrroga[1][1], matriz(1.3, 1.2, -0.05)[1][1]);
 });
+
+import { formatoDiaHora } from "../formato.js";
+
+test("formatoDiaHora: día, fecha y hora de Madrid", () => {
+  assert.equal(formatoDiaHora("2026-12-12T20:00:00Z"), "sáb 12 dic 21:00");
+  assert.equal(formatoDiaHora("2026-08-15T19:00:00Z"), "sáb 15 ago 21:00");
+});

@@ -12,13 +12,13 @@ TEMPORADAS_EUROPA = ["2324", "2425", "2526", "2627"]
 
 def descargar_europa(destino: Path = Path("data/raw/europa"), temporadas=TEMPORADAS_EUROPA, ligas=LIGAS_EUROPA,
                      cliente=None) -> list[str]:
-    """La temporada actual (la última) se vuelve a bajar siempre; las cerradas solo si faltan.
+    """La temporada actual y la anterior se vuelven a bajar siempre; las cerradas solo si faltan.
     Cada liga va por separado: devuelve la lista de las que fallaron (se conserva su fichero anterior)."""
     fallos = []
     for liga in ligas:
         for t in temporadas:
             ruta = Path(destino) / f"{liga}_{t}.csv"
-            if t == temporadas[-1] or not ruta.exists():
+            if t in temporadas[-2:] or not ruta.exists():  # actual y anterior siempre (cambio de temporada)
                 try:
                     descargar(URL.format(temporada=t, liga=liga), ruta, cliente=cliente)
                 except Exception as e:

@@ -28,11 +28,15 @@ def proximos_partidos(token: str, dias: int = 10, cliente: httpx.Client | None =
                       competicion: str = "PD", hoy: date | None = None) -> list[Partido]:
     hoy = hoy or datetime.now(timezone.utc).date()
     params = {"dateFrom": hoy.isoformat(), "dateTo": (hoy + timedelta(days=dias)).isoformat()}
+    propio = cliente is None
     c = cliente or httpx.Client(timeout=30)
     try:
         r = c.get(URL_PARTIDOS.format(comp=competicion), params=params, headers={"X-Auth-Token": token})
     except httpx.HTTPError as e:  # sin URL ni cabeceras en el mensaje
         raise RuntimeError(f"football-data.org: error de red ({type(e).__name__})") from None
+    finally:
+        if propio:
+            c.close()
     if r.status_code != 200:
         raise RuntimeError(f"football-data.org: HTTP {r.status_code}")
     partidos = []
@@ -60,7 +64,7 @@ def cuotas_proximas(ruta_fixtures_csv: Path, liga: str = "SP1") -> dict[tuple[st
     salida = {}
     for idx, fila in df.iterrows():
         c = cuotas.loc[idx]
-        if c.isna().any():
+        if c.isna().any() or (c <= 1.0).any():  # cuota ≤ 1 = imposible: se ignora (igual que la web)
             continue
         salida[(normalizar(fila["HomeTeam"]), normalizar(fila["AwayTeam"]))] = tuple(float(x) for x in c)
     return salida
@@ -73,7 +77,11 @@ def partidos_de_fixtures(ruta_fixtures_csv: Path, liga: str = "SP1") -> list[Par
     londres = ZoneInfo("Europe/London")
     partidos = []
     for f in df.itertuples():
-        local_dt = datetime.strptime(f"{f.Date} {f.Time}", "%d/%m/%Y %H:%M").replace(tzinfo=londres)
+        try:
+            local_dt = datetime.strptime(f"{f.Date} {f.Time}", "%d/%m/%Y %H:%M").replace(tzinfo=londres)
+        except (TypeError, ValueError):
+            print(f"Aviso: {f.HomeTeam}-{f.AwayTeam} sin fecha/hora válida en fixtures.csv; se salta")
+            continue
         local, visitante = normalizar(f.HomeTeam), normalizar(f.AwayTeam)
         clave = f"{f.Date}|{local}|{visitante}".encode()
         partidos.append(Partido(zlib.crc32(clave), local_dt.astimezone(timezone.utc), local, visitante, None))

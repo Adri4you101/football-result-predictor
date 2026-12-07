@@ -13,3 +13,10 @@ export function formatoFecha(isoUtc) {
 
 export const pct = (p) => `${Math.round(p * 100)}%`;
 export const marcadorTexto = ([a, b]) => `${a}-${b}`;
+
+export function formatoDiaHora(isoUtc) {
+  const d = new Date(isoUtc);
+  const fecha = new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "short", timeZone: ZONA }).format(d).replace(".", "");
+  const [dia, hora] = formatoHora(isoUtc).split(" ");
+  return `${dia} ${fecha} ${hora}`;
+}

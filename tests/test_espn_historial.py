@@ -89,3 +89,20 @@ def test_recortar_tolera_cuotas_incompletas():
                            "draw": {"open": {"line": "x"}}}}]
     p = parsear_scoreboard(_recortar(_evento_crudo("STATUS_FULL_TIME", odds)), "Copa")[0]
     assert p.cuotas is None  # falta el empate: sin cuotas, pero sin romper
+
+
+def test_indice_de_dias_vacios_se_guarda_aunque_falle(tmp_path):
+    import pytest
+
+    llamadas = []
+
+    def responder(req):
+        llamadas.append(req.url.params["dates"])
+        if len(llamadas) == 3:
+            return httpx.Response(503, json={})
+        return httpx.Response(200, json={"events": []})
+    c = httpx.Client(transport=httpx.MockTransport(responder))
+    with pytest.raises(RuntimeError):
+        descargar_rango("Champions", date(2026, 11, 1), date(2026, 11, 5), tmp_path, c, hoy=date(2026, 12, 7))
+    vacios = (tmp_path / "Champions" / "_dias_sin_partidos.txt").read_text().split()
+    assert vacios == ["20261101", "20261102"]

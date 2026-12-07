@@ -201,7 +201,7 @@ def _predecir_laliga(ahora, hist, cfg) -> int:
     return len(partidos)
 
 
-def _predecir_espn(comp, ahora, entreno, cfg) -> int:
+def _predecir_espn(comp, ahora, entreno, cfg, modelo=None) -> int:
     from datetime import timedelta
 
     from frp.datos.espn import cargar
@@ -212,7 +212,7 @@ def _predecir_espn(comp, ahora, entreno, cfg) -> int:
     rondas = RONDAS_KICKTIPP[comp]
     proximos = [p for p in todos if p.inicio_utc > ahora - timedelta(hours=2) and not p.terminado
                 and p.inicio_utc < ahora + timedelta(days=10) and (rondas is None or p.ronda in rondas)]
-    modelo = ajustar(entreno, fecha_ref=ahora.date(), xi=cfg["xi"])
+    modelo = modelo or ajustar(entreno, fecha_ref=ahora.date(), xi=cfg["xi"])
     datos = predecir_espn(modelo, proximos, todos, cfg["peso_modelo"], entreno[entreno["competicion"] == comp],
                           comp, ahora=ahora)
     escribir_json_atomico(datos, SALIDA.with_name(f"{comp.lower()}.json"))
@@ -232,8 +232,15 @@ def cmd_predecir() -> int:
             entreno_cache["df"] = entrenamiento()
         return entreno_cache["df"]
 
+    def modelo_conjunto(xi):  # un solo ajuste para Champions y Copa (mismos datos)
+        from frp.modelo.dixon_coles import ajustar
+        if xi not in entreno_cache:
+            entreno_cache[xi] = ajustar(entreno(), fecha_ref=ahora.date(), xi=xi)
+        return entreno_cache[xi]
+
     tareas = [("LaLiga", lambda: _predecir_laliga(ahora, hist, cfg["LaLiga"]))]
-    tareas += [(c, lambda c=c: _predecir_espn(c, ahora, entreno(), cfg[c])) for c in INICIO_ESPN]
+    tareas += [(c, lambda c=c: _predecir_espn(c, ahora, entreno(), cfg[c], modelo_conjunto(cfg[c]["xi"])))
+               for c in INICIO_ESPN]
     for comp, tarea in tareas:
         try:
             print(f"{comp}: {tarea()} partidos")

@@ -45,3 +45,15 @@ def test_partidos_de_fixtures_hora_uk_a_utc():
 def test_cuotas_goles_proximas():
     from frp.datos.fdorg import cuotas_goles_proximas
     assert cuotas_goles_proximas(FIX / "fixtures_mini.csv") == {("Barcelona", "Atlético de Madrid"): (1.70, 2.15)}
+
+
+def test_cuotas_proximas_descarta_cuotas_imposibles():
+    c = cuotas_proximas(FIX / "fixtures_mini.csv")
+    assert ("Getafe", "Elche") not in c  # cuota 1,0 = imposible (sin margen): se ignora como en la web
+
+
+def test_partidos_de_fixtures_salta_filas_sin_hora(capsys):
+    from frp.datos.fdorg import partidos_de_fixtures
+    ps = partidos_de_fixtures(FIX / "fixtures_mini.csv")
+    assert ("Getafe", "Elche") not in {(p.local, p.visitante) for p in ps}
+    assert "Getafe" in capsys.readouterr().out
