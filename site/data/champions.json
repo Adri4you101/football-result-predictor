@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-07T19:08:58Z",
+ "actualizado": "2026-12-07T19:15:23Z",
  "competicion": "Champions",
  "partidos": [
   {
@@ -14,28 +14,28 @@
     "2": 0.3407
    },
    "prob_modelo": {
-    "1": 0.4017,
-    "X": 0.216,
-    "2": 0.3823
+    "1": 0.4113,
+    "X": 0.196,
+    "2": 0.3927
    },
    "top3": [
     {
-     "marcador": "1-1",
-     "p": 0.0865
+     "marcador": "2-1",
+     "p": 0.0854
     },
     {
-     "marcador": "2-1",
-     "p": 0.0835
+     "marcador": "1-1",
+     "p": 0.0785
     },
     {
      "marcador": "1-2",
-     "p": 0.0762
+     "p": 0.0783
     }
    ],
    "mejor": {
     "marcador": "2-1",
-    "puntos_esperados": 1.25,
-    "mas_probable": "1-1"
+    "puntos_esperados": 1.28,
+    "mas_probable": "2-1"
    },
    "lambda": {
     "local": 1.783,
@@ -82,27 +82,27 @@
     "2": 0.0735
    },
    "prob_modelo": {
-    "1": 0.8035,
-    "X": 0.1114,
-    "2": 0.0851
+    "1": 0.8147,
+    "X": 0.0988,
+    "2": 0.0865
    },
    "top3": [
     {
      "marcador": "3-1",
-     "p": 0.0858
+     "p": 0.087
     },
     {
      "marcador": "2-1",
-     "p": 0.0845
+     "p": 0.0857
     },
     {
      "marcador": "3-0",
-     "p": 0.0825
+     "p": 0.0837
     }
    ],
    "mejor": {
     "marcador": "3-1",
-    "puntos_esperados": 2.07,
+    "puntos_esperados": 2.1,
     "mas_probable": "3-1"
    },
    "lambda": {
@@ -150,27 +150,27 @@
     "2": 0.0599
    },
    "prob_modelo": {
-    "1": 0.8728,
-    "X": 0.0809,
-    "2": 0.0463
+    "1": 0.8798,
+    "X": 0.0736,
+    "2": 0.0466
    },
    "top3": [
     {
      "marcador": "3-0",
-     "p": 0.1049
+     "p": 0.1057
     },
     {
      "marcador": "4-0",
-     "p": 0.0957
+     "p": 0.0965
     },
     {
      "marcador": "2-0",
-     "p": 0.0862
+     "p": 0.0869
     }
    ],
    "mejor": {
     "marcador": "3-0",
-    "puntos_esperados": 2.25,
+    "puntos_esperados": 2.27,
     "mas_probable": "3-0"
    },
    "lambda": {
@@ -218,27 +218,27 @@
     "2": 0.3018
    },
    "prob_modelo": {
-    "1": 0.5447,
-    "X": 0.1821,
-    "2": 0.2732
+    "1": 0.5567,
+    "X": 0.1653,
+    "2": 0.278
    },
    "top3": [
     {
      "marcador": "2-1",
-     "p": 0.072
-    },
-    {
-     "marcador": "2-2",
-     "p": 0.0646
+     "p": 0.0736
     },
     {
      "marcador": "3-1",
-     "p": 0.0639
+     "p": 0.0653
+    },
+    {
+     "marcador": "2-2",
+     "p": 0.0587
     }
    ],
    "mejor": {
     "marcador": "2-1",
-    "puntos_esperados": 1.49,
+    "puntos_esperados": 1.52,
     "mas_probable": "2-1"
    },
    "lambda": {
@@ -286,27 +286,27 @@
     "2": 0.4889
    },
    "prob_modelo": {
-    "1": 0.2808,
-    "X": 0.2115,
-    "2": 0.5077
+    "1": 0.2878,
+    "X": 0.1918,
+    "2": 0.5204
    },
    "top3": [
     {
      "marcador": "1-2",
-     "p": 0.092
+     "p": 0.0943
     },
     {
      "marcador": "1-1",
-     "p": 0.0889
+     "p": 0.0806
     },
     {
      "marcador": "2-1",
-     "p": 0.0672
+     "p": 0.0689
     }
    ],
    "mejor": {
     "marcador": "1-2",
-    "puntos_esperados": 1.5,
+    "puntos_esperados": 1.54,
     "mas_probable": "1-2"
    },
    "lambda": {
@@ -354,27 +354,27 @@
     "2": 0.2455
    },
    "prob_modelo": {
-    "1": 0.4633,
-    "X": 0.2096,
-    "2": 0.3271
+    "1": 0.4735,
+    "X": 0.1888,
+    "2": 0.3377
    },
    "top3": [
     {
      "marcador": "2-1",
-     "p": 0.1002
+     "p": 0.1024
     },
     {
      "marcador": "1-1",
-     "p": 0.0901
+     "p": 0.0812
     },
     {
      "marcador": "1-2",
-     "p": 0.0696
+     "p": 0.0719
     }
    ],
    "mejor": {
     "marcador": "2-1",
-    "puntos_esperados": 1.45,
+    "puntos_esperados": 1.49,
     "mas_probable": "2-1"
    },
    "lambda": {
@@ -422,27 +422,27 @@
     "2": 0.159
    },
    "prob_modelo": {
-    "1": 0.5428,
-    "X": 0.1963,
-    "2": 0.2609
+    "1": 0.5543,
+    "X": 0.1754,
+    "2": 0.2703
    },
    "top3": [
     {
      "marcador": "2-1",
-     "p": 0.1125
-    },
-    {
-     "marcador": "1-1",
-     "p": 0.0856
+     "p": 0.1148
     },
     {
      "marcador": "1-0",
-     "p": 0.077
+     "p": 0.0786
+    },
+    {
+     "marcador": "1-1",
+     "p": 0.0765
     }
    ],
    "mejor": {
     "marcador": "2-1",
-    "puntos_esperados": 1.68,
+    "puntos_esperados": 1.71,
     "mas_probable": "2-1"
    },
    "lambda": {
@@ -490,27 +490,27 @@
     "2": 0.3687
    },
    "prob_modelo": {
-    "1": 0.4131,
-    "X": 0.2322,
-    "2": 0.3547
+    "1": 0.4252,
+    "X": 0.211,
+    "2": 0.3638
    },
    "top3": [
     {
      "marcador": "1-1",
-     "p": 0.1043
+     "p": 0.0947
     },
     {
      "marcador": "2-1",
-     "p": 0.0851
+     "p": 0.0876
     },
     {
      "marcador": "1-2",
-     "p": 0.0833
+     "p": 0.0855
     }
    ],
    "mejor": {
     "marcador": "2-1",
-    "puntos_esperados": 1.27,
+    "puntos_esperados": 1.31,
     "mas_probable": "1-1"
    },
    "lambda": {
@@ -558,27 +558,27 @@
     "2": 0.2877
    },
    "prob_modelo": {
-    "1": 0.4639,
-    "X": 0.2062,
-    "2": 0.3299
+    "1": 0.4747,
+    "X": 0.1863,
+    "2": 0.339
    },
    "top3": [
     {
      "marcador": "2-1",
-     "p": 0.0903
+     "p": 0.0924
     },
     {
      "marcador": "1-1",
-     "p": 0.0823
+     "p": 0.0744
     },
     {
      "marcador": "1-2",
-     "p": 0.0696
+     "p": 0.0716
     }
    ],
    "mejor": {
     "marcador": "2-1",
-    "puntos_esperados": 1.41,
+    "puntos_esperados": 1.44,
     "mas_probable": "2-1"
    },
    "lambda": {
@@ -626,27 +626,27 @@
     "2": 0.5812
    },
    "prob_modelo": {
-    "1": 0.1676,
-    "X": 0.2146,
-    "2": 0.6178
+    "1": 0.1714,
+    "X": 0.1934,
+    "2": 0.6352
    },
    "top3": [
     {
      "marcador": "0-1",
-     "p": 0.153
+     "p": 0.1573
     },
     {
      "marcador": "0-2",
-     "p": 0.1346
+     "p": 0.1384
     },
     {
-     "marcador": "1-1",
-     "p": 0.0979
+     "marcador": "1-2",
+     "p": 0.0924
     }
    ],
    "mejor": {
     "marcador": "0-1",
-    "puntos_esperados": 1.96,
+    "puntos_esperados": 2.01,
     "mas_probable": "0-1"
    },
    "lambda": {
@@ -694,27 +694,27 @@
     "2": 0.3893
    },
    "prob_modelo": {
-    "1": 0.3596,
-    "X": 0.2267,
-    "2": 0.4137
+    "1": 0.3692,
+    "X": 0.2055,
+    "2": 0.4253
    },
    "top3": [
     {
      "marcador": "1-1",
-     "p": 0.1015
+     "p": 0.092
     },
     {
      "marcador": "1-2",
-     "p": 0.0871
+     "p": 0.0896
     },
     {
      "marcador": "2-1",
-     "p": 0.0827
+     "p": 0.0849
     }
    ],
    "mejor": {
     "marcador": "1-2",
-    "puntos_esperados": 1.29,
+    "puntos_esperados": 1.32,
     "mas_probable": "1-1"
    },
    "lambda": {
@@ -762,28 +762,28 @@
     "2": 0.4079
    },
    "prob_modelo": {
-    "1": 0.3393,
-    "X": 0.2144,
-    "2": 0.4463
+    "1": 0.3471,
+    "X": 0.1957,
+    "2": 0.4572
    },
    "top3": [
     {
-     "marcador": "1-1",
-     "p": 0.0753
-    },
-    {
      "marcador": "1-2",
-     "p": 0.0747
+     "p": 0.0765
     },
     {
-     "marcador": "2-2",
-     "p": 0.0745
+     "marcador": "2-1",
+     "p": 0.0689
+    },
+    {
+     "marcador": "1-1",
+     "p": 0.0687
     }
    ],
    "mejor": {
     "marcador": "1-2",
-    "puntos_esperados": 1.3,
-    "mas_probable": "1-1"
+    "puntos_esperados": 1.33,
+    "mas_probable": "1-2"
    },
    "lambda": {
     "local": 1.855,
@@ -830,28 +830,28 @@
     "2": 0.2405
    },
    "prob_modelo": {
-    "1": 0.4923,
-    "X": 0.2243,
-    "2": 0.2834
+    "1": 0.5054,
+    "X": 0.2019,
+    "2": 0.2927
    },
    "top3": [
     {
-     "marcador": "1-1",
-     "p": 0.1058
-    },
-    {
      "marcador": "2-1",
-     "p": 0.1032
+     "p": 0.106
     },
     {
      "marcador": "1-0",
-     "p": 0.0994
+     "p": 0.102
+    },
+    {
+     "marcador": "1-1",
+     "p": 0.0952
     }
    ],
    "mejor": {
     "marcador": "2-1",
-    "puntos_esperados": 1.54,
-    "mas_probable": "1-1"
+    "puntos_esperados": 1.58,
+    "mas_probable": "2-1"
    },
    "lambda": {
     "local": 1.552,
@@ -898,27 +898,27 @@
     "2": 0.4884
    },
    "prob_modelo": {
-    "1": 0.3506,
-    "X": 0.2085,
-    "2": 0.4409
+    "1": 0.361,
+    "X": 0.1883,
+    "2": 0.4507
    },
    "top3": [
     {
      "marcador": "1-2",
-     "p": 0.0925
+     "p": 0.0945
     },
     {
      "marcador": "1-1",
-     "p": 0.0853
+     "p": 0.0771
     },
     {
      "marcador": "2-1",
-     "p": 0.0716
+     "p": 0.0737
     }
    ],
    "mejor": {
     "marcador": "1-2",
-    "puntos_esperados": 1.37,
+    "puntos_esperados": 1.4,
     "mas_probable": "1-2"
    },
    "lambda": {
@@ -966,28 +966,28 @@
     "2": 0.3144
    },
    "prob_modelo": {
-    "1": 0.4883,
-    "X": 0.2239,
-    "2": 0.2878
+    "1": 0.5029,
+    "X": 0.2022,
+    "2": 0.2949
    },
    "top3": [
     {
-     "marcador": "1-1",
-     "p": 0.1059
+     "marcador": "2-1",
+     "p": 0.0962
     },
     {
-     "marcador": "2-1",
-     "p": 0.0934
+     "marcador": "1-1",
+     "p": 0.0956
     },
     {
      "marcador": "1-0",
-     "p": 0.0923
+     "p": 0.0951
     }
    ],
    "mejor": {
     "marcador": "2-1",
-    "puntos_esperados": 1.48,
-    "mas_probable": "1-1"
+    "puntos_esperados": 1.52,
+    "mas_probable": "2-1"
    },
    "lambda": {
     "local": 1.71,
@@ -1034,27 +1034,27 @@
     "2": 0.3695
    },
    "prob_modelo": {
-    "1": 0.3795,
-    "X": 0.2253,
-    "2": 0.3952
+    "1": 0.3895,
+    "X": 0.2039,
+    "2": 0.4066
    },
    "top3": [
     {
      "marcador": "1-1",
-     "p": 0.1014
+     "p": 0.0917
     },
     {
      "marcador": "2-1",
-     "p": 0.086
+     "p": 0.0883
     },
     {
      "marcador": "1-2",
-     "p": 0.0851
+     "p": 0.0875
     }
    ],
    "mejor": {
     "marcador": "1-2",
-    "puntos_esperados": 1.24,
+    "puntos_esperados": 1.27,
     "mas_probable": "1-1"
    },
    "lambda": {
@@ -1102,27 +1102,27 @@
     "2": 0.1592
    },
    "prob_modelo": {
-    "1": 0.5495,
-    "X": 0.2092,
-    "2": 0.2413
+    "1": 0.5628,
+    "X": 0.1865,
+    "2": 0.2507
    },
    "top3": [
     {
      "marcador": "1-0",
-     "p": 0.1153
+     "p": 0.1181
     },
     {
      "marcador": "2-1",
-     "p": 0.115
+     "p": 0.1178
     },
     {
-     "marcador": "1-1",
-     "p": 0.0991
+     "marcador": "2-0",
+     "p": 0.0944
     }
    ],
    "mejor": {
     "marcador": "1-0",
-    "puntos_esperados": 1.72,
+    "puntos_esperados": 1.76,
     "mas_probable": "1-0"
    },
    "lambda": {
@@ -1170,28 +1170,28 @@
     "2": 0.3458
    },
    "prob_modelo": {
-    "1": 0.4136,
-    "X": 0.2191,
-    "2": 0.3673
+    "1": 0.4243,
+    "X": 0.1982,
+    "2": 0.3775
    },
    "top3": [
     {
-     "marcador": "1-1",
-     "p": 0.0948
+     "marcador": "2-1",
+     "p": 0.0901
     },
     {
-     "marcador": "2-1",
-     "p": 0.0879
+     "marcador": "1-1",
+     "p": 0.0858
     },
     {
      "marcador": "1-2",
-     "p": 0.0803
+     "p": 0.0825
     }
    ],
    "mejor": {
     "marcador": "2-1",
-    "puntos_esperados": 1.29,
-    "mas_probable": "1-1"
+    "puntos_esperados": 1.32,
+    "mas_probable": "2-1"
    },
    "lambda": {
     "local": 1.706,

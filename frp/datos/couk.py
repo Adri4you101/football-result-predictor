@@ -1,5 +1,6 @@
 """Histórico de football-data.co.uk: resultados y cuotas."""
 import io
+import os
 from datetime import date, datetime
 from pathlib import Path
 
@@ -23,11 +24,21 @@ def leer_csv_couk(contenido: bytes) -> pd.DataFrame:
     return pd.read_csv(io.StringIO(contenido.decode("latin-1")))
 
 
-def descargar(url: str, destino: Path) -> Path:
-    r = httpx.get(url, timeout=30, follow_redirects=True)
+def descargar(url: str, destino: Path, cliente: httpx.Client | None = None) -> Path:
+    """Descarga un CSV de co.uk; solo sustituye el fichero si lo recibido es un CSV con partidos."""
+    r = cliente.get(url) if cliente else httpx.get(url, timeout=30, follow_redirects=True)
     r.raise_for_status()
+    try:
+        df = leer_csv_couk(r.content)
+    except Exception as e:
+        raise ValueError(f"{url}: no es un CSV válido ({type(e).__name__})") from None
+    if not {"HomeTeam", "AwayTeam"} <= set(df.columns):
+        raise ValueError(f"{url}: CSV sin columnas de partidos")
+    destino = Path(destino)
     destino.parent.mkdir(parents=True, exist_ok=True)
-    destino.write_bytes(r.content)
+    tmp = destino.with_suffix(".tmp")
+    tmp.write_bytes(r.content)
+    os.replace(tmp, destino)
     return destino
 
 

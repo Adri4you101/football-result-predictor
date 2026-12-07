@@ -36,3 +36,12 @@ COUK_A_ESPN: dict[str, str] = {v: k for k, v in ESPN_A_COUK.items()}
 
 def nombre_europeo(nombre_couk: str) -> str:
     return COUK_A_ESPN.get(nombre_couk.strip(), nombre_couk.strip())
+
+# Clubes de Champions de ligas que NO cargamos (Austria, Noruega, Chequia, Ucrania, Croacia…): solo tienen sus
+# partidos de Champions. Un club de Champions que no esté en ninguna liga cargada ni aquí hace fallar
+# tests/test_europa.py::test_ningun_equipo_de_champions_se_parte_en_dos (posible nombre distinto en co.uk).
+CLUBES_SIN_LIGA: set[str] = {
+    "Bodo/Glimt", "Dinamo Zagreb", "F.C. København", "FK Qarabag", "Kairat Almaty", "LASK Linz", "Pafos",
+    "RB Salzburg", "Red Star Belgrade", "SK Sturm Graz", "Sabah FK", "Shakhtar Donetsk", "Slavia Prague",
+    "Slovan Bratislava", "Sparta Prague", "Viking FK", "Young Boys",
+}

@@ -124,4 +124,5 @@ def test_champions_liga_con_menos_empates():
     ida = _espn("i", df.fecha.max() + timedelta(days=5), "B", "C", None, None, ronda="round-of-16", pierna=1, estado="SCHEDULED")
     m_liga, _, _, _ = matriz_partido(modelo, liga, [])
     m_ida, _, _, _ = matriz_partido(modelo, ida, [])
-    assert np.trace(m_liga) == pytest.approx(0.8 * np.trace(m_ida) / (1 - 0.2 * np.trace(m_ida)))
+    from frp.modelo.eliminatoria import FACTOR_EMPATE_LIGA_CHAMPIONS as f
+    assert np.trace(m_liga) == pytest.approx(f * np.trace(m_ida) / (1 - (1 - f) * np.trace(m_ida)))

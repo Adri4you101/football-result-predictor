@@ -44,17 +44,17 @@ Candidato de la comparativa de modelos. Se sigue en los mismos partidos que prod
 
 ## Champions (resultado tras prórroga y penaltis, como puntúa Kicktipp)
 
-Desde 2024-07-01, 468 partidos. Solo modelo: ESPN no guarda las cuotas de partidos pasados (las vamos guardando desde ahora). Modelo conjunto LaLiga + Champions + Copa con nivel de goles por competición.
+Desde 2024-07-01, 468 partidos. Solo modelo: ESPN no guarda las cuotas de partidos pasados (las vamos guardando desde ahora). Modelo conjunto LaLiga + Champions + Copa + 10 ligas europeas, con nivel de goles por competición.
 
 | Estrategia | Acierto 1X2 | Exactos | Puntos/partido | Log-loss 1X2 |
 |---|---|---|---|---|
-| Modelo | 61,5% | 7,7% | 1,68 | 0,890 |
+| Modelo | 61,5% | 7,7% | 1,68 | 0,885 |
 | Fijo: 2-1 al local | 51,1% | 6,6% | 1,41 | 1,099 |
 | Fijo: 1-1 | 15,0% | 5,1% | 0,60 | 1,099 |
 
 ## Copa (resultado tras prórroga y penaltis, como puntúa Kicktipp)
 
-Desde 2024-07-01, 34 partidos (solo desde octavos). Solo modelo: ESPN no guarda las cuotas de partidos pasados (las vamos guardando desde ahora). Modelo conjunto LaLiga + Champions + Copa con nivel de goles por competición.
+Desde 2024-07-01, 34 partidos (solo desde octavos). Solo modelo: ESPN no guarda las cuotas de partidos pasados (las vamos guardando desde ahora). Modelo conjunto LaLiga + Champions + Copa + 10 ligas europeas, con nivel de goles por competición.
 
 | Estrategia | Acierto 1X2 | Exactos | Puntos/partido | Log-loss 1X2 |
 |---|---|---|---|---|

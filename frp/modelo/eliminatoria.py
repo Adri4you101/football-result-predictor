@@ -7,9 +7,10 @@ TANDAS = {(4, 3): 0.24, (4, 2): 0.17, (5, 4): 0.13, (3, 2): 0.10, (5, 3): 0.08, 
           (6, 5): 0.06, (4, 1): 0.03, (7, 6): 0.03, (3, 0): 0.03, (8, 7): 0.01}
 _TOTAL_TANDAS = sum(TANDAS.values())
 RONDAS_SIN_PRORROGA = {"league-phase", "group-stage"}
-# En la fase de liga de Champions el modelo sobreestima los empates (20% previsto, 14% real en 2024-2026);
-# ×0,8 mejora la log-loss fuera de muestra (docs/investigacion/EMPATES.md).
-FACTOR_EMPATE_LIGA_CHAMPIONS = 0.8
+# En la fase de liga de Champions el modelo sobreestima los empates (docs/investigacion/EMPATES.md).
+# Elegido con validación temporal tras añadir las ligas europeas: ×0,6 es el mejor en 2024/25-2025/26 (selección)
+# y en 2026/27 (prueba): log-loss 0,842 → 0,833 frente a ×0,8; P(X) prevista 13,7% frente a 12,2% real.
+FACTOR_EMPATE_LIGA_CHAMPIONS = 0.6
 FRACCION_PRORROGA = 30 / 90
 MAX_GOLES_PRORROGA = 6
 

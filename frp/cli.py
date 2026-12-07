@@ -61,12 +61,9 @@ def cmd_actualizar() -> int:
     descargar_fixtures(RAW / "fixtures.csv")
     print(f"Descargadas {len(rutas)} temporadas y fixtures.csv")
     fallos_europa = 0
-    try:
-        descargar_europa(EUROPA)
-        print("Ligas europeas: al día")
-    except Exception as e:  # no imprescindible: el modelo sigue con lo que haya en caché
-        fallos_europa = 1
-        print(f"Ligas europeas: ERROR {type(e).__name__}: {e}")
+    fallidas = descargar_europa(EUROPA)  # no imprescindible: el modelo sigue con lo que haya en caché
+    fallos_europa = 1 if fallidas else 0
+    print("Ligas europeas: al día" if not fallidas else f"Ligas europeas: fallaron {', '.join(fallidas)}")
     hoy = datetime.now(timezone.utc).date()
     from datetime import timedelta
     fallos = 0
@@ -126,8 +123,8 @@ def _secciones_espn(xi: float) -> list[str]:
             "",
             f"Desde {INICIO_BACKTEST_ESPN.isoformat()}, {len(preds)} partidos"
             + (" (solo desde octavos)" if rondas else "") + ". Solo modelo: ESPN no guarda las cuotas de partidos "
-            "pasados (las vamos guardando desde ahora). Modelo conjunto LaLiga + Champions + Copa con nivel de goles "
-            "por competición.",
+            "pasados (las vamos guardando desde ahora). Modelo conjunto LaLiga + Champions + Copa + 10 ligas europeas, con "
+            "nivel de goles por competición.",
             "",
             "| Estrategia | Acierto 1X2 | Exactos | Puntos/partido | Log-loss 1X2 |",
             "|---|---|---|---|---|",

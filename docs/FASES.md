@@ -8,7 +8,7 @@ Al empezar una fase: escribir su plan en `docs/superpowers/plans/` y moverla a "
 | 1 | LaLiga: modelo, recomendación Kicktipp, web, despliegue diario | ✅ Hecha (2026-12-07) | — |
 | 2 | Champions y Copa con prórroga y penaltis | ✅ Hecha (2026-12-07) | — |
 | 3 | Alineaciones (previstas y confirmadas) + avisos a Telegram | Aparcada | Cuando decida Adrián |
-| 4 | Eliminatorias y Champions a punto | **En curso** (rama `fase-4-eliminatorias`) | **Antes de los octavos de Copa (enero) y de las eliminatorias de Champions (febrero)** |
+| 4 | Eliminatorias y Champions a punto | ✅ Hecha (2026-12-08), salvo calibrar el peso con cuotas y la prueba en directo | **Antes de los octavos de Copa (enero) y de las eliminatorias de Champions (febrero)** |
 | 5 | Registro de tus pronósticos y comparación automática | Pendiente | — |
 | 6 | Porra del bar (Madrid + Barça exactos + 1X2 del Cacereño) | Pendiente | — |
 | 7 | Calidad: seguridad (Trivy) y deuda técnica | Pendiente | Cuando haya hueco |
@@ -56,6 +56,10 @@ Fuente: **TheSportsDB** para la Primera RFEF grupo 1 (detalles en `docs/FUENTES.
 - [ ] ESPN: descarga en paralelo para el primer histórico; guardar `_dias_sin_partidos.txt` aunque la descarga se corte.
 - [ ] Web: comprobar el hash tras `await cargar` (cambio rápido de pestaña).
 - [ ] Ajustar el modelo conjunto una sola vez para Champions y Copa.
+- [ ] (Revisión fase 4) Fuerza por liga, no solo nivel de goles: hoy Celtic u Olympiacos salen cerca de la élite porque el nivel de cada liga sube o baja los goles de ambos equipos por igual; probar un desplazamiento de fuerza por liga.
+- [ ] (Revisión fase 4) Cambio de temporada: al añadir "2728" a `TEMPORADAS_EUROPA`, refrescar también la anterior unos días para no perder las últimas jornadas.
+- [ ] (Revisión fase 4) Reforzar `test_filtro_de_copa_no_quita_ligas_extranjeras` (equipo solo de Copa junto a equipos de liga extranjera) y `test_ajustar_empates` (no repetir la fórmula de la implementación).
+- [ ] (Revisión fase 4) Vigilar el tamaño del repo por los CSV europeos que se actualizan cada día.
 
 ## Fase X — Previa del partido estilo Flashscore
 Idea: en el detalle de cada partido, una previa escrita como las de Flashscore, **generada por nosotros a partir de datos** (sin copiar textos de Flashscore/Opta ni hacer scraping). Ejemplo de referencia: la previa Sevilla–Málaga que pasó Adrián (estructura, no contenido).

@@ -21,8 +21,8 @@ const estado = { comps: {}, comp: "laliga", datos: null, ajustes: {} };
 
 // Puede haber prórroga (y penaltis): Kicktipp puntúa el resultado final, los ajustes solo valen a 90'.
 const conProrroga = (p) => p.eliminatoria?.prorroga !== null && p.eliminatoria?.prorroga !== undefined;
-// Espejo de frp.modelo.eliminatoria: en la fase de liga de Champions los empates a 90' se multiplican por 0,8.
-const FACTOR_EMPATE_LIGA_CHAMPIONS = 0.8;
+// Espejo de frp.modelo.eliminatoria: en la fase de liga de Champions los empates a 90' se multiplican por 0,6.
+const FACTOR_EMPATE_LIGA_CHAMPIONS = 0.6;
 
 function ajustarEmpates(m, factor) {
   const a = m.map((fila, i) => fila.map((v, j) => (i === j ? v * factor : v)));
@@ -87,9 +87,8 @@ function vistaLista() {
 
 function chips(p, lado) {
   const activos = estado.ajustes[claveAjuste(p)]?.[lado] ?? new Set();
-  const off = "";
   return Object.entries(AJUSTES).map(([k, a]) =>
-    `<button class="chip${activos.has(k) ? " on" : ""}" data-lado="${lado}" data-ajuste="${k}"${off}>${a.texto}</button>`).join("");
+    `<button class="chip${activos.has(k) ? " on" : ""}" data-lado="${lado}" data-ajuste="${k}">${a.texto}</button>`).join("");
 }
 
 const TEXTO_NIVEL = { bajo: "Bajo", medio: "Medio", alto: "Alto" };
@@ -142,7 +141,7 @@ function vistaDetalle(id) {
   if (marcadorTexto(r.mejor) !== marcadorTexto(r.masProbable)) {
     const m = r.m ?? matrizDesdeJson(p);
     const dif = r.ep - puntosEsperados(r.masProbable, m);
-    diferencia = `<div class="peq">Le saca ${dif.toFixed(2).replace(".", ",")} pts al ${marcadorTexto(r.masProbable)}, aunque el ${marcadorTexto(r.masProbable)} sea más probable</div>`;
+    if (dif >= 0.005) diferencia = `<div class="peq">Le saca ${dif.toFixed(2).replace(".", ",")} pts al ${marcadorTexto(r.masProbable)}, aunque el ${marcadorTexto(r.masProbable)} sea más probable</div>`;
   }
   const pl = p.perfil.local, pv = p.perfil.visitante;
   app.innerHTML = `${bloqueEliminatoria(p)}
