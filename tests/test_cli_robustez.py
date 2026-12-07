@@ -10,14 +10,17 @@ def test_actualizar_sigue_si_falla_espn(monkeypatch):
     def falla(*a, **k):
         raise RuntimeError("ESPN uefa.champions: HTTP 503")
     monkeypatch.setattr("frp.datos.espn.descargar_rango", falla)
+    monkeypatch.setattr("frp.datos.rfef.descargar_rfef", lambda *a, **k: llamadas.append("rfef"))
+    monkeypatch.setattr("frp.datos.europa.descargar_europa", lambda *a, **k: [])
     assert cli.cmd_actualizar() == 1
-    assert llamadas == ["couk", "fixtures"]
+    assert llamadas == ["couk", "fixtures", "rfef"]
 
 
 def test_predecir_laliga_aunque_falle_entrenamiento_espn(monkeypatch):
     hechos = []
     monkeypatch.setattr(cli, "historico", lambda: "hist")
     monkeypatch.setattr(cli, "_predecir_laliga", lambda ahora, hist, cfg: hechos.append(hist) or 10)
+    monkeypatch.setattr(cli, "_predecir_bar", lambda ahora, hist, cfg: 0)
 
     def falla():
         raise ValueError("caché ESPN ilegible")
@@ -38,6 +41,7 @@ def test_modelo_conjunto_se_ajusta_una_vez(monkeypatch, tmp_path):
     monkeypatch.setattr(cli, "historico", lambda: df)
     monkeypatch.setattr(cli, "entrenamiento", lambda: df)
     monkeypatch.setattr(cli, "_predecir_laliga", lambda ahora, hist, cfg: 0)
+    monkeypatch.setattr(cli, "_predecir_bar", lambda ahora, hist, cfg: 0)
     monkeypatch.setattr(espn, "cargar", lambda carpeta: [])
     monkeypatch.setattr(pred, "escribir_json_atomico", lambda datos, ruta: None)
     assert cli.cmd_predecir() == 0

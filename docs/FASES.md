@@ -10,7 +10,7 @@ Al empezar una fase: escribir su plan en `docs/superpowers/plans/` y moverla a "
 | 3 | Alineaciones (previstas y confirmadas) + avisos a Telegram | Aparcada | Cuando decida Adrián |
 | 4 | Eliminatorias y Champions a punto | ✅ Hecha (2026-12-08), salvo calibrar el peso con cuotas y la prueba en directo | **Antes de los octavos de Copa (enero) y de las eliminatorias de Champions (febrero)** |
 | 5 | Registro de tus pronósticos y comparación automática | Pendiente | — |
-| 6 | Porra del bar (Madrid + Barça exactos + 1X2 del Cacereño) | Pendiente | — |
+| 6 | Porra del bar (Madrid + Barça exactos + 1X2 del Cacereño) | **En curso** (rama `fase-6-bar`) | — |
 | 7 | Calidad: seguridad (Trivy) y deuda técnica | ✅ Hecha (2026-12-08), salvo 3 mejoras opcionales | — |
 | X | Previa del partido estilo Flashscore | Idea a futuro | — |
 

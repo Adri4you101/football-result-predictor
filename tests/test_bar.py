@@ -50,3 +50,24 @@ def test_prediccion_bar_probabilidad_conjunta():
     assert d["finde"] == {"sabado": "2026-12-12", "domingo": "2026-12-13"}
     sin = dict(madrid, prob=None, pronostico=None, aviso="No juega este fin de semana")
     assert prediccion_bar([sin, barca, cac], (date(2026, 12, 12), date(2026, 12, 13)), _utc(2026, 12, 8, 6))["prob_conjunta"] is None
+
+
+def test_construir_bar_con_modelos():
+    from datetime import timedelta
+
+    from sinteticos import simular
+
+    from frp.bar import construir_bar
+    from frp.datos.rfef import PartidoRfef
+    from frp.modelo.dixon_coles import ajustar
+    df = simular()
+    m = ajustar(df, fecha_ref=df.fecha.max() + timedelta(days=1))
+    laliga = [Partido(1, _utc(2026, 12, 12, 20), "Fuerte", "Real Madrid", 16),
+              Partido(2, _utc(2026, 12, 13, 15), "Barcelona", "Debil", 16)]
+    rfef = [PartidoRfef("9", _utc(2026, 12, 13, 11), "B", "Cacereño", None, None, 16)]
+    d = construir_bar(laliga, m, {(("Barcelona", "Debil")): (1.3, 5.5, 9.0)}, 0.5, rfef, m, _utc(2026, 12, 8, 6))
+    madrid, barca, cac = d["apuestas"]
+    assert madrid["equipo"] == "Real Madrid" and madrid["tipo"] == "exacto" and madrid["partido"]["local"] == "Fuerte"
+    assert barca["prob"] > 0 and cac["tipo"] == "1X2" and cac["pronostico"] in ("1", "X", "2")
+    assert set(cac["prob_1x2"]) == {"1", "X", "2"}
+    assert d["prob_conjunta"] == pytest.approx(madrid["prob"] * barca["prob"] * cac["prob"], rel=1e-3)

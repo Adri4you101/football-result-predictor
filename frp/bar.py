@@ -54,3 +54,37 @@ def prediccion_bar(apuestas: list[dict], finde: tuple[date, date], ahora: dateti
     conjunta = float(np.prod(probs)) if all(p is not None for p in probs) else None
     return {"actualizado": _iso(ahora), "finde": {"sabado": finde[0].isoformat(), "domingo": finde[1].isoformat()},
             "apuestas": apuestas, "prob_conjunta": None if conjunta is None else round(conjunta, 5)}
+
+
+def construir_bar(partidos_laliga, modelo_laliga, cuotas: dict, peso_modelo: float, partidos_rfef, modelo_rfef,
+                  ahora: datetime) -> dict:
+    """Las tres apuestas del fin de semana. Madrid y Barça: matriz de LaLiga mezclada con las cuotas (como la web);
+    Cacereño: Dixon-Coles de la Primera RFEF grupo 1 (sin cuotas)."""
+    from frp.modelo.dixon_coles import lambdas, matriz
+    from frp.modelo.mercado import mezclar, prob_1x2, prob_implicitas
+
+    finde = fin_de_semana(ahora)
+    apuestas = []
+    for equipo in EQUIPOS_EXACTO:
+        p = partido_en_finde(partidos_laliga, equipo, finde)
+        if p is None:
+            apuestas.append({"equipo": equipo, "partido": None, "tipo": "exacto", "pronostico": None, "prob": None,
+                             "aviso": "No juega en LaLiga este sábado ni domingo"})
+            continue
+        c = cuotas.get((p.local, p.visitante))
+        m = mezclar(matriz(*lambdas(modelo_laliga, p.local, p.visitante), modelo_laliga.rho),
+                    prob_implicitas(*c) if c else None, peso_modelo)
+        pron, prob = apuesta_exacto(m)
+        apuestas.append({"equipo": equipo, "partido": info_partido(p), "tipo": "exacto", "pronostico": pron,
+                         "prob": round(prob, 4)})
+    p = partido_en_finde([x for x in partidos_rfef if not x.terminado], CACERENO, finde)
+    if p is None:
+        apuestas.append({"equipo": CACERENO, "partido": None, "tipo": "1X2", "pronostico": None, "prob": None,
+                         "aviso": "No juega este sábado ni domingo"})
+    else:
+        probs = prob_1x2(matriz(*lambdas(modelo_rfef, p.local, p.visitante), modelo_rfef.rho))
+        pron, prob = apuesta_1x2(probs)
+        apuestas.append({"equipo": CACERENO, "partido": info_partido(p), "tipo": "1X2", "pronostico": pron,
+                         "prob": round(prob, 4),
+                         "prob_1x2": {k: round(v, 4) for k, v in zip(("1", "X", "2"), probs)}})
+    return prediccion_bar(apuestas, finde, ahora)
