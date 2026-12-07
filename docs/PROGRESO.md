@@ -12,7 +12,7 @@
 3. Fase 1: versión usable de LaLiga.
 
 ## Bloqueos / pendiente de Adrián
-- Crear el repo vacío `porra-predictor` en GitHub (no hay `gh` en el Mac) para poder hacer push.
+- (Hecho) Repo en GitHub: https://github.com/Adri4you101/football-result-predictor
 - Claves gratuitas: API-Football, football-data.org, The Odds API, bot de Telegram (fase 3).
 - Comprobar con una eliminatoria pasada si su Kicktipp suma los goles de la tanda de penaltis al marcador.
 
