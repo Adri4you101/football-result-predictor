@@ -12,7 +12,7 @@ Al empezar una fase: escribir su plan en `docs/superpowers/plans/` y moverla a "
 | 5 | Registro de tus pronósticos y comparación automática | Pendiente | — |
 | 6 | Porra del bar (Madrid + Barça exactos + 1X2 del Cacereño) | ✅ Hecha (2026-12-08); el modelo del Cacereño aún no supera a «siempre local» | — |
 | 7 | Calidad: seguridad (Trivy) y deuda técnica | ✅ Hecha (2026-12-08), salvo 3 mejoras opcionales | — |
-| X | Previa del partido estilo Flashscore | Idea a futuro | — |
+| X | Previa del partido estilo Flashscore | **Versión 1 hecha (LaLiga, 2026-12-08)**; falta Champions/Copa y jugadores/bajas (con BSD) | — |
 
 ---
 
@@ -72,10 +72,11 @@ Fuente: **TheSportsDB** para la Primera RFEF grupo 1 (detalles en `docs/FUENTES.
 
 ## Fase X — Previa del partido estilo Flashscore
 Idea: en el detalle de cada partido, una previa escrita como las de Flashscore, **generada por nosotros a partir de datos** (sin copiar textos de Flashscore/Opta ni hacer scraping). Ejemplo de referencia: la previa Sevilla–Málaga que pasó Adrián (estructura, no contenido).
-- [ ] **Titular**: situación de cada equipo (posición, racha, objetivo).
-- [ ] **Forma actual**: últimos resultados, rachas (sin ganar, sin perder, en casa/fuera), comparativa con temporadas anteriores, partidos de Copa entre semana.
-- [ ] **Historial (H2H)**: últimos enfrentamientos, rachas en ese campo.
-- [ ] **Estadísticas y rachas destacadas**: goles por parte, tiros a puerta, márgenes de victoria, córners (necesita estadísticas por partido: BSD las tiene).
+- [x] **Titular**: situación de cada equipo (posición, racha, objetivo).
+- [x] **Forma actual**: últimos resultados, rachas (sin ganar, sin perder, en casa/fuera), comparativa con temporadas anteriores, partidos de Copa entre semana.
+- [x] **Historial (H2H)**: últimos enfrentamientos, rachas en ese campo.
+- [x] **Estadísticas y rachas destacadas** en LaLiga con los CSV de co.uk (goles por parte, tiros a puerta, córners, más de 2,5, ambos marcan).
+- [ ] Previa también para Champions y Copa (necesita estadísticas por partido: BSD).
 - [ ] **Jugadores clave y bajas** (BSD: estadísticas de jugadores y disponibilidad).
-- [ ] **Probabilidad de victoria** con nuestro 1X2 y la recomendación Kicktipp.
-- [ ] Generación del texto con plantillas que eligen los datos más llamativos (sin coste; nada de LLM de pago).
+- [x] **Probabilidad de victoria** con nuestro 1X2 y la recomendación Kicktipp.
+- [x] Generación del texto con plantillas que eligen los datos más llamativos (sin coste; nada de LLM de pago).

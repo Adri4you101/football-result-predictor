@@ -262,6 +262,7 @@ def _predecir_laliga(ahora, hist, cfg) -> int:
     modelo = ajustar(hist, fecha_ref=ahora.date(), xi=cfg["xi"])  # solo LaLiga: es el modelo medido en el backtest
     datos = predecir(modelo, partidos, cuotas_proximas(RAW / "fixtures.csv"), cfg["peso_modelo"], hist, ahora=ahora,
                      cuotas_goles=cuotas_goles_proximas(RAW / "fixtures.csv"))
+    _anadir_previas(datos)
     escribir_json_atomico(datos, SALIDA)
     return len(partidos)
 
@@ -282,6 +283,20 @@ def _predecir_espn(comp, ahora, entreno, cfg, modelo=None) -> int:
                           comp, ahora=ahora)
     escribir_json_atomico(datos, SALIDA.with_name(f"{comp.lower()}.json"))
     return len(proximos)
+
+
+def _anadir_previas(datos: dict) -> None:
+    """Previa estilo Flashscore (fase X) en cada partido de LaLiga; si falla, el JSON sale sin previa."""
+    try:
+        from frp.previa import cargar_estadisticas, generar_previa
+        rutas = sorted(RAW.glob("SP1_*.csv"))
+        todo = cargar_estadisticas(rutas)
+        temporada = todo[todo["temporada"] == rutas[-1].stem.split("_")[-1]]
+        for p in datos["partidos"]:
+            prob = (p["prob"]["1"], p["prob"]["X"], p["prob"]["2"])
+            p["previa"] = generar_previa(p["local"], p["visitante"], todo, temporada, prob)
+    except Exception as e:
+        print(f"Previa: no se ha podido generar ({type(e).__name__}: {e})")
 
 
 def _predecir_bar(ahora, hist, cfg) -> int:

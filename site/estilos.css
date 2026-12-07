@@ -41,3 +41,6 @@ main { background: #fff; }
 .mt { margin-top: 6px; }
 .etq.emp { background: #fef9c3; color: #854d0e; }
 .nivel.bajo { color: #15803d; } .nivel.medio { color: #a16207; } .nivel.alto { color: #b91c1c; }
+.previa p { margin: 6px 0; font-size: 14px; line-height: 1.45; }
+.previa ul { margin: 4px 0 6px; padding-left: 18px; font-size: 14px; line-height: 1.45; }
+.previa summary { cursor: pointer; }

@@ -141,6 +141,17 @@ function bloqueEmpate(p) {
       : "Si pones empate, mejor 1-1 que 0-0: el 0-0 sale menos de lo que se espera."}</div></section>`;
 }
 
+function bloquePrevia(p) {
+  const v = p.previa;
+  if (!v) return "";
+  const parrafos = [...v.forma, v.h2h].filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join("");
+  const datos = v.datos.length ? `<div class="h mt">Datos destacados</div><ul>${v.datos.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : "";
+  return `<section class="sec"><details class="previa" open>
+    <summary class="h">Previa del partido</summary>
+    <p><b>${esc(v.titular)}</b></p>${parrafos}${datos}
+    <p class="peq">${esc(v.probabilidad)}</p></details></section>`;
+}
+
 function bloqueEnPrueba(p) {
   const e = p.en_prueba;
   if (!e) return "";
@@ -182,6 +193,7 @@ function vistaDetalle(id) {
     <section class="sec"><div class="h">Mejor para Kicktipp</div>
       <div class="mejor"><div class="fila"><b>${marcadorTexto(r.mejor)}</b><span>≈ ${r.ep.toFixed(2).replace(".", ",")} pts de media</span></div>${diferencia}</div></section>
     ${bloqueEmpate(p)}
+    ${bloquePrevia(p)}
     <section class="sec"><div class="h">3 resultados más probables</div>
       ${r.top3.map((t) => `<div class="marc"><span>${marcadorTexto(t.marcador)}</span><span>${pct(t.p)}</span></div>`).join("")}</section>
     <section class="sec"><div class="h">Perfil (últimos 10 en casa / fuera)</div>
