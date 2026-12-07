@@ -1,0 +1,16 @@
+# Decisiones
+
+Formato: fecha — decisión — motivo. Las más nuevas abajo.
+
+- 2026-12-07 — Prioridad: porra Kicktipp; la del bar queda aplazada. — Le lleva más tiempo; la del bar cambia de partidos según la jornada.
+- 2026-12-07 — Python para datos y modelo. — Librerías específicas (penaltyblog, SciPy); en Rust y Go no existen.
+- 2026-12-07 — Modelo de goles tipo Poisson / Dixon-Coles con ponderación temporal; Champions calibrada aparte. — Capta perfiles por equipo (p. ej. el Barça encaja pero marca 3+).
+- 2026-12-07 — Recomendar el marcador de máximos puntos esperados, no el más probable. — Reglas: victoria 2/3/6, empate 3/6.
+- 2026-12-07 — Métrica de éxito: puntos por jornada frente a su media; se descartan los objetivos 40% 1X2 / 20% exacto. — Ya acierta el 60% en 1X2; un 20% de exactos es irreal.
+- 2026-12-07 — Solo fuentes gratuitas; sin scraping de Flashscore, Forebet, BeSoccer ni Transfermarkt. — Coste 0 € y robustez.
+- 2026-12-07 — Plan B de alineaciones: JSON no oficiales de ESPN o Sofascore si API-Football gratis no cubre la temporada. — Elegido por Adrián.
+- 2026-12-07 — Las cuotas previas al partido se usan como entrada del modelo; nada de apuestas ni value bets. — Petición de Adrián.
+- 2026-12-07 — GitHub Actions + GitHub Pages; cron externo gratuito por webhook cada 10 min en la hora previa a cada partido; avisos a Telegram. — Gratis, usable desde el móvil, el cron de GitHub se retrasa.
+- 2026-12-07 — Web pública. — Sus amigos no son técnicos y Kicktipp oculta los pronósticos hasta el cierre.
+- 2026-12-07 — Ajustes manuales como algo secundario. — Las alineaciones automáticas cubren casi todo.
+- 2026-12-07 — Memoria del proyecto en ficheros .md (CLAUDE.md, PROGRESO, DECISIONES, FUENTES). — Retomar sin repetir contexto.

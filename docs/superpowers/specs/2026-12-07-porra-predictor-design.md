@@ -57,7 +57,7 @@ Hipótesis a comprobar con datos (no hechos):
 **Métrica de éxito:** puntos Kicktipp por jornada frente a la media actual de Adrián. Secundarias: % 1X2 y % exacto frente a la línea base de arriba. Los objetivos iniciales "40% 1X2 / 20% exacto" quedan descartados: el primero ya lo supera Adrián y el segundo es irreal (las casas rondan el 10-12%).
 
 **No-objetivos (por ahora)**
-- Apuestas, cuotas en vivo, value bets.
+- Apostar o buscar value bets. (Las **cuotas previas al partido sí se usan** como información de entrada del modelo; ver §4.)
 - Valorar jugadores individualmente más allá de "titular habitual o no" (posible fase 2).
 - Integración con Kicktipp (no hay API; no se automatiza el envío de pronósticos).
 - Multiusuario.
@@ -83,6 +83,9 @@ Hipótesis a comprobar con datos (no hechos):
 - **Avisos a Telegram** (bot gratuito) cuando sale una alineación oficial y cambia el marcador recomendado. Como el cron de GitHub Actions puede retrasarse 10-30 min, un **servicio de cron externo gratuito** dispara el workflow por webhook (`workflow_dispatch`/`repository_dispatch`) cada 10 min; el job sale enseguida si no hay ningún partido en la ventana de 1 h.
 - **Ritmo:** algo usable cuanto antes, avanzando poco a poco.
 - **Pestaña del bar:** para más adelante.
+- **Cuotas:** se pueden y se deben tener en cuenta como entrada del modelo.
+- **Memoria del proyecto en ficheros `.md`:** el progreso, las decisiones y el estado se guardan en el repo para poder retomar en otra sesión sin que Adrián tenga que repetir nada (ver §8).
+- **Repo en GitHub** desde el principio, con commits y push frecuentes.
 
 ### Propuestas de Claude que el usuario aceptó
 - **Lenguaje: Python** para datos y modelo. Se investigó: Python tiene librerías específicas (p. ej. `penaltyblog`: Dixon-Coles, ponderación temporal) y todo el ecosistema (NumPy/SciPy/pandas). R tiene `goalmodel` pero es peor para la web. En Rust y Go no hay librerías de modelos de fútbol y su ventaja de velocidad no importa aquí.
@@ -104,6 +107,7 @@ Boceto de referencia: `.superpowers/brainstorm/*/content/movil-v1.html` (local, 
 | Alineaciones oficiales y pasadas, Copa del Rey, Primera RFEF | API-Football (plan gratis: todos los endpoints, **100 req/día**) | Verificar cobertura de Copa del Rey y Primera RFEF grupo 1 y si el plan gratis da temporadas pasadas. |
 | Histórico de temporadas anteriores (con cuotas de cierre) | CSV de football-data.co.uk | LaLiga; útil para entrenar y para comparar con las casas. |
 | Minutos jugados por jugador (alternativa) | `dcaribou/transfermarkt-datasets` | Verificar que sigue actualizándose. No leer Transfermarkt directamente. |
+| Cuotas previas al partido (actuales e históricas) | CSV de football-data.co.uk (cuotas de cierre por partido y `fixtures.csv` con próximos partidos) + The Odds API (plan gratis ~500 créditos/mes, LaLiga y Champions) | Verificar cobertura de Copa y frecuencia de actualización. Las probabilidades implícitas (quitando el margen de la casa) se combinan con las del modelo; la mezcla se ajusta con validación temporal. |
 | Alineaciones *previstas* | — | Solo existen en APIs de pago (Sportmonks, LeagueSpy). Descartado. |
 
 Se guarda **al menos la temporada actual** y, si se puede, **2-3 anteriores**.
@@ -135,3 +139,15 @@ Se guarda **al menos la temporada actual** y, si se puede, **2-3 anteriores**.
 4. Registro y comparación modelo vs Adrián.
 5. Porra del bar (Cacereño).
 6. (Futuro) Peso por jugador.
+
+## 8. Memoria del proyecto (ficheros de progreso)
+
+Para que cualquier sesión nueva pueda retomar el trabajo sin preguntar lo ya decidido:
+
+- `CLAUDE.md` (raíz): qué es el proyecto, dónde está cada cosa y la regla de **leer `docs/PROGRESO.md` al empezar y actualizarlo al terminar cada tarea**.
+- `docs/PROGRESO.md`: fase actual, lo hecho (con fecha), lo siguiente y bloqueos.
+- `docs/DECISIONES.md`: registro de decisiones con fecha y motivo (una línea o párrafo por decisión).
+- `docs/FUENTES.md`: estado real de cada fuente de datos tras comprobarla (qué cubre, límites, problemas).
+- Este documento de diseño y los planes en `docs/superpowers/`.
+
+Se actualizan en el mismo commit que el cambio que describen.
