@@ -7,7 +7,8 @@ RAW = Path("data/raw")
 CONFIG = Path("data/config.json")
 EVALUACION = Path("docs/EVALUACION.md")
 SALIDA = Path("site/data/laliga.json")
-INICIO_BACKTEST = date(2025, 7, 1)  # temporada 2025/26 completa + lo jugado de la 2026/27
+INICIO_BACKTEST = date(2025, 7, 1)  # temporada 2025/26: se elige el peso
+CORTE_EVALUACION = date(2026, 7, 1)  # temporada 2026/27: se mide, sin haber elegido nada con ella
 
 
 def construir_parser() -> argparse.ArgumentParser:
@@ -42,40 +43,47 @@ def _fila(nombre: str, r) -> str:
 
 
 def cmd_backtest() -> None:
-    from frp.evaluacion import elegir_peso, evaluar_ingenuo, predicciones
+    from frp.evaluacion import dividir, elegir_peso, evaluar, evaluar_ingenuo, predicciones
     xi = leer_config().get("xi", 0.0019)
     preds = predicciones(historico(), desde=INICIO_BACKTEST, xi=xi)
-    peso, res = elegir_peso(preds)
+    seleccion, prueba = dividir(preds, CORTE_EVALUACION)
+    peso, res_sel = elegir_peso(seleccion)
     CONFIG.write_text(json.dumps({"peso_modelo": peso, "xi": xi}, indent=2) + "\n")
     hoy = datetime.now(timezone.utc).date().isoformat()
     lineas = [
         "# Evaluación del modelo (LaLiga)",
         "",
-        f"Generado el {hoy} con `python -m frp backtest`. Validación temporal: cada semana el modelo se "
-        f"ajusta solo con partidos anteriores. Periodo: desde {INICIO_BACKTEST.isoformat()}, "
-        f"{len(preds)} partidos. Pronóstico = marcador de máximos puntos esperados (victoria 2/3/6, empate 3/6).",
+        f"Generado el {hoy} con `python -m frp backtest`. Validación temporal: cada semana el modelo se ajusta solo "
+        "con partidos anteriores. Pronóstico = marcador de máximos puntos esperados (victoria 2/3/6, empate 3/6). "
+        "Cuotas: media previa al partido (`Avg`), las mismas que hay en producción.",
+        "",
+        f"- **Selección del peso** modelo/mercado: temporada 2025/26 ({len(seleccion)} partidos) → peso modelo **{str(peso).replace('.', ',')}**.",
+        f"- **Medición** (fuera de muestra): temporada 2026/27 hasta hoy ({len(prueba)} partidos), sin usarla para elegir nada.",
+        "",
+        "## Medición fuera de muestra (2026/27)",
         "",
         "| Estrategia | Acierto 1X2 | Exactos | Puntos/partido | Log-loss 1X2 |",
         "|---|---|---|---|---|",
-        _fila("Modelo solo (peso 1)", res[1.0]),
-        _fila("Mercado solo (peso 0)", res[0.0]),
-        _fila(f"**Mezcla elegida (peso modelo {peso:.1f})**", res[peso]),
-        _fila("Ingenuo: 2-1 al favorito, 1-1 si no hay cuotas", evaluar_ingenuo(preds)),
+        _fila("Modelo solo (peso 1)", evaluar(prueba, 1.0)),
+        _fila("Mercado solo (peso 0)", evaluar(prueba, 0.0)),
+        _fila(f"**Mezcla (peso modelo {peso:.1f})**", evaluar(prueba, peso)),
+        _fila("Ingenuo: 2-1 al favorito, 1-1 si no hay cuotas", evaluar_ingenuo(prueba)),
         "| Adrián en Kicktipp (esta temporada, LaLiga + Champions) | 60,0% | 11,7% | ≈1,8 (estimado) | – |",
         "",
         "La fila de Adrián no se calcula sobre los mismos partidos: sale de sus estadísticas de Kicktipp, e incluye "
         "Champions. Sus puntos por partido se estiman con sus porcentajes: 6×11,7% + 3×12,9% + ~2,05×35,4% ≈ 1,8. "
-        "Sirve de referencia, no como comparación exacta. Las diferencias entre pesos son pequeñas (ruido de ~500 partidos).",
+        "Sirve de referencia, no como comparación exacta. Con ~150 partidos, diferencias de ±0,1 pts/partido son ruido.",
         "",
-        "## Todos los pesos probados",
+        "## Selección del peso (2025/26, dentro de muestra)",
         "",
         "| Peso modelo | Acierto 1X2 | Exactos | Puntos/partido | Log-loss 1X2 |",
         "|---|---|---|---|---|",
-        *[_fila(f"{w:.1f}", r) for w, r in res.items()],
+        *[_fila(f"{w:.1f}", r) for w, r in res_sel.items()],
         "",
     ]
     EVALUACION.write_text("\n".join(lineas))
-    print(f"Peso elegido: {peso:.1f} → {res[peso].puntos_medios:.2f} pts/partido. Ver {EVALUACION}")
+    print(f"Peso elegido en 2025/26: {peso:.1f}. Fuera de muestra (2026/27): "
+          f"{evaluar(prueba, peso).puntos_medios:.2f} pts/partido. Ver {EVALUACION}")
 
 
 def cmd_predecir() -> None:

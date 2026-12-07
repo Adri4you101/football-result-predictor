@@ -37,3 +37,14 @@ def test_backtest_resumen_razonable():
     df = simular()
     r = backtest(df, desde=df.fecha.iloc[len(df) // 2], peso_modelo=1.0)
     assert r.n > 40 and 0.3 < r.acierto_1x2 < 0.9
+
+
+def test_dividir_separa_por_fecha_sin_solapar():
+    from frp.evaluacion import dividir
+    df = simular()
+    preds = predicciones(df, desde=df.fecha.iloc[len(df) // 2])
+    corte = preds[len(preds) // 2].fecha
+    antes, despues = dividir(preds, corte)
+    assert len(antes) + len(despues) == len(preds)
+    assert all(p.fecha < corte for p in antes) and all(p.fecha >= corte for p in despues)
+    assert antes and despues

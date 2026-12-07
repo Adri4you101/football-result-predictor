@@ -102,3 +102,8 @@ def elegir_peso(preds: list[Prediccion], pesos=PESOS) -> tuple[float, dict[float
     resultados = {w: evaluar(preds, w) for w in pesos}
     mejor = max(pesos, key=lambda w: (round(resultados[w].puntos_medios, 9), -resultados[w].log_loss))
     return mejor, resultados
+
+
+def dividir(preds: list[Prediccion], corte: date) -> tuple[list[Prediccion], list[Prediccion]]:
+    """Separa en (antes de corte, desde corte): elegir el peso con unos partidos y medir con otros."""
+    return [p for p in preds if p.fecha < corte], [p for p in preds if p.fecha >= corte]

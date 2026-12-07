@@ -60,12 +60,15 @@ un empate acertado da como mínimo 3 puntos y una victoria con solo el signo, 2.
 
 Nada de cifras mágicas: la precisión **se mide** con partidos reales y validación temporal (cada semana el modelo solo ve partidos anteriores), y se publica tal cual en [`docs/EVALUACION.md`](docs/EVALUACION.md).
 
-Primera medición, LaLiga desde julio de 2025 (521 partidos):
+Primera medición, fuera de muestra: LaLiga 2026/27 hasta diciembre (141 partidos; el peso modelo/cuotas se eligió con la 2025/26):
 
 | | Acierto 1X2 | Exactos | Puntos/partido |
 |---|:-:|:-:|:-:|
-| Modelo + cuotas | 53,7% | 14,8% | 1,80 |
-| Ingenuo (2-1 al favorito) | 54,3% | 11,5% | 1,70 |
+| Modelo + cuotas (50/50) | 56,0% | 13,5% | 1,79 |
+| Solo cuotas | 57,4% | 14,2% | 1,86 |
+| Ingenuo (2-1 al favorito) | 55,3% | 12,1% | 1,74 |
+
+Con tan pocos partidos, ±0,1 puntos por partido es ruido.
 
 ## Estado
 

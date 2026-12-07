@@ -11,7 +11,8 @@ from frp.equipos import normalizar
 URL = "https://www.football-data.co.uk/mmz4281/{temporada}/{liga}.csv"
 TEMPORADAS = ["2324", "2425", "2526", "2627"]
 COLUMNAS = ["fecha", "local", "visitante", "goles_local", "goles_visitante", "cuota_1", "cuota_x", "cuota_2"]
-_PREFERENCIA_CUOTAS = ["PSC", "PS", "Avg", "B365"]
+# Solo cuotas previas que también existen en producción (fixtures.csv trae Avg y B365; nunca cierre de Pinnacle)
+_PREFERENCIA_CUOTAS = ["Avg", "B365"]
 
 
 def leer_csv_couk(contenido: bytes) -> pd.DataFrame:
