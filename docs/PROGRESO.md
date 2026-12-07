@@ -5,6 +5,7 @@
 
 ## Hecho
 - 2026-12-07 — Definición del proyecto con Adrián, bocetos móviles aprobados (lista de jornada + detalle de partido, en verde), documento de diseño escrito y revisado. Repo creado.
+- 2026-12-07 — Tarea 2: puntuación Kicktipp y mejor pronóstico por puntos esperados (desempate: más probable, menos goles).
 - 2026-12-07 — Tarea 1: esqueleto Python (`frp`), lectura segura de claves, gitleaks (pre-commit + CI), sonda de fuentes. co.uk comprobado; el resto espera claves.
 
 ## Siguiente
