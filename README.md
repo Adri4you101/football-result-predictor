@@ -53,7 +53,7 @@ un empate acertado da como mínimo 3 puntos y una victoria con solo el signo, 2.
 ```
 
 - **Modelo:** goles por equipo tipo Poisson / Dixon-Coles, con más peso a los partidos recientes, combinado con las probabilidades implícitas de las cuotas.
-- **Resultado que se evalúa:** a los 90 min en liga y después de penaltis en las eliminatorias, simulando la prórroga y la tanda.
+- **Resultado que se evalúa:** a los 90 min en LaLiga; en Champions y Copa, tras prórroga y penaltis con los goles de la tanda sumados (2-2 y 4-3 en penaltis = 6-5), simulando ambas.
 - **Sin servidores ni coste:** todo se ejecuta en GitHub Actions y se publica como web estática.
 
 ## Sobre la precisión
@@ -77,7 +77,7 @@ Con tan pocos partidos, ±0,1 puntos por partido es ruido.
 - [x] Diseño
 - [x] Comprobación de fuentes de datos (co.uk; el resto, pendiente de claves)
 - [x] Primera versión: LaLiga
-- [ ] Champions y Copa del Rey
+- [x] Champions y Copa del Rey (con prórroga y penaltis como puntúa Kicktipp)
 - [ ] Alineaciones automáticas + avisos
 - [ ] Registro y comparación
 

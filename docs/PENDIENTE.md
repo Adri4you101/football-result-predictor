@@ -10,3 +10,9 @@
 - [ ] Descartar cuotas ≤ 1,0 en `cuotas_proximas` (paridad con JS).
 - [ ] Aceptar `ABNORMAL_TERMINATION_IN_LNSRCH` si el gradiente es pequeño.
 - [ ] Cerrar el `httpx.Client`; error claro si una fila de fixtures no tiene hora; "Le saca X pts" con valor sin redondear.
+
+## De la fase 2
+- [ ] Espejo JS de `matriz_final` para permitir ajustes en eliminatorias.
+- [ ] Calibrar el peso modelo/cuotas de Champions y Copa cuando haya cuotas guardadas suficientes.
+- [ ] Ligas extranjeras de co.uk (E0, D1, I1, F1…) en el modelo conjunto para valorar mejor a los rivales europeos (requiere tabla de nombres co.uk ↔ ESPN).
+- [ ] Descarga ESPN más rápida (peticiones en paralelo) para el primer histórico.

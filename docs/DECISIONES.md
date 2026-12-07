@@ -18,3 +18,9 @@ Formato: fecha — decisión — motivo. Las más nuevas abajo.
 - 2026-12-07 — Calendario de respaldo con `fixtures.csv` de co.uk cuando no hay token de football-data.org (horas del Reino Unido convertidas a UTC; id estable por CRC32). — Que la web funcione ya, sin esperar claves.
 - 2026-12-07 — Factores provisionales de los chips sobre λ: falta su goleador ×0,85 (propio); falta defensa clave ×1,10 (rival); rotación ×0,92 propio y ×1,05 rival; sin nada en juego ×0,95 propio y ×1,05 rival. — Calibrar en la fase 4 con el registro.
 - 2026-12-07 — Web estática sin framework (HTML + módulos ES), con los cálculos duplicados en `site/calculo.js` y un test de paridad con Python. — Sin paso de compilación; los chips recalculan en el móvil.
+- 2026-12-07 — Champions y Copa desde ESPN (JSON no oficial, sin clave). — Única fuente gratuita con las dos competiciones, ronda, ida/vuelta, prórroga, penaltis y cuotas.
+- 2026-12-07 — Kicktipp suma los goles de la tanda (ayuda de Kicktipp: 2-2 y 6-5 en penaltis = 8:7). En eliminatorias la matriz se mezcla con las cuotas a 90' y después se aplica prórroga (Poisson λ/3) y tanda (tabla fija de marcadores, ganador 50/50). — Las cuotas son de 1X2 a 90'.
+- 2026-12-07 — Modelo conjunto LaLiga + Champions + Copa con nivel de goles por competición, sin ventaja local en campo neutral y equipos de Copa sin historial como categoría inferior (ataque −0,4, defensa +0,4). LaLiga sigue usando su modelo propio (el medido). — Los equipos españoles enlazan las competiciones.
+- 2026-12-07 — Champions y Copa heredan el peso modelo/cuotas de LaLiga. — ESPN no guarda cuotas pasadas; se calibrará cuando tengamos histórico propio.
+- 2026-12-07 — Copa: solo desde octavos (lo que entra en Kicktipp).
+- 2026-12-07 — Sin ajustes manuales en partidos con posible prórroga. — Falta el espejo JS de la matriz tras penaltis.
