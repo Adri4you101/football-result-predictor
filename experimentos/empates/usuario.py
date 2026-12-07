@@ -16,7 +16,7 @@ from frp.modelo.mercado import prob_1x2
 from comun import PESO, signo
 from correcciones import mejor
 
-RUTA = "/Users/adri/Developer/football-result-predictor/data/privado/mis_pronosticos.csv"
+RUTA = "data/privado/mis_pronosticos.csv"  # relativa a la raíz del repo; ignorada por git
 
 
 def par(s):
