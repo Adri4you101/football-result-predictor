@@ -35,6 +35,18 @@ def leer_config() -> dict:
 
 
 EUROPA = RAW / "europa"
+RFEF = RAW / "rfef"
+
+
+def temporada_rfef(d: date) -> str:
+    return f"{d.year}-{d.year + 1}" if d.month >= 7 else f"{d.year - 1}-{d.year}"
+
+
+def datos_rfef():
+    """Primera RFEF grupo 1, sin columna de competición (modelo propio, solo de esa liga)."""
+    from frp.datos.rfef import a_dataframe, cargar_rfef
+    partidos = cargar_rfef(RFEF)
+    return partidos, a_dataframe(partidos).drop(columns=["competicion"], errors="ignore")
 
 
 def entrenamiento(incluir_europa: bool = True):
@@ -60,7 +72,16 @@ def cmd_actualizar() -> int:
     rutas = descargar_temporadas(destino=RAW)
     descargar_fixtures(RAW / "fixtures.csv")
     print(f"Descargadas {len(rutas)} temporadas y fixtures.csv")
-    fallos_europa = 0
+    fallos_europa = fallos_rfef = 0
+    try:  # porra del bar: si falla, el resto sigue
+        from frp.datos.rfef import descargar_rfef
+        with httpx.Client(timeout=30) as c:
+            actual = temporada_rfef(datetime.now(timezone.utc).date())
+            descargar_rfef(actual, RFEF, c, rondas=range(1, 39), pausa=4)
+        print("Primera RFEF: al día")
+    except Exception as e:
+        fallos_rfef = 1
+        print(f"Primera RFEF: ERROR {type(e).__name__}: {e}")
     fallidas = descargar_europa(EUROPA)  # no imprescindible: el modelo sigue con lo que haya en caché
     fallos_europa = 1 if fallidas else 0
     print("Ligas europeas: al día" if not fallidas else f"Ligas europeas: fallaron {', '.join(fallidas)}")
@@ -75,7 +96,7 @@ def cmd_actualizar() -> int:
             except Exception as e:
                 fallos += 1
                 print(f"ESPN {comp}: ERROR {type(e).__name__}: {e}")
-    return 1 if (fallos or fallos_europa) else 0
+    return 1 if (fallos or fallos_europa or fallos_rfef) else 0
 
 
 def _fila(nombre: str, r) -> str:
@@ -102,6 +123,49 @@ def _seccion_en_prueba(seleccion, prueba, peso: float) -> list[str]:
             lineas.append(f"| {nombre} | {en_prueba.n} | {en_prueba.puntos_medios:.2f} | {produccion.puntos_medios:.2f} | "
                           f"{dif:+.2f} |".replace(".", ","))
     return lineas + [""]
+
+
+def acierto_rfef(xi: float) -> dict | None:
+    """Acierto 1X2 del modelo de la Primera RFEF con validación temporal, frente a «siempre gana el local»."""
+    import numpy as np
+
+    from frp.evaluacion import predicciones
+    from frp.modelo.mercado import prob_1x2
+    if not RFEF.exists():
+        return None
+    _, df = datos_rfef()
+    if len(df) < 100:
+        return None
+    hoy = datetime.now(timezone.utc).date()
+    desde = date(int(temporada_rfef(hoy)[:4]), 7, 1)  # se mide solo la temporada actual (lo que dice la web)
+    preds = predicciones(df, desde=desde, xi=xi)
+    if len(preds) < 30:
+        return None
+    signo = lambda m: 0 if m[0] > m[1] else 1 if m[0] == m[1] else 2  # noqa: E731
+    reales = [signo(p.real) for p in preds]
+    return {"desde": desde.isoformat(), "n": len(preds),
+            "modelo": round(float(np.mean([int(np.argmax(prob_1x2(p.matriz))) == r for p, r in zip(preds, reales)])), 4),
+            "siempre_local": round(float(np.mean([r == 0 for r in reales])), 4)}
+
+
+def _seccion_rfef(xi: float) -> list[str]:
+    """Porra del bar: ¿cuánto acierta el 1X2 del modelo de la Primera RFEF grupo 1?"""
+    a = acierto_rfef(xi)
+    if a is None:
+        return []
+    desde, n, modelo, local = date.fromisoformat(a["desde"]), a["n"], a["modelo"], a["siempre_local"]
+    return [
+        "## Porra del bar: 1X2 de la Primera RFEF grupo 1",
+        "",
+        f"Validación temporal desde {desde.isoformat()} ({n} partidos). Modelo Dixon-Coles solo con esa liga "
+        "(sin cuotas). Se apuesta el resultado más probable.",
+        "",
+        "| Estrategia | Acierto 1X2 |",
+        "|---|---|",
+        f"| Modelo | {modelo:.1%} |".replace(".", ","),
+        f"| Siempre gana el local | {local:.1%} |".replace(".", ","),
+        "",
+    ]
 
 
 def _secciones_espn(xi: float) -> list[str]:
@@ -178,6 +242,7 @@ def cmd_backtest() -> None:
     ]
     lineas += _seccion_en_prueba(seleccion, prueba, peso)
     lineas += _secciones_espn(xi)
+    lineas += _seccion_rfef(xi)
     EVALUACION.write_text("\n".join(lineas))
     print(f"Peso elegido en 2025/26: {peso:.1f}. Fuera de muestra (2026/27): "
           f"{evaluar(prueba, peso).puntos_medios:.2f} pts/partido. Ver {EVALUACION}")
@@ -219,6 +284,30 @@ def _predecir_espn(comp, ahora, entreno, cfg, modelo=None) -> int:
     return len(proximos)
 
 
+def _predecir_bar(ahora, hist, cfg) -> int:
+    from frp.bar import construir_bar
+    from frp.config import clave
+    from frp.datos.fdorg import cuotas_proximas, partidos_de_fixtures, proximos_partidos
+    from frp.modelo.dixon_coles import ajustar
+    from frp.prediccion import escribir_json_atomico
+
+    from datetime import timedelta
+    token = clave("FOOTBALL_DATA_ORG_TOKEN")
+    partidos = proximos_partidos(token) if token else partidos_de_fixtures(RAW / "fixtures.csv")
+    partidos = [p for p in partidos if p.inicio_utc > ahora - timedelta(hours=2)]
+    try:  # si la Primera RFEF falla, Madrid y Barça siguen saliendo
+        rfef, df_rfef = datos_rfef()
+        modelo_rfef, acierto = ajustar(df_rfef, fecha_ref=ahora.date(), xi=cfg["xi"]), acierto_rfef(cfg["xi"])
+    except Exception as e:
+        print(f"Bar: sin datos de la Primera RFEF ({type(e).__name__}: {e})")
+        rfef, modelo_rfef, acierto = [], None, None
+    datos = construir_bar(partidos, ajustar(hist, fecha_ref=ahora.date(), xi=cfg["xi"]),
+                          cuotas_proximas(RAW / "fixtures.csv"), cfg["peso_modelo"],
+                          rfef, modelo_rfef, ahora, acierto_rfef=acierto)
+    escribir_json_atomico(datos, SALIDA.with_name("bar.json"))
+    return sum(a["pronostico"] is not None for a in datos["apuestas"])
+
+
 def cmd_predecir() -> int:
     from frp.config import config_modelo
     ahora = datetime.now(timezone.utc)
@@ -238,7 +327,8 @@ def cmd_predecir() -> int:
             entreno_cache[xi] = ajustar(entreno(), fecha_ref=ahora.date(), xi=xi)
         return entreno_cache[xi]
 
-    tareas = [("LaLiga", lambda: _predecir_laliga(ahora, hist, cfg["LaLiga"]))]
+    tareas = [("LaLiga", lambda: _predecir_laliga(ahora, hist, cfg["LaLiga"])),
+              ("Bar", lambda: _predecir_bar(ahora, hist, cfg["LaLiga"]))]
     tareas += [(c, lambda c=c: _predecir_espn(c, ahora, entreno(), cfg[c], modelo_conjunto(cfg[c]["xi"])))
                for c in INICIO_ESPN]
     for comp, tarea in tareas:

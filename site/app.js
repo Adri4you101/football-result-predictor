@@ -13,6 +13,7 @@ const COMPS = {
   laliga: { nombre: "LaLiga", fichero: "data/laliga.json", vacio: "No hay partidos próximos todavía." },
   champions: { nombre: "Champions", fichero: "data/champions.json", vacio: "No hay partidos de Champions en los próximos 10 días." },
   copa: { nombre: "Copa", fichero: "data/copa.json", vacio: "Kicktipp empieza la Copa en octavos (enero). Aún no hay partidos." },
+  bar: { nombre: "Porra del bar", fichero: "data/bar.json", vacio: "Todavía no hay pronósticos para el fin de semana." },
 };
 
 const app = document.getElementById("app");
@@ -65,7 +66,38 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 
 const ETIQUETA = { liga: "", ida: "Ida", vuelta: "Vuelta", unico: "Eliminatoria", final: "Final" };
 
+const fechaCorta = (iso) => new Intl.DateTimeFormat("es-ES", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Madrid" }).format(new Date(`${iso}T12:00:00Z`));
+
+function vistaBar() {
+  const d = estado.datos;
+  document.getElementById("titulo").textContent = "Porra del bar";
+  if (!d.apuestas) {
+    document.getElementById("subtitulo").textContent = "";
+    app.innerHTML = `<div class="vacio">${COMPS.bar.vacio}</div>`;
+    return;
+  }
+  document.getElementById("subtitulo").textContent = `${fechaCorta(d.finde.sabado)} y ${fechaCorta(d.finde.domingo)}`;
+  const tarjetas = d.apuestas.map((a) => {
+    const p = a.partido;
+    const que = a.tipo === "exacto" ? "Resultado exacto" : "1X2";
+    const cuerpo = a.pronostico === null
+      ? `<div class="peq">${esc(a.aviso || "Sin partido")}</div>`
+      : `<div class="fila"><span class="equipos">${esc(p.local)} – ${esc(p.visitante)}</span><span class="pick">${esc(a.pronostico)}</span></div>
+         <div class="meta">${formatoDiaHora(p.inicio_utc)} · ${que} · ${pct(a.prob)} de acertarlo</div>
+         ${a.prob_1x2 ? barra([a.prob_1x2["1"], a.prob_1x2["X"], a.prob_1x2["2"]]) : ""}
+         ${a.acierto_historico && a.acierto_historico.modelo <= a.acierto_historico.siempre_local ? `<div class="peq">Ojo: esta temporada el modelo ha acertado el ${pct(a.acierto_historico.modelo)} del 1X2 en esta liga; poner siempre que gana el local, el ${pct(a.acierto_historico.siempre_local)}. Aquí tu intuición vale tanto como el modelo.</div>` : ""}`;
+    return `<section class="sec"><div class="h">${esc(a.equipo)}</div>${cuerpo}</section>`;
+  }).join("");
+  const conjunta = d.prob_conjunta === null ? "—"
+    : d.prob_conjunta < 0.01 ? `${(d.prob_conjunta * 100).toFixed(2).replace(".", ",")}%` : pct(d.prob_conjunta);
+  app.innerHTML = `${tarjetas}
+    <section class="sec"><div class="h">Acertar los tres</div>
+      <div class="fila"><b>${conjunta}</b><span class="peq">Hay que acertar las tres a la vez</span></div>
+      <div class="peq">Cada pronóstico es el más probable de su partido (aquí no hay puntos parciales).</div></section>`;
+}
+
 function vistaLista() {
+  if (estado.comp === "bar") return vistaBar();  // la pestaña del bar no tiene vista de detalle
   const comp = COMPS[estado.comp];
   document.getElementById("titulo").textContent = `Jornada · ${comp.nombre}`;
   const ps = estado.datos.partidos;
@@ -221,7 +253,7 @@ async function enrutar() {
   estado.datos = datos;
   document.getElementById("pie").textContent = estado.datos.actualizado
     ? `Actualizado: ${formatoFecha(estado.datos.actualizado)} · Probabilidades, no certezas` : "";
-  id ? vistaDetalle(decodeURIComponent(id)) : vistaLista();
+  id && comp !== "bar" ? vistaDetalle(decodeURIComponent(id)) : vistaLista();
   aplicarAnchos();
   window.scrollTo(0, 0);
 }

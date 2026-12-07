@@ -61,3 +61,12 @@ Desde 2024-07-01, 34 partidos (solo desde octavos). Solo modelo: ESPN no guarda 
 | Modelo | 73,5% | 8,8% | 2,06 | 0,654 |
 | Fijo: 2-1 al local | 38,2% | 2,9% | 1,00 | 1,099 |
 | Fijo: 1-1 | 5,9% | 0,0% | 0,18 | 1,099 |
+
+## Porra del bar: 1X2 de la Primera RFEF grupo 1
+
+Validación temporal desde 2026-07-01 (150 partidos). Modelo Dixon-Coles solo con esa liga (sin cuotas). Se apuesta el resultado más probable.
+
+| Estrategia | Acierto 1X2 |
+|---|---|
+| Modelo | 41,3% |
+| Siempre gana el local | 43,3% |

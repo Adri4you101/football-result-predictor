@@ -1,0 +1,43 @@
+{
+ "events": [
+  {
+   "idEvent": "2582024",
+   "strTimestamp": "2026-12-13T11:00:00",
+   "dateEvent": "2026-12-13",
+   "strTime": "11:00:00",
+   "strHomeTeam": "Racing Club de Ferrol",
+   "strAwayTeam": "Cacereño",
+   "intHomeScore": null,
+   "intAwayScore": null,
+   "intRound": "16",
+   "strStatus": "NS",
+   "strSeason": "2026-2027"
+  },
+  {
+   "idEvent": "2582021",
+   "strTimestamp": "2026-12-12T15:30:00",
+   "dateEvent": "2026-12-12",
+   "strTime": "15:30:00",
+   "strHomeTeam": "Lugo",
+   "strAwayTeam": "Cultural Leonesa",
+   "intHomeScore": null,
+   "intAwayScore": null,
+   "intRound": "16",
+   "strStatus": "NS",
+   "strSeason": "2026-2027"
+  },
+  {
+   "idEvent": "2582022",
+   "strTimestamp": "2026-12-12T15:30:00",
+   "dateEvent": "2026-12-12",
+   "strTime": "15:30:00",
+   "strHomeTeam": "Mirandés",
+   "strAwayTeam": "Deportivo Fabril",
+   "intHomeScore": null,
+   "intAwayScore": null,
+   "intRound": "16",
+   "strStatus": "NS",
+   "strSeason": "2026-2027"
+  }
+ ]
+}
