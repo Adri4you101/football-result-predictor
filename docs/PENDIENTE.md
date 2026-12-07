@@ -30,3 +30,8 @@
 - [ ] "Once habitual" por equipo y ajuste de λ por titulares ausentes.
 - [ ] Bot de Telegram (@BotFather: token + chat id) y cron externo (cron-job.org) que lance `workflow_dispatch` cada 10' en la hora previa a cada partido (token de GitHub de permisos mínimos, fuera del repo).
 - [ ] Medir las predicciones propias de BSD como otro candidato "en prueba", igual que "cuotas 1X2 + más/menos 2,5".
+
+## Porra del bar (Cacereño) — fuente encontrada (2026-12-07)
+- [ ] Primera RFEF grupo 1 desde **TheSportsDB** (ver `docs/FUENTES.md`): bajar la temporada jornada a jornada con `eventsround` respetando ~30 req/min, caché en `data/raw/rfef/`; comprobar si hay temporadas anteriores (2025-2026 jornada 1 vino vacía) y en qué zona horaria va `strTime`.
+- [ ] Modelo para el 1X2 del Cacereño: Dixon-Coles solo con la Primera RFEF grupo 1 (sin cuotas: solo modelo).
+- [ ] Pestaña "Bar": exactos de los partidos del Madrid y del Barça del fin de semana (sábado y domingo) + 1X2 del Cacereño; los tres deben acertarse a la vez (elegir el más probable de cada uno).
