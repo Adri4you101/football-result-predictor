@@ -30,6 +30,12 @@
 - 2026-12-08 — Fase 6 (porra del bar): Primera RFEF grupo 1 desde TheSportsDB (471 partidos, 2025-26 incompleta en el plan gratis), modelo propio para el 1X2 del Cacereño, pestaña «Bar» con el exacto más probable del Madrid y del Barça (sábado/domingo) y la probabilidad de acertar los tres. Honesto: el 1X2 del modelo de la RFEF acierta el 41,3% frente al 43,3% de «siempre gana el local» (150 partidos de 2026/27), y la web lo dice. Revisión: jornadas vacías se vuelven a pedir cada semana (cambio de temporada), avisos honestos («ya jugado», «sin partido pendiente»), un fallo de la RFEF no tumba Madrid y Barça.
 - 2026-12-08 — Fase X, versión 1: previa estilo Flashscore en el detalle de cada partido de LaLiga (titular con posiciones y favorito, forma y rachas de cada equipo, historial de enfrentamientos, datos destacados elegidos por rareza frente a la media de la liga, probabilidades), generada con plantillas y los CSV de co.uk.
 
+## Resumen de la noche del 7 al 8 de diciembre
+Hechas e integradas en `main`, cada una con tests, revisión independiente y arreglos: **fase 4** (eliminatorias a punto),
+**fase 7** (calidad), **fase 6** (porra del bar) y **fase X v1** (previa de LaLiga). Pendientes que dependen de Adrián:
+**fase 3** (clave de BSD + bot de Telegram) y **fase 5** (dónde guardar sus pronósticos). Los menores de las revisiones
+están en `docs/FASES.md`.
+
 ## Siguiente
 - Hoja de ruta por fases en `docs/FASES.md` (2026-12-07): 3 alineaciones + Telegram (aparcada), 4 eliminatorias a punto (antes de enero), 5 registro de pronósticos, 6 porra del bar, 7 calidad, X previa estilo Flashscore.
 1. Web: indicador «riesgo de empate» (bajo < 23%, medio 23–28%, alto ≥ 28% con la P(X) de la mezcla) y puntos esperados del mejor empate. Ver `docs/investigacion/EMPATES.md`.
