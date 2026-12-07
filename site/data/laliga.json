@@ -1,0 +1,60 @@
+{
+ "actualizado": "2026-12-07T13:36:23Z",
+ "competicion": "LaLiga",
+ "partidos": [
+  {
+   "id": 2798140830,
+   "inicio_utc": "2026-12-07T20:00:00Z",
+   "local": "Sevilla",
+   "visitante": "Málaga",
+   "jornada": null,
+   "prob": {
+    "1": 0.646,
+    "X": 0.2094,
+    "2": 0.1446
+   },
+   "top3": [
+    {
+     "marcador": "2-0",
+     "p": 0.111
+    },
+    {
+     "marcador": "1-0",
+     "p": 0.1048
+    },
+    {
+     "marcador": "2-1",
+     "p": 0.1011
+    }
+   ],
+   "mejor": {
+    "marcador": "1-0",
+    "puntos_esperados": 1.85,
+    "mas_probable": "2-0"
+   },
+   "lambda": {
+    "local": 2.047,
+    "visitante": 0.911
+   },
+   "rho": -0.0367,
+   "peso_modelo": 0.5,
+   "cuotas": {
+    "1": 1.42,
+    "X": 4.51,
+    "2": 6.98
+   },
+   "perfil": {
+    "local": {
+     "gf_casa": 1.1,
+     "gc_casa": 1.0,
+     "ultimos5": "VDEEV"
+    },
+    "visitante": {
+     "gf_fuera": 0.43,
+     "gc_fuera": 1.71,
+     "ultimos5": "EDDDD"
+    }
+   }
+  }
+ ]
+}

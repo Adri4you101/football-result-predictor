@@ -1,7 +1,9 @@
 """Calendario de football-data.org y cuotas de próximos partidos (fixtures.csv de co.uk)."""
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
+import zlib
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import httpx
 
@@ -62,3 +64,17 @@ def cuotas_proximas(ruta_fixtures_csv: Path, liga: str = "SP1") -> dict[tuple[st
             continue
         salida[(normalizar(fila["HomeTeam"]), normalizar(fila["AwayTeam"]))] = tuple(float(x) for x in c)
     return salida
+
+
+def partidos_de_fixtures(ruta_fixtures_csv: Path, liga: str = "SP1") -> list[Partido]:
+    """Calendario de respaldo (sin clave): fixtures.csv de co.uk, con horas del Reino Unido."""
+    df = leer_csv_couk(Path(ruta_fixtures_csv).read_bytes())
+    df = df[df["Div"] == liga]
+    londres = ZoneInfo("Europe/London")
+    partidos = []
+    for f in df.itertuples():
+        local_dt = datetime.strptime(f"{f.Date} {f.Time}", "%d/%m/%Y %H:%M").replace(tzinfo=londres)
+        local, visitante = normalizar(f.HomeTeam), normalizar(f.AwayTeam)
+        clave = f"{f.Date}|{local}|{visitante}".encode()
+        partidos.append(Partido(zlib.crc32(clave), local_dt.astimezone(timezone.utc), local, visitante, None))
+    return sorted(partidos, key=lambda p: (p.inicio_utc, p.id))

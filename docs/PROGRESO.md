@@ -5,6 +5,7 @@
 
 ## Hecho
 - 2026-12-07 — Definición del proyecto con Adrián, bocetos móviles aprobados (lista de jornada + detalle de partido, en verde), documento de diseño escrito y revisado. Repo creado.
+- 2026-12-07 — Tarea 8: `python -m frp predecir` genera `site/data/laliga.json` (escritura atómica). Sin token usa `fixtures.csv` como calendario de respaldo (solo la semana en curso); con token, football-data.org (10 días).
 - 2026-12-07 — Tarea 7: backtest temporal sobre 521 partidos (desde jul-2025). Mezcla 50/50 modelo-mercado: 53,7% 1X2, 14,8% exactos, 1,80 pts/partido (ingenuo 1,70; Adrián ≈1,8 estimado). Ver `docs/EVALUACION.md`.
 - 2026-12-07 — Tarea 6: probabilidades implícitas de las cuotas (sin margen) y mezcla con el modelo conservando la forma de los marcadores.
 - 2026-12-07 — Tarea 5: modelo Dixon-Coles propio (gradiente analítico, ~10 ms por ajuste). Con datos reales: ventaja local 0,25, rho −0,04, Barça el mejor ataque.

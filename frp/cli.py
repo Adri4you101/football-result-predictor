@@ -6,6 +6,7 @@ from pathlib import Path
 RAW = Path("data/raw")
 CONFIG = Path("data/config.json")
 EVALUACION = Path("docs/EVALUACION.md")
+SALIDA = Path("site/data/laliga.json")
 INICIO_BACKTEST = date(2025, 7, 1)  # temporada 2025/26 completa + lo jugado de la 2026/27
 
 
@@ -77,12 +78,37 @@ def cmd_backtest() -> None:
     print(f"Peso elegido: {peso:.1f} → {res[peso].puntos_medios:.2f} pts/partido. Ver {EVALUACION}")
 
 
+def cmd_predecir() -> None:
+    from datetime import timedelta
+
+    from frp.config import clave
+    from frp.datos.fdorg import cuotas_proximas, partidos_de_fixtures, proximos_partidos
+    from frp.modelo.dixon_coles import ajustar
+    from frp.prediccion import escribir_json_atomico, predecir
+
+    ahora = datetime.now(timezone.utc)
+    hist = historico()
+    cfg = leer_config()
+    token = clave("FOOTBALL_DATA_ORG_TOKEN")
+    if token:
+        partidos = proximos_partidos(token)
+        fuente = "football-data.org"
+    else:
+        partidos = partidos_de_fixtures(RAW / "fixtures.csv")
+        fuente = "fixtures.csv (sin FOOTBALL_DATA_ORG_TOKEN)"
+    partidos = [p for p in partidos if p.inicio_utc > ahora - timedelta(hours=2)]
+    modelo = ajustar(hist, fecha_ref=ahora.date(), xi=cfg.get("xi", 0.0019))
+    datos = predecir(modelo, partidos, cuotas_proximas(RAW / "fixtures.csv"), cfg["peso_modelo"], hist, ahora=ahora)
+    escribir_json_atomico(datos, SALIDA)
+    print(f"{len(partidos)} partidos ({fuente}) → {SALIDA}")
+
+
 def main(argv: list[str] | None = None) -> int:
     args = construir_parser().parse_args(argv)
     if args.comando == "actualizar":
         cmd_actualizar()
+    elif args.comando == "predecir":
+        cmd_predecir()
     elif args.comando == "backtest":
         cmd_backtest()
-    else:
-        raise SystemExit(f"Comando '{args.comando}' aún no implementado")
     return 0

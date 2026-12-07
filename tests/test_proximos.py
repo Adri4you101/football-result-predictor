@@ -29,4 +29,14 @@ def test_proximos_filtra_aplazados_y_normaliza():
 
 def test_cuotas_proximas_solo_sp1():
     c = cuotas_proximas(FIX / "fixtures_mini.csv")
-    assert c == {("Barcelona", "Atlético de Madrid"): (1.72, 4.1, 4.4)}
+    assert c == {("Barcelona", "Atlético de Madrid"): (1.72, 4.1, 4.4), ("Sevilla", "Betis"): (2.4, 3.2, 3.0)}
+
+
+def test_partidos_de_fixtures_hora_uk_a_utc():
+    from frp.datos.fdorg import partidos_de_fixtures
+    ps = {(p.local, p.visitante): p for p in partidos_de_fixtures(FIX / "fixtures_mini.csv")}
+    assert set(ps) == {("Barcelona", "Atlético de Madrid"), ("Real Sociedad", "Real Madrid"), ("Sevilla", "Betis")}
+    assert ps[("Barcelona", "Atlético de Madrid")].inicio_utc == datetime(2026, 12, 12, 21, 0, tzinfo=timezone.utc)
+    assert ps[("Sevilla", "Betis")].inicio_utc == datetime(2026, 8, 15, 19, 0, tzinfo=timezone.utc)  # BST
+    a, b = partidos_de_fixtures(FIX / "fixtures_mini.csv"), partidos_de_fixtures(FIX / "fixtures_mini.csv")
+    assert [p.id for p in a] == [p.id for p in b]  # id estable
