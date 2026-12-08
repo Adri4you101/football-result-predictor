@@ -44,3 +44,6 @@ main { background: #fff; }
 .previa p { margin: 6px 0; font-size: 14px; line-height: 1.45; }
 .previa ul { margin: 4px 0 6px; padding-left: 18px; font-size: 14px; line-height: 1.45; }
 .previa summary { cursor: pointer; }
+.etq.ok { background: #dcfce7; color: #166534; }
+.alin { display: grid; gap: 10px; font-size: 14px; }
+.aus { color: #b91c1c; }

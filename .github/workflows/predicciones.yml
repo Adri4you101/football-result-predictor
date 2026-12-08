@@ -26,6 +26,15 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -e .
+      # Datos de BSD (alineaciones): su licencia no permite redistribuirlos, así que NO van al repo público;
+      # se guardan en la caché privada de Actions entre ejecuciones.
+      - name: Recuperar caché privada de BSD
+        if: github.event_name != 'push'
+        uses: actions/cache/restore@v4
+        with:
+          path: data/raw/bsd
+          key: bsd-${{ github.run_id }}
+          restore-keys: bsd-
       - name: Descargar datos y predecir
         id: datos
         if: github.event_name != 'push'  # un push de la web solo redespliega
@@ -34,17 +43,27 @@ jobs:
         continue-on-error: true
         env:
           FOOTBALL_DATA_ORG_TOKEN: ${{ secrets.FOOTBALL_DATA_ORG_TOKEN }}
+          BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
         run: |
           python -m frp actualizar; r1=$?
           python -m frp predecir; r2=$?
           python -m frp backtest; r3=$?
           exit $(( r1 || r2 || r3 ))
+      - name: Guardar caché privada de BSD
+        if: always() && github.event_name != 'push'
+        uses: actions/cache/save@v4
+        with:
+          path: data/raw/bsd
+          key: bsd-${{ github.run_id }}
       - name: Comprobar que ninguna clave acaba en la web
         if: github.event_name != 'push'
         env:
           T: ${{ secrets.FOOTBALL_DATA_ORG_TOKEN }}
+          B: ${{ secrets.BZZOIRO_API_KEY }}
         run: |
-          if [ -n "$T" ] && grep -rqF -- "$T" site/; then echo "El token aparece en site/"; exit 1; fi
+          for clave in "$T" "$B"; do
+            if [ -n "$clave" ] && grep -rqF -- "$clave" site/ data/; then echo "Una clave aparece en site/ o data/"; exit 1; fi
+          done
       - name: Guardar datos actualizados
         if: github.event_name != 'push'
         run: |

@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-08T14:54:45Z",
+ "actualizado": "2026-12-08T15:15:31Z",
  "finde": {
   "sabado": "2026-12-12",
   "domingo": "2026-12-13"
@@ -14,7 +14,7 @@
    },
    "tipo": "exacto",
    "pronostico": "2-0",
-   "prob": 0.1296
+   "prob": 0.1351
   },
   {
    "equipo": "Barcelona",
@@ -25,7 +25,7 @@
    },
    "tipo": "exacto",
    "pronostico": "0-3",
-   "prob": 0.0875
+   "prob": 0.0846
   },
   {
    "equipo": "Cacereño",
@@ -50,5 +50,5 @@
    }
   }
  ],
- "prob_conjunta": 0.00506
+ "prob_conjunta": 0.0051
 }

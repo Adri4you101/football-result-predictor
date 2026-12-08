@@ -8,3 +8,4 @@ data/privado/
 .DS_Store
 *.egg-info/
 *.tmp
+data/raw/bsd/

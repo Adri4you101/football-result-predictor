@@ -112,7 +112,7 @@ function vistaLista() {
     return `<a class="partido" href="#/${estado.comp}/p/${encodeURIComponent(p.id)}">
       <div class="fila"><span class="equipos">${esc(p.local)} – ${esc(p.visitante)}</span><span class="pick">${marcadorTexto(r.mejor)}</span></div>
       ${barra(r.prob)}
-      <div class="meta">${formatoDiaHora(p.inicio_utc)}${tipo ? ` · ${tipo}` : ""}${p.cuotas ? "" : '<span class="etq">sin cuotas</span>'}${p.empate && p.empate.nivel === "alto" ? '<span class="etq emp">empate probable</span>' : ""}</div>
+      <div class="meta">${formatoDiaHora(p.inicio_utc)}${tipo ? ` · ${tipo}` : ""}${p.alineacion?.estado === "confirmada" ? '<span class="etq ok">XI confirmado</span>' : ""}${p.cuotas ? "" : '<span class="etq">sin cuotas</span>'}${p.empate && p.empate.nivel === "alto" ? '<span class="etq emp">empate probable</span>' : ""}</div>
     </a>`;
   }).join("");
 }
@@ -139,6 +139,23 @@ function bloqueEmpate(p) {
     <div class="peq">${marcadorTexto(calcular(p).mejor) === "0-0"
       ? "Ojo: recomienda 0-0, pero el 0-0 sale menos de lo que se espera y el 1-1 más. Si la diferencia es pequeña, el 1-1 es igual de razonable."
       : "Si pones empate, mejor 1-1 que 0-0: el 0-0 sale menos de lo que se espera."}</div></section>`;
+}
+
+function bloqueAlineacion(p) {
+  const a = p.alineacion;
+  if (!a || a.estado === "sin datos") return "";
+  const lado = (eq, d) => {
+    const faltan = [...d.ausentes.ataque, ...d.ausentes.defensa];
+    const bajas = d.bajas.map((b) => `${esc(b.nombre)} <span class="peq">(${esc(b.motivo)})</span>`).join(", ");
+    return `<div><b>${esc(eq)}</b>${d.formacion ? ` · ${esc(d.formacion)}` : ""}
+      ${faltan.length ? `<div class="peq aus">Titulares habituales que no salen: ${faltan.map(esc).join(", ")}</div>` : ""}
+      ${bajas ? `<div class="peq">Bajas: ${bajas}</div>` : ""}
+      ${d.titulares.length ? `<div class="peq">XI: ${d.titulares.map(esc).join(", ")}</div>` : ""}</div>`;
+  };
+  const etiqueta = a.estado === "confirmada" ? '<span class="etq ok">confirmada</span>' : '<span class="etq">prevista</span>';
+  return `<section class="sec"><div class="h">Alineaciones ${etiqueta}</div>
+    <div class="alin">${lado(p.local, a.local)}${lado(p.visitante, a.visitante)}</div>
+    <div class="peq mt">Las bajas ya se reflejan en las cuotas de las casas, que pesan un ${pct(1 - p.peso_modelo)} en el pronóstico. Si crees que una ausencia pesa más, usa los ajustes.</div></section>`;
 }
 
 function bloquePrevia(p) {
@@ -193,6 +210,7 @@ function vistaDetalle(id) {
     <section class="sec"><div class="h">Mejor para Kicktipp</div>
       <div class="mejor"><div class="fila"><b>${marcadorTexto(r.mejor)}</b><span>≈ ${r.ep.toFixed(2).replace(".", ",")} pts de media</span></div>${diferencia}</div></section>
     ${bloqueEmpate(p)}
+    ${bloqueAlineacion(p)}
     ${bloquePrevia(p)}
     <section class="sec"><div class="h">3 resultados más probables</div>
       ${r.top3.map((t) => `<div class="marc"><span>${marcadorTexto(t.marcador)}</span><span>${pct(t.p)}</span></div>`).join("")}</section>

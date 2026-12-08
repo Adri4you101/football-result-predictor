@@ -36,6 +36,47 @@ def leer_config() -> dict:
 
 EUROPA = RAW / "europa"
 RFEF = RAW / "rfef"
+BSD = RAW / "bsd"
+COMPS_BSD = ("LaLiga", "Champions", "Copa")
+
+
+def cliente_bsd():
+    from frp.config import clave
+    from frp.datos.bsd import ClienteBsd
+    token = clave("BZZOIRO_API_KEY")
+    return ClienteBsd(token) if token else None
+
+
+def registros_bsd() -> list:
+    """Alineaciones confirmadas guardadas (todas las competiciones juntas: el once habitual de un equipo español
+    cuenta LaLiga y Champions)."""
+    import json
+
+    from frp.alineaciones import registros
+    eventos, alineaciones = [], {}
+    for comp in COMPS_BSD:
+        ruta = BSD / f"eventos_{comp}.json"
+        if ruta.exists():
+            eventos += json.loads(ruta.read_text())
+        for f in (BSD / "alineaciones" / comp).glob("*.json"):
+            alineaciones[int(f.stem)] = json.loads(f.read_text())
+    return registros(eventos, alineaciones)
+
+
+def _actualizar_bsd(cliente, hoy) -> None:
+    """Guarda las alineaciones confirmadas de los partidos terminados recientes (para el once habitual)."""
+    import json
+    from datetime import timedelta
+    for comp in COMPS_BSD:
+        ruta = BSD / f"eventos_{comp}.json"
+        previos = {e["id"]: e for e in json.loads(ruta.read_text())} if ruta.exists() else {}
+        # primera vez (caché vacía): toda la temporada, para tener el once habitual; luego, las 2 últimas semanas
+        desde = hoy - timedelta(days=14) if ruta.exists() else date(hoy.year if hoy.month >= 7 else hoy.year - 1, 7, 1)
+        for e in cliente.eventos(comp, desde, hoy, estado="finished"):
+            previos[e["id"]] = e
+            cliente.alineacion(e["id"], cache=BSD / "alineaciones" / comp)
+        ruta.parent.mkdir(parents=True, exist_ok=True)
+        ruta.write_text(json.dumps(sorted(previos.values(), key=lambda e: e["event_date"]), ensure_ascii=False))
 
 
 def temporada_rfef(d: date) -> str:
@@ -82,6 +123,15 @@ def cmd_actualizar() -> int:
     except Exception as e:
         fallos_rfef = 1
         print(f"Primera RFEF: ERROR {type(e).__name__}: {e}")
+    fallos_bsd = 0
+    bsd = cliente_bsd()
+    if bsd:
+        try:  # alineaciones (fase 3): si falla, el resto sigue
+            _actualizar_bsd(bsd, datetime.now(timezone.utc).date())
+            print("BSD (alineaciones): al día")
+        except Exception as e:
+            fallos_bsd = 1
+            print(f"BSD (alineaciones): ERROR {type(e).__name__}: {e}")
     fallidas = descargar_europa(EUROPA)  # no imprescindible: el modelo sigue con lo que haya en caché
     fallos_europa = 1 if fallidas else 0
     print("Ligas europeas: al día" if not fallidas else f"Ligas europeas: fallaron {', '.join(fallidas)}")
@@ -96,7 +146,7 @@ def cmd_actualizar() -> int:
             except Exception as e:
                 fallos += 1
                 print(f"ESPN {comp}: ERROR {type(e).__name__}: {e}")
-    return 1 if (fallos or fallos_europa or fallos_rfef) else 0
+    return 1 if (fallos or fallos_europa or fallos_rfef or fallos_bsd) else 0
 
 
 def _fila(nombre: str, r) -> str:
@@ -248,6 +298,30 @@ def cmd_backtest() -> None:
           f"{evaluar(prueba, peso).puntos_medios:.2f} pts/partido. Ver {EVALUACION}")
 
 
+def _contexto_bsd(comp: str, partidos: list) -> dict:
+    """Alineaciones y cuotas frescas de BSD para estos partidos; vacío si no hay clave o falla (se sigue sin ellas)."""
+    from frp.datos.bsd import contexto_bsd
+    bsd = cliente_bsd()
+    if not bsd or not partidos:
+        return {}
+    try:
+        return contexto_bsd(bsd, comp, [(p.local, p.visitante, p.inicio_utc) for p in partidos], registros_bsd())
+    except Exception as e:
+        print(f"{comp}: sin datos de BSD ({type(e).__name__}: {e})")
+        return {}
+
+
+_CUOTAS_LALIGA: dict = {}  # las que usa LaLiga en esta ejecución; la porra del bar usa las mismas
+
+
+def _poner_alineaciones(datos: dict, ctx: dict, fuente_base: str) -> None:
+    """Alineación de BSD y de dónde salen las cuotas de cada partido (para poder evaluarlo después)."""
+    for p in datos["partidos"]:
+        c = ctx.get((p["local"], p["visitante"]))
+        p["alineacion"] = c["alineacion"] if c else None
+        p["fuente_cuotas"] = "bsd" if c and c["cuotas"] else (fuente_base if p.get("cuotas") else None)
+
+
 def _predecir_laliga(ahora, hist, cfg) -> int:
     from datetime import timedelta
 
@@ -260,9 +334,20 @@ def _predecir_laliga(ahora, hist, cfg) -> int:
     partidos = proximos_partidos(token) if token else partidos_de_fixtures(RAW / "fixtures.csv")
     partidos = [p for p in partidos if p.inicio_utc > ahora - timedelta(hours=2)]
     modelo = ajustar(hist, fecha_ref=ahora.date(), xi=cfg["xi"])  # solo LaLiga: es el modelo medido en el backtest
-    datos = predecir(modelo, partidos, cuotas_proximas(RAW / "fixtures.csv"), cfg["peso_modelo"], hist, ahora=ahora,
-                     cuotas_goles=cuotas_goles_proximas(RAW / "fixtures.csv"))
+    cuotas, cuotas_goles = cuotas_proximas(RAW / "fixtures.csv"), cuotas_goles_proximas(RAW / "fixtures.csv")
+    ctx = _contexto_bsd("LaLiga", partidos)
+    for clave_p, c in ctx.items():  # cuotas de BSD: más frescas (recogen alineaciones y bajas)
+        if c["cuotas"]:
+            cuotas[clave_p] = c["cuotas"]
+            if c["cuotas_goles"]:
+                cuotas_goles[clave_p] = c["cuotas_goles"]
+            else:  # no mezclar 1X2 de BSD con más/menos de otra fuente en el modelo en prueba
+                cuotas_goles.pop(clave_p, None)
+    _CUOTAS_LALIGA.clear()
+    _CUOTAS_LALIGA.update(cuotas)
+    datos = predecir(modelo, partidos, cuotas, cfg["peso_modelo"], hist, ahora=ahora, cuotas_goles=cuotas_goles)
     _anadir_previas(datos)
+    _poner_alineaciones(datos, ctx, "co.uk")
     escribir_json_atomico(datos, SALIDA)
     return len(partidos)
 
@@ -279,8 +364,13 @@ def _predecir_espn(comp, ahora, entreno, cfg, modelo=None) -> int:
     proximos = [p for p in todos if p.inicio_utc > ahora - timedelta(hours=2) and not p.terminado
                 and p.inicio_utc < ahora + timedelta(days=10) and (rondas is None or p.ronda in rondas)]
     modelo = modelo or ajustar(entreno, fecha_ref=ahora.date(), xi=cfg["xi"])
+    from dataclasses import replace
+    ctx = _contexto_bsd(comp, proximos)
+    proximos = [replace(p, cuotas=ctx[(p.local, p.visitante)]["cuotas"])
+                if ctx.get((p.local, p.visitante), {}).get("cuotas") else p for p in proximos]
     datos = predecir_espn(modelo, proximos, todos, cfg["peso_modelo"], entreno[entreno["competicion"] == comp],
                           comp, ahora=ahora)
+    _poner_alineaciones(datos, ctx, "espn")
     escribir_json_atomico(datos, SALIDA.with_name(f"{comp.lower()}.json"))
     return len(proximos)
 
@@ -321,7 +411,7 @@ def _predecir_bar(ahora, hist, cfg) -> int:
         print(f"Bar: sin datos de la Primera RFEF ({type(e).__name__}: {e})")
         rfef, modelo_rfef, acierto = [], None, None
     datos = construir_bar(partidos, ajustar(hist, fecha_ref=ahora.date(), xi=cfg["xi"]),
-                          cuotas_proximas(RAW / "fixtures.csv"), cfg["peso_modelo"],
+                          dict(_CUOTAS_LALIGA) or cuotas_proximas(RAW / "fixtures.csv"), cfg["peso_modelo"],
                           rfef, modelo_rfef, ahora, acierto_rfef=acierto)
     escribir_json_atomico(datos, SALIDA.with_name("bar.json"))
     return sum(a["pronostico"] is not None for a in datos["apuestas"])

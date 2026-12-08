@@ -36,6 +36,8 @@ Hechas e integradas en `main`, cada una con tests, revisión independiente y arr
 **fase 3** (clave de BSD + bot de Telegram) y **fase 5** (dónde guardar sus pronósticos). Los menores de las revisiones
 están en `docs/FASES.md`.
 
+- 2026-12-08 — Fase 3 (alineaciones, sin Telegram): BSD integrado para LaLiga y Champions (y Copa cuando haya partidos). Emparejado de partidos por hora y nombre (18/18 en la Champions de esta semana). En la web: once previsto/confirmado, titulares habituales que faltan y bajas con motivo. Las cuotas de BSD (más frescas, recogen bajas y alineaciones) sustituyen a las de co.uk/ESPN en la mezcla. Medido: las bajas no mueven los goles de forma distinguible respecto al modelo con los datos actuales, así que no hay ajuste manual automático.
+
 ## Siguiente
 - Hoja de ruta por fases en `docs/FASES.md` (2026-12-07): 3 alineaciones + Telegram (aparcada), 4 eliminatorias a punto (antes de enero), 5 registro de pronósticos, 6 porra del bar, 7 calidad, X previa estilo Flashscore.
 1. Web: indicador «riesgo de empate» (bajo < 23%, medio 23–28%, alto ≥ 28% con la P(X) de la mezcla) y puntos esperados del mejor empate. Ver `docs/investigacion/EMPATES.md`.
