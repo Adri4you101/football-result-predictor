@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-08T15:15:31Z",
+ "actualizado": "2026-12-08T15:27:11Z",
  "competicion": "LaLiga",
  "partidos": [
   {
@@ -171,27 +171,27 @@
    "visitante": "Sevilla",
    "jornada": 16,
    "prob": {
-    "1": 0.2729,
-    "X": 0.277,
-    "2": 0.4501
+    "1": 0.2726,
+    "X": 0.2766,
+    "2": 0.4508
    },
    "prob_modelo": {
-    "1": 0.3448,
-    "X": 0.2662,
-    "2": 0.389
+    "1": 0.3447,
+    "X": 0.266,
+    "2": 0.3893
    },
    "top3": [
     {
      "marcador": "1-1",
-     "p": 0.1247
+     "p": 0.1246
     },
     {
      "marcador": "1-2",
-     "p": 0.0922
+     "p": 0.0923
     },
     {
      "marcador": "0-1",
-     "p": 0.0829
+     "p": 0.083
     }
    ],
    "mejor": {
@@ -206,8 +206,8 @@
    "rho": -0.0386,
    "peso_modelo": 0.5,
    "cuotas": {
-    "1": 3.43,
-    "X": 3.38,
+    "1": 3.44,
+    "X": 3.39,
     "2": 2.08
    },
    "perfil": {
@@ -225,7 +225,7 @@
    "eliminatoria": null,
    "evalua": "90",
    "empate": {
-    "prob": 0.2662,
+    "prob": 0.266,
     "nivel": "medio",
     "puntos_1_1": 1.17,
     "diferencia_1_1": 0.1
@@ -300,7 +300,9 @@
       "L. Stassin"
      ],
      "ausentes": {
-      "ataque": [],
+      "ataque": [
+       "R. Vargas"
+      ],
       "defensa": []
      },
      "bajas": [
@@ -590,9 +592,7 @@
       "G. Mikautadze"
      ],
      "ausentes": {
-      "ataque": [
-       "S. Comesaña"
-      ],
+      "ataque": [],
       "defensa": [
        "R. Veiga"
       ]
@@ -632,9 +632,7 @@
       "S. Camello"
      ],
      "ausentes": {
-      "ataque": [
-       "P. Díaz"
-      ],
+      "ataque": [],
       "defensa": []
      },
      "bajas": [
@@ -754,9 +752,7 @@
       "ataque": [
        "C. Dotor"
       ],
-      "defensa": [
-       "R. Garrido"
-      ]
+      "defensa": []
      },
      "bajas": [
       {
@@ -1137,10 +1133,11 @@
       "D. Raba"
      ],
      "ausentes": {
-      "ataque": [],
+      "ataque": [
+       "L. Rioja"
+      ],
       "defensa": [
-       "P. Maffeo",
-       "J. De Haas"
+       "P. Maffeo"
       ]
      },
      "bajas": [
@@ -1455,9 +1452,7 @@
       "ataque": [
        "M. Martín"
       ],
-      "defensa": [
-       "Djené"
-      ]
+      "defensa": []
      },
      "bajas": [
       {
@@ -1765,8 +1760,7 @@
      ],
      "ausentes": {
       "ataque": [
-       "R. Fernández",
-       "Q. Hartman"
+       "R. Fernández"
       ],
       "defensa": [
        "O. E. Hilali"
@@ -1813,8 +1807,8 @@
      "ausentes": {
       "ataque": [
        "H. Álvarez",
-       "J. Rueda",
-       "F. Jutglà"
+       "F. Jutglà",
+       "J. Rueda"
       ],
       "defensa": []
      },
