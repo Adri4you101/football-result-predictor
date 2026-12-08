@@ -21,6 +21,7 @@ def construir_parser() -> argparse.ArgumentParser:
     sub.add_parser("actualizar", help="Descarga histórico, calendario y cuotas")
     sub.add_parser("predecir", help="Genera site/data/laliga.json")
     sub.add_parser("backtest", help="Evalúa el modelo y elige el peso modelo/mercado")
+    sub.add_parser("avisar", help="Si sale el once confirmado de un partido de la próxima hora, recalcula y avisa")
     return p
 
 
@@ -449,6 +450,13 @@ def cmd_predecir() -> int:
     return 1 if fallos else 0
 
 
+def cmd_avisar() -> int:
+    from frp import avisos
+    from frp.config import clave
+    return avisos.avisar(cmd_predecir, datetime.now(timezone.utc),
+                         clave("TELEGRAM_BOT_TOKEN"), clave("TELEGRAM_CHAT_ID"))
+
+
 def main(argv: list[str] | None = None) -> int:
     args = construir_parser().parse_args(argv)
     if args.comando == "actualizar":
@@ -457,4 +465,6 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_predecir()
     elif args.comando == "backtest":
         cmd_backtest()
+    elif args.comando == "avisar":
+        return cmd_avisar()
     return 0

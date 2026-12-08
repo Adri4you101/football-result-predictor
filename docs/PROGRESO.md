@@ -37,6 +37,7 @@ Hechas e integradas en `main`, cada una con tests, revisión independiente y arr
 están en `docs/FASES.md`.
 
 - 2026-12-08 — Fase 3 (alineaciones, sin Telegram): BSD integrado para LaLiga y Champions (y Copa cuando haya partidos). Emparejado de partidos por hora y nombre (18/18 en la Champions de esta semana). En la web: once previsto/confirmado, titulares habituales que faltan y bajas con motivo. Las cuotas de BSD (más frescas, recogen bajas y alineaciones) sustituyen a las de co.uk/ESPN en la mezcla. Medido: las bajas no mueven los goles de forma distinguible respecto al modelo con los datos actuales, así que no hay ajuste manual automático.
+- 2026-12-08 — Fase 3, avisos a Telegram: `predicciones` comprueba cada 10' (09:00–20:59 UTC) si algún partido de LaLiga/Champions/Copa empieza en menos de 1 h sin avisar (`python -m frp.avisos`, sin instalar nada: segundos). Si lo hay, `python -m frp avisar` recalcula, publica la web y, cuando el once es **confirmado**, manda un mensaje (marcador recomendado, si cambia respecto al anterior, 1X2 y titulares habituales que faltan) y lo apunta en `data/avisos.json` para no volver a consultarlo. Sin cron externo ni token de GitHub.
 
 ## Siguiente
 - Hoja de ruta por fases en `docs/FASES.md` (2026-12-07): 3 alineaciones + Telegram (aparcada), 4 eliminatorias a punto (antes de enero), 5 registro de pronósticos, 6 porra del bar, 7 calidad, X previa estilo Flashscore.
@@ -49,7 +50,7 @@ están en `docs/FASES.md`.
 ## Bloqueos / pendiente de Adrián
 - Para ejecutar la sonda con claves: copiar `.env.example` a `.env` y rellenar; luego `.venv/bin/python scripts/comprobar_fuentes.py`.
 - (Hecho) Repo en GitHub: https://github.com/Adri4you101/football-result-predictor
-- Claves gratuitas: API-Football, football-data.org, The Odds API, bot de Telegram (fase 3).
+- (Hecho) Bot de Telegram creado; `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID` en `.env`. Falta comprobar que también están como secretos de Actions.
 - (Hecho) Pages, secreto `FOOTBALL_DATA_ORG_TOKEN`, Secret Protection + Push protection y CodeQL activados en GitHub.
 - Comprobar con una eliminatoria pasada si su Kicktipp suma los goles de la tanda de penaltis al marcador.
 

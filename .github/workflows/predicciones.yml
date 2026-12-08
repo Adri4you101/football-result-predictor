@@ -2,6 +2,9 @@ name: predicciones
 on:
   schedule:
     - cron: "17 6 * * *"
+    # Onces confirmados: cada 10' en horario de partidos (UTC). Si nada empieza en la próxima hora, el job
+    # `comprobar` termina en segundos y no se hace nada más.
+    - cron: "*/10 9-20 * * *"
   workflow_dispatch:
   push:  # cambios en la web: desplegar sin esperar a la ejecución diaria
     branches: [main]
@@ -14,7 +17,19 @@ concurrency:
   group: predicciones
   cancel-in-progress: false
 jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    outputs:
+      hay: ${{ steps.ventana.outputs.hay }}
+    steps:
+      - uses: actions/checkout@v4
+        if: github.event.schedule == '*/10 9-20 * * *'
+      - id: ventana
+        if: github.event.schedule == '*/10 9-20 * * *'
+        run: python3 -m frp.avisos  # solo biblioteca estándar: sin instalar nada
   predecir:
+    needs: comprobar
+    if: github.event.schedule != '*/10 9-20 * * *' || needs.comprobar.outputs.hay == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -44,7 +59,11 @@ jobs:
         env:
           FOOTBALL_DATA_ORG_TOKEN: ${{ secrets.FOOTBALL_DATA_ORG_TOKEN }}
           BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          AVISOS: ${{ github.event.schedule == '*/10 9-20 * * *' }}
         run: |
+          if [ "$AVISOS" = "true" ]; then python -m frp avisar; exit $?; fi
           python -m frp actualizar; r1=$?
           python -m frp predecir; r2=$?
           python -m frp backtest; r3=$?
@@ -60,8 +79,9 @@ jobs:
         env:
           T: ${{ secrets.FOOTBALL_DATA_ORG_TOKEN }}
           B: ${{ secrets.BZZOIRO_API_KEY }}
+          G: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
-          for clave in "$T" "$B"; do
+          for clave in "$T" "$B" "$G"; do
             if [ -n "$clave" ] && grep -rqF -- "$clave" site/ data/; then echo "Una clave aparece en site/ o data/"; exit 1; fi
           done
       - name: Guardar datos actualizados
@@ -71,7 +91,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/ site/data/ docs/EVALUACION.md
           if ! git diff --cached --quiet; then
-            git commit -m "datos: actualización diaria"
+            git commit -m "datos: actualización ${{ github.event.schedule == '*/10 9-20 * * *' && 'por alineaciones' || 'diaria' }}"
             git pull --rebase origin main
             git push
           fi

@@ -7,7 +7,7 @@ Al empezar una fase: escribir su plan en `docs/superpowers/plans/` y moverla a "
 |---|---|---|---|
 | 1 | LaLiga: modelo, recomendación Kicktipp, web, despliegue diario | ✅ Hecha (2026-12-07) | — |
 | 2 | Champions y Copa con prórroga y penaltis | ✅ Hecha (2026-12-07) | — |
-| 3 | Alineaciones (previstas y confirmadas) + avisos a Telegram | **Alineaciones hechas (2026-12-08)**; falta Telegram | — |
+| 3 | Alineaciones (previstas y confirmadas) + avisos a Telegram | ✅ Hecha (2026-12-08): alineaciones + avisos a Telegram | — |
 | 4 | Eliminatorias y Champions a punto | ✅ Hecha (2026-12-08), salvo calibrar el peso con cuotas y la prueba en directo | **Antes de los octavos de Copa (enero) y de las eliminatorias de Champions (febrero)** |
 | 5 | Registro de tus pronósticos y comparación automática | Pendiente | — |
 | 6 | Porra del bar (Madrid + Barça exactos + 1X2 del Cacereño) | ✅ Hecha (2026-12-08); el modelo del Cacereño aún no supera a «siempre local» | — |
@@ -24,10 +24,11 @@ Fuente elegida: **BSD / Bzzoiro** (detalles en `docs/FUENTES.md`), con ESPN de r
 - [x] Medido el efecto de las bajas sobre los goles (103 partidos de 2026/27, `experimentos/alineaciones/estimar.py`): ×1,03 por baja en ataque y ×1,02 en defensa, **sin efecto distinguible de cero** → no se ajusta λ a mano; las alineaciones entran por las **cuotas de BSD**, más frescas que las de co.uk.
 - [ ] Repetir la medición a final de temporada (~2× partidos) y, si hay efecto, ajustar λ por ausencias (ponderando por importancia del jugador).
 - [ ] (Revisión fase 3) Evaluar el rendimiento con cuotas de BSD frente a co.uk usando `fuente_cuotas` (el peso 0,5 se eligió con las de co.uk).
-- [ ] (Revisión fase 3) El once **confirmado** casi nunca se verá con la ejecución diaria de las 07:17: llegará con el cron cercano al partido (avisos a Telegram).
+- [x] (Revisión fase 3) El once **confirmado** llega con la comprobación cada 10' en la hora previa al partido.
 - [ ] (Revisión fase 3) Tests de la integración de cuotas BSD en `_predecir_laliga`/`_predecir_espn` y JS de `bloqueAlineacion`; traducir motivos de baja en inglés; cerrar el cliente httpx.
-- [ ] Bot de Telegram (@BotFather: token + chat id) con aviso cuando sale el once y cambia el marcador recomendado.
-- [ ] Cron externo (cron-job.org) que lance `workflow_dispatch` cada 10' solo en la hora previa a cada partido (token de GitHub de permisos mínimos, fuera del repo).
+- [x] Bot de Telegram (@BotFather: token + chat id) con aviso cuando sale el once y cambia el marcador recomendado.
+- [x] ~~Cron externo~~: basta el `schedule` de Actions cada 10' con una comprobación previa sin dependencias (el retraso típico de 5–15' de GitHub deja margen: los onces salen ~1 h antes).
+- [ ] Vigilar que el cron de Actions no se retrase tanto que el aviso llegue tarde; si pasa, plan B: cron-job.org con `workflow_dispatch`.
 - [ ] Medir las predicciones propias de BSD como otro modelo "en prueba".
 
 ## Fase 4 — Eliminatorias y Champions a punto (fecha límite: enero)
