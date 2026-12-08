@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-07T20:26:50Z",
+ "actualizado": "2026-12-08T14:54:45Z",
  "finde": {
   "sabado": "2026-12-12",
   "domingo": "2026-12-13"
@@ -7,19 +7,25 @@
  "apuestas": [
   {
    "equipo": "Real Madrid",
-   "partido": null,
+   "partido": {
+    "local": "Real Madrid",
+    "visitante": "Osasuna",
+    "inicio_utc": "2026-12-13T20:00:00Z"
+   },
    "tipo": "exacto",
-   "pronostico": null,
-   "prob": null,
-   "aviso": "Sin partido pendiente en LaLiga este sábado o domingo (o ya se ha jugado)"
+   "pronostico": "2-0",
+   "prob": 0.1296
   },
   {
    "equipo": "Barcelona",
-   "partido": null,
+   "partido": {
+    "local": "Málaga",
+    "visitante": "Barcelona",
+    "inicio_utc": "2026-12-12T17:30:00Z"
+   },
    "tipo": "exacto",
-   "pronostico": null,
-   "prob": null,
-   "aviso": "Sin partido pendiente en LaLiga este sábado o domingo (o ya se ha jugado)"
+   "pronostico": "0-3",
+   "prob": 0.0875
   },
   {
    "equipo": "Cacereño",
@@ -30,11 +36,11 @@
    },
    "tipo": "1X2",
    "pronostico": "1",
-   "prob": 0.4474,
+   "prob": 0.4463,
    "prob_1x2": {
-    "1": 0.4474,
-    "X": 0.32,
-    "2": 0.2327
+    "1": 0.4463,
+    "X": 0.3187,
+    "2": 0.235
    },
    "acierto_historico": {
     "desde": "2026-07-01",
@@ -44,5 +50,5 @@
    }
   }
  ],
- "prob_conjunta": null
+ "prob_conjunta": 0.00506
 }

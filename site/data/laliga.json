@@ -1,92 +1,874 @@
 {
- "actualizado": "2026-12-07T20:26:50Z",
+ "actualizado": "2026-12-08T14:54:45Z",
  "competicion": "LaLiga",
  "partidos": [
   {
-   "id": 2798140830,
-   "inicio_utc": "2026-12-07T20:00:00Z",
-   "local": "Sevilla",
-   "visitante": "Málaga",
-   "jornada": null,
+   "id": 564698,
+   "inicio_utc": "2026-12-09T19:00:00Z",
+   "local": "Rayo Vallecano",
+   "visitante": "Athletic Club",
+   "jornada": 8,
    "prob": {
-    "1": 0.6586,
-    "X": 0.2074,
-    "2": 0.134
+    "1": 0.3597,
+    "X": 0.3031,
+    "2": 0.3372
    },
    "prob_modelo": {
-    "1": 0.646,
-    "X": 0.2094,
-    "2": 0.1446
+    "1": 0.3597,
+    "X": 0.3031,
+    "2": 0.3372
    },
    "top3": [
     {
-     "marcador": "2-0",
-     "p": 0.111
+     "marcador": "1-1",
+     "p": 0.1394
     },
     {
      "marcador": "1-0",
-     "p": 0.1048
+     "p": 0.1205
     },
     {
-     "marcador": "2-1",
-     "p": 0.1011
+     "marcador": "0-0",
+     "p": 0.1181
     }
    ],
    "mejor": {
-    "marcador": "1-0",
-    "puntos_esperados": 1.85,
-    "mas_probable": "2-0"
+    "marcador": "1-1",
+    "puntos_esperados": 1.33,
+    "mas_probable": "1-1"
    },
    "lambda": {
-    "local": 2.047,
-    "visitante": 0.911
+    "local": 1.113,
+    "visitante": 1.068
    },
-   "rho": -0.0367,
+   "rho": -0.0386,
    "peso_modelo": 0.5,
-   "cuotas": {
-    "1": 1.42,
-    "X": 4.51,
-    "2": 6.98
-   },
+   "cuotas": null,
    "perfil": {
     "local": {
-     "gf_casa": 1.1,
-     "gc_casa": 1.0,
-     "ultimos5": "VDEEV"
+     "gf_casa": 1.7,
+     "gc_casa": 1.3,
+     "ultimos5": "VDDVV"
     },
     "visitante": {
-     "gf_fuera": 0.43,
-     "gc_fuera": 1.71,
-     "ultimos5": "EDDDD"
+     "gf_fuera": 1.6,
+     "gc_fuera": 2.0,
+     "ultimos5": "VEDVE"
     }
    },
    "eliminatoria": null,
    "evalua": "90",
    "empate": {
-    "prob": 0.2094,
-    "nivel": "bajo",
-    "puntos_1_1": 0.93,
-    "diferencia_1_1": 0.92
+    "prob": 0.3031,
+    "nivel": "alto",
+    "puntos_1_1": 1.33,
+    "diferencia_1_1": 0.0
    },
-   "en_prueba": {
-    "modelo": "cuotas 1X2 + más/menos 2,5",
-    "marcador": "1-0",
-    "puntos_esperados": 1.92
-   },
+   "en_prueba": null,
    "previa": {
-    "titular": "El Sevilla (5º) recibe al Málaga (20º); el Sevilla parte como favorito.",
+    "titular": "El Rayo Vallecano (13º) recibe al Athletic Club (8º); partido muy igualado.",
     "forma": [
-     "El Sevilla es 5º con 22 puntos en 14 partidos (22 goles a favor y 22 en contra). En sus últimos 5 partidos suma 2 victorias, 2 empates y 1 derrota (VDEEV). Acumula 3 partidos sin perder.",
-     "El Málaga es 20º con 5 puntos en 14 partidos (12 goles a favor y 28 en contra). En sus últimos 5 partidos suma 0 victorias, 1 empate y 4 derrotas (EDDDD). Encadena 14 partidos sin ganar."
+     "El Rayo Vallecano es 13º con 18 puntos en 14 partidos (18 goles a favor y 23 en contra). En sus últimos 5 partidos suma 3 victorias, 0 empates y 2 derrotas (VDDVV).",
+     "El Athletic Club es 8º con 20 puntos en 14 partidos (20 goles a favor y 16 en contra). En sus últimos 5 partidos suma 2 victorias, 2 empates y 1 derrota (VEDVE)."
+    ],
+    "h2h": "En sus últimos 5 enfrentamientos, el Rayo Vallecano ganó 0, el Athletic Club 4 y hubo 1 empate. El más reciente: Rayo Vallecano 1-1 Athletic Club.",
+    "datos": [
+     "El Rayo Vallecano promedia 6,6 córners por partido en casa (media de los locales: 5,5).",
+     "En los partidos del Rayo Vallecano en casa, el 45% de los goles llegan en la segunda parte (liga: 58%).",
+     "El Athletic Club promedia 6,0 córners por partido fuera de casa (media de los visitantes: 4,5).",
+     "El Athletic Club: 2 de sus 6 partidos fuera de casa con más de 2,5 goles."
+    ],
+    "probabilidad": "Victoria del Rayo Vallecano 36%, empate 30%, victoria del Athletic Club 34%."
+   }
+  },
+  {
+   "id": 564783,
+   "inicio_utc": "2026-12-11T20:00:00Z",
+   "local": "Elche",
+   "visitante": "Sevilla",
+   "jornada": 16,
+   "prob": {
+    "1": 0.4167,
+    "X": 0.2553,
+    "2": 0.328
+   },
+   "prob_modelo": {
+    "1": 0.4167,
+    "X": 0.2553,
+    "2": 0.328
+   },
+   "top3": [
+    {
+     "marcador": "1-1",
+     "p": 0.1196
+    },
+    {
+     "marcador": "2-1",
+     "p": 0.0892
+    },
+    {
+     "marcador": "1-0",
+     "p": 0.0809
+    }
+   ],
+   "mejor": {
+    "marcador": "2-1",
+    "puntos_esperados": 1.31,
+    "mas_probable": "1-1"
+   },
+   "lambda": {
+    "local": 1.549,
+    "visitante": 1.35
+   },
+   "rho": -0.0386,
+   "peso_modelo": 0.5,
+   "cuotas": null,
+   "perfil": {
+    "local": {
+     "gf_casa": 1.1,
+     "gc_casa": 2.0,
+     "ultimos5": "DDEDD"
+    },
+    "visitante": {
+     "gf_fuera": 1.8,
+     "gc_fuera": 1.9,
+     "ultimos5": "DEEVV"
+    }
+   },
+   "eliminatoria": null,
+   "evalua": "90",
+   "empate": {
+    "prob": 0.2553,
+    "nivel": "medio",
+    "puntos_1_1": 1.12,
+    "diferencia_1_1": 0.18
+   },
+   "en_prueba": null,
+   "previa": {
+    "titular": "El Elche (19º) recibe al Sevilla (5º); partido muy igualado.",
+    "forma": [
+     "El Elche es 19º con 11 puntos en 15 partidos (17 goles a favor y 26 en contra). En sus últimos 5 partidos suma 0 victorias, 1 empate y 4 derrotas (DDEDD). Encadena 5 partidos sin ganar.",
+     "El Sevilla es 5º con 25 puntos en 15 partidos (28 goles a favor y 23 en contra). En sus últimos 5 partidos suma 2 victorias, 2 empates y 1 derrota (DEEVV). Acumula 4 partidos sin perder."
+    ],
+    "h2h": "En sus últimos 2 enfrentamientos, el Elche ganó 0, el Sevilla 0 y hubo 2 empates. El más reciente: Elche 2-2 Sevilla.",
+    "datos": [
+     "El Elche promedia 3,7 tiros a puerta por partido en casa (media de los locales: 5,2).",
+     "En los partidos del Elche en casa marcaron los dos equipos 3 de 7 veces.",
+     "El Sevilla promedia 2,9 córners por partido fuera de casa (media de los visitantes: 4,5).",
+     "En los partidos del Sevilla fuera de casa marcaron los dos equipos 6 de 7 veces."
+    ],
+    "probabilidad": "Victoria del Elche 42%, empate 26%, victoria del Sevilla 33%."
+   }
+  },
+  {
+   "id": 564782,
+   "inicio_utc": "2026-12-12T13:00:00Z",
+   "local": "Levante",
+   "visitante": "Alavés",
+   "jornada": 16,
+   "prob": {
+    "1": 0.3994,
+    "X": 0.2697,
+    "2": 0.3309
+   },
+   "prob_modelo": {
+    "1": 0.3994,
+    "X": 0.2697,
+    "2": 0.3309
+   },
+   "top3": [
+    {
+     "marcador": "1-1",
+     "p": 0.1284
+    },
+    {
+     "marcador": "1-0",
+     "p": 0.094
+    },
+    {
+     "marcador": "2-1",
+     "p": 0.0865
+    }
+   ],
+   "mejor": {
+    "marcador": "1-0",
+    "puntos_esperados": 1.29,
+    "mas_probable": "1-1"
+   },
+   "lambda": {
+    "local": 1.399,
+    "visitante": 1.252
+   },
+   "rho": -0.0386,
+   "peso_modelo": 0.5,
+   "cuotas": null,
+   "perfil": {
+    "local": {
+     "gf_casa": 2.2,
+     "gc_casa": 1.8,
+     "ultimos5": "DEEDD"
+    },
+    "visitante": {
+     "gf_fuera": 0.9,
+     "gc_fuera": 1.5,
+     "ultimos5": "DEVVE"
+    }
+   },
+   "eliminatoria": null,
+   "evalua": "90",
+   "empate": {
+    "prob": 0.2697,
+    "nivel": "medio",
+    "puntos_1_1": 1.19,
+    "diferencia_1_1": 0.1
+   },
+   "en_prueba": null,
+   "previa": {
+    "titular": "El Levante (18º) recibe al Alavés (9º); partido muy igualado.",
+    "forma": [
+     "El Levante es 18º con 12 puntos en 15 partidos (19 goles a favor y 27 en contra). En sus últimos 5 partidos suma 0 victorias, 2 empates y 3 derrotas (DEEDD). Encadena 6 partidos sin ganar.",
+     "El Alavés es 9º con 20 puntos en 15 partidos (22 goles a favor y 21 en contra). En sus últimos 5 partidos suma 2 victorias, 2 empates y 1 derrota (DEVVE). Acumula 4 partidos sin perder."
+    ],
+    "h2h": "En sus últimos 2 enfrentamientos, el Levante ganó 1, el Alavés 1 y hubo 0 empates. El más reciente: Levante 2-0 Alavés.",
+    "datos": [
+     "En los partidos del Levante en casa se marcan 4,4 goles de media (liga: 3,0).",
+     "En los partidos del Levante en casa marcaron los dos equipos 6 de 7 veces.",
+     "El Alavés promedia 3,7 córners por partido fuera de casa (media de los visitantes: 4,5).",
+     "En los partidos del Alavés fuera de casa marcaron los dos equipos 5 de 7 veces."
+    ],
+    "probabilidad": "Victoria del Levante 40%, empate 27%, victoria del Alavés 33%."
+   }
+  },
+  {
+   "id": 564784,
+   "inicio_utc": "2026-12-12T15:15:00Z",
+   "local": "Villarreal",
+   "visitante": "Rayo Vallecano",
+   "jornada": 16,
+   "prob": {
+    "1": 0.582,
+    "X": 0.2344,
+    "2": 0.1836
+   },
+   "prob_modelo": {
+    "1": 0.582,
+    "X": 0.2344,
+    "2": 0.1836
+   },
+   "top3": [
+    {
+     "marcador": "1-1",
+     "p": 0.1117
+    },
+    {
+     "marcador": "1-0",
+     "p": 0.1114
+    },
+    {
+     "marcador": "2-0",
+     "p": 0.106
+    }
+   ],
+   "mejor": {
+    "marcador": "1-0",
+    "puntos_esperados": 1.74,
+    "mas_probable": "1-1"
+   },
+   "lambda": {
+    "local": 1.834,
+    "visitante": 0.931
+   },
+   "rho": -0.0386,
+   "peso_modelo": 0.5,
+   "cuotas": null,
+   "perfil": {
+    "local": {
+     "gf_casa": 2.3,
+     "gc_casa": 1.3,
+     "ultimos5": "DVDVV"
+    },
+    "visitante": {
+     "gf_fuera": 1.2,
+     "gc_fuera": 1.6,
+     "ultimos5": "VDDVV"
+    }
+   },
+   "eliminatoria": null,
+   "evalua": "90",
+   "empate": {
+    "prob": 0.2344,
+    "nivel": "medio",
+    "puntos_1_1": 1.04,
+    "diferencia_1_1": 0.7
+   },
+   "en_prueba": null,
+   "previa": {
+    "titular": "El Villarreal (7º) recibe al Rayo Vallecano (13º); el Villarreal parte como favorito.",
+    "forma": [
+     "El Villarreal es 7º con 21 puntos en 15 partidos (24 goles a favor y 20 en contra). En sus últimos 5 partidos suma 3 victorias, 0 empates y 2 derrotas (DVDVV).",
+     "El Rayo Vallecano es 13º con 18 puntos en 14 partidos (18 goles a favor y 23 en contra). En sus últimos 5 partidos suma 3 victorias, 0 empates y 2 derrotas (VDDVV)."
+    ],
+    "h2h": "En sus últimos 5 enfrentamientos, el Villarreal ganó 3, el Rayo Vallecano 1 y hubo 1 empate. El más reciente: Rayo Vallecano 2-0 Villarreal.",
+    "datos": [
+     "El Villarreal promedia 7,9 córners por partido en casa (media de los locales: 5,5).",
+     "El Villarreal promedia 6,4 tiros a puerta por partido en casa (media de los locales: 5,2).",
+     "El Rayo Vallecano: 3 de sus 7 partidos fuera de casa con más de 2,5 goles.",
+     "En los partidos del Rayo Vallecano fuera de casa marcaron los dos equipos 5 de 7 veces."
+    ],
+    "probabilidad": "Victoria del Villarreal 58%, empate 23%, victoria del Rayo Vallecano 18%."
+   }
+  },
+  {
+   "id": 564779,
+   "inicio_utc": "2026-12-12T17:30:00Z",
+   "local": "Málaga",
+   "visitante": "Barcelona",
+   "jornada": 16,
+   "prob": {
+    "1": 0.0392,
+    "X": 0.0765,
+    "2": 0.8843
+   },
+   "prob_modelo": {
+    "1": 0.0392,
+    "X": 0.0765,
+    "2": 0.8843
+   },
+   "top3": [
+    {
+     "marcador": "0-3",
+     "p": 0.0875
+    },
+    {
+     "marcador": "0-4",
+     "p": 0.084
+    },
+    {
+     "marcador": "1-3",
+     "p": 0.0737
+    }
+   ],
+   "mejor": {
+    "marcador": "0-3",
+    "puntos_esperados": 2.22,
+    "mas_probable": "0-3"
+   },
+   "lambda": {
+    "local": 0.843,
+    "visitante": 3.843
+   },
+   "rho": -0.0386,
+   "peso_modelo": 0.5,
+   "cuotas": null,
+   "perfil": {
+    "local": {
+     "gf_casa": 1.29,
+     "gc_casa": 2.29,
+     "ultimos5": "DDDDD"
+    },
+    "visitante": {
+     "gf_fuera": 3.2,
+     "gc_fuera": 1.2,
+     "ultimos5": "VVVVV"
+    }
+   },
+   "eliminatoria": null,
+   "evalua": "90",
+   "empate": {
+    "prob": 0.0765,
+    "nivel": "bajo",
+    "puntos_1_1": 0.32,
+    "diferencia_1_1": 1.89
+   },
+   "en_prueba": null,
+   "previa": {
+    "titular": "El Málaga (20º) recibe al Barcelona (1º); el Barcelona parte como favorito.",
+    "forma": [
+     "El Málaga es 20º con 5 puntos en 15 partidos (13 goles a favor y 34 en contra). En sus últimos 5 partidos suma 0 victorias, 0 empates y 5 derrotas (DDDDD). Encadena 15 partidos sin ganar.",
+     "El Barcelona es líder con 45 puntos en 16 partidos (62 goles a favor y 18 en contra). En sus últimos 5 partidos suma 5 victorias, 0 empates y 0 derrotas (VVVVV). Lleva 6 victorias seguidas."
     ],
     "h2h": null,
     "datos": [
-     "El Sevilla concede 3,1 tiros a puerta por partido en casa (media de los visitantes: 4,2).",
-     "El Sevilla promedia 4,4 córners por partido en casa (media de los locales: 5,5).",
-     "El Málaga promedia 2,3 tiros a puerta por partido fuera de casa (media de los visitantes: 4,2).",
-     "El Málaga: 2 de sus 7 partidos fuera de casa con más de 2,5 goles."
+     "El Málaga concede 6,0 tiros a puerta por partido en casa (media de los visitantes: 4,2).",
+     "En los partidos del Málaga en casa marcaron los dos equipos 6 de 7 veces.",
+     "El Barcelona promedia 8,0 tiros a puerta por partido fuera de casa (media de los visitantes: 4,2).",
+     "En los partidos del Barcelona fuera de casa se marcan 5,1 goles de media (liga: 3,0)."
     ],
-    "probabilidad": "Victoria del Sevilla 66%, empate 21%, victoria del Málaga 13%."
+    "probabilidad": "Victoria del Málaga 4%, empate 8%, victoria del Barcelona 88%."
+   }
+  },
+  {
+   "id": 564785,
+   "inicio_utc": "2026-12-12T20:00:00Z",
+   "local": "Betis",
+   "visitante": "Racing de Santander",
+   "jornada": 16,
+   "prob": {
+    "1": 0.7042,
+    "X": 0.157,
+    "2": 0.1388
+   },
+   "prob_modelo": {
+    "1": 0.7042,
+    "X": 0.157,
+    "2": 0.1388
+   },
+   "top3": [
+    {
+     "marcador": "2-1",
+     "p": 0.0826
+    },
+    {
+     "marcador": "3-1",
+     "p": 0.0797
+    },
+    {
+     "marcador": "2-0",
+     "p": 0.0647
+    }
+   ],
+   "mejor": {
+    "marcador": "2-1",
+    "puntos_esperados": 1.85,
+    "mas_probable": "2-1"
+   },
+   "lambda": {
+    "local": 2.895,
+    "visitante": 1.276
+   },
+   "rho": -0.0386,
+   "peso_modelo": 0.5,
+   "cuotas": null,
+   "perfil": {
+    "local": {
+     "gf_casa": 1.9,
+     "gc_casa": 1.1,
+     "ultimos5": "VVEDV"
+    },
+    "visitante": {
+     "gf_fuera": 1.29,
+     "gc_fuera": 2.86,
+     "ultimos5": "DVVVD"
+    }
+   },
+   "eliminatoria": null,
+   "evalua": "90",
+   "empate": {
+    "prob": 0.157,
+    "nivel": "bajo",
+    "puntos_1_1": 0.65,
+    "diferencia_1_1": 1.2
+   },
+   "en_prueba": null,
+   "previa": {
+    "titular": "El Betis (4º) recibe al Racing de Santander (10º); el Betis parte como favorito.",
+    "forma": [
+     "El Betis es 4º con 30 puntos en 15 partidos (27 goles a favor y 22 en contra). En sus últimos 5 partidos suma 3 victorias, 1 empate y 1 derrota (VVEDV).",
+     "El Racing de Santander es 10º con 20 puntos en 15 partidos (24 goles a favor y 35 en contra). En sus últimos 5 partidos suma 3 victorias, 0 empates y 2 derrotas (DVVVD)."
+    ],
+    "h2h": null,
+    "datos": [
+     "El Betis concede 5,3 tiros a puerta por partido en casa (media de los visitantes: 4,2).",
+     "El Betis promedia 6,1 tiros a puerta por partido en casa (media de los locales: 5,2).",
+     "El Racing de Santander concede 6,7 tiros a puerta por partido fuera de casa (media de los locales: 5,2).",
+     "En los partidos del Racing de Santander fuera de casa se marcan 4,1 goles de media (liga: 3,0)."
+    ],
+    "probabilidad": "Victoria del Betis 70%, empate 16%, victoria del Racing de Santander 14%."
+   }
+  },
+  {
+   "id": 564787,
+   "inicio_utc": "2026-12-13T13:00:00Z",
+   "local": "Atlético de Madrid",
+   "visitante": "Valencia",
+   "jornada": 16,
+   "prob": {
+    "1": 0.6505,
+    "X": 0.2105,
+    "2": 0.139
+   },
+   "prob_modelo": {
+    "1": 0.6505,
+    "X": 0.2105,
+    "2": 0.139
+   },
+   "top3": [
+    {
+     "marcador": "2-0",
+     "p": 0.119
+    },
+    {
+     "marcador": "1-0",
+     "p": 0.1139
+    },
+    {
+     "marcador": "1-1",
+     "p": 0.1003
+    }
+   ],
+   "mejor": {
+    "marcador": "1-0",
+    "puntos_esperados": 1.89,
+    "mas_probable": "2-0"
+   },
+   "lambda": {
+    "local": 2.025,
+    "visitante": 0.821
+   },
+   "rho": -0.0386,
+   "peso_modelo": 0.5,
+   "cuotas": null,
+   "perfil": {
+    "local": {
+     "gf_casa": 2.1,
+     "gc_casa": 1.4,
+     "ultimos5": "DVVDD"
+    },
+    "visitante": {
+     "gf_fuera": 1.5,
+     "gc_fuera": 1.0,
+     "ultimos5": "VDVEV"
+    }
+   },
+   "eliminatoria": null,
+   "evalua": "90",
+   "empate": {
+    "prob": 0.2105,
+    "nivel": "bajo",
+    "puntos_1_1": 0.93,
+    "diferencia_1_1": 0.95
+   },
+   "en_prueba": null,
+   "previa": {
+    "titular": "El Atlético de Madrid (3º) recibe al Valencia (15º); el Atlético de Madrid parte como favorito.",
+    "forma": [
+     "El Atlético de Madrid es 3º con 34 puntos en 16 partidos (35 goles a favor y 20 en contra). En sus últimos 5 partidos suma 2 victorias, 0 empates y 3 derrotas (DVVDD).",
+     "El Valencia es 15º con 16 puntos en 15 partidos (13 goles a favor y 21 en contra). En sus últimos 5 partidos suma 3 victorias, 1 empate y 1 derrota (VDVEV). Lleva 3 victorias seguidas fuera. Acumula 3 partidos sin perder."
+    ],
+    "h2h": "En sus últimos 5 enfrentamientos, el Atlético de Madrid ganó 5, el Valencia 0 y hubo 0 empates. El más reciente: Valencia 0-2 Atlético de Madrid. El Atlético de Madrid ganó los 3 últimos disputados en su campo.",
+    "datos": [
+     "En los partidos del Atlético de Madrid en casa, el 79% de los goles llegan en la segunda parte (liga: 58%).",
+     "El Atlético de Madrid promedia 6,4 tiros a puerta por partido en casa (media de los locales: 5,2).",
+     "El Valencia promedia 2,4 tiros a puerta por partido fuera de casa (media de los visitantes: 4,2).",
+     "En los partidos del Valencia fuera de casa marcaron los dos equipos 2 de 7 veces."
+    ],
+    "probabilidad": "Victoria del Atlético de Madrid 65%, empate 21%, victoria del Valencia 14%."
+   }
+  },
+  {
+   "id": 564781,
+   "inicio_utc": "2026-12-13T15:15:00Z",
+   "local": "Deportivo de La Coruña",
+   "visitante": "Athletic Club",
+   "jornada": 16,
+   "prob": {
+    "1": 0.3435,
+    "X": 0.2821,
+    "2": 0.3744
+   },
+   "prob_modelo": {
+    "1": 0.3435,
+    "X": 0.2821,
+    "2": 0.3744
+   },
+   "top3": [
+    {
+     "marcador": "1-1",
+     "p": 0.134
+    },
+    {
+     "marcador": "0-1",
+     "p": 0.1026
+    },
+    {
+     "marcador": "1-0",
+     "p": 0.0971
+    }
+   ],
+   "mejor": {
+    "marcador": "0-1",
+    "puntos_esperados": 1.26,
+    "mas_probable": "1-1"
+   },
+   "lambda": {
+    "local": 1.2,
+    "visitante": 1.264
+   },
+   "rho": -0.0386,
+   "peso_modelo": 0.5,
+   "cuotas": null,
+   "perfil": {
+    "local": {
+     "gf_casa": 1.29,
+     "gc_casa": 1.57,
+     "ultimos5": "VEDDV"
+    },
+    "visitante": {
+     "gf_fuera": 1.6,
+     "gc_fuera": 2.0,
+     "ultimos5": "VEDVE"
+    }
+   },
+   "eliminatoria": null,
+   "evalua": "90",
+   "empate": {
+    "prob": 0.2821,
+    "nivel": "alto",
+    "puntos_1_1": 1.25,
+    "diferencia_1_1": 0.02
+   },
+   "en_prueba": null,
+   "previa": {
+    "titular": "El Deportivo de La Coruña (12º) recibe al Athletic Club (8º); partido muy igualado.",
+    "forma": [
+     "El Deportivo de La Coruña es 12º con 18 puntos en 15 partidos (19 goles a favor y 23 en contra). En sus últimos 5 partidos suma 2 victorias, 1 empate y 2 derrotas (VEDDV).",
+     "El Athletic Club es 8º con 20 puntos en 14 partidos (20 goles a favor y 16 en contra). En sus últimos 5 partidos suma 2 victorias, 2 empates y 1 derrota (VEDVE)."
+    ],
+    "h2h": null,
+    "datos": [
+     "El Deportivo de La Coruña concede 5,4 tiros a puerta por partido en casa (media de los visitantes: 4,2).",
+     "En los partidos del Deportivo de La Coruña en casa marcaron los dos equipos 6 de 7 veces.",
+     "El Athletic Club promedia 6,0 córners por partido fuera de casa (media de los visitantes: 4,5).",
+     "El Athletic Club: 2 de sus 6 partidos fuera de casa con más de 2,5 goles."
+    ],
+    "probabilidad": "Victoria del Deportivo de La Coruña 34%, empate 28%, victoria del Athletic Club 37%."
+   }
+  },
+  {
+   "id": 564786,
+   "inicio_utc": "2026-12-13T17:30:00Z",
+   "local": "Real Sociedad",
+   "visitante": "Getafe",
+   "jornada": 16,
+   "prob": {
+    "1": 0.4981,
+    "X": 0.2821,
+    "2": 0.2198
+   },
+   "prob_modelo": {
+    "1": 0.4981,
+    "X": 0.2821,
+    "2": 0.2198
+   },
+   "top3": [
+    {
+     "marcador": "1-0",
+     "p": 0.1434
+    },
+    {
+     "marcador": "1-1",
+     "p": 0.1297
+    },
+    {
+     "marcador": "0-0",
+     "p": 0.1099
+    }
+   ],
+   "mejor": {
+    "marcador": "1-0",
+    "puntos_esperados": 1.68,
+    "mas_probable": "1-0"
+   },
+   "lambda": {
+    "local": 1.41,
+    "visitante": 0.843
+   },
+   "rho": -0.0386,
+   "peso_modelo": 0.5,
+   "cuotas": null,
+   "perfil": {
+    "local": {
+     "gf_casa": 1.5,
+     "gc_casa": 2.1,
+     "ultimos5": "VDDDD"
+    },
+    "visitante": {
+     "gf_fuera": 0.1,
+     "gc_fuera": 1.5,
+     "ultimos5": "VDDED"
+    }
+   },
+   "eliminatoria": null,
+   "evalua": "90",
+   "empate": {
+    "prob": 0.2821,
+    "nivel": "alto",
+    "puntos_1_1": 1.24,
+    "diferencia_1_1": 0.44
+   },
+   "en_prueba": null,
+   "previa": {
+    "titular": "La Real Sociedad (6º) recibe al Getafe (17º); la Real Sociedad parte como favorito.",
+    "forma": [
+     "La Real Sociedad es 6º con 22 puntos en 16 partidos (26 goles a favor y 34 en contra). En sus últimos 5 partidos suma 1 victoria, 0 empates y 4 derrotas (VDDDD). Encadena 4 partidos sin ganar.",
+     "El Getafe es 17º con 13 puntos en 15 partidos (8 goles a favor y 24 en contra). En sus últimos 5 partidos suma 1 victoria, 1 empate y 3 derrotas (VDDED). Encadena 4 partidos sin ganar."
+    ],
+    "h2h": "En sus últimos 5 enfrentamientos, la Real Sociedad ganó 1, el Getafe 2 y hubo 2 empates. El más reciente: Real Sociedad 0-1 Getafe.",
+    "datos": [
+     "La Real Sociedad: 6 de sus 8 partidos en casa con más de 2,5 goles.",
+     "La Real Sociedad concede 4,8 tiros a puerta por partido en casa (media de los visitantes: 4,2).",
+     "El Getafe promedia 1,6 tiros a puerta por partido fuera de casa (media de los visitantes: 4,2).",
+     "En los partidos del Getafe fuera de casa marcaron los dos equipos 0 de 7 veces."
+    ],
+    "probabilidad": "Victoria de la Real Sociedad 50%, empate 28%, victoria del Getafe 22%."
+   }
+  },
+  {
+   "id": 564780,
+   "inicio_utc": "2026-12-13T20:00:00Z",
+   "local": "Real Madrid",
+   "visitante": "Osasuna",
+   "jornada": 16,
+   "prob": {
+    "1": 0.7609,
+    "X": 0.158,
+    "2": 0.0811
+   },
+   "prob_modelo": {
+    "1": 0.7609,
+    "X": 0.158,
+    "2": 0.0811
+   },
+   "top3": [
+    {
+     "marcador": "2-0",
+     "p": 0.1296
+    },
+    {
+     "marcador": "3-0",
+     "p": 0.1065
+    },
+    {
+     "marcador": "1-0",
+     "p": 0.1023
+    }
+   ],
+   "mejor": {
+    "marcador": "2-0",
+    "puntos_esperados": 2.13,
+    "mas_probable": "2-0"
+   },
+   "lambda": {
+    "local": 2.466,
+    "visitante": 0.689
+   },
+   "rho": -0.0386,
+   "peso_modelo": 0.5,
+   "cuotas": null,
+   "perfil": {
+    "local": {
+     "gf_casa": 2.8,
+     "gc_casa": 0.9,
+     "ultimos5": "VVDVE"
+    },
+    "visitante": {
+     "gf_fuera": 1.0,
+     "gc_fuera": 2.5,
+     "ultimos5": "DEVEV"
+    }
+   },
+   "eliminatoria": null,
+   "evalua": "90",
+   "empate": {
+    "prob": 0.158,
+    "nivel": "bajo",
+    "puntos_1_1": 0.7,
+    "diferencia_1_1": 1.43
+   },
+   "en_prueba": null,
+   "previa": {
+    "titular": "El Real Madrid (2º) recibe al Osasuna (11º); el Real Madrid parte como favorito.",
+    "forma": [
+     "El Real Madrid es 2º con 37 puntos en 16 partidos (39 goles a favor y 14 en contra). En sus últimos 5 partidos suma 3 victorias, 1 empate y 1 derrota (VVDVE).",
+     "El Osasuna es 11º con 19 puntos en 15 partidos (16 goles a favor y 24 en contra). En sus últimos 5 partidos suma 2 victorias, 2 empates y 1 derrota (DEVEV). Encadena 6 partidos sin ganar fuera. Acumula 4 partidos sin perder."
+    ],
+    "h2h": "En sus últimos 5 enfrentamientos, el Real Madrid ganó 3, el Osasuna 1 y hubo 1 empate. El más reciente: Osasuna 2-1 Real Madrid. El Real Madrid ganó los 2 últimos disputados en su campo.",
+    "datos": [
+     "El Real Madrid promedia 8,0 tiros a puerta por partido en casa (media de los locales: 5,2).",
+     "El Real Madrid promedia 7,9 córners por partido en casa (media de los locales: 5,5).",
+     "El Osasuna promedia 2,7 córners por partido fuera de casa (media de los visitantes: 4,5).",
+     "El Osasuna concede 6,3 tiros a puerta por partido fuera de casa (media de los locales: 5,2)."
+    ],
+    "probabilidad": "Victoria del Real Madrid 76%, empate 16%, victoria del Osasuna 8%."
+   }
+  },
+  {
+   "id": 564778,
+   "inicio_utc": "2026-12-14T20:00:00Z",
+   "local": "Espanyol",
+   "visitante": "Celta",
+   "jornada": 16,
+   "prob": {
+    "1": 0.379,
+    "X": 0.2991,
+    "2": 0.3219
+   },
+   "prob_modelo": {
+    "1": 0.379,
+    "X": 0.2991,
+    "2": 0.3219
+   },
+   "top3": [
+    {
+     "marcador": "1-1",
+     "p": 0.1386
+    },
+    {
+     "marcador": "1-0",
+     "p": 0.1213
+    },
+    {
+     "marcador": "0-0",
+     "p": 0.1133
+    }
+   ],
+   "mejor": {
+    "marcador": "1-0",
+    "puntos_esperados": 1.34,
+    "mas_probable": "1-1"
+   },
+   "lambda": {
+    "local": 1.169,
+    "visitante": 1.055
+   },
+   "rho": -0.0386,
+   "peso_modelo": 0.5,
+   "cuotas": null,
+   "perfil": {
+    "local": {
+     "gf_casa": 0.9,
+     "gc_casa": 1.0,
+     "ultimos5": "VEVEE"
+    },
+    "visitante": {
+     "gf_fuera": 0.6,
+     "gc_fuera": 1.3,
+     "ultimos5": "DEDDD"
+    }
+   },
+   "eliminatoria": null,
+   "evalua": "90",
+   "empate": {
+    "prob": 0.2991,
+    "nivel": "alto",
+    "puntos_1_1": 1.31,
+    "diferencia_1_1": 0.03
+   },
+   "en_prueba": null,
+   "previa": {
+    "titular": "El Espanyol (14º) recibe al Celta (16º); partido muy igualado.",
+    "forma": [
+     "El Espanyol es 14º con 17 puntos en 15 partidos (16 goles a favor y 16 en contra). En sus últimos 5 partidos suma 2 victorias, 3 empates y 0 derrotas (VEVEE). Encadena 6 partidos sin ganar en casa. Acumula 5 partidos sin perder.",
+     "El Celta es 16º con 13 puntos en 15 partidos (13 goles a favor y 18 en contra). En sus últimos 5 partidos suma 0 victorias, 1 empate y 4 derrotas (DEDDD). Encadena 6 partidos sin ganar."
+    ],
+    "h2h": "En sus últimos 4 enfrentamientos, el Espanyol ganó 3, el Celta 0 y hubo 1 empate. El más reciente: Espanyol 2-2 Celta.",
+    "datos": [
+     "El Espanyol promedia 2,9 córners por partido en casa (media de los locales: 5,5).",
+     "El Espanyol promedia 3,6 tiros a puerta por partido en casa (media de los locales: 5,2).",
+     "El Celta promedia 2,4 tiros a puerta por partido fuera de casa (media de los visitantes: 4,2).",
+     "El Celta promedia 3,0 córners por partido fuera de casa (media de los visitantes: 4,5)."
+    ],
+    "probabilidad": "Victoria del Espanyol 38%, empate 30%, victoria del Celta 32%."
    }
   }
  ]
