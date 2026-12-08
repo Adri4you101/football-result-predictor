@@ -36,6 +36,7 @@ Fuente elegida: **BSD / Bzzoiro** (detalles en `docs/FUENTES.md`), con ESPN de r
 - [x] Champions fase de liga: P(empate) sobreestimada (20% previsto, 14% real). Multiplicar la diagonal ×0,8 mejora la log-loss fuera de muestra (solo cambia los % mostrados).
 - [ ] Calibrar el peso modelo/cuotas de Champions y Copa con las cuotas que se van guardando.
 - [x] Ligas extranjeras de co.uk (E0, D1, I1, F1…) en el modelo conjunto para valorar mejor a los rivales europeos (tabla de nombres co.uk ↔ ESPN).
+- [ ] Goles en la fase de liga de Champions (`docs/investigacion/GOLES_CHAMPIONS.md`): el total se queda ~3–6% corto y hay más partidos de 4+ goles de lo previsto, pero ninguna corrección mejora los puntos. Repetir a final de 2026/27; si ×1,025–1,05 se mantiene, aplicarlo al nivel de Champions.
 - [ ] Comprobar en directo los octavos de Copa (enero) y la primera eliminatoria de Champions (febrero): ida, vuelta, prórroga y penaltis en la web.
 
 ## Fase 5 — Registro de pronósticos y comparación
