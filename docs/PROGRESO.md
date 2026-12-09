@@ -41,6 +41,8 @@ están en `docs/FASES.md`.
 
 - 2026-12-08 — Investigación de goles en la fase de liga de Champions (`docs/investigacion/GOLES_CHAMPIONS.md`): el modelo prevé 3,33 goles por partido y salen 3,43; los partidos de 4+ goles y las goleadas están infraestimados (41% → 47% y 23% → 28%). Ningún ajuste (subir goles, separar favorito y débil, sumar un gol al recomendado) mejora los puntos fuera de muestra. Modelo sin cambios; se repite a final de temporada.
 
+- 2026-12-09 — Los avisos no llegaron el 8-dic porque GitHub apenas lanzó las ejecuciones programadas. `predicciones` acepta `workflow_dispatch` con `modo=avisos|completo` para dispararlo desde cron-job.org (`docs/AVISOS.md`).
+
 ## Siguiente
 - Hoja de ruta por fases en `docs/FASES.md` (2026-12-07): 3 alineaciones + Telegram (aparcada), 4 eliminatorias a punto (antes de enero), 5 registro de pronósticos, 6 porra del bar, 7 calidad, X previa estilo Flashscore.
 1. Web: indicador «riesgo de empate» (bajo < 23%, medio 23–28%, alto ≥ 28% con la P(X) de la mezcla) y puntos esperados del mejor empate. Ver `docs/investigacion/EMPATES.md`.

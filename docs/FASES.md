@@ -28,7 +28,8 @@ Fuente elegida: **BSD / Bzzoiro** (detalles en `docs/FUENTES.md`), con ESPN de r
 - [ ] (Revisión fase 3) Tests de la integración de cuotas BSD en `_predecir_laliga`/`_predecir_espn` y JS de `bloqueAlineacion`; traducir motivos de baja en inglés; cerrar el cliente httpx.
 - [x] Bot de Telegram (@BotFather: token + chat id) con aviso cuando sale el once y cambia el marcador recomendado.
 - [x] ~~Cron externo~~: basta el `schedule` de Actions cada 10' con una comprobación previa sin dependencias (el retraso típico de 5–15' de GitHub deja margen: los onces salen ~1 h antes).
-- [ ] Vigilar que el cron de Actions no se retrase tanto que el aviso llegue tarde; si pasa, plan B: cron-job.org con `workflow_dispatch`.
+- [x] El cron de Actions falló el primer día (1 de ~70 ejecuciones, la diaria 12 h tarde): disparo externo con cron-job.org + `workflow_dispatch` (`modo=avisos|completo`), ver `docs/AVISOS.md`.
+- [ ] Adrián: crear el token fine-grained (Actions: read/write, solo este repo) y las dos tareas en cron-job.org.
 - [ ] Medir las predicciones propias de BSD como otro modelo "en prueba".
 
 ## Fase 4 — Eliminatorias y Champions a punto (fecha límite: enero)

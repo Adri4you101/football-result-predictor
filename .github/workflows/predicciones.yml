@@ -5,7 +5,15 @@ on:
     # Onces confirmados: cada 10' en horario de partidos (UTC). Si nada empieza en la próxima hora, el job
     # `comprobar` termina en segundos y no se hace nada más.
     - cron: "*/10 9-20 * * *"
+  # Disparo externo fiable (cron-job.org, ver docs/AVISOS.md): el `schedule` de GitHub se retrasa horas o se
+  # salta ejecuciones cuando hay carga, así que los dos `schedule` quedan solo de respaldo.
   workflow_dispatch:
+    inputs:
+      modo:
+        description: "completo (descarga y predice todo) o avisos (solo si hay once por confirmar en la próxima hora)"
+        type: choice
+        options: [completo, avisos]
+        default: completo
   push:  # cambios en la web: desplegar sin esperar a la ejecución diaria
     branches: [main]
     paths: ["site/**", "!site/data/**", "!site/test/**"]
@@ -23,13 +31,13 @@ jobs:
       hay: ${{ steps.ventana.outputs.hay }}
     steps:
       - uses: actions/checkout@v4
-        if: github.event.schedule == '*/10 9-20 * * *'
+        if: (github.event.schedule == '*/10 9-20 * * *' || inputs.modo == 'avisos')
       - id: ventana
-        if: github.event.schedule == '*/10 9-20 * * *'
+        if: (github.event.schedule == '*/10 9-20 * * *' || inputs.modo == 'avisos')
         run: python3 -m frp.avisos  # solo biblioteca estándar: sin instalar nada
   predecir:
     needs: comprobar
-    if: github.event.schedule != '*/10 9-20 * * *' || needs.comprobar.outputs.hay == 'true'
+    if: ${{ !(github.event.schedule == '*/10 9-20 * * *' || inputs.modo == 'avisos') || needs.comprobar.outputs.hay == 'true' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -61,7 +69,7 @@ jobs:
           BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          AVISOS: ${{ github.event.schedule == '*/10 9-20 * * *' }}
+          AVISOS: ${{ (github.event.schedule == '*/10 9-20 * * *' || inputs.modo == 'avisos') }}
         run: |
           if [ "$AVISOS" = "true" ]; then python -m frp avisar; exit $?; fi
           python -m frp actualizar; r1=$?
@@ -91,7 +99,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/ site/data/ docs/EVALUACION.md
           if ! git diff --cached --quiet; then
-            git commit -m "datos: actualización ${{ github.event.schedule == '*/10 9-20 * * *' && 'por alineaciones' || 'diaria' }}"
+            git commit -m "datos: actualización ${{ (github.event.schedule == '*/10 9-20 * * *' || inputs.modo == 'avisos') && 'por alineaciones' || 'diaria' }}"
             git pull --rebase origin main
             git push
           fi
