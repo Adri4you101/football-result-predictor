@@ -1,1401 +1,7 @@
 {
- "actualizado": "2026-12-08T18:29:27Z",
+ "actualizado": "2026-12-09T11:37:45Z",
  "competicion": "Champions",
  "partidos": [
-  {
-   "id": "401915290",
-   "inicio_utc": "2026-12-08T17:45:00Z",
-   "local": "Viking FK",
-   "visitante": "Feyenoord Rotterdam",
-   "jornada": null,
-   "prob": {
-    "1": 0.5714,
-    "X": 0.2321,
-    "2": 0.1965
-   },
-   "prob_modelo": {
-    "1": 0.4931,
-    "X": 0.1905,
-    "2": 0.3164
-   },
-   "top3": [
-    {
-     "marcador": "2-1",
-     "p": 0.1029
-    },
-    {
-     "marcador": "1-1",
-     "p": 0.0777
-    },
-    {
-     "marcador": "1-2",
-     "p": 0.0645
-    }
-   ],
-   "mejor": {
-    "marcador": "2-1",
-    "puntos_esperados": 1.53,
-    "mas_probable": "2-1"
-   },
-   "lambda": {
-    "local": 1.769,
-    "visitante": 1.817
-   },
-   "rho": -0.034,
-   "peso_modelo": 0.5,
-   "cuotas": {
-    "1": 1.84,
-    "X": 4.53,
-    "2": 5.35
-   },
-   "perfil": {
-    "local": {
-     "gf_casa": 3.5,
-     "gc_casa": 2.0,
-     "ultimos5": "DEDVD"
-    },
-    "visitante": {
-     "gf_fuera": 1.4,
-     "gc_fuera": 2.4,
-     "ultimos5": "DVDDD"
-    }
-   },
-   "eliminatoria": {
-    "tipo": "liga",
-    "ida": null,
-    "aviso": null,
-    "prorroga": null
-   },
-   "evalua": "penaltis",
-   "empate": null,
-   "en_prueba": null,
-   "alineacion": {
-    "estado": "confirmada",
-    "local": {
-     "formacion": "4-3-3",
-     "titulares": [
-      "A. Østbø",
-      "H. Heggheim",
-      "G. Stensness",
-      "J. Daland",
-      "K. Haugen",
-      "H. Bjørdal",
-      "T. Moi",
-      "K. Askildsen",
-      "E. Botheim",
-      "P. Christiansen",
-      "Z. Tripić"
-     ],
-     "ausentes": {
-      "ataque": [
-       "J. Bell"
-      ],
-      "defensa": [
-       "H. S. Falchener"
-      ]
-     },
-     "bajas": [
-      {
-       "nombre": "H. S. Falchener",
-       "motivo": "sanción por roja"
-      },
-      {
-       "nombre": "M. Roseth",
-       "motivo": "lesión (Knee Injury)"
-      },
-      {
-       "nombre": "N. D'Agostino",
-       "motivo": "lesión (Knee Injury)"
-      },
-      {
-       "nombre": "S. F. Bjørshol",
-       "motivo": "lesión (Knee Injury)"
-      }
-     ]
-    },
-    "visitante": {
-     "formacion": "4-3-3",
-     "titulares": [
-      "F. Kastenmeier",
-      "G. Read",
-      "T. Kraaijeveld",
-      "M. Mármol",
-      "J. López",
-      "O. Targhalline",
-      "C. Vanhoutte",
-      "L. Valente",
-      "J. Schaken",
-      "N. Ferri",
-      "R. Nelson"
-     ],
-     "ausentes": {
-      "ataque": [
-       "A. Hadj Moussa",
-       "G. Zechiël"
-      ],
-      "defensa": [
-       "T. Ernst",
-       "J. St. Juste"
-      ]
-     },
-     "bajas": [
-      {
-       "nombre": "A. Hadj Moussa",
-       "motivo": "lesión (Overload)"
-      },
-      {
-       "nombre": "J. Moder",
-       "motivo": "lesión (Knee Injury)"
-      },
-      {
-       "nombre": "J. Zinhagel",
-       "motivo": "lesión (Knee Injury)"
-      },
-      {
-       "nombre": "T. Wessels",
-       "motivo": "lesión (Knee Injury)"
-      }
-     ]
-    }
-   },
-   "fuente_cuotas": "bsd"
-  },
-  {
-   "id": "401915372",
-   "inicio_utc": "2026-12-08T17:45:00Z",
-   "local": "Villarreal",
-   "visitante": "Sabah FK",
-   "jornada": null,
-   "prob": {
-    "1": 0.8879,
-    "X": 0.0765,
-    "2": 0.0356
-   },
-   "prob_modelo": {
-    "1": 0.8531,
-    "X": 0.0804,
-    "2": 0.0665
-   },
-   "top3": [
-    {
-     "marcador": "3-1",
-     "p": 0.0907
-    },
-    {
-     "marcador": "2-1",
-     "p": 0.0893
-    },
-    {
-     "marcador": "3-0",
-     "p": 0.0885
-    }
-   ],
-   "mejor": {
-    "marcador": "3-1",
-    "puntos_esperados": 2.2,
-    "mas_probable": "3-1"
-   },
-   "lambda": {
-    "local": 3.049,
-    "visitante": 1.025
-   },
-   "rho": -0.034,
-   "peso_modelo": 0.5,
-   "cuotas": {
-    "1": 1.12,
-    "X": 13.0,
-    "2": 27.9
-   },
-   "perfil": {
-    "local": {
-     "gf_casa": 1.33,
-     "gc_casa": 2.67,
-     "ultimos5": "DVDDV"
-    },
-    "visitante": {
-     "gf_fuera": 0.5,
-     "gc_fuera": 4.0,
-     "ultimos5": "DVDDD"
-    }
-   },
-   "eliminatoria": {
-    "tipo": "liga",
-    "ida": null,
-    "aviso": null,
-    "prorroga": null
-   },
-   "evalua": "penaltis",
-   "empate": null,
-   "en_prueba": null,
-   "alineacion": {
-    "estado": "confirmada",
-    "local": {
-     "formacion": "4-4-2",
-     "titulares": [
-      "L. Júnior",
-      "A. Freeman",
-      "P. Navarro",
-      "L. Costa",
-      "S. Cardona",
-      "N. Pépé",
-      "S. Comesaña",
-      "P. Gueye",
-      "T. Buchanan",
-      "G. Moreno",
-      "A. Pérez"
-     ],
-     "ausentes": {
-      "ataque": [
-       "C. Macia",
-       "A. Moleiro",
-       "T. Oluwaseyi"
-      ],
-      "defensa": [
-       "S. Mouriño",
-       "P. Gulácsi",
-       "R. Veiga"
-      ]
-     },
-     "bajas": [
-      {
-       "nombre": "A. Diatta",
-       "motivo": "lesión (Muscle Injury)"
-      },
-      {
-       "nombre": "I. Akhomach",
-       "motivo": "lesión (Muscle Injury)"
-      },
-      {
-       "nombre": "N. Saliba",
-       "motivo": "lesión (Ankle Injury)"
-      },
-      {
-       "nombre": "R. Veiga",
-       "motivo": "lesión (Knee Injury)"
-      }
-     ]
-    },
-    "visitante": {
-     "formacion": "4-2-3-1",
-     "titulares": [
-      "S. Pokatilov",
-      "A. Zedadka",
-      "S. Solvet",
-      "Jr. Almeida",
-      "T. Puchacz",
-      "U. Rahmonaliev",
-      "I. Lepinjica",
-      "X. Severina",
-      "V. Simić",
-      "C. Nwachukwu",
-      "J. Mickels"
-     ],
-     "ausentes": {
-      "ataque": [
-       "K. Parris"
-      ],
-      "defensa": [
-       "R. Dashdamirov"
-      ]
-     },
-     "bajas": [
-      {
-       "nombre": "A. McCarthy",
-       "motivo": "sanción por roja"
-      }
-     ]
-    }
-   },
-   "fuente_cuotas": "bsd"
-  },
-  {
-   "id": "401915284",
-   "inicio_utc": "2026-12-08T20:00:00Z",
-   "local": "Bayern Munich",
-   "visitante": "Slavia Prague",
-   "jornada": null,
-   "prob": {
-    "1": 0.8108,
-    "X": 0.1163,
-    "2": 0.0729
-   },
-   "prob_modelo": {
-    "1": 0.8652,
-    "X": 0.0815,
-    "2": 0.0533
-   },
-   "top3": [
-    {
-     "marcador": "3-0",
-     "p": 0.1056
-    },
-    {
-     "marcador": "4-0",
-     "p": 0.0955
-    },
-    {
-     "marcador": "2-0",
-     "p": 0.0875
-    }
-   ],
-   "mejor": {
-    "marcador": "3-0",
-    "puntos_esperados": 2.23,
-    "mas_probable": "3-0"
-   },
-   "lambda": {
-    "local": 3.619,
-    "visitante": 0.667
-   },
-   "rho": -0.034,
-   "peso_modelo": 0.5,
-   "cuotas": {
-    "1": 1.17,
-    "X": 8.16,
-    "2": 13.0
-   },
-   "perfil": {
-    "local": {
-     "gf_casa": 2.9,
-     "gc_casa": 1.1,
-     "ultimos5": "VEEVD"
-    },
-    "visitante": {
-     "gf_fuera": 0.5,
-     "gc_fuera": 2.33,
-     "ultimos5": "DDEDD"
-    }
-   },
-   "eliminatoria": {
-    "tipo": "liga",
-    "ida": null,
-    "aviso": null,
-    "prorroga": null
-   },
-   "evalua": "penaltis",
-   "empate": null,
-   "en_prueba": null,
-   "alineacion": {
-    "estado": "prevista",
-    "local": {
-     "formacion": "4-2-3-1",
-     "titulares": [
-      "S. Ulreich",
-      "N. Brown",
-      "J. Tah",
-      "K. Min-jae",
-      "J. Stanišić",
-      "A. Pavlović",
-      "T. Bischof",
-      "L. Díaz",
-      "L. Karl",
-      "M. Olise",
-      "N. Codjo-Evora"
-     ],
-     "ausentes": {
-      "ataque": [
-       "H. Kane",
-       "J. Kimmich"
-      ],
-      "defensa": [
-       "K. Laimer",
-       "D. Upamecano",
-       "A. Davies"
-      ]
-     },
-     "bajas": [
-      {
-       "nombre": "H. Kane",
-       "motivo": "lesión (Ankle Injury)"
-      },
-      {
-       "nombre": "I. Saibari",
-       "motivo": "lesión (Ankle Injury)"
-      },
-      {
-       "nombre": "J. Musiala",
-       "motivo": "lesión (Thigh Injury)"
-      },
-      {
-       "nombre": "K. Laimer",
-       "motivo": "lesión (Ankle Injury)"
-      },
-      {
-       "nombre": "M. Neuer",
-       "motivo": "lesión (Foot Injury)"
-      },
-      {
-       "nombre": "S. Gnabry",
-       "motivo": "lesión (Hamstring Injury)"
-      }
-     ]
-    },
-    "visitante": {
-     "formacion": "3-4-2-1",
-     "titulares": [
-      "J. Markovič",
-      "D. Jurásek",
-      "T. Holeš",
-      "D. Zima",
-      "S. Isife",
-      "E. Ayaosi",
-      "M. Sadílek",
-      "W. Nowak",
-      "O. Kubiak",
-      "M. Chytil",
-      "M. Suleiman"
-     ],
-     "ausentes": {
-      "ataque": [
-       "D. Šturm"
-      ],
-      "defensa": [
-       "T. Vlček",
-       "A. N'Guessan"
-      ]
-     },
-     "bajas": [
-      {
-       "nombre": "A. Ouanda",
-       "motivo": "lesión (Physical Discomfort)"
-      },
-      {
-       "nombre": "D. Šturm",
-       "motivo": "lesión (Muscle Injury)"
-      },
-      {
-       "nombre": "D. Moses",
-       "motivo": "lesión (Unknown)"
-      },
-      {
-       "nombre": "E. Pitak",
-       "motivo": "lesión (Physical Discomfort)"
-      },
-      {
-       "nombre": "I. Ogbu",
-       "motivo": "lesión (Achilles Tendon Injury)"
-      },
-      {
-       "nombre": "L. Provod",
-       "motivo": "lesión (Knee Injury)"
-      },
-      {
-       "nombre": "S. Chaloupek",
-       "motivo": "lesión (Hamstring Injury)"
-      },
-      {
-       "nombre": "T. Chorý",
-       "motivo": "lesión (club_decision)"
-      }
-     ]
-    }
-   },
-   "fuente_cuotas": "bsd"
-  },
-  {
-   "id": "401915285",
-   "inicio_utc": "2026-12-08T20:00:00Z",
-   "local": "Barcelona",
-   "visitante": "Manchester City",
-   "jornada": null,
-   "prob": {
-    "1": 0.4727,
-    "X": 0.2272,
-    "2": 0.3001
-   },
-   "prob_modelo": {
-    "1": 0.5507,
-    "X": 0.1734,
-    "2": 0.2759
-   },
-   "top3": [
-    {
-     "marcador": "2-1",
-     "p": 0.0738
-    },
-    {
-     "marcador": "3-1",
-     "p": 0.0649
-    },
-    {
-     "marcador": "2-2",
-     "p": 0.0614
-    }
-   ],
-   "mejor": {
-    "marcador": "2-1",
-    "puntos_esperados": 1.51,
-    "mas_probable": "2-1"
-   },
-   "lambda": {
-    "local": 2.639,
-    "visitante": 1.675
-   },
-   "rho": -0.034,
-   "peso_modelo": 0.5,
-   "cuotas": {
-    "1": 2.0,
-    "X": 4.16,
-    "2": 3.15
-   },
-   "perfil": {
-    "local": {
-     "gf_casa": 3.5,
-     "gc_casa": 1.3,
-     "ultimos5": "VVDVV"
-    },
-    "visitante": {
-     "gf_fuera": 1.5,
-     "gc_fuera": 2.0,
-     "ultimos5": "VDVVE"
-    }
-   },
-   "eliminatoria": {
-    "tipo": "liga",
-    "ida": null,
-    "aviso": null,
-    "prorroga": null
-   },
-   "evalua": "penaltis",
-   "empate": null,
-   "en_prueba": null,
-   "alineacion": {
-    "estado": "prevista",
-    "local": {
-     "formacion": "4-3-3",
-     "titulares": [
-      "J. García",
-      "A. Gordon",
-      "G. Martín",
-      "P. Cubarsí",
-      "J. Koundé",
-      "Rodri",
-      "Gavi",
-      "B. Fariñas",
-      "Raphinha",
-      "F. López",
-      "K. Adeyemi"
-     ],
-     "ausentes": {
-      "ataque": [
-       "Pedri",
-       "L. Yamal"
-      ],
-      "defensa": [
-       "J. Cancelo"
-      ]
-     },
-     "bajas": [
-      {
-       "nombre": "A. Balde",
-       "motivo": "lesión (Ankle Injury)"
-      },
-      {
-       "nombre": "F. de Jong",
-       "motivo": "lesión (Calf Injury)"
-      },
-      {
-       "nombre": "H. Abdelkarim",
-       "motivo": "lesión (Thigh Injury)"
-      },
-      {
-       "nombre": "J. Cancelo",
-       "motivo": "lesión (Muscle Injury)"
-      },
-      {
-       "nombre": "J. Pesquer",
-       "motivo": "con su selección"
-      },
-      {
-       "nombre": "L. Yamal",
-       "motivo": "lesión (Muscle Injury)"
-      },
-      {
-       "nombre": "Pedri",
-       "motivo": "lesión (Muscle Injury)"
-      },
-      {
-       "nombre": "R. Bardghji",
-       "motivo": "lesión (Cruciate Ligament Injury)"
-      },
-      {
-       "nombre": "X. Espart",
-       "motivo": "lesión (Ankle Injury)"
-      }
-     ]
-    },
-    "visitante": {
-     "formacion": "4-2-3-1",
-     "titulares": [
-      "G. Donnarumma",
-      "N. O’Reilly",
-      "M. Guéhi",
-      "A. Khusanov",
-      "M. Nunes",
-      "E. Anderson",
-      "E. Fernández",
-      "J. Doku",
-      "P. Foden",
-      "I. Ndiaye",
-      "E. Haaland"
-     ],
-     "ausentes": {
-      "ataque": [
-       "R. Cherki"
-      ],
-      "defensa": [
-       "J. Gvardiol",
-       "R. Dias"
-      ]
-     },
-     "bajas": []
-    }
-   },
-   "fuente_cuotas": "bsd"
-  },
-  {
-   "id": "401915286",
-   "inicio_utc": "2026-12-08T20:00:00Z",
-   "local": "Aston Villa",
-   "visitante": "Paris Saint-Germain",
-   "jornada": null,
-   "prob": {
-    "1": 0.2651,
-    "X": 0.2445,
-    "2": 0.4904
-   },
-   "prob_modelo": {
-    "1": 0.2805,
-    "X": 0.1934,
-    "2": 0.5261
-   },
-   "top3": [
-    {
-     "marcador": "1-2",
-     "p": 0.0931
-    },
-    {
-     "marcador": "1-1",
-     "p": 0.0801
-    },
-    {
-     "marcador": "2-1",
-     "p": 0.067
-    }
-   ],
-   "mejor": {
-    "marcador": "1-2",
-    "puntos_esperados": 1.54,
-    "mas_probable": "1-2"
-   },
-   "lambda": {
-    "local": 1.487,
-    "visitante": 2.093
-   },
-   "rho": -0.034,
-   "peso_modelo": 0.5,
-   "cuotas": {
-    "1": 3.57,
-    "X": 3.87,
-    "2": 1.93
-   },
-   "perfil": {
-    "local": {
-     "gf_casa": 2.75,
-     "gc_casa": 0.62,
-     "ultimos5": "VVVDD"
-    },
-    "visitante": {
-     "gf_fuera": 2.9,
-     "gc_fuera": 1.0,
-     "ultimos5": "VVVVE"
-    }
-   },
-   "eliminatoria": {
-    "tipo": "liga",
-    "ida": null,
-    "aviso": null,
-    "prorroga": null
-   },
-   "evalua": "penaltis",
-   "empate": null,
-   "en_prueba": null,
-   "alineacion": {
-    "estado": "prevista",
-    "local": {
-     "formacion": "4-2-3-1",
-     "titulares": [
-      "Z. Suzuki",
-      "I. Maatsen",
-      "V. Lindelöf",
-      "P. Torres",
-      "M. Cash",
-      "J. Manzambi",
-      "J. Gomes",
-      "E. Buendía",
-      "B. Kamara",
-      "J. McGinn",
-      "N. Jackson"
-     ],
-     "ausentes": {
-      "ataque": [],
-      "defensa": []
-     },
-     "bajas": [
-      {
-       "nombre": "A. Onana",
-       "motivo": "lesión (Cruciate Ligament Injury)"
-      },
-      {
-       "nombre": "M. Ruggeri",
-       "motivo": "lesión (Hamstring Injury)"
-      }
-     ]
-    },
-    "visitante": {
-     "formacion": "4-3-3",
-     "titulares": [
-      "M. Safonov",
-      "L. Hernández",
-      "I. Zabarnyi",
-      "W. Pacho",
-      "A. Hakimi",
-      "W. Zaïre-Emery",
-      "S. Mayulu",
-      "Vitinha",
-      "M. Godts",
-      "F. Torres",
-      "M. Akliouche"
-     ],
-     "ausentes": {
-      "ataque": [
-       "F. Ruiz",
-       "D. Doué",
-       "O. Dembélé",
-       "J. Neves"
-      ],
-      "defensa": [
-       "N. Mendes"
-      ]
-     },
-     "bajas": [
-      {
-       "nombre": "D. Doué",
-       "motivo": "lesión (Cruciate Ligament Injury)"
-      },
-      {
-       "nombre": "F. Ruiz",
-       "motivo": "lesión (Thigh Injury)"
-      },
-      {
-       "nombre": "K. Kvaratskhelia",
-       "motivo": "lesión (Cruciate Ligament Injury)"
-      }
-     ]
-    }
-   },
-   "fuente_cuotas": "bsd"
-  },
-  {
-   "id": "401915287",
-   "inicio_utc": "2026-12-08T20:00:00Z",
-   "local": "Napoli",
-   "visitante": "Club Brugge",
-   "jornada": null,
-   "prob": {
-    "1": 0.5127,
-    "X": 0.2268,
-    "2": 0.2605
-   },
-   "prob_modelo": {
-    "1": 0.4599,
-    "X": 0.1915,
-    "2": 0.3486
-   },
-   "top3": [
-    {
-     "marcador": "2-1",
-     "p": 0.101
-    },
-    {
-     "marcador": "1-1",
-     "p": 0.0833
-    },
-    {
-     "marcador": "1-2",
-     "p": 0.0742
-    }
-   ],
-   "mejor": {
-    "marcador": "2-1",
-    "puntos_esperados": 1.45,
-    "mas_probable": "2-1"
-   },
-   "lambda": {
-    "local": 1.633,
-    "visitante": 1.697
-   },
-   "rho": -0.034,
-   "peso_modelo": 0.5,
-   "cuotas": {
-    "1": 1.84,
-    "X": 4.16,
-    "2": 3.62
-   },
-   "perfil": {
-    "local": {
-     "gf_casa": 1.6,
-     "gc_casa": 1.3,
-     "ultimos5": "DDVDE"
-    },
-    "visitante": {
-     "gf_fuera": 1.6,
-     "gc_fuera": 2.5,
-     "ultimos5": "DVVVD"
-    }
-   },
-   "eliminatoria": {
-    "tipo": "liga",
-    "ida": null,
-    "aviso": null,
-    "prorroga": null
-   },
-   "evalua": "penaltis",
-   "empate": null,
-   "en_prueba": null,
-   "alineacion": {
-    "estado": "prevista",
-    "local": {
-     "formacion": "4-3-3",
-     "titulares": [
-      "V. Milinković-Savić",
-      "M. Olivera",
-      "A. Rrahmani",
-      "S. Beukema",
-      "G. Di Lorenzo",
-      "B. Gilmour",
-      "S. McTominay",
-      "F. Anguissa",
-      "N. Lang",
-      "R. Højlund",
-      "M. Politano"
-     ],
-     "ausentes": {
-      "ataque": [
-       "K. De Bruyne"
-      ],
-      "defensa": [
-       "R. Marín",
-       "A. Meret"
-      ]
-     },
-     "bajas": [
-      {
-       "nombre": "A. Meret",
-       "motivo": "lesión (Back Injury)"
-      },
-      {
-       "nombre": "A. Santos",
-       "motivo": "lesión (Thigh Injury)"
-      },
-      {
-       "nombre": "A. Vergara",
-       "motivo": "lesión (Thigh Injury)"
-      },
-      {
-       "nombre": "B. Badiashile",
-       "motivo": "lesión (Muscle Injury)"
-      },
-      {
-       "nombre": "D. Neres",
-       "motivo": "lesión (Muscle Injury)"
-      },
-      {
-       "nombre": "K. De Bruyne",
-       "motivo": "lesión (Thigh Injury)"
-      },
-      {
-       "nombre": "S. Lobotka",
-       "motivo": "lesión (Ankle Injury)"
-      }
-     ]
-    },
-    "visitante": {
-     "formacion": "4-2-3-1",
-     "titulares": [
-      "Y. Sommer",
-      "J. Seys",
-      "B. Mechele",
-      "J. Spileers",
-      "K. Sabbe",
-      "H. Vanaken",
-      "F. Potts",
-      "H. Vetlesen",
-      "F. Lemaréchal",
-      "C. Forbs",
-      "N. Tresoldi"
-     ],
-     "ausentes": {
-      "ataque": [
-       "J. Virgili"
-      ],
-      "defensa": []
-     },
-     "bajas": []
-    }
-   },
-   "fuente_cuotas": "bsd"
-  },
-  {
-   "id": "401915288",
-   "inicio_utc": "2026-12-08T20:00:00Z",
-   "local": "AS Roma",
-   "visitante": "Sporting CP",
-   "jornada": null,
-   "prob": {
-    "1": 0.6215,
-    "X": 0.2045,
-    "2": 0.174
-   },
-   "prob_modelo": {
-    "1": 0.5448,
-    "X": 0.1805,
-    "2": 0.2747
-   },
-   "top3": [
-    {
-     "marcador": "2-1",
-     "p": 0.1126
-    },
-    {
-     "marcador": "1-1",
-     "p": 0.0793
-    },
-    {
-     "marcador": "1-0",
-     "p": 0.0792
-    }
-   ],
-   "mejor": {
-    "marcador": "2-1",
-    "puntos_esperados": 1.68,
-    "mas_probable": "2-1"
-   },
-   "lambda": {
-    "local": 1.744,
-    "visitante": 1.545
-   },
-   "rho": -0.034,
-   "peso_modelo": 0.5,
-   "cuotas": {
-    "1": 1.52,
-    "X": 4.62,
-    "2": 5.43
-   },
-   "perfil": {
-    "local": {
-     "gf_casa": 3.5,
-     "gc_casa": 2.0,
-     "ultimos5": "EDVDE"
-    },
-    "visitante": {
-     "gf_fuera": 1.0,
-     "gc_fuera": 1.3,
-     "ultimos5": "VVDVE"
-    }
-   },
-   "eliminatoria": {
-    "tipo": "liga",
-    "ida": null,
-    "aviso": null,
-    "prorroga": null
-   },
-   "evalua": "penaltis",
-   "empate": null,
-   "en_prueba": null,
-   "alineacion": {
-    "estado": "prevista",
-    "local": {
-     "formacion": "3-4-2-1",
-     "titulares": [
-      "M. Svilar",
-      "G. Mancini",
-      "M. Hermoso",
-      "E. Ndicka",
-      "N. Molina",
-      "L. Balerdi",
-      "B. Cristante",
-      "M. de Roon",
-      "M. Soulé",
-      "D. Malen",
-      "R. Mora"
-     ],
-     "ausentes": {
-      "ataque": [
-       "Wesley",
-       "M. Koné"
-      ],
-      "defensa": []
-     },
-     "bajas": [
-      {
-       "nombre": "D. Rensch",
-       "motivo": "lesión (Thigh Injury)"
-      },
-      {
-       "nombre": "L. Pellegrini",
-       "motivo": "lesión (Thigh Injury)"
-      },
-      {
-       "nombre": "Wesley",
-       "motivo": "lesión (Muscle Injury)"
-      }
-     ]
-    },
-    "visitante": {
-     "formacion": "4-3-3",
-     "titulares": [
-      "Kaique",
-      "M. Araújo",
-      "G. Inácio",
-      "I. Ba",
-      "I. Fresneda",
-      "I. Doumbia",
-      "S. Altimira",
-      "S. Andersen",
-      "L. Guilherme",
-      "L. J. Suárez ",
-      "G. Catamo"
-     ],
-     "ausentes": {
-      "ataque": [],
-      "defensa": [
-       "Quaresma"
-      ]
-     },
-     "bajas": [
-      {
-       "nombre": "Quaresma",
-       "motivo": "lesión (fa_charge_of_improper_conduct)"
-      },
-      {
-       "nombre": "F. Ioannidis",
-       "motivo": "lesión (Unknown)"
-      }
-     ]
-    }
-   },
-   "fuente_cuotas": "bsd"
-  },
-  {
-   "id": "401915289",
-   "inicio_utc": "2026-12-08T20:00:00Z",
-   "local": "AEK Athens",
-   "visitante": "Galatasaray",
-   "jornada": null,
-   "prob": {
-    "1": 0.3843,
-    "X": 0.2732,
-    "2": 0.3425
-   },
-   "prob_modelo": {
-    "1": 0.4357,
-    "X": 0.2158,
-    "2": 0.3485
-   },
-   "top3": [
-    {
-     "marcador": "1-1",
-     "p": 0.0966
-    },
-    {
-     "marcador": "2-1",
-     "p": 0.0891
-    },
-    {
-     "marcador": "1-2",
-     "p": 0.0821
-    }
-   ],
-   "mejor": {
-    "marcador": "2-1",
-    "puntos_esperados": 1.34,
-    "mas_probable": "1-1"
-   },
-   "lambda": {
-    "local": 1.744,
-    "visitante": 1.462
-   },
-   "rho": -0.034,
-   "peso_modelo": 0.5,
-   "cuotas": {
-    "1": 2.46,
-    "X": 3.46,
-    "2": 2.76
-   },
-   "perfil": {
-    "local": {
-     "gf_casa": 1.5,
-     "gc_casa": 1.5,
-     "ultimos5": "VDDDD"
-    },
-    "visitante": {
-     "gf_fuera": 1.0,
-     "gc_fuera": 2.3,
-     "ultimos5": "DDVVV"
-    }
-   },
-   "eliminatoria": {
-    "tipo": "liga",
-    "ida": null,
-    "aviso": null,
-    "prorroga": null
-   },
-   "evalua": "penaltis",
-   "empate": null,
-   "en_prueba": null,
-   "alineacion": {
-    "estado": "prevista",
-    "local": {
-     "formacion": "4-4-2",
-     "titulares": [
-      "A. Brignoli",
-      "S. Pilios",
-      "F. Relvas",
-      "H. Moukoudi",
-      "L. Rota",
-      "L. Majer",
-      "R. Marin",
-      "M. Vitális",
-      "P. Mantalos",
-      "L. Jović",
-      "Zini"
-     ],
-     "ausentes": {
-      "ataque": [
-       "A. Koita"
-      ],
-      "defensa": []
-     },
-     "bajas": [
-      {
-       "nombre": "A. Koita",
-       "motivo": "sanción por roja"
-      },
-      {
-       "nombre": "K. Arriaga",
-       "motivo": "lesión (Broken Collarbone)"
-      },
-      {
-       "nombre": "O. Zubkov",
-       "motivo": "lesión (Broken Leg)"
-      }
-     ]
-    },
-    "visitante": {
-     "formacion": "4-2-3-1",
-     "titulares": [
-      "U. Çakır",
-      "I. Jakobs",
-      "D. Sánchez",
-      "A. Bardakcı",
-      "R. Sallai",
-      "L. Torreira",
-      "M. Lemina",
-      "B. A. Yılmaz",
-      "A. Batrakov",
-      "Y. Akgün",
-      "D. Gül"
-     ],
-     "ausentes": {
-      "ataque": [
-       "V. Osimhen"
-      ],
-      "defensa": [
-       "E. Elmalı"
-      ]
-     },
-     "bajas": [
-      {
-       "nombre": "R. Leão",
-       "motivo": "lesión (Hamstring Injury)"
-      },
-      {
-       "nombre": "V. Osimhen",
-       "motivo": "lesión (Knee Injury)"
-      }
-     ]
-    }
-   },
-   "fuente_cuotas": "bsd"
-  },
-  {
-   "id": "401915371",
-   "inicio_utc": "2026-12-08T20:00:00Z",
-   "local": "Manchester United",
-   "visitante": "RB Leipzig",
-   "jornada": null,
-   "prob": {
-    "1": 0.4719,
-    "X": 0.2285,
-    "2": 0.2996
-   },
-   "prob_modelo": {
-    "1": 0.477,
-    "X": 0.1866,
-    "2": 0.3364
-   },
-   "top3": [
-    {
-     "marcador": "2-1",
-     "p": 0.0901
-    },
-    {
-     "marcador": "1-1",
-     "p": 0.0736
-    },
-    {
-     "marcador": "1-2",
-     "p": 0.0717
-    }
-   ],
-   "mejor": {
-    "marcador": "2-1",
-    "puntos_esperados": 1.43,
-    "mas_probable": "2-1"
-   },
-   "lambda": {
-    "local": 1.979,
-    "visitante": 1.73
-   },
-   "rho": -0.034,
-   "peso_modelo": 0.5,
-   "cuotas": {
-    "1": 2.0,
-    "X": 4.13,
-    "2": 3.15
-   },
-   "perfil": {
-    "local": {
-     "gf_casa": 2.0,
-     "gc_casa": 1.2,
-     "ultimos5": "VDDVE"
-    },
-    "visitante": {
-     "gf_fuera": 1.2,
-     "gc_fuera": 2.1,
-     "ultimos5": "DVDDV"
-    }
-   },
-   "eliminatoria": {
-    "tipo": "liga",
-    "ida": null,
-    "aviso": null,
-    "prorroga": null
-   },
-   "evalua": "penaltis",
-   "empate": null,
-   "en_prueba": null,
-   "alineacion": {
-    "estado": "prevista",
-    "local": {
-     "formacion": "4-2-3-1",
-     "titulares": [
-      "S. Lammens",
-      "M. Cunha",
-      "M. de Ligt",
-      "H. Maguire",
-      "D. Dalot",
-      "A. Diallo",
-      "A. Santos",
-      "P. Dorgu",
-      "B. Fernandes",
-      "B. Mbeumo",
-      "J. Zirkzee"
-     ],
-     "ausentes": {
-      "ataque": [
-       "Y. Tielemans",
-       "K. Mainoo"
-      ],
-      "defensa": [
-       "L. Yoro",
-       "L. Martínez",
-       "N. Mazraoui"
-      ]
-     },
-     "bajas": [
-      {
-       "nombre": "B. Šeško",
-       "motivo": "lesión (Leg Injury)"
-      },
-      {
-       "nombre": "C. Baleba",
-       "motivo": "lesión (Hamstring Injury)"
-      },
-      {
-       "nombre": "L. Yoro",
-       "motivo": "lesión (Hamstring Injury)"
-      },
-      {
-       "nombre": "L. Martínez",
-       "motivo": "lesión (Knock Injury)"
-      },
-      {
-       "nombre": "M. Ugarte",
-       "motivo": "lesión (Cruciate Ligament Injury)"
-      },
-      {
-       "nombre": "M. Rashford",
-       "motivo": "lesión (Hip Injury)"
-      },
-      {
-       "nombre": "Y. Tielemans",
-       "motivo": "sanción (yellow_or_red_card_suspension)"
-      }
-     ]
-    },
-    "visitante": {
-     "formacion": "4-2-3-1",
-     "titulares": [
-      "M. Vandevoordt",
-      "D. Raum",
-      "W. Orbán",
-      "C. Lukeba",
-      "R. Baku",
-      "E. Banzuzi",
-      "N. El Aynaoui",
-      "A. Nusa",
-      "C. Nkunku",
-      "B. Gruda",
-      "Rômulo"
-     ],
-     "ausentes": {
-      "ataque": [],
-      "defensa": []
-     },
-     "bajas": [
-      {
-       "nombre": "A. Ouédraogo",
-       "motivo": "lesión (Shoulder Injury)"
-      },
-      {
-       "nombre": "M. Guiu",
-       "motivo": "lesión (Muscle Injury)"
-      },
-      {
-       "nombre": "M. Estève",
-       "motivo": "lesión (Concussion)"
-      },
-      {
-       "nombre": "N. Seiwald",
-       "motivo": "lesión (Calf Injury)"
-      }
-     ]
-    }
-   },
-   "fuente_cuotas": "bsd"
-  },
   {
    "id": "401915282",
    "inicio_utc": "2026-12-09T17:45:00Z",
@@ -1403,44 +9,44 @@
    "visitante": "Shakhtar Donetsk",
    "jornada": null,
    "prob": {
-    "1": 0.1907,
-    "X": 0.2302,
-    "2": 0.5791
+    "1": 0.1902,
+    "X": 0.2369,
+    "2": 0.5729
    },
    "prob_modelo": {
-    "1": 0.1714,
-    "X": 0.195,
-    "2": 0.6336
+    "1": 0.1708,
+    "X": 0.1981,
+    "2": 0.6311
    },
    "top3": [
     {
      "marcador": "0-1",
-     "p": 0.1589
+     "p": 0.1571
     },
     {
      "marcador": "0-2",
-     "p": 0.1387
+     "p": 0.1379
     },
     {
      "marcador": "1-2",
-     "p": 0.092
+     "p": 0.0916
     }
    ],
    "mejor": {
     "marcador": "0-1",
-    "puntos_esperados": 2.01,
+    "puntos_esperados": 2.0,
     "mas_probable": "0-1"
    },
    "lambda": {
-    "local": 0.664,
-    "visitante": 1.706
+    "local": 0.665,
+    "visitante": 1.713
    },
-   "rho": -0.034,
+   "rho": -0.0356,
    "peso_modelo": 0.5,
    "cuotas": {
-    "1": 4.95,
-    "X": 4.1,
-    "2": 1.63
+    "1": 4.97,
+    "X": 3.99,
+    "2": 1.65
    },
    "perfil": {
     "local": {
@@ -1554,27 +160,27 @@
    "visitante": "Como",
    "jornada": null,
    "prob": {
-    "1": 0.3692,
-    "X": 0.2511,
-    "2": 0.3797
+    "1": 0.3661,
+    "X": 0.2546,
+    "2": 0.3793
    },
    "prob_modelo": {
-    "1": 0.3855,
-    "X": 0.2044,
-    "2": 0.4101
+    "1": 0.3835,
+    "X": 0.2066,
+    "2": 0.4099
    },
    "top3": [
     {
      "marcador": "1-1",
-     "p": 0.09
+     "p": 0.0913
     },
     {
      "marcador": "1-2",
-     "p": 0.0875
+     "p": 0.0877
     },
     {
      "marcador": "2-1",
-     "p": 0.0857
+     "p": 0.0856
     }
    ],
    "mejor": {
@@ -1583,15 +189,15 @@
     "mas_probable": "1-1"
    },
    "lambda": {
-    "local": 1.597,
-    "visitante": 1.681
+    "local": 1.587,
+    "visitante": 1.671
    },
-   "rho": -0.034,
+   "rho": -0.0356,
    "peso_modelo": 0.5,
    "cuotas": {
-    "1": 2.55,
-    "X": 3.75,
-    "2": 2.48
+    "1": 2.58,
+    "X": 3.71,
+    "2": 2.49
    },
    "perfil": {
     "local": {
@@ -1623,7 +229,7 @@
       "F. Garcia",
       "Natan",
       "M. Bartra",
-      "H. Bellerín",
+      "Á. Ortiz",
       "P. Fornals",
       "M. Roca",
       "A. Ezzalzouli",
@@ -1633,12 +239,18 @@
      ],
      "ausentes": {
       "ataque": [],
-      "defensa": []
+      "defensa": [
+       "H. Bellerín"
+      ]
      },
      "bajas": [
       {
        "nombre": "G. Lo Celso",
        "motivo": "lesión (Ligament Injury)"
+      },
+      {
+       "nombre": "H. Bellerín",
+       "motivo": "lesión (Muscle Injury)"
       }
      ]
     },
@@ -1690,44 +302,44 @@
    "visitante": "Fenerbahce",
    "jornada": null,
    "prob": {
-    "1": 0.3368,
-    "X": 0.2549,
-    "2": 0.4083
+    "1": 0.3348,
+    "X": 0.2511,
+    "2": 0.4141
    },
    "prob_modelo": {
-    "1": 0.3467,
-    "X": 0.1952,
-    "2": 0.4581
+    "1": 0.3431,
+    "X": 0.1929,
+    "2": 0.464
    },
    "top3": [
     {
      "marcador": "1-2",
-     "p": 0.0767
+     "p": 0.0765
     },
     {
      "marcador": "2-1",
-     "p": 0.069
+     "p": 0.0682
     },
     {
-     "marcador": "1-1",
-     "p": 0.0686
+     "marcador": "2-2",
+     "p": 0.0673
     }
    ],
    "mejor": {
     "marcador": "1-2",
-    "puntos_esperados": 1.33,
+    "puntos_esperados": 1.34,
     "mas_probable": "1-2"
    },
    "lambda": {
     "local": 1.849,
-    "visitante": 2.213
+    "visitante": 2.241
    },
-   "rho": -0.034,
+   "rho": -0.0356,
    "peso_modelo": 0.5,
    "cuotas": {
-    "1": 2.8,
-    "X": 3.7,
-    "2": 2.31
+    "1": 2.82,
+    "X": 3.76,
+    "2": 2.28
    },
    "perfil": {
     "local": {
@@ -1756,14 +368,14 @@
      "formacion": "5-3-2",
      "titulares": [
       "L. Jungwirth",
-      "Alemão",
       "X. Mbuyamba",
       "M. Freckleton",
+      "D. Elfadli",
       "Y. Dibango",
-      "M. Bogarde",
+      "Alemão",
       "R. Ljubičić",
       "S. Horvath",
-      "A. Schöpf",
+      "M. Bogarde",
       "S. Kalajdžić",
       "S. Adeniran"
      ],
@@ -1828,44 +440,44 @@
    "visitante": "Lille",
    "jornada": null,
    "prob": {
-    "1": 0.5093,
-    "X": 0.2374,
-    "2": 0.2533
+    "1": 0.4838,
+    "X": 0.2451,
+    "2": 0.2711
    },
    "prob_modelo": {
-    "1": 0.4923,
-    "X": 0.2034,
-    "2": 0.3043
+    "1": 0.4777,
+    "X": 0.2076,
+    "2": 0.3147
    },
    "top3": [
     {
      "marcador": "2-1",
-     "p": 0.104
-    },
-    {
-     "marcador": "1-0",
-     "p": 0.0955
+     "p": 0.1014
     },
     {
      "marcador": "1-1",
-     "p": 0.0954
+     "p": 0.0974
+    },
+    {
+     "marcador": "1-0",
+     "p": 0.0932
     }
    ],
    "mejor": {
     "marcador": "2-1",
-    "puntos_esperados": 1.54,
+    "puntos_esperados": 1.5,
     "mas_probable": "2-1"
    },
    "lambda": {
-    "local": 1.568,
-    "visitante": 1.326
+    "local": 1.558,
+    "visitante": 1.33
    },
-   "rho": -0.034,
+   "rho": -0.0356,
    "peso_modelo": 0.5,
    "cuotas": {
-    "1": 1.85,
-    "X": 3.97,
-    "2": 3.72
+    "1": 1.95,
+    "X": 3.85,
+    "2": 3.48
    },
    "perfil": {
     "local": {
@@ -1893,10 +505,10 @@
     "local": {
      "formacion": "4-2-3-1",
      "titulares": [
-      "D. Seimen",
+      "F. Bredlow",
       "M. Mittelstädt",
-      "R. Hendriks",
       "L. Jaquez",
+      "R. Hendriks",
       "J. Vagnoman",
       "G. Prömel",
       "A. Karazor",
@@ -1912,8 +524,7 @@
       ],
       "defensa": [
        "J. Chabot",
-       "F. Jeltsch",
-       "F. Bredlow"
+       "F. Jeltsch"
       ]
      },
      "bajas": [
@@ -1939,10 +550,10 @@
       "N. Ngoy",
       "A. Ribeiro",
       "M. Goffi",
+      "H. Haraldsson",
+      "N. Bentaleb",
       "N. Mukau",
       "B. André",
-      "N. Bentaleb",
-      "H. Haraldsson",
       "S. Diaoune",
       "D. Bakwa"
      ],
@@ -1973,44 +584,44 @@
    "visitante": "Atlético de Madrid",
    "jornada": null,
    "prob": {
-    "1": 0.2839,
-    "X": 0.2327,
-    "2": 0.4834
+    "1": 0.2544,
+    "X": 0.2354,
+    "2": 0.5102
    },
    "prob_modelo": {
-    "1": 0.369,
-    "X": 0.1894,
-    "2": 0.4416
+    "1": 0.3533,
+    "X": 0.1907,
+    "2": 0.456
    },
    "top3": [
     {
      "marcador": "1-2",
-     "p": 0.0919
+     "p": 0.0943
     },
     {
      "marcador": "1-1",
-     "p": 0.0751
+     "p": 0.0753
     },
     {
      "marcador": "2-1",
-     "p": 0.0723
+     "p": 0.0691
     }
    ],
    "mejor": {
     "marcador": "1-2",
-    "puntos_esperados": 1.37,
+    "puntos_esperados": 1.41,
     "mas_probable": "1-2"
    },
    "lambda": {
-    "local": 1.904,
-    "visitante": 1.78
+    "local": 1.908,
+    "visitante": 1.793
    },
-   "rho": -0.034,
+   "rho": -0.0356,
    "peso_modelo": 0.5,
    "cuotas": {
-    "1": 3.32,
-    "X": 4.05,
-    "2": 1.95
+    "1": 3.71,
+    "X": 4.01,
+    "2": 1.85
    },
    "perfil": {
     "local": {
@@ -2046,13 +657,14 @@
       "K. Sano",
       "G. Til",
       "R. van Bommel",
-      "S. Mijnans",
+      "P. Wanner",
       "E. Bajraktarević",
       "F. Kostić"
      ],
      "ausentes": {
       "ataque": [
        "I. Perišić",
+       "S. Mijnans",
        "M. Júnior"
       ],
       "defensa": []
@@ -2073,6 +685,10 @@
       {
        "nombre": "M. Júnior",
        "motivo": "lesión (Groin Injury)"
+      },
+      {
+       "nombre": "S. Mijnans",
+       "motivo": "lesión (Calf Injury)"
       }
      ]
     },
@@ -2127,44 +743,44 @@
    "visitante": "Real Madrid",
    "jornada": null,
    "prob": {
-    "1": 0.4405,
-    "X": 0.2442,
-    "2": 0.3153
+    "1": 0.4202,
+    "X": 0.2549,
+    "2": 0.3249
    },
    "prob_modelo": {
-    "1": 0.4989,
-    "X": 0.2051,
-    "2": 0.296
+    "1": 0.4891,
+    "X": 0.2108,
+    "2": 0.3001
    },
    "top3": [
     {
-     "marcador": "1-0",
-     "p": 0.0974
+     "marcador": "1-1",
+     "p": 0.1001
     },
     {
-     "marcador": "1-1",
-     "p": 0.0972
+     "marcador": "1-0",
+     "p": 0.0966
     },
     {
      "marcador": "2-1",
-     "p": 0.0957
+     "p": 0.0937
     }
    ],
    "mejor": {
     "marcador": "1-0",
-    "puntos_esperados": 1.52,
-    "mas_probable": "1-0"
+    "puntos_esperados": 1.49,
+    "mas_probable": "1-1"
    },
    "lambda": {
-    "local": 1.686,
-    "visitante": 1.121
+    "local": 1.678,
+    "visitante": 1.11
    },
-   "rho": -0.034,
+   "rho": -0.0356,
    "peso_modelo": 0.5,
    "cuotas": {
-    "1": 2.14,
-    "X": 3.86,
-    "2": 2.99
+    "1": 2.25,
+    "X": 3.71,
+    "2": 2.91
    },
    "perfil": {
     "local": {
@@ -2275,44 +891,44 @@
    "visitante": "Internazionale",
    "jornada": null,
    "prob": {
-    "1": 0.3809,
-    "X": 0.2502,
-    "2": 0.3689
+    "1": 0.3583,
+    "X": 0.2556,
+    "2": 0.3861
    },
    "prob_modelo": {
-    "1": 0.3938,
-    "X": 0.205,
-    "2": 0.4012
+    "1": 0.3802,
+    "X": 0.2081,
+    "2": 0.4117
    },
    "top3": [
     {
      "marcador": "1-1",
-     "p": 0.0915
-    },
-    {
-     "marcador": "2-1",
-     "p": 0.0878
+     "p": 0.0932
     },
     {
      "marcador": "1-2",
-     "p": 0.0869
+     "p": 0.089
+    },
+    {
+     "marcador": "2-1",
+     "p": 0.0853
     }
    ],
    "mejor": {
     "marcador": "1-2",
-    "puntos_esperados": 1.26,
+    "puntos_esperados": 1.29,
     "mas_probable": "1-1"
    },
    "lambda": {
-    "local": 1.577,
-    "visitante": 1.633
+    "local": 1.56,
+    "visitante": 1.635
    },
-   "rho": -0.034,
+   "rho": -0.0356,
    "peso_modelo": 0.5,
    "cuotas": {
-    "1": 2.47,
-    "X": 3.76,
-    "2": 2.55
+    "1": 2.64,
+    "X": 3.7,
+    "2": 2.45
    },
    "perfil": {
     "local": {
@@ -2350,11 +966,12 @@
       "J. Veerman",
       "M. Albert",
       "F. Silva",
-      "M. Beier"
+      "S. Guirassy"
      ],
      "ausentes": {
       "ataque": [
-       "J. Ryerson"
+       "J. Ryerson",
+       "M. Beier"
       ],
       "defensa": [
        "D. Svensson"
@@ -2368,6 +985,10 @@
       {
        "nombre": "G. Konstantelias",
        "motivo": "lesión (Cruciate Ligament Injury)"
+      },
+      {
+       "nombre": "J. Lerma",
+       "motivo": "lesión (Muscle Injury)"
       },
       {
        "nombre": "K. Karetsas",
@@ -2400,7 +1021,7 @@
       "N. Barella",
       "P. Sučić",
       "M. Thuram",
-      "F. P. Esposito"
+      "L. Martínez"
      ],
      "ausentes": {
       "ataque": [
@@ -2447,44 +1068,44 @@
    "visitante": "FC Porto",
    "jornada": null,
    "prob": {
-    "1": 0.6362,
-    "X": 0.2034,
-    "2": 0.1604
+    "1": 0.6344,
+    "X": 0.2064,
+    "2": 0.1592
    },
    "prob_modelo": {
-    "1": 0.5593,
-    "X": 0.1879,
-    "2": 0.2528
+    "1": 0.5578,
+    "X": 0.1903,
+    "2": 0.2519
    },
    "top3": [
     {
-     "marcador": "2-1",
-     "p": 0.1173
+     "marcador": "1-0",
+     "p": 0.1175
     },
     {
-     "marcador": "1-0",
-     "p": 0.1148
+     "marcador": "2-1",
+     "p": 0.1171
     },
     {
      "marcador": "2-0",
-     "p": 0.0924
+     "p": 0.0935
     }
    ],
    "mejor": {
-    "marcador": "2-1",
+    "marcador": "1-0",
     "puntos_esperados": 1.75,
-    "mas_probable": "2-1"
+    "mas_probable": "1-0"
    },
    "lambda": {
-    "local": 1.541,
-    "visitante": 1.269
+    "local": 1.521,
+    "visitante": 1.252
    },
-   "rho": -0.034,
+   "rho": -0.0356,
    "peso_modelo": 0.5,
    "cuotas": {
-    "1": 1.48,
-    "X": 4.63,
-    "2": 5.87
+    "1": 1.49,
+    "X": 4.58,
+    "2": 5.94
    },
    "perfil": {
     "local": {
@@ -2587,6 +1208,10 @@
       {
        "nombre": "J. Costa",
        "motivo": "lesión (Meniscus Injury)"
+      },
+      {
+       "nombre": "S. Giménez",
+       "motivo": "lesión (Ankle Injury)"
       }
      ]
     }
@@ -2600,44 +1225,44 @@
    "visitante": "Bodo/Glimt",
    "jornada": null,
    "prob": {
-    "1": 0.4114,
-    "X": 0.2422,
-    "2": 0.3464
+    "1": 0.3893,
+    "X": 0.2483,
+    "2": 0.3624
    },
    "prob_modelo": {
-    "1": 0.4193,
-    "X": 0.1993,
-    "2": 0.3814
+    "1": 0.4074,
+    "X": 0.2026,
+    "2": 0.39
    },
    "top3": [
     {
-     "marcador": "2-1",
-     "p": 0.0902
+     "marcador": "1-1",
+     "p": 0.0885
     },
     {
-     "marcador": "1-1",
-     "p": 0.0868
+     "marcador": "2-1",
+     "p": 0.088
     },
     {
      "marcador": "1-2",
-     "p": 0.083
+     "p": 0.0849
     }
    ],
    "mejor": {
     "marcador": "2-1",
-    "puntos_esperados": 1.31,
-    "mas_probable": "2-1"
+    "puntos_esperados": 1.28,
+    "mas_probable": "1-1"
    },
    "lambda": {
-    "local": 1.675,
-    "visitante": 1.652
+    "local": 1.665,
+    "visitante": 1.647
    },
-   "rho": -0.034,
+   "rho": -0.0356,
    "peso_modelo": 0.5,
    "cuotas": {
-    "1": 2.29,
-    "X": 3.89,
-    "2": 2.72
+    "1": 2.43,
+    "X": 3.81,
+    "2": 2.61
    },
    "perfil": {
     "local": {
@@ -2670,17 +1295,17 @@
       "J. Todibo",
       "I. Ganiou",
       "S. Abdulhamid",
-      "M. Cuisance",
+      "M. Udol",
       "A. Haidara",
       "Y. Titraoui",
       "A.Sima",
       "F. Thauvin",
-      "M. Udol"
+      "M. Skóraś"
      ],
      "ausentes": {
       "ataque": [
        "F. Ivanović",
-       "M. Skóraś"
+       "M. Cuisance"
       ],
       "defensa": [
        "S. Baidoo",

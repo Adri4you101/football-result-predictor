@@ -1,6 +1,6 @@
 # Evaluación del modelo (LaLiga)
 
-Generado el 2026-12-08 con `python -m frp backtest`. Validación temporal: cada semana el modelo se ajusta solo con partidos anteriores. Pronóstico = marcador de máximos puntos esperados (victoria 2/3/6, empate 3/6). Cuotas: media previa al partido (`Avg`), las mismas que hay en producción.
+Generado el 2026-12-09 con `python -m frp backtest`. Validación temporal: cada semana el modelo se ajusta solo con partidos anteriores. Pronóstico = marcador de máximos puntos esperados (victoria 2/3/6, empate 3/6). Cuotas: media previa al partido (`Avg`), las mismas que hay en producción.
 
 - **Selección del peso** modelo/mercado: temporada 2025/26 (380 partidos) → peso modelo **0,5**.
 - **Medición** (fuera de muestra): temporada 2026/27 hasta hoy (151 partidos), sin usarla para elegir nada.
@@ -44,13 +44,13 @@ Candidato de la comparativa de modelos. Se sigue en los mismos partidos que prod
 
 ## Champions (resultado tras prórroga y penaltis, como puntúa Kicktipp)
 
-Desde 2024-07-01, 468 partidos. Solo modelo: ESPN no guarda las cuotas de partidos pasados (las vamos guardando desde ahora). Modelo conjunto LaLiga + Champions + Copa + 10 ligas europeas, con nivel de goles por competición.
+Desde 2024-07-01, 477 partidos. Solo modelo: ESPN no guarda las cuotas de partidos pasados (las vamos guardando desde ahora). Modelo conjunto LaLiga + Champions + Copa + 10 ligas europeas, con nivel de goles por competición.
 
 | Estrategia | Acierto 1X2 | Exactos | Puntos/partido | Log-loss 1X2 |
 |---|---|---|---|---|
-| Modelo | 61,5% | 7,7% | 1,68 | 0,885 |
-| Fijo: 2-1 al local | 51,1% | 6,6% | 1,41 | 1,099 |
-| Fijo: 1-1 | 15,0% | 5,1% | 0,60 | 1,099 |
+| Modelo | 60,8% | 7,8% | 1,66 | 0,897 |
+| Fijo: 2-1 al local | 50,9% | 6,9% | 1,42 | 1,099 |
+| Fijo: 1-1 | 15,5% | 5,5% | 0,63 | 1,099 |
 
 ## Copa (resultado tras prórroga y penaltis, como puntúa Kicktipp)
 
