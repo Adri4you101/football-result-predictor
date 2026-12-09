@@ -1,173 +1,7 @@
 {
- "actualizado": "2026-12-09T11:37:45Z",
+ "actualizado": "2026-12-09T21:01:11Z",
  "competicion": "LaLiga",
  "partidos": [
-  {
-   "id": 564698,
-   "inicio_utc": "2026-12-09T19:00:00Z",
-   "local": "Rayo Vallecano",
-   "visitante": "Athletic Club",
-   "jornada": 8,
-   "prob": {
-    "1": 0.3182,
-    "X": 0.3019,
-    "2": 0.3799
-   },
-   "prob_modelo": {
-    "1": 0.339,
-    "X": 0.3025,
-    "2": 0.3585
-   },
-   "top3": [
-    {
-     "marcador": "1-1",
-     "p": 0.1391
-    },
-    {
-     "marcador": "0-1",
-     "p": 0.1228
-    },
-    {
-     "marcador": "0-0",
-     "p": 0.1179
-    }
-   ],
-   "mejor": {
-    "marcador": "1-1",
-    "puntos_esperados": 1.32,
-    "mas_probable": "1-1"
-   },
-   "lambda": {
-    "local": 1.113,
-    "visitante": 1.068
-   },
-   "rho": -0.0386,
-   "peso_modelo": 0.5,
-   "cuotas": {
-    "1": 2.96,
-    "X": 3.12,
-    "2": 2.48
-   },
-   "perfil": {
-    "local": {
-     "gf_casa": 1.7,
-     "gc_casa": 1.3,
-     "ultimos5": "VDDVV"
-    },
-    "visitante": {
-     "gf_fuera": 1.6,
-     "gc_fuera": 2.0,
-     "ultimos5": "VEDVE"
-    }
-   },
-   "eliminatoria": null,
-   "evalua": "90",
-   "empate": {
-    "prob": 0.3025,
-    "nivel": "alto",
-    "puntos_1_1": 1.32,
-    "diferencia_1_1": 0.0
-   },
-   "en_prueba": {
-    "modelo": "cuotas 1X2 + más/menos 2,5",
-    "marcador": "1-1",
-    "puntos_esperados": 1.34
-   },
-   "previa": {
-    "titular": "El Rayo Vallecano (13º) recibe al Athletic Club (8º); partido muy igualado.",
-    "forma": [
-     "El Rayo Vallecano es 13º con 18 puntos en 14 partidos (18 goles a favor y 23 en contra). En sus últimos 5 partidos suma 3 victorias, 0 empates y 2 derrotas (VDDVV).",
-     "El Athletic Club es 8º con 20 puntos en 14 partidos (20 goles a favor y 16 en contra). En sus últimos 5 partidos suma 2 victorias, 2 empates y 1 derrota (VEDVE)."
-    ],
-    "h2h": "En sus últimos 5 enfrentamientos, el Rayo Vallecano ganó 0, el Athletic Club 4 y hubo 1 empate. El más reciente: Rayo Vallecano 1-1 Athletic Club.",
-    "datos": [
-     "El Rayo Vallecano promedia 6,6 córners por partido en casa (media de los locales: 5,5).",
-     "En los partidos del Rayo Vallecano en casa, el 45% de los goles llegan en la segunda parte (liga: 58%).",
-     "El Athletic Club promedia 6,0 córners por partido fuera de casa (media de los visitantes: 4,5).",
-     "El Athletic Club: 2 de sus 6 partidos fuera de casa con más de 2,5 goles."
-    ],
-    "probabilidad": "Victoria del Rayo Vallecano 32%, empate 30%, victoria del Athletic Club 38%."
-   },
-   "alineacion": {
-    "estado": "confirmada",
-    "local": {
-     "formacion": "4-3-3",
-     "titulares": [
-      "E. Audero",
-      "I. Balliu",
-      "F. Lejeune",
-      "M. Sadick",
-      "A. Pedrosa",
-      "P. Díaz",
-      "P. I. Ciss",
-      "U. López",
-      "J. de Frutos",
-      "S. Camello",
-      "Á. García"
-     ],
-     "ausentes": {
-      "ataque": [],
-      "defensa": [
-       "A. Rațiu"
-      ]
-     },
-     "bajas": [
-      {
-       "nombre": "A. Batalla",
-       "motivo": "lesión (Broken Leg)"
-      },
-      {
-       "nombre": "L. Felipe",
-       "motivo": "lesión (Cruciate Ligament Injury)"
-      }
-     ]
-    },
-    "visitante": {
-     "formacion": "4-2-3-1",
-     "titulares": [
-      "U. Simón",
-      "J. Areso",
-      "Y. Álvarez",
-      "A. Paredes",
-      "Y. Berchiche",
-      "I. R. d. Galarreta",
-      "B. Gerenabarrena",
-      "Á. Berenguer",
-      "P. Canales",
-      "R. Navarro",
-      "I. Williams"
-     ],
-     "ausentes": {
-      "ataque": [
-       "N. Williams"
-      ],
-      "defensa": [
-       "H. Rincón",
-       "A. Laporte"
-      ]
-     },
-     "bajas": [
-      {
-       "nombre": "D. Vivian",
-       "motivo": "lesión (Calf Injury)"
-      },
-      {
-       "nombre": "G. Guruzeta",
-       "motivo": "lesión (Cruciate Ligament Injury)"
-      },
-      {
-       "nombre": "M. Sannadi",
-       "motivo": "lesión (Hamstring Injury)"
-      },
-      {
-       "nombre": "U. Eguíluz",
-       "motivo": "lesión (Cruciate Ligament Injury)"
-      }
-     ]
-    }
-   },
-   "fuente_cuotas": "bsd"
-  },
   {
    "id": 564783,
    "inicio_utc": "2026-12-11T20:00:00Z",
@@ -175,32 +9,32 @@
    "visitante": "Sevilla",
    "jornada": 16,
    "prob": {
-    "1": 0.2676,
-    "X": 0.2763,
-    "2": 0.4561
+    "1": 0.2528,
+    "X": 0.2711,
+    "2": 0.4761
    },
    "prob_modelo": {
-    "1": 0.3422,
-    "X": 0.2658,
-    "2": 0.392
+    "1": 0.3348,
+    "X": 0.2632,
+    "2": 0.402
    },
    "top3": [
     {
      "marcador": "1-1",
-     "p": 0.1245
+     "p": 0.1233
     },
     {
      "marcador": "1-2",
-     "p": 0.0929
+     "p": 0.0953
     },
     {
      "marcador": "0-1",
-     "p": 0.0836
+     "p": 0.0857
     }
    ],
    "mejor": {
     "marcador": "1-2",
-    "puntos_esperados": 1.28,
+    "puntos_esperados": 1.31,
     "mas_probable": "1-1"
    },
    "lambda": {
@@ -210,9 +44,9 @@
    "rho": -0.0386,
    "peso_modelo": 0.5,
    "cuotas": {
-    "1": 3.51,
-    "X": 3.4,
-    "2": 2.06
+    "1": 3.71,
+    "X": 3.46,
+    "2": 1.97
    },
    "perfil": {
     "local": {
@@ -229,15 +63,15 @@
    "eliminatoria": null,
    "evalua": "90",
    "empate": {
-    "prob": 0.2658,
+    "prob": 0.2632,
     "nivel": "medio",
-    "puntos_1_1": 1.17,
-    "diferencia_1_1": 0.11
+    "puntos_1_1": 1.16,
+    "diferencia_1_1": 0.15
    },
    "en_prueba": {
     "modelo": "cuotas 1X2 + más/menos 2,5",
     "marcador": "0-1",
-    "puntos_esperados": 1.44
+    "puntos_esperados": 1.5
    },
    "previa": {
     "titular": "El Elche (19º) recibe al Sevilla (5º); el Sevilla parte como favorito.",
@@ -252,7 +86,7 @@
      "El Sevilla promedia 2,9 córners por partido fuera de casa (media de los visitantes: 4,5).",
      "En los partidos del Sevilla fuera de casa marcaron los dos equipos 6 de 7 veces."
     ],
-    "probabilidad": "Victoria del Elche 27%, empate 28%, victoria del Sevilla 46%."
+    "probabilidad": "Victoria del Elche 25%, empate 27%, victoria del Sevilla 48%."
    },
    "alineacion": {
     "estado": "prevista",
@@ -298,14 +132,14 @@
       "J. Iglesias",
       "Y. Fofana",
       "L. Agoumé",
-      "F. Correia",
+      "R. Vargas",
       "P. Fernández",
       "C. Ejuke",
       "L. Stassin"
      ],
      "ausentes": {
       "ataque": [
-       "R. Vargas"
+       "F. Correia"
       ],
       "defensa": []
      },
@@ -326,19 +160,19 @@
    "visitante": "Alavés",
    "jornada": 16,
    "prob": {
-    "1": 0.3567,
-    "X": 0.2825,
-    "2": 0.3608
+    "1": 0.357,
+    "X": 0.2819,
+    "2": 0.3611
    },
    "prob_modelo": {
-    "1": 0.378,
-    "X": 0.2761,
-    "2": 0.3459
+    "1": 0.3782,
+    "X": 0.2758,
+    "2": 0.346
    },
    "top3": [
     {
      "marcador": "1-1",
-     "p": 0.1315
+     "p": 0.1313
     },
     {
      "marcador": "1-0",
@@ -350,7 +184,7 @@
     }
    ],
    "mejor": {
-    "marcador": "1-1",
+    "marcador": "1-0",
     "puntos_esperados": 1.22,
     "mas_probable": "1-1"
    },
@@ -362,7 +196,7 @@
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 2.63,
-    "X": 3.32,
+    "X": 3.33,
     "2": 2.6
    },
    "perfil": {
@@ -380,7 +214,7 @@
    "eliminatoria": null,
    "evalua": "90",
    "empate": {
-    "prob": 0.2761,
+    "prob": 0.2758,
     "nivel": "medio",
     "puntos_1_1": 1.22,
     "diferencia_1_1": 0.0
@@ -499,27 +333,27 @@
    "visitante": "Rayo Vallecano",
    "jornada": 16,
    "prob": {
-    "1": 0.5752,
-    "X": 0.2254,
-    "2": 0.1994
+    "1": 0.5727,
+    "X": 0.2274,
+    "2": 0.1999
    },
    "prob_modelo": {
-    "1": 0.5786,
-    "X": 0.2299,
-    "2": 0.1915
+    "1": 0.5773,
+    "X": 0.2309,
+    "2": 0.1918
    },
    "top3": [
     {
      "marcador": "1-0",
-     "p": 0.1108
+     "p": 0.1105
     },
     {
      "marcador": "1-1",
-     "p": 0.1095
+     "p": 0.11
     },
     {
      "marcador": "2-0",
-     "p": 0.1053
+     "p": 0.1051
     }
    ],
    "mejor": {
@@ -534,8 +368,8 @@
    "rho": -0.0386,
    "peso_modelo": 0.5,
    "cuotas": {
-    "1": 1.63,
-    "X": 4.16,
+    "1": 1.64,
+    "X": 4.13,
     "2": 4.7
    },
    "perfil": {
@@ -553,10 +387,10 @@
    "eliminatoria": null,
    "evalua": "90",
    "empate": {
-    "prob": 0.2299,
-    "nivel": "bajo",
+    "prob": 0.2309,
+    "nivel": "medio",
     "puntos_1_1": 1.02,
-    "diferencia_1_1": 0.71
+    "diferencia_1_1": 0.7
    },
    "en_prueba": {
     "modelo": "cuotas 1X2 + más/menos 2,5",
@@ -576,7 +410,7 @@
      "El Rayo Vallecano: 3 de sus 7 partidos fuera de casa con más de 2,5 goles.",
      "En los partidos del Rayo Vallecano fuera de casa marcaron los dos equipos 5 de 7 veces."
     ],
-    "probabilidad": "Victoria del Villarreal 58%, empate 23%, victoria del Rayo Vallecano 20%."
+    "probabilidad": "Victoria del Villarreal 57%, empate 23%, victoria del Rayo Vallecano 20%."
    },
    "alineacion": {
     "estado": "prevista",
@@ -620,6 +454,10 @@
       {
        "nombre": "R. Veiga",
        "motivo": "lesión (Knee Injury)"
+      },
+      {
+       "nombre": "T. Buchanan",
+       "motivo": "lesión (Hamstring Injury)"
       }
      ]
     },
@@ -639,7 +477,9 @@
       "S. Camello"
      ],
      "ausentes": {
-      "ataque": [],
+      "ataque": [
+       "P. Díaz"
+      ],
       "defensa": [
        "M. Sadick"
       ]
@@ -665,32 +505,32 @@
    "visitante": "Barcelona",
    "jornada": 16,
    "prob": {
-    "1": 0.0669,
-    "X": 0.1044,
-    "2": 0.8287
+    "1": 0.0627,
+    "X": 0.1,
+    "2": 0.8373
    },
    "prob_modelo": {
-    "1": 0.0531,
-    "X": 0.0905,
-    "2": 0.8564
+    "1": 0.051,
+    "X": 0.0883,
+    "2": 0.8607
    },
    "top3": [
     {
      "marcador": "0-3",
-     "p": 0.0847
+     "p": 0.0851
     },
     {
      "marcador": "0-4",
-     "p": 0.0814
+     "p": 0.0818
     },
     {
      "marcador": "1-3",
-     "p": 0.0714
+     "p": 0.0718
     }
    ],
    "mejor": {
     "marcador": "0-3",
-    "puntos_esperados": 2.15,
+    "puntos_esperados": 2.16,
     "mas_probable": "0-3"
    },
    "lambda": {
@@ -700,9 +540,9 @@
    "rho": -0.0386,
    "peso_modelo": 0.5,
    "cuotas": {
-    "1": 14.13,
-    "X": 9.05,
-    "2": 1.14
+    "1": 15.1,
+    "X": 9.46,
+    "2": 1.13
    },
    "perfil": {
     "local": {
@@ -719,15 +559,15 @@
    "eliminatoria": null,
    "evalua": "90",
    "empate": {
-    "prob": 0.0905,
+    "prob": 0.0883,
     "nivel": "bajo",
-    "puntos_1_1": 0.38,
-    "diferencia_1_1": 1.77
+    "puntos_1_1": 0.37,
+    "diferencia_1_1": 1.79
    },
    "en_prueba": {
     "modelo": "cuotas 1X2 + más/menos 2,5",
     "marcador": "0-2",
-    "puntos_esperados": 2.14
+    "puntos_esperados": 2.15
    },
    "previa": {
     "titular": "El Málaga (20º) recibe al Barcelona (1º); el Barcelona parte como favorito.",
@@ -742,7 +582,7 @@
      "El Barcelona promedia 8,0 tiros a puerta por partido fuera de casa (media de los visitantes: 4,2).",
      "En los partidos del Barcelona fuera de casa se marcan 5,1 goles de media (liga: 3,0)."
     ],
-    "probabilidad": "Victoria del Málaga 7%, empate 10%, victoria del Barcelona 83%."
+    "probabilidad": "Victoria del Málaga 6%, empate 10%, victoria del Barcelona 84%."
    },
    "alineacion": {
     "estado": "prevista",
@@ -851,27 +691,27 @@
    "visitante": "Racing de Santander",
    "jornada": 16,
    "prob": {
-    "1": 0.6798,
-    "X": 0.1741,
-    "2": 0.1461
+    "1": 0.6843,
+    "X": 0.1717,
+    "2": 0.144
    },
    "prob_modelo": {
-    "1": 0.692,
-    "X": 0.1655,
-    "2": 0.1425
+    "1": 0.6942,
+    "X": 0.1644,
+    "2": 0.1414
    },
    "top3": [
     {
      "marcador": "2-1",
-     "p": 0.0812
+     "p": 0.0814
     },
     {
      "marcador": "3-1",
-     "p": 0.0783
+     "p": 0.0786
     },
     {
      "marcador": "2-0",
-     "p": 0.0636
+     "p": 0.0638
     }
    ],
    "mejor": {
@@ -886,9 +726,9 @@
    "rho": -0.0386,
    "peso_modelo": 0.5,
    "cuotas": {
-    "1": 1.38,
-    "X": 5.39,
-    "2": 6.42
+    "1": 1.37,
+    "X": 5.46,
+    "2": 6.51
    },
    "perfil": {
     "local": {
@@ -905,15 +745,15 @@
    "eliminatoria": null,
    "evalua": "90",
    "empate": {
-    "prob": 0.1655,
+    "prob": 0.1644,
     "nivel": "bajo",
     "puntos_1_1": 0.68,
-    "diferencia_1_1": 1.13
+    "diferencia_1_1": 1.15
    },
    "en_prueba": {
     "modelo": "cuotas 1X2 + más/menos 2,5",
     "marcador": "2-1",
-    "puntos_esperados": 1.83
+    "puntos_esperados": 1.84
    },
    "previa": {
     "titular": "El Betis (4º) recibe al Racing de Santander (10º); el Betis parte como favorito.",
@@ -928,7 +768,7 @@
      "El Racing de Santander concede 6,7 tiros a puerta por partido fuera de casa (media de los locales: 5,2).",
      "En los partidos del Racing de Santander fuera de casa se marcan 4,1 goles de media (liga: 3,0)."
     ],
-    "probabilidad": "Victoria del Betis 68%, empate 17%, victoria del Racing de Santander 15%."
+    "probabilidad": "Victoria del Betis 68%, empate 17%, victoria del Racing de Santander 14%."
    },
    "alineacion": {
     "estado": "prevista",
@@ -936,19 +776,21 @@
      "formacion": "4-2-3-1",
      "titulares": [
       "Á. Valles",
-      "F. Garcia",
       "Natan",
+      "F. Garcia",
+      "D. Llorente",
       "M. Bartra",
-      "Á. Ortiz",
-      "P. Fornals",
-      "M. Roca",
       "A. Ezzalzouli",
       "Isco",
-      "Antony",
-      "T. Parrott"
+      "T. Parrott",
+      "P. Fornals",
+      "C. Hernández",
+      "I. Losada"
      ],
      "ausentes": {
-      "ataque": [],
+      "ataque": [
+       "Antony"
+      ],
       "defensa": [
        "H. Bellerín"
       ]
@@ -970,12 +812,12 @@
       "J. Agirrezabala",
       "J. Salinas",
       "J. Belocian",
-      "P. Felipe",
+      "M. Hernando",
       "A. Mantilla",
-      "I. Martín",
-      "M. Prati",
-      "I. Vicente",
       "S. Canales",
+      "I. Martín",
+      "I. Vicente",
+      "M. Prati",
       "I. Luque",
       "Y. Zabiri"
      ],
@@ -1010,14 +852,14 @@
    "visitante": "Valencia",
    "jornada": 16,
    "prob": {
-    "1": 0.7171,
-    "X": 0.1786,
-    "2": 0.1043
+    "1": 0.7172,
+    "X": 0.1779,
+    "2": 0.1049
    },
    "prob_modelo": {
     "1": 0.6838,
-    "X": 0.1946,
-    "2": 0.1216
+    "X": 0.1942,
+    "2": 0.122
    },
    "top3": [
     {
@@ -1046,8 +888,8 @@
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 1.31,
-    "X": 5.26,
-    "2": 9.01
+    "X": 5.28,
+    "2": 8.96
    },
    "perfil": {
     "local": {
@@ -1064,7 +906,7 @@
    "eliminatoria": null,
    "evalua": "90",
    "empate": {
-    "prob": 0.1946,
+    "prob": 0.1942,
     "nivel": "bajo",
     "puntos_1_1": 0.86,
     "diferencia_1_1": 1.12
@@ -1101,7 +943,7 @@
       "M. Llorente",
       "A. Grimaldo",
       "P. Barrios",
-      "Koke",
+      "J. Cardoso",
       "G. Simeone",
       "J. Álvarez",
       "J. David"
@@ -1178,32 +1020,32 @@
    "visitante": "Athletic Club",
    "jornada": 16,
    "prob": {
-    "1": 0.296,
-    "X": 0.2793,
-    "2": 0.4247
+    "1": 0.3015,
+    "X": 0.2799,
+    "2": 0.4186
    },
    "prob_modelo": {
-    "1": 0.3198,
-    "X": 0.2807,
-    "2": 0.3995
+    "1": 0.3225,
+    "X": 0.281,
+    "2": 0.3965
    },
    "top3": [
     {
      "marcador": "1-1",
-     "p": 0.1334
+     "p": 0.1335
     },
     {
      "marcador": "0-1",
-     "p": 0.1095
+     "p": 0.1087
     },
     {
      "marcador": "1-0",
-     "p": 0.0904
+     "p": 0.0912
     }
    ],
    "mejor": {
     "marcador": "0-1",
-    "puntos_esperados": 1.35,
+    "puntos_esperados": 1.34,
     "mas_probable": "1-1"
    },
    "lambda": {
@@ -1213,9 +1055,9 @@
    "rho": -0.0386,
    "peso_modelo": 0.5,
    "cuotas": {
-    "1": 3.17,
-    "X": 3.36,
-    "2": 2.21
+    "1": 3.11,
+    "X": 3.35,
+    "2": 2.24
    },
    "perfil": {
     "local": {
@@ -1232,15 +1074,15 @@
    "eliminatoria": null,
    "evalua": "90",
    "empate": {
-    "prob": 0.2807,
+    "prob": 0.281,
     "nivel": "alto",
     "puntos_1_1": 1.24,
-    "diferencia_1_1": 0.11
+    "diferencia_1_1": 0.1
    },
    "en_prueba": {
     "modelo": "cuotas 1X2 + más/menos 2,5",
     "marcador": "0-1",
-    "puntos_esperados": 1.35
+    "puntos_esperados": 1.33
    },
    "previa": {
     "titular": "El Deportivo de La Coruña (12º) recibe al Athletic Club (8º); partido muy igualado.",
@@ -1291,7 +1133,7 @@
      "formacion": "4-2-3-1",
      "titulares": [
       "U. Simón",
-      "Y. Berchiche",
+      "N. Williams",
       "A. Laporte",
       "A. Paredes",
       "H. Rincón",
@@ -1303,10 +1145,10 @@
       "J. V. Hurtado"
      ],
      "ausentes": {
-      "ataque": [
-       "N. Williams"
-      ],
-      "defensa": []
+      "ataque": [],
+      "defensa": [
+       "Y. Berchiche"
+      ]
      },
      "bajas": [
       {
@@ -1324,6 +1166,10 @@
       {
        "nombre": "U. Eguíluz",
        "motivo": "lesión (Cruciate Ligament Injury)"
+      },
+      {
+       "nombre": "Y. Berchiche",
+       "motivo": "lesión (Muscle Injury)"
       }
      ]
     }
@@ -1337,32 +1183,32 @@
    "visitante": "Getafe",
    "jornada": 16,
    "prob": {
-    "1": 0.5987,
-    "X": 0.2298,
-    "2": 0.1715
+    "1": 0.6056,
+    "X": 0.2267,
+    "2": 0.1677
    },
    "prob_modelo": {
-    "1": 0.5484,
-    "X": 0.2559,
-    "2": 0.1957
+    "1": 0.5519,
+    "X": 0.2544,
+    "2": 0.1937
    },
    "top3": [
     {
      "marcador": "1-0",
-     "p": 0.1578
+     "p": 0.1588
     },
     {
      "marcador": "1-1",
-     "p": 0.1177
+     "p": 0.117
     },
     {
      "marcador": "2-0",
-     "p": 0.115
+     "p": 0.1157
     }
    ],
    "mejor": {
     "marcador": "1-0",
-    "puntos_esperados": 1.85,
+    "puntos_esperados": 1.86,
     "mas_probable": "1-0"
    },
    "lambda": {
@@ -1372,9 +1218,9 @@
    "rho": -0.0386,
    "peso_modelo": 0.5,
    "cuotas": {
-    "1": 1.57,
-    "X": 4.09,
-    "2": 5.48
+    "1": 1.55,
+    "X": 4.14,
+    "2": 5.6
    },
    "perfil": {
     "local": {
@@ -1391,15 +1237,15 @@
    "eliminatoria": null,
    "evalua": "90",
    "empate": {
-    "prob": 0.2559,
+    "prob": 0.2544,
     "nivel": "medio",
-    "puntos_1_1": 1.12,
-    "diferencia_1_1": 0.73
+    "puntos_1_1": 1.11,
+    "diferencia_1_1": 0.74
    },
    "en_prueba": {
     "modelo": "cuotas 1X2 + más/menos 2,5",
     "marcador": "1-0",
-    "puntos_esperados": 1.77
+    "puntos_esperados": 1.79
    },
    "previa": {
     "titular": "La Real Sociedad (6º) recibe al Getafe (17º); la Real Sociedad parte como favorito.",
@@ -1414,7 +1260,7 @@
      "El Getafe promedia 1,6 tiros a puerta por partido fuera de casa (media de los visitantes: 4,2).",
      "En los partidos del Getafe fuera de casa marcaron los dos equipos 0 de 7 veces."
     ],
-    "probabilidad": "Victoria de la Real Sociedad 60%, empate 23%, victoria del Getafe 17%."
+    "probabilidad": "Victoria de la Real Sociedad 61%, empate 23%, victoria del Getafe 17%."
    },
    "alineacion": {
     "estado": "prevista",
@@ -1506,14 +1352,14 @@
    "visitante": "Osasuna",
    "jornada": 16,
    "prob": {
-    "1": 0.8239,
-    "X": 0.1106,
-    "2": 0.0655
+    "1": 0.8241,
+    "X": 0.1111,
+    "2": 0.0648
    },
    "prob_modelo": {
-    "1": 0.7924,
-    "X": 0.1343,
-    "2": 0.0733
+    "1": 0.7925,
+    "X": 0.1345,
+    "2": 0.073
    },
    "top3": [
     {
@@ -1522,7 +1368,7 @@
     },
     {
      "marcador": "3-0",
-     "p": 0.1109
+     "p": 0.111
     },
     {
      "marcador": "1-0",
@@ -1542,8 +1388,8 @@
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 1.14,
-    "X": 8.49,
-    "2": 14.35
+    "X": 8.46,
+    "2": 14.49
    },
    "perfil": {
     "local": {
@@ -1560,9 +1406,9 @@
    "eliminatoria": null,
    "evalua": "90",
    "empate": {
-    "prob": 0.1343,
+    "prob": 0.1345,
     "nivel": "bajo",
-    "puntos_1_1": 0.59,
+    "puntos_1_1": 0.6,
     "diferencia_1_1": 1.62
    },
    "en_prueba": {
@@ -1583,14 +1429,14 @@
      "El Osasuna promedia 2,7 córners por partido fuera de casa (media de los visitantes: 4,5).",
      "El Osasuna concede 6,3 tiros a puerta por partido fuera de casa (media de los locales: 5,2)."
     ],
-    "probabilidad": "Victoria del Real Madrid 82%, empate 11%, victoria del Osasuna 7%."
+    "probabilidad": "Victoria del Real Madrid 82%, empate 11%, victoria del Osasuna 6%."
    },
    "alineacion": {
     "estado": "prevista",
     "local": {
      "formacion": "4-2-3-1",
      "titulares": [
-      "T. Courtois",
+      "A. Lunin",
       "M. Cucurella",
       "D. Huijsen",
       "A. Rüdiger",
@@ -1600,10 +1446,11 @@
       "Vinícius Jr.",
       "A. Güler",
       "Y. Diomande",
-      "K. Mbappé"
+      "T. Courtois"
      ],
      "ausentes": {
       "ataque": [
+       "K. Mbappé",
        "A. Tchouaméni"
       ],
       "defensa": []
@@ -1641,7 +1488,7 @@
       "V. Rosier",
       "J. Moncayola",
       "L. Torró",
-      "R. Moro",
+      "K. Barja",
       "A. Oroz",
       "R. García",
       "A. Budimir"
@@ -1677,27 +1524,27 @@
    "visitante": "Celta",
    "jornada": 16,
    "prob": {
-    "1": 0.3684,
-    "X": 0.2961,
-    "2": 0.3355
+    "1": 0.3691,
+    "X": 0.2948,
+    "2": 0.3361
    },
    "prob_modelo": {
-    "1": 0.3737,
-    "X": 0.2976,
-    "2": 0.3287
+    "1": 0.3741,
+    "X": 0.297,
+    "2": 0.3289
    },
    "top3": [
     {
      "marcador": "1-1",
-     "p": 0.1379
+     "p": 0.1376
     },
     {
      "marcador": "1-0",
-     "p": 0.1196
+     "p": 0.1197
     },
     {
      "marcador": "0-0",
-     "p": 0.1128
+     "p": 0.1125
     }
    ],
    "mejor": {
@@ -1713,7 +1560,7 @@
    "peso_modelo": 0.5,
    "cuotas": {
     "1": 2.54,
-    "X": 3.16,
+    "X": 3.18,
     "2": 2.79
    },
    "perfil": {
@@ -1731,10 +1578,10 @@
    "eliminatoria": null,
    "evalua": "90",
    "empate": {
-    "prob": 0.2976,
+    "prob": 0.297,
     "nivel": "alto",
-    "puntos_1_1": 1.31,
-    "diferencia_1_1": 0.01
+    "puntos_1_1": 1.3,
+    "diferencia_1_1": 0.02
    },
    "en_prueba": {
     "modelo": "cuotas 1X2 + más/menos 2,5",
@@ -1754,7 +1601,7 @@
      "El Celta promedia 2,4 tiros a puerta por partido fuera de casa (media de los visitantes: 4,2).",
      "El Celta promedia 3,0 córners por partido fuera de casa (media de los visitantes: 4,5)."
     ],
-    "probabilidad": "Victoria del Espanyol 37%, empate 30%, victoria del Celta 34%."
+    "probabilidad": "Victoria del Espanyol 37%, empate 29%, victoria del Celta 34%."
    },
    "alineacion": {
     "estado": "prevista",
@@ -1844,7 +1691,7 @@
       },
       {
        "nombre": "I. Aspas",
-       "motivo": "lesión (Thigh Injury)"
+       "motivo": "lesión (Hamstring Injury)"
       }
      ]
     }
@@ -1941,14 +1788,14 @@
       "J. Iglesias",
       "Y. Fofana",
       "L. Agoumé",
-      "F. Correia",
+      "R. Vargas",
       "P. Fernández",
       "C. Ejuke",
       "L. Stassin"
      ],
      "ausentes": {
       "ataque": [
-       "R. Vargas"
+       "F. Correia"
       ],
       "defensa": []
      },
@@ -1965,12 +1812,12 @@
       "J. Agirrezabala",
       "J. Salinas",
       "J. Belocian",
-      "P. Felipe",
+      "M. Hernando",
       "A. Mantilla",
-      "I. Martín",
-      "M. Prati",
-      "I. Vicente",
       "S. Canales",
+      "I. Martín",
+      "I. Vicente",
+      "M. Prati",
       "I. Luque",
       "Y. Zabiri"
      ],
@@ -2253,7 +2100,7 @@
       "V. Rosier",
       "J. Moncayola",
       "L. Torró",
-      "R. Moro",
+      "K. Barja",
       "A. Oroz",
       "R. García",
       "A. Budimir"
@@ -2319,6 +2166,10 @@
       {
        "nombre": "R. Veiga",
        "motivo": "lesión (Knee Injury)"
+      },
+      {
+       "nombre": "T. Buchanan",
+       "motivo": "lesión (Hamstring Injury)"
       }
      ]
     }

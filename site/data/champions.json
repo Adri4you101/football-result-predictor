@@ -1,300 +1,7 @@
 {
- "actualizado": "2026-12-09T11:37:45Z",
+ "actualizado": "2026-12-09T21:01:11Z",
  "competicion": "Champions",
  "partidos": [
-  {
-   "id": "401915282",
-   "inicio_utc": "2026-12-09T17:45:00Z",
-   "local": "Slovan Bratislava",
-   "visitante": "Shakhtar Donetsk",
-   "jornada": null,
-   "prob": {
-    "1": 0.1902,
-    "X": 0.2369,
-    "2": 0.5729
-   },
-   "prob_modelo": {
-    "1": 0.1708,
-    "X": 0.1981,
-    "2": 0.6311
-   },
-   "top3": [
-    {
-     "marcador": "0-1",
-     "p": 0.1571
-    },
-    {
-     "marcador": "0-2",
-     "p": 0.1379
-    },
-    {
-     "marcador": "1-2",
-     "p": 0.0916
-    }
-   ],
-   "mejor": {
-    "marcador": "0-1",
-    "puntos_esperados": 2.0,
-    "mas_probable": "0-1"
-   },
-   "lambda": {
-    "local": 0.665,
-    "visitante": 1.713
-   },
-   "rho": -0.0356,
-   "peso_modelo": 0.5,
-   "cuotas": {
-    "1": 4.97,
-    "X": 3.99,
-    "2": 1.65
-   },
-   "perfil": {
-    "local": {
-     "gf_casa": 0.67,
-     "gc_casa": 3.17,
-     "ultimos5": "DDDDD"
-    },
-    "visitante": {
-     "gf_fuera": 1.22,
-     "gc_fuera": 2.0,
-     "ultimos5": "EVDDD"
-    }
-   },
-   "eliminatoria": {
-    "tipo": "liga",
-    "ida": null,
-    "aviso": null,
-    "prorroga": null
-   },
-   "evalua": "penaltis",
-   "empate": null,
-   "en_prueba": null,
-   "alineacion": {
-    "estado": "prevista",
-    "local": {
-     "formacion": "4-1-4-1",
-     "titulares": [
-      "A. Popovic",
-      "S. Cruz",
-      "K. Bajrić",
-      "S. Marković",
-      "C. Blackman",
-      "P. Pokorný",
-      "R. Ibrahim",
-      "D. Matsuoka",
-      "C. Martínez",
-      "T. Barseghyan",
-      "A. Šporar"
-     ],
-     "ausentes": {
-      "ataque": [
-       "S. Camara"
-      ],
-      "defensa": [
-       "D. Takáč"
-      ]
-     },
-     "bajas": [
-      {
-       "nombre": "A. Mustafić",
-       "motivo": "lesión (Knee Injury)"
-      },
-      {
-       "nombre": "K. Wimmer",
-       "motivo": "lesión (Knock Injury)"
-      },
-      {
-       "nombre": "S. Camara",
-       "motivo": "lesión (Ankle Injury)"
-      }
-     ]
-    },
-    "visitante": {
-     "formacion": "4-1-4-1",
-     "titulares": [
-      "D. Riznyk",
-      "P. Henrique",
-      "V. Bondar",
-      "M. Matvienko",
-      "V. Tobias",
-      "Y. Nazaryna",
-      "Alisson",
-      "O. Ocheretko",
-      "M. Gomes",
-      "Newerton",
-      "L. Traoré"
-     ],
-     "ausentes": {
-      "ataque": [
-       "K. Elias",
-       "G. Mendoza"
-      ],
-      "defensa": []
-     },
-     "bajas": [
-      {
-       "nombre": "Eguinaldo",
-       "motivo": "lesión (Shoulder Injury)"
-      },
-      {
-       "nombre": "G. Mendoza",
-       "motivo": "lesión (Ankle Injury)"
-      },
-      {
-       "nombre": "K. Elias",
-       "motivo": "lesión (Foot Injury)"
-      },
-      {
-       "nombre": "Pedrinho",
-       "motivo": "lesión (Muscle Injury)"
-      }
-     ]
-    }
-   },
-   "fuente_cuotas": "bsd"
-  },
-  {
-   "id": "401915283",
-   "inicio_utc": "2026-12-09T17:45:00Z",
-   "local": "Betis",
-   "visitante": "Como",
-   "jornada": null,
-   "prob": {
-    "1": 0.3661,
-    "X": 0.2546,
-    "2": 0.3793
-   },
-   "prob_modelo": {
-    "1": 0.3835,
-    "X": 0.2066,
-    "2": 0.4099
-   },
-   "top3": [
-    {
-     "marcador": "1-1",
-     "p": 0.0913
-    },
-    {
-     "marcador": "1-2",
-     "p": 0.0877
-    },
-    {
-     "marcador": "2-1",
-     "p": 0.0856
-    }
-   ],
-   "mejor": {
-    "marcador": "1-2",
-    "puntos_esperados": 1.28,
-    "mas_probable": "1-1"
-   },
-   "lambda": {
-    "local": 1.587,
-    "visitante": 1.671
-   },
-   "rho": -0.0356,
-   "peso_modelo": 0.5,
-   "cuotas": {
-    "1": 2.58,
-    "X": 3.71,
-    "2": 2.49
-   },
-   "perfil": {
-    "local": {
-     "gf_casa": 2.0,
-     "gc_casa": 1.0,
-     "ultimos5": "VVVDV"
-    },
-    "visitante": {
-     "gf_fuera": 5.5,
-     "gc_fuera": 2.0,
-     "ultimos5": "VDVVV"
-    }
-   },
-   "eliminatoria": {
-    "tipo": "liga",
-    "ida": null,
-    "aviso": null,
-    "prorroga": null
-   },
-   "evalua": "penaltis",
-   "empate": null,
-   "en_prueba": null,
-   "alineacion": {
-    "estado": "prevista",
-    "local": {
-     "formacion": "4-2-3-1",
-     "titulares": [
-      "Á. Valles",
-      "F. Garcia",
-      "Natan",
-      "M. Bartra",
-      "Á. Ortiz",
-      "P. Fornals",
-      "M. Roca",
-      "A. Ezzalzouli",
-      "Isco",
-      "Antony",
-      "T. Parrott"
-     ],
-     "ausentes": {
-      "ataque": [],
-      "defensa": [
-       "H. Bellerín"
-      ]
-     },
-     "bajas": [
-      {
-       "nombre": "G. Lo Celso",
-       "motivo": "lesión (Ligament Injury)"
-      },
-      {
-       "nombre": "H. Bellerín",
-       "motivo": "lesión (Muscle Injury)"
-      }
-     ]
-    },
-    "visitante": {
-     "formacion": "4-2-3-1",
-     "titulares": [
-      "J. Butez",
-      "Á. Valle",
-      "J. Ramón",
-      "M. Kempf",
-      "Y. Couto",
-      "L. Da Cunha",
-      "M. Perrone",
-      "M. Baturina",
-      "N. Paz",
-      "J. Addai",
-      "A. Douvikas"
-     ],
-     "ausentes": {
-      "ataque": [
-       "L. Milla"
-      ],
-      "defensa": [
-       "T. Chalobah"
-      ]
-     },
-     "bajas": [
-      {
-       "nombre": "J. Rodriguez",
-       "motivo": "lesión (Muscle Injury)"
-      },
-      {
-       "nombre": "L. Milla",
-       "motivo": "lesión (Muscle Injury)"
-      },
-      {
-       "nombre": "M. Kean",
-       "motivo": "lesión (Thigh Injury)"
-      }
-     ]
-    }
-   },
-   "fuente_cuotas": "bsd"
-  },
   {
    "id": "401915281",
    "inicio_utc": "2026-12-09T20:00:00Z",
@@ -302,32 +9,32 @@
    "visitante": "Fenerbahce",
    "jornada": null,
    "prob": {
-    "1": 0.3348,
-    "X": 0.2511,
-    "2": 0.4141
+    "1": 0.2,
+    "X": 0.2554,
+    "2": 0.5446
    },
    "prob_modelo": {
-    "1": 0.3431,
-    "X": 0.1929,
-    "2": 0.464
+    "1": 0.2757,
+    "X": 0.1951,
+    "2": 0.5292
    },
    "top3": [
     {
      "marcador": "1-2",
-     "p": 0.0765
-    },
-    {
-     "marcador": "2-1",
-     "p": 0.0682
+     "p": 0.0872
     },
     {
      "marcador": "2-2",
-     "p": 0.0673
+     "p": 0.068
+    },
+    {
+     "marcador": "1-1",
+     "p": 0.068
     }
    ],
    "mejor": {
     "marcador": "1-2",
-    "puntos_esperados": 1.34,
+    "puntos_esperados": 1.53,
     "mas_probable": "1-2"
    },
    "lambda": {
@@ -337,9 +44,9 @@
    "rho": -0.0356,
    "peso_modelo": 0.5,
    "cuotas": {
-    "1": 2.82,
-    "X": 3.76,
-    "2": 2.28
+    "1": 5.12,
+    "X": 4.01,
+    "2": 1.88
    },
    "perfil": {
     "local": {
@@ -363,27 +70,26 @@
    "empate": null,
    "en_prueba": null,
    "alineacion": {
-    "estado": "prevista",
+    "estado": "confirmada",
     "local": {
-     "formacion": "5-3-2",
+     "formacion": "3-4-1-2",
      "titulares": [
-      "L. Jungwirth",
+      "T. Schützenauer",
       "X. Mbuyamba",
-      "M. Freckleton",
-      "D. Elfadli",
-      "Y. Dibango",
       "Alemão",
-      "R. Ljubičić",
+      "M. Freckleton",
+      "K. Jørgensen",
       "S. Horvath",
       "M. Bogarde",
-      "S. Kalajdžić",
+      "Y. Dibango",
+      "R. Ljubičić",
+      "M. Usor",
       "S. Adeniran"
      ],
      "ausentes": {
-      "ataque": [
-       "K. Jørgensen"
-      ],
+      "ataque": [],
       "defensa": [
+       "L. Jungwirth",
        "A. Andrade"
       ]
      },
@@ -399,24 +105,26 @@
      ]
     },
     "visitante": {
-     "formacion": "4-2-3-1",
+     "formacion": "4-3-3",
      "titulares": [
       "Ederson",
-      "A. Brown",
+      "M. Müldür",
       "M. Škriniar",
-      "K. P. Oppong",
-      "N. Semedo",
-      "N. Kanté",
+      "N. Aké",
+      "A. Brown",
       "M. Guendouzi",
-      "K. Aktürkoğlu",
+      "İ. Yüksek",
+      "N. Kanté",
       "M. Greenwood",
-      "O. Aydın",
-      "V. Muriqi"
+      "V. Muriqi",
+      "D. Nene"
      ],
      "ausentes": {
-      "ataque": [],
+      "ataque": [
+       "K. Aktürkoğlu"
+      ],
       "defensa": [
-       "N. Aké"
+       "N. Semedo"
       ]
      },
      "bajas": [
@@ -440,33 +148,33 @@
    "visitante": "Lille",
    "jornada": null,
    "prob": {
-    "1": 0.4838,
-    "X": 0.2451,
-    "2": 0.2711
+    "1": 0.3532,
+    "X": 0.2808,
+    "2": 0.366
    },
    "prob_modelo": {
-    "1": 0.4777,
-    "X": 0.2076,
-    "2": 0.3147
+    "1": 0.4124,
+    "X": 0.2255,
+    "2": 0.3621
    },
    "top3": [
     {
-     "marcador": "2-1",
-     "p": 0.1014
-    },
-    {
      "marcador": "1-1",
-     "p": 0.0974
+     "p": 0.1058
     },
     {
-     "marcador": "1-0",
-     "p": 0.0932
+     "marcador": "2-1",
+     "p": 0.0875
+    },
+    {
+     "marcador": "1-2",
+     "p": 0.0864
     }
    ],
    "mejor": {
     "marcador": "2-1",
-    "puntos_esperados": 1.5,
-    "mas_probable": "2-1"
+    "puntos_esperados": 1.29,
+    "mas_probable": "1-1"
    },
    "lambda": {
     "local": 1.558,
@@ -475,9 +183,9 @@
    "rho": -0.0356,
    "peso_modelo": 0.5,
    "cuotas": {
-    "1": 1.95,
-    "X": 3.85,
-    "2": 3.48
+    "1": 2.87,
+    "X": 3.61,
+    "2": 2.77
    },
    "perfil": {
     "local": {
@@ -501,30 +209,31 @@
    "empate": null,
    "en_prueba": null,
    "alineacion": {
-    "estado": "prevista",
+    "estado": "confirmada",
     "local": {
      "formacion": "4-2-3-1",
      "titulares": [
-      "F. Bredlow",
-      "M. Mittelstädt",
+      "D. Seimen",
+      "J. Vagnoman",
+      "A. Al-Dakhil",
       "L. Jaquez",
       "R. Hendriks",
-      "J. Vagnoman",
-      "G. Prömel",
-      "A. Karazor",
-      "C. Führich",
+      "N. Nartey",
+      "A. Stiller",
       "B. E. Khannouss",
-      "J. Leweling",
+      "D. Undav",
+      "C. Führich",
       "E. Demirović"
      ],
      "ausentes": {
       "ataque": [
-       "D. Undav",
-       "A. Stiller"
+       "G. Prömel"
       ],
       "defensa": [
        "J. Chabot",
-       "F. Jeltsch"
+       "M. Mittelstädt",
+       "F. Jeltsch",
+       "F. Bredlow"
       ]
      },
      "bajas": [
@@ -546,22 +255,25 @@
      "formacion": "4-3-3",
      "titulares": [
       "B. Özer",
-      "C. Verdonk",
       "N. Ngoy",
       "A. Ribeiro",
-      "M. Goffi",
-      "H. Haraldsson",
-      "N. Bentaleb",
+      "I. Cossier",
+      "R. Perraud",
       "N. Mukau",
+      "N. Bentaleb",
       "B. André",
       "S. Diaoune",
-      "D. Bakwa"
+      "A. Ueda",
+      "H. Haraldsson"
      ],
      "ausentes": {
       "ataque": [
-       "A. Ueda"
+       "D. Bakwa"
       ],
-      "defensa": []
+      "defensa": [
+       "C. Verdonk",
+       "M. Goffi"
+      ]
      },
      "bajas": [
       {
@@ -584,32 +296,32 @@
    "visitante": "Atlético de Madrid",
    "jornada": null,
    "prob": {
-    "1": 0.2544,
-    "X": 0.2354,
-    "2": 0.5102
+    "1": 0.172,
+    "X": 0.2423,
+    "2": 0.5857
    },
    "prob_modelo": {
-    "1": 0.3533,
-    "X": 0.1907,
-    "2": 0.456
+    "1": 0.3121,
+    "X": 0.1942,
+    "2": 0.4937
    },
    "top3": [
     {
      "marcador": "1-2",
-     "p": 0.0943
+     "p": 0.1022
     },
     {
      "marcador": "1-1",
-     "p": 0.0753
+     "p": 0.0766
     },
     {
-     "marcador": "2-1",
-     "p": 0.0691
+     "marcador": "2-2",
+     "p": 0.0633
     }
    ],
    "mejor": {
     "marcador": "1-2",
-    "puntos_esperados": 1.41,
+    "puntos_esperados": 1.53,
     "mas_probable": "1-2"
    },
    "lambda": {
@@ -619,9 +331,9 @@
    "rho": -0.0356,
    "peso_modelo": 0.5,
    "cuotas": {
-    "1": 3.71,
-    "X": 4.01,
-    "2": 1.85
+    "1": 5.72,
+    "X": 4.06,
+    "2": 1.68
    },
    "perfil": {
     "local": {
@@ -645,29 +357,30 @@
    "empate": null,
    "en_prueba": null,
    "alineacion": {
-    "estado": "prevista",
+    "estado": "confirmada",
     "local": {
-     "formacion": "4-2-3-1",
+     "formacion": "4-3-3",
      "titulares": [
       "M. Kovář",
       "S. Dest",
+      "L. Geertruida",
       "A. Obispo",
       "Y. Gasiorowski",
-      "L. Geertruida",
       "K. Sano",
       "G. Til",
-      "R. van Bommel",
       "P. Wanner",
-      "E. Bajraktarević",
-      "F. Kostić"
+      "I. Perišić",
+      "R. Pepi",
+      "R. van Bommel"
      ],
      "ausentes": {
       "ataque": [
-       "I. Perišić",
        "S. Mijnans",
        "M. Júnior"
       ],
-      "defensa": []
+      "defensa": [
+       "F. Kostić"
+      ]
      },
      "bajas": [
       {
@@ -696,23 +409,24 @@
      "formacion": "4-4-2",
      "titulares": [
       "J. Oblak",
-      "M.Pubill",
-      "D. Hancko",
-      "R. Le Normand",
       "M. Llorente",
+      "M.Pubill",
+      "R. Le Normand",
       "A. Grimaldo",
-      "P. Barrios",
-      "Koke",
       "G. Simeone",
-      "J. Álvarez",
-      "J. David"
+      "Koke",
+      "J. Cardoso",
+      "P. Barrios",
+      "A. Baena",
+      "J. Álvarez"
      ],
      "ausentes": {
       "ataque": [
-       "A. Baena",
        "K. Lee"
       ],
-      "defensa": []
+      "defensa": [
+       "D. Hancko"
+      ]
      },
      "bajas": [
       {
@@ -743,32 +457,32 @@
    "visitante": "Real Madrid",
    "jornada": null,
    "prob": {
-    "1": 0.4202,
-    "X": 0.2549,
-    "2": 0.3249
+    "1": 0.2884,
+    "X": 0.2742,
+    "2": 0.4374
    },
    "prob_modelo": {
-    "1": 0.4891,
-    "X": 0.2108,
-    "2": 0.3001
+    "1": 0.4232,
+    "X": 0.2205,
+    "2": 0.3563
    },
    "top3": [
     {
      "marcador": "1-1",
-     "p": 0.1001
+     "p": 0.1046
     },
     {
-     "marcador": "1-0",
-     "p": 0.0966
+     "marcador": "0-1",
+     "p": 0.0924
     },
     {
-     "marcador": "2-1",
-     "p": 0.0937
+     "marcador": "1-2",
+     "p": 0.0916
     }
    ],
    "mejor": {
     "marcador": "1-0",
-    "puntos_esperados": 1.49,
+    "puntos_esperados": 1.29,
     "mas_probable": "1-1"
    },
    "lambda": {
@@ -778,9 +492,9 @@
    "rho": -0.0356,
    "peso_modelo": 0.5,
    "cuotas": {
-    "1": 2.25,
-    "X": 3.71,
-    "2": 2.91
+    "1": 3.67,
+    "X": 3.86,
+    "2": 2.42
    },
    "perfil": {
     "local": {
@@ -804,27 +518,26 @@
    "empate": null,
    "en_prueba": null,
    "alineacion": {
-    "estado": "prevista",
+    "estado": "confirmada",
     "local": {
      "formacion": "4-2-3-1",
      "titulares": [
       "D. Raya",
-      "P. Hincapié",
-      "G. Magalhães",
-      "E. Konsa",
       "J. Timber",
+      "E. Konsa",
+      "G. Magalhães",
+      "P. Hincapié",
+      "M. Lewis-Skelly",
       "D. Rice",
-      "B. Guimarães",
-      "C. Tzolis",
-      "E. Eze",
       "N. Madueke",
-      "K. Havertz"
+      "M. Ødegaard",
+      "C. Tzolis",
+      "V. Gyökeres"
      ],
      "ausentes": {
       "ataque": [
-       "V. Gyökeres",
-       "M. Merino",
-       "M. Ødegaard"
+       "E. Eze",
+       "M. Merino"
       ],
       "defensa": [
        "B. White"
@@ -845,20 +558,21 @@
      "formacion": "4-2-3-1",
      "titulares": [
       "T. Courtois",
-      "M. Cucurella",
-      "D. Huijsen",
-      "A. Rüdiger",
       "F. Valverde",
-      "J. Bellingham",
-      "B. Silva",
-      "Vinícius Jr.",
+      "I. Konaté",
+      "D. Huijsen",
+      "M. Cucurella",
+      "A. Tchouaméni",
+      "E. Camavinga",
       "A. Güler",
+      "J. Bellingham",
       "Y. Diomande",
       "K. Mbappé"
      ],
      "ausentes": {
       "ataque": [
-       "A. Tchouaméni"
+       "B. Silva",
+       "Vinícius Jr."
       ],
       "defensa": []
      },
@@ -891,32 +605,32 @@
    "visitante": "Internazionale",
    "jornada": null,
    "prob": {
-    "1": 0.3583,
-    "X": 0.2556,
-    "2": 0.3861
+    "1": 0.3426,
+    "X": 0.2806,
+    "2": 0.3768
    },
    "prob_modelo": {
-    "1": 0.3802,
-    "X": 0.2081,
-    "2": 0.4117
+    "1": 0.3724,
+    "X": 0.2206,
+    "2": 0.407
    },
    "top3": [
     {
      "marcador": "1-1",
-     "p": 0.0932
+     "p": 0.0987
     },
     {
      "marcador": "1-2",
-     "p": 0.089
+     "p": 0.088
     },
     {
      "marcador": "2-1",
-     "p": 0.0853
+     "p": 0.0836
     }
    ],
    "mejor": {
     "marcador": "1-2",
-    "puntos_esperados": 1.29,
+    "puntos_esperados": 1.28,
     "mas_probable": "1-1"
    },
    "lambda": {
@@ -926,9 +640,9 @@
    "rho": -0.0356,
    "peso_modelo": 0.5,
    "cuotas": {
-    "1": 2.64,
-    "X": 3.7,
-    "2": 2.45
+    "1": 2.76,
+    "X": 3.37,
+    "2": 2.51
    },
    "perfil": {
     "local": {
@@ -952,29 +666,31 @@
    "empate": null,
    "en_prueba": null,
    "alineacion": {
-    "estado": "prevista",
+    "estado": "confirmada",
     "local": {
      "formacion": "3-4-2-1",
      "titulares": [
       "G. Kobel",
-      "R. Bensebaini",
-      "N. Schlotterbeck",
-      "W. Anton",
       "J. Gadou",
-      "J. Bellingham",
+      "F. Mané",
+      "N. Schlotterbeck",
+      "J. Ryerson",
       "F. Nmecha",
       "J. Veerman",
-      "M. Albert",
-      "F. Silva",
+      "R. Bensebaini",
+      "E. Nwaneri",
+      "C. Chukwuemeka",
       "S. Guirassy"
      ],
      "ausentes": {
       "ataque": [
-       "J. Ryerson",
-       "M. Beier"
+       "F. Silva",
+       "M. Beier",
+       "J. Bellingham"
       ],
       "defensa": [
-       "D. Svensson"
+       "D. Svensson",
+       "W. Anton"
       ]
      },
      "bajas": [
@@ -1011,27 +727,25 @@
     "visitante": {
      "formacion": "3-5-2",
      "titulares": [
-      "I. Provedel",
+      "J. Martínez",
       "M. Akanji",
-      "J. Stones",
+      "Y. Bisseck",
       "B. Pavard",
-      "D. Spence",
-      "L. Henrique",
       "A. Diouf",
       "N. Barella",
       "P. Sučić",
-      "M. Thuram",
-      "L. Martínez"
+      "P. Zieliński",
+      "F. Dimarco",
+      "L. Martínez",
+      "M. Thuram"
      ],
      "ausentes": {
       "ataque": [
        "C. Augusto",
        "H. Çalhanoğlu",
-       "F. Dimarco"
+       "D. Spence"
       ],
       "defensa": [
-       "J. Martínez",
-       "Y. Bisseck",
        "A. Bastoni"
       ]
      },
@@ -1068,32 +782,32 @@
    "visitante": "FC Porto",
    "jornada": null,
    "prob": {
-    "1": 0.6344,
-    "X": 0.2064,
-    "2": 0.1592
+    "1": 0.566,
+    "X": 0.2461,
+    "2": 0.1879
    },
    "prob_modelo": {
-    "1": 0.5578,
-    "X": 0.1903,
-    "2": 0.2519
+    "1": 0.5235,
+    "X": 0.2102,
+    "2": 0.2663
    },
    "top3": [
     {
      "marcador": "1-0",
-     "p": 0.1175
+     "p": 0.1103
     },
     {
      "marcador": "2-1",
-     "p": 0.1171
+     "p": 0.1099
     },
     {
-     "marcador": "2-0",
-     "p": 0.0935
+     "marcador": "1-1",
+     "p": 0.0996
     }
    ],
    "mejor": {
     "marcador": "1-0",
-    "puntos_esperados": 1.75,
+    "puntos_esperados": 1.64,
     "mas_probable": "1-0"
    },
    "lambda": {
@@ -1103,9 +817,9 @@
    "rho": -0.0356,
    "peso_modelo": 0.5,
    "cuotas": {
-    "1": 1.49,
-    "X": 4.58,
-    "2": 5.94
+    "1": 1.67,
+    "X": 3.84,
+    "2": 5.03
    },
    "perfil": {
     "local": {
@@ -1129,29 +843,28 @@
    "empate": null,
    "en_prueba": null,
    "alineacion": {
-    "estado": "prevista",
+    "estado": "confirmada",
     "local": {
      "formacion": "4-2-3-1",
      "titulares": [
       "Alisson",
-      "M. Kerkez",
-      "J. Jacquet",
-      "V. van Dijk",
       "R. Araújo",
-      "D. Szoboszlai",
+      "J. Jacquet",
+      "J. Gomez",
+      "K. Tsimikas",
+      "T. Nyoni",
       "A. Mac Allister",
-      "B. Barcola",
+      "R. Ngumoha",
       "F. Wirtz",
-      "V. Muñoz",
-      "A. Isak"
+      "B. Barcola",
+      "L. Koumas"
      ],
      "ausentes": {
       "ataque": [
-       "R. Ngumoha",
-       "T. Nyoni"
+       "D. Szoboszlai"
       ],
       "defensa": [
-       "K. Tsimikas"
+       "V. van Dijk"
       ]
      },
      "bajas": [
@@ -1181,14 +894,14 @@
      "formacion": "4-3-3",
      "titulares": [
       "D. Costa",
-      "Z. Sanusi",
+      "A. Costa",
       "J. Bednarek",
       "J. Kiwior",
-      "A. Costa",
+      "Z. Sanusi",
       "G. Veiga",
-      "V. Froholdt",
       "P. Rosario",
-      "B. Sainz",
+      "V. Froholdt",
+      "W. Gomes",
       "S. Aghehowa",
       "Pepê"
      ],
@@ -1225,33 +938,33 @@
    "visitante": "Bodo/Glimt",
    "jornada": null,
    "prob": {
-    "1": 0.3893,
-    "X": 0.2483,
-    "2": 0.3624
+    "1": 0.6514,
+    "X": 0.2206,
+    "2": 0.128
    },
    "prob_modelo": {
-    "1": 0.4074,
-    "X": 0.2026,
-    "2": 0.39
+    "1": 0.5385,
+    "X": 0.1888,
+    "2": 0.2727
    },
    "top3": [
     {
-     "marcador": "1-1",
-     "p": 0.0885
-    },
-    {
      "marcador": "2-1",
-     "p": 0.088
+     "p": 0.1163
     },
     {
-     "marcador": "1-2",
-     "p": 0.0849
+     "marcador": "1-1",
+     "p": 0.0825
+    },
+    {
+     "marcador": "1-0",
+     "p": 0.0798
     }
    ],
    "mejor": {
     "marcador": "2-1",
-    "puntos_esperados": 1.28,
-    "mas_probable": "1-1"
+    "puntos_esperados": 1.69,
+    "mas_probable": "2-1"
    },
    "lambda": {
     "local": 1.665,
@@ -1260,9 +973,9 @@
    "rho": -0.0356,
    "peso_modelo": 0.5,
    "cuotas": {
-    "1": 2.43,
-    "X": 3.81,
-    "2": 2.61
+    "1": 1.88,
+    "X": 5.55,
+    "2": 9.57
    },
    "perfil": {
     "local": {
@@ -1286,29 +999,29 @@
    "empate": null,
    "en_prueba": null,
    "alineacion": {
-    "estado": "prevista",
+    "estado": "confirmada",
     "local": {
      "formacion": "3-4-2-1",
      "titulares": [
       "R. Risser",
-      "Jhoanner Chávez",
-      "J. Todibo",
       "I. Ganiou",
+      "S. Baidoo",
+      "J. Todibo",
       "S. Abdulhamid",
-      "M. Udol",
-      "A. Haidara",
+      "A. Bulatović",
       "Y. Titraoui",
-      "A.Sima",
+      "M. Udol",
       "F. Thauvin",
-      "M. Skóraś"
+      "F. Sotoca",
+      "F. Ivanović"
      ],
      "ausentes": {
       "ataque": [
-       "F. Ivanović",
-       "M. Cuisance"
+       "A. Haidara",
+       "M. Cuisance",
+       "M. Skóraś"
       ],
       "defensa": [
-       "S. Baidoo",
        "K. Antonio"
       ]
      },
@@ -1332,23 +1045,23 @@
      ]
     },
     "visitante": {
-     "formacion": "4-4-2",
+     "formacion": "4-3-3",
      "titulares": [
       "N. Haikin",
-      "F. Bjørkan",
-      "O. Bjørtuft",
-      "J. Gundersen",
       "F. Sjøvold",
-      "J. Hauge",
+      "O. Bjørtuft",
+      "H. Aleesami",
+      "F. Bjørkan",
+      "S. Auklend",
       "P. Berg",
       "S. Fet",
       "O. Blomberg",
       "O. Brynhildsen",
-      "A. Helmersen"
+      "J. Hauge"
      ],
      "ausentes": {
       "ataque": [
-       "S. Auklend"
+       "A. Helmersen"
       ],
       "defensa": []
      },
