@@ -3,16 +3,16 @@
 Generated on 2026-12-10 with `python -m frp backtest`. Temporal validation: each week the model is fitted only with earlier matches. Prediction = score with maximum expected points (win 2/3/6, draw 3/6). Odds: pre-match average (`Avg`), the same ones available in production.
 
 - **Weight selection** model/market: 2025/26 season (380 matches) → model weight **0.5**.
-- **Measurement** (out of sample): 2026/27 season to date (151 matches), not used to choose anything.
+- **Measurement** (out of sample): 2026/27 season to date (152 matches), not used to choose anything.
 
 ## Out-of-sample measurement (2026/27)
 
 | Strategy | 1X2 accuracy | Exact | Points/match | 1X2 log-loss |
 |---|---|---|---|---|
-| Model only (weight 1) | 53.6% | 10.6% | 1.62 | 0.960 |
-| Market only (weight 0) | 57.0% | 13.2% | 1.81 | 0.932 |
-| **Blend (model weight 0.5)** | 55.6% | 12.6% | 1.74 | 0.943 |
-| Naive: 2-1 to the favourite, 1-1 if no odds | 55.0% | 11.9% | 1.72 | 0.932 |
+| Model only (weight 1) | 52.0% | 10.5% | 1.58 | 0.961 |
+| Market only (weight 0) | 57.2% | 13.2% | 1.81 | 0.933 |
+| **Blend (model weight 0.5)** | 55.3% | 12.5% | 1.73 | 0.944 |
+| Naive: 2-1 to the favourite, 1-1 if no odds | 55.3% | 11.8% | 1.72 | 0.933 |
 | Adrián on Kicktipp (this season, LaLiga + Champions) | 60.0% | 11.7% | ≈1.8 (estimated) | – |
 
 Adrián's row is not computed on the same matches: it comes from his Kicktipp stats and includes the Champions League. His points per match are estimated from his percentages: 6×11.7% + 3×12.9% + ~2.05×35.4% ≈ 1.8. It's a reference, not an exact comparison. With ~150 matches, differences of ±0.1 pts/match are noise.
@@ -40,17 +40,17 @@ Candidate from the model comparison. Tracked on the same matches as production (
 | Season | Matches | Trial (pts/match) | Production (pts/match) | Difference |
 |---|---|---|---|---|
 | 2025/26 | 380 | 1.79 | 1.84 | -0.05 |
-| 2026/27 | 151 | 2.00 | 1.74 | +0.26 |
+| 2026/27 | 152 | 1.99 | 1.73 | +0.26 |
 
 ## Champions (result after extra time and penalties, as Kicktipp scores it)
 
-Since 2024-07-01, 479 matches. Model only: ESPN doesn't keep the odds of past matches (we're saving them from now on). Joint model LaLiga + Champions + Copa + 10 European leagues, with a goal level per competition.
+Since 2024-07-01, 486 matches. Model only: ESPN doesn't keep the odds of past matches (we're saving them from now on). Joint model LaLiga + Champions + Copa + 10 European leagues, with a goal level per competition.
 
 | Strategy | 1X2 accuracy | Exact | Points/match | 1X2 log-loss |
 |---|---|---|---|---|
-| Model | 60.8% | 7.7% | 1.66 | 0.897 |
-| Fixed: 2-1 to the home side | 50.7% | 6.9% | 1.42 | 1.099 |
-| Fixed: 1-1 | 15.7% | 5.4% | 0.63 | 1.099 |
+| Model | 60.1% | 7.6% | 1.64 | 0.903 |
+| Fixed: 2-1 to the home side | 50.4% | 7.0% | 1.41 | 1.099 |
+| Fixed: 1-1 | 15.8% | 5.6% | 0.64 | 1.099 |
 
 ## Copa (result after extra time and penalties, as Kicktipp scores it)
 
