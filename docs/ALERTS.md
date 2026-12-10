@@ -27,8 +27,8 @@ Both tasks use the same request. Only the schedule and the body's `modo` change:
 - Headers:
   - `Accept: application/vnd.github+json`
   - `Authorization: Bearer <token>`
-  - `X-GitHub-Api-Version: 2022-11-28`
-- Correct response: **204**.
+  - `X-GitHub-Api-Version: 2026-03-10` (`2022-11-28` is deprecated since 2026-03-10; check `https://api.github.com/versions`)
+- Correct response: **204** (or **200** with newer API versions).
 
 | Task | Schedule (Europe/Madrid) | Body |
 |---|---|---|
