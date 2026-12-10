@@ -1,20 +1,20 @@
-# Porra Predictor
+# Pool Predictor
 
-Copiloto personal para la porra de Kicktipp de Adrián (LaLiga, Champions, Copa del Rey desde octavos). Para cada partido da el 1X2 en %, los 3 marcadores más probables y el marcador que más puntos esperados da con las reglas de su Kicktipp. Más adelante: porra del bar (Madrid + Barça exactos + 1X2 del Cacereño).
+Adrián's personal co-pilot for his Kicktipp pool (LaLiga, Champions League, Copa del Rey from the round of 16). For each match it gives the 1X2 in %, the 3 most likely scores and the score with the most expected points under his Kicktipp rules. Later on: the bar pool (Madrid + Barça exact scores + Cacereño 1X2).
 
-## Al empezar cualquier sesión
-1. Lee `docs/PROGRESO.md` (dónde estamos y qué toca).
-2. Lee `docs/DECISIONES.md` antes de replantear algo ya decidido.
-3. El diseño completo está en `docs/superpowers/specs/2026-12-07-porra-predictor-design.md`.
-4. Lo pendiente, por fases, está en `docs/FASES.md`.
+## At the start of every session
+1. Read `docs/PROGRESS.md` (where we are and what's next).
+2. Read `docs/DECISIONS.md` before reopening anything already decided.
+3. The full design is in `docs/superpowers/specs/2026-12-07-pool-predictor-design.md`.
+4. What's pending, by phase, is in `docs/PHASES.md`.
 
-## Al terminar cada tarea
-- Actualiza `docs/PROGRESO.md` (y `docs/DECISIONES.md` / `docs/FUENTES.md` si aplica) **en el mismo commit**.
-- Commit y push frecuentes.
+## At the end of every task
+- Update `docs/PROGRESS.md` (and `docs/DECISIONS.md` / `docs/SOURCES.md` if relevant) **in the same commit**.
+- Commit and push often.
 
-## Reglas
-- Coste 0 €: solo fuentes y servicios gratuitos.
-- Nunca subir claves: van en secretos de GitHub Actions o en `.env` (ignorado).
-- No prometer cifras de acierto no medidas; evaluar siempre con validación temporal.
-- Mantenerlo simple. Estética: sencilla, verde.
-- Hablar con Adrián en español.
+## Rules
+- €0 cost: only free sources and services.
+- Never commit keys: they go in GitHub Actions secrets or in `.env` (ignored).
+- Don't promise accuracy figures that haven't been measured; always evaluate with temporal validation.
+- Keep it simple. Look: simple, green.
+- The code, docs and website are in English; talk to Adrián in Spanish.

@@ -2,88 +2,101 @@
 
 # ⚽ Football Result Predictor
 
-**Un copiloto para porras de fútbol: probabilidades frías, el marcador que más puntos da y avisos cuando salen las alineaciones.**
+**A co-pilot for football prediction pools: cold probabilities, the score that earns the most points and alerts when the lineups come out.**
 
 LaLiga · Champions League · Copa del Rey
 
-![estado](https://img.shields.io/badge/estado-en%20construcci%C3%B3n-15803d)
+![status](https://img.shields.io/badge/status-in%20progress-15803d)
 ![python](https://img.shields.io/badge/python-3.12-15803d)
-![coste](https://img.shields.io/badge/coste-0%20%E2%82%AC-15803d)
+![cost](https://img.shields.io/badge/cost-0%20%E2%82%AC-15803d)
 
-**[Abrir la web →](https://adri4you101.github.io/football-result-predictor/)**
+**[Open the website →](https://adri4you101.github.io/football-result-predictor/)**
 
 </div>
 
 ---
 
-## ¿Qué hace?
+## What does it do?
 
-Para cada partido de la jornada:
+For each match of the matchday:
 
 | | |
 |---|---|
-| 📊 **1X2 en %** | Probabilidad de victoria local, empate y victoria visitante. |
-| 🎯 **Los 3 marcadores más probables** | Cada uno con su probabilidad. |
-| 🏆 **El mejor marcador para la porra** | El que **más puntos esperados** da con las reglas de la porra, que no siempre es el más probable. |
-| 📋 **Alineación oficial vs once habitual** | Cuando sale el once (~1 h antes), detecta qué titulares faltan y recalcula. |
-| 📲 **Aviso a Telegram** | Si la alineación cambia el marcador recomendado. |
-| 📒 **Registro honesto** | Modelo vs pronóstico propio vs resultado real, jornada a jornada. |
+| 📊 **1X2 in %** | Probability of a home win, a draw and an away win. |
+| 🎯 **The 3 most likely scores** | Each with its probability. |
+| 🏆 **The best score for the pool** | The one with the **most expected points** under the pool's rules, which isn't always the most likely. |
+| 📋 **Official lineup vs usual XI** | When the XI comes out (~1 h before), it detects which starters are missing and recomputes. |
+| 📲 **Telegram alert** | When the confirmed lineup is out, with the recommended score. |
+| 📒 **Honest record** | Model vs own prediction vs actual result, matchday by matchday. |
 
-## ¿Por qué el marcador "más probable" no siempre es el mejor?
+## Why isn't the "most likely" score always the best?
 
-Con estas reglas de puntuación:
+With these scoring rules:
 
-| | Tendencia | Diferencia de goles | Exacto |
+| | Tendency | Goal difference | Exact |
 |---|:-:|:-:|:-:|
-| **Victoria** | 2 | 3 | 6 |
-| **Empate** | 3 | – | 6 |
+| **Win** | 2 | 3 | 6 |
+| **Draw** | 3 | – | 6 |
 
-un empate acertado da como mínimo 3 puntos y una victoria con solo el signo, 2. Por eso la herramienta calcula, para cada marcador posible, **cuántos puntos daría de media** y recomienda el máximo.
+a correct draw gives at least 3 points and a win with only the right sign, 2. That's why the tool computes, for every possible score, **how many points it would give on average** and recommends the maximum.
 
-## Cómo funciona
+## How it works
 
 ```
- Fuentes gratuitas            GitHub Actions                   GitHub Pages
- ─────────────────            ──────────────                   ────────────
- resultados, calendario  ──▶  modelo Dixon-Coles          ──▶  web móvil
- cuotas previas               + cuotas                         (lista de jornada
- alineaciones                 + once habitual                   y detalle de partido)
+ Free sources                 GitHub Actions                   GitHub Pages
+ ────────────                 ──────────────                   ────────────
+ results, fixtures       ──▶  Dixon-Coles model           ──▶  mobile website
+ pre-match odds               + odds                           (matchday list
+ lineups                      + usual XI                        and match detail)
                               ▼
-                              aviso a Telegram
+                              Telegram alert
 ```
 
-- **Modelo:** goles por equipo tipo Poisson / Dixon-Coles, con más peso a los partidos recientes, combinado con las probabilidades implícitas de las cuotas.
-- **Resultado que se evalúa:** a los 90 min en LaLiga; en Champions y Copa, tras prórroga y penaltis con los goles de la tanda sumados (2-2 y 4-3 en penaltis = 6-5), simulando ambas.
-- **Sin servidores ni coste:** todo se ejecuta en GitHub Actions y se publica como web estática.
+- **Model:** Poisson / Dixon-Coles goals per team, with more weight on recent matches, blended with the implied probabilities of the odds.
+- **Result that is scored:** at 90 min in LaLiga; in the Champions League and Copa, after extra time and penalties with the shootout goals added (2-2 and 4-3 on penalties = 6-5), simulating both.
+- **No servers, no cost:** everything runs on GitHub Actions and is published as a static website.
 
-## Sobre la precisión
+## Usage
 
-Nada de cifras mágicas: la precisión **se mide** con partidos reales y validación temporal (cada semana el modelo solo ve partidos anteriores), y se publica tal cual en [`docs/EVALUACION.md`](docs/EVALUACION.md).
+```bash
+pip install -e '.[dev]'
+python -m frp update     # downloads history, fixtures and odds
+python -m frp predict    # writes site/data/*.json
+python -m frp backtest   # evaluates the model and writes docs/EVALUATION.md
+python -m frp alert      # if a confirmed XI is out for a match in the next hour, recomputes and alerts
+pytest -q && node --test 'site/test/*.test.mjs'
+```
 
-Primera medición, fuera de muestra: LaLiga 2026/27 hasta diciembre (141 partidos; el peso modelo/cuotas se eligió con la 2025/26):
+Keys go in `.env` (see `.env.example`) or in GitHub Actions secrets.
 
-| | Acierto 1X2 | Exactos | Puntos/partido |
+## About accuracy
+
+No magic numbers: accuracy **is measured** on real matches with temporal validation (each week the model only sees earlier matches), and published as is in [`docs/EVALUATION.md`](docs/EVALUATION.md).
+
+First out-of-sample measurement: LaLiga 2026/27 up to December (141 matches; the model/odds weight was chosen with 2025/26):
+
+| | 1X2 accuracy | Exact | Points/match |
 |---|:-:|:-:|:-:|
-| Modelo + cuotas (50/50) | 56,0% | 13,5% | 1,79 |
-| Solo cuotas | 57,4% | 14,2% | 1,86 |
-| Ingenuo (2-1 al favorito) | 55,3% | 12,1% | 1,74 |
+| Model + odds (50/50) | 56.0% | 13.5% | 1.79 |
+| Odds only | 57.4% | 14.2% | 1.86 |
+| Naive (2-1 to the favourite) | 55.3% | 12.1% | 1.74 |
 
-Con tan pocos partidos, ±0,1 puntos por partido es ruido.
+With so few matches, ±0.1 points per match is noise.
 
-## Estado
+## Status
 
-🚧 En construcción. El avance está en [`docs/PROGRESO.md`](docs/PROGRESO.md) y las decisiones en [`docs/DECISIONES.md`](docs/DECISIONES.md).
+🚧 In progress. Progress is in [`docs/PROGRESS.md`](docs/PROGRESS.md) and decisions in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
-- [x] Fase 1: LaLiga
-- [x] Fase 2: Champions y Copa del Rey (con prórroga y penaltis como puntúa Kicktipp)
-- [ ] Fase 3: alineaciones + avisos a Telegram
-- [ ] Fase 4: eliminatorias a punto
-- [ ] Fase 5: registro de pronósticos y comparación
-- [ ] Fase 6: porra del bar
-- [ ] Fase 7: calidad
-- [ ] Fase X: previa del partido
+- [x] Phase 1: LaLiga
+- [x] Phase 2: Champions League and Copa del Rey (with extra time and penalties as Kicktipp scores them)
+- [ ] Phase 3: lineups + Telegram alerts
+- [ ] Phase 4: knockouts fine-tuned
+- [ ] Phase 5: prediction log and comparison
+- [ ] Phase 6: bar pool
+- [ ] Phase 7: quality
+- [ ] Phase X: match preview
 
-Detalle en [`docs/FASES.md`](docs/FASES.md).
+Details in [`docs/PHASES.md`](docs/PHASES.md).
 
 ## Stack
 
@@ -91,4 +104,4 @@ Python · pandas · SciPy · GitHub Actions · GitHub Pages · Telegram Bot API
 
 ---
 
-<div align="center"><sub>Proyecto personal. No es un consejo de apuestas.</sub></div>
+<div align="center"><sub>Personal project. Not betting advice.</sub></div>

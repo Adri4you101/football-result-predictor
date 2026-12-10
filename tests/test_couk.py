@@ -2,54 +2,54 @@ import math
 from datetime import date
 from pathlib import Path
 
-from frp.datos.couk import cargar_partidos
+from frp.sources.couk import load_matches
 
 MINI = Path(__file__).parent / "fixtures" / "SP1_mini.csv"
 
 
-def test_cargar_partidos_fechas_y_cuotas():
-    df = cargar_partidos([MINI])
-    assert list(df.columns) == ["fecha", "local", "visitante", "goles_local", "goles_visitante",
-                                "cuota_1", "cuota_x", "cuota_2", "cuota_mas25", "cuota_menos25"]
-    assert (df.iloc[0].cuota_mas25, df.iloc[0].cuota_menos25) == (1.80, 2.05)
-    assert math.isnan(df.iloc[1].cuota_mas25)
-    assert len(df) == 4  # la fila sin goles se descarta
-    assert df["fecha"].tolist()[:2] == [date(2025, 8, 15), date(2025, 8, 16)]
+def test_load_matches_dates_and_odds():
+    df = load_matches([MINI])
+    assert list(df.columns) == ["date", "home", "away", "home_goals", "away_goals",
+                                "odds_1", "odds_x", "odds_2", "odds_over25", "odds_under25"]
+    assert (df.iloc[0].odds_over25, df.iloc[0].odds_under25) == (1.80, 2.05)
+    assert math.isnan(df.iloc[1].odds_over25)
+    assert len(df) == 4  # the row without goals is dropped
+    assert df["date"].tolist()[:2] == [date(2025, 8, 15), date(2025, 8, 16)]
     a = df.iloc[0]
-    assert (a.local, a.visitante, a.goles_local, a.goles_visitante) == ("Atlético de Madrid", "Athletic Club", 2, 1)
-    # media previa al partido, la misma que hay en producción (nunca el cierre de Pinnacle)
-    assert (a.cuota_1, a.cuota_x, a.cuota_2) == (1.92, 3.45, 4.4)
-    assert df.iloc[1].cuota_1 == 1.32
-    assert df.iloc[2].cuota_1 == 1.5  # solo B365
-    assert math.isnan(df.iloc[3].cuota_1)
+    assert (a.home, a.away, a.home_goals, a.away_goals) == ("Atlético de Madrid", "Athletic Club", 2, 1)
+    # pre-match average, the same one available in production (never Pinnacle closing odds)
+    assert (a.odds_1, a.odds_x, a.odds_2) == (1.92, 3.45, 4.4)
+    assert df.iloc[1].odds_1 == 1.32
+    assert df.iloc[2].odds_1 == 1.5  # B365 only
+    assert math.isnan(df.iloc[3].odds_1)
 
 
-def test_descargar_temporadas_solo_baja_la_actual_si_las_demas_existen(tmp_path):
+def test_download_seasons_only_fetches_current_if_others_exist(tmp_path):
     import httpx
 
-    from frp.datos.couk import descargar_temporadas
-    pedidas = []
+    from frp.sources.couk import download_seasons
+    requested = []
 
-    def responder(req):
-        pedidas.append(req.url.path)
+    def respond(req):
+        requested.append(req.url.path)
         return httpx.Response(200, content=MINI.read_bytes())
-    cliente = httpx.Client(transport=httpx.MockTransport(responder))
-    descargar_temporadas(["2425", "2526", "2627"], tmp_path, cliente=cliente)
-    assert len(pedidas) == 3
-    descargar_temporadas(["2425", "2526", "2627"], tmp_path, cliente=cliente)
-    # la actual y la anterior (por si al cambiar de temporada aún le faltan las últimas jornadas)
-    assert pedidas[3:] == ["/mmz4281/2526/SP1.csv", "/mmz4281/2627/SP1.csv"]
+    client = httpx.Client(transport=httpx.MockTransport(respond))
+    download_seasons(["2425", "2526", "2627"], tmp_path, client=client)
+    assert len(requested) == 3
+    download_seasons(["2425", "2526", "2627"], tmp_path, client=client)
+    # the current and the previous one (in case, after a season change, it's still missing its last matchdays)
+    assert requested[3:] == ["/mmz4281/2526/SP1.csv", "/mmz4281/2627/SP1.csv"]
 
 
-def test_fallo_de_temporada_anterior_no_aborta(tmp_path, capsys):
+def test_previous_season_failure_does_not_abort(tmp_path, capsys):
     import httpx
 
-    from frp.datos.couk import descargar_temporadas
+    from frp.sources.couk import download_seasons
 
-    def responder(req):
+    def respond(req):
         if "/2526/" in req.url.path:
             return httpx.Response(503, content=b"")
         return httpx.Response(200, content=MINI.read_bytes())
-    rutas = descargar_temporadas(["2526", "2627"], tmp_path, cliente=httpx.Client(transport=httpx.MockTransport(responder)))
-    assert (tmp_path / "SP1_2627.csv").exists() and len(rutas) == 2
+    paths = download_seasons(["2526", "2627"], tmp_path, client=httpx.Client(transport=httpx.MockTransport(respond)))
+    assert (tmp_path / "SP1_2627.csv").exists() and len(paths) == 2
     assert "2526" in capsys.readouterr().out

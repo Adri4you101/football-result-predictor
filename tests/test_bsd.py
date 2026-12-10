@@ -1,107 +1,107 @@
 from datetime import date, datetime, timezone
 
-from frp.datos.bsd import emparejar, parecido
+from frp.sources.bsd import pair, similarity
 
 T = datetime(2026, 12, 9, 20, 0, tzinfo=timezone.utc)
 
 
-def _ev(id_, local, visitante, cuando=T):
-    return {"id": id_, "home_team": local, "away_team": visitante, "event_date": cuando.isoformat()}
+def _ev(id_, home, away, when=T):
+    return {"id": id_, "home_team": home, "away_team": away, "event_date": when.isoformat()}
 
 
-def test_parecido_nombres_de_bsd():
-    assert parecido("FC Bayern München", "Bayern Munich") > 0.6
-    assert parecido("LOSC Lille", "Lille") > 0.6
-    assert parecido("Real Racing Club", "Racing de Santander") > 0.6  # vía alias español
-    from frp.datos.bsd import UMBRAL_PARECIDO
-    assert parecido("SSC Napoli", "Internazionale") < UMBRAL_PARECIDO
+def test_similarity_of_bsd_names():
+    assert similarity("FC Bayern München", "Bayern Munich") > 0.6
+    assert similarity("LOSC Lille", "Lille") > 0.6
+    assert similarity("Real Racing Club", "Racing de Santander") > 0.6  # through the Spanish alias
+    from frp.sources.bsd import SIMILARITY_THRESHOLD
+    assert similarity("SSC Napoli", "Internazionale") < SIMILARITY_THRESHOLD
 
 
-def test_emparejar_por_hora_y_nombre():
-    eventos = [_ev(1, "SSC Napoli", "Club Brugge KV"), _ev(2, "FC Bayern München", "SK Slavia Praha"),
-               _ev(3, "Inter", "Liverpool FC"), _ev(4, "LOSC Lille", "Club Brugge KV", T.replace(day=16))]
-    partidos = [("Bayern Munich", "Slavia Prague", T), ("Napoli", "Club Brugge", T),
-                ("Lille", "Club Brugge", T), ("Internazionale", "Liverpool", T)]
-    r = emparejar(partidos, eventos)
+def test_pair_by_time_and_name():
+    events = [_ev(1, "SSC Napoli", "Club Brugge KV"), _ev(2, "FC Bayern München", "SK Slavia Praha"),
+              _ev(3, "Inter", "Liverpool FC"), _ev(4, "LOSC Lille", "Club Brugge KV", T.replace(day=16))]
+    matches = [("Bayern Munich", "Slavia Prague", T), ("Napoli", "Club Brugge", T),
+               ("Lille", "Club Brugge", T), ("Internazionale", "Liverpool", T)]
+    r = pair(matches, events)
     assert r[("Bayern Munich", "Slavia Prague")]["id"] == 2
     assert r[("Napoli", "Club Brugge")]["id"] == 1
     assert r[("Internazionale", "Liverpool")]["id"] == 3
-    assert ("Lille", "Club Brugge") not in r  # otro día: no se empareja con nada
+    assert ("Lille", "Club Brugge") not in r  # another day: paired with nothing
 
 
-class _Falso:
+class _Fake:
     def __init__(self):
-        self.pedidas = []
+        self.requested = []
 
-    def eventos(self, competicion, desde, hasta, estado=None):
+    def events(self, competition, start, end, status=None):
         return [_ev(7, "FC Barcelona", "Manchester City")]
 
-    def alineacion(self, evento_id, cache=None):
-        self.pedidas.append(("alineacion", evento_id))
-        return {"event_id": evento_id, "lineup_status": "predicted",
+    def lineup(self, event_id, cache=None):
+        self.requested.append(("lineup", event_id))
+        return {"event_id": event_id, "lineup_status": "predicted",
                 "lineups": {"home": {"team_id": 1, "formation": "4-3-3", "players": [{"id": 1, "name": "X", "position": "G"}]},
                             "away": {"team_id": 2, "formation": "4-2-3-1", "players": [{"id": 2, "name": "Y", "position": "G"}]}},
                 "unavailable_players": {"home": [], "away": []}}
 
-    def cuotas(self, evento_id):
-        self.pedidas.append(("cuotas", evento_id))
+    def odds(self, event_id):
+        self.requested.append(("odds", event_id))
         return {"home_win": 2.1, "draw": 3.6, "away_win": 3.3, "over_25_goals": 1.6, "under_25_goals": 2.3}
 
 
-def test_contexto_bsd():
-    from frp.datos.bsd import contexto_bsd
-    falso = _Falso()
-    ctx = contexto_bsd(falso, "Champions", [("Barcelona", "Manchester City", T), ("Arsenal", "Real Madrid", T)], regs=[])
+def test_bsd_context():
+    from frp.sources.bsd import bsd_context
+    fake = _Fake()
+    ctx = bsd_context(fake, "Champions", [("Barcelona", "Manchester City", T), ("Arsenal", "Real Madrid", T)], regs=[])
     c = ctx[("Barcelona", "Manchester City")]
-    assert c["cuotas"] == (2.1, 3.6, 3.3) and c["cuotas_goles"] == (1.6, 2.3)
-    assert c["alineacion"]["estado"] == "prevista" and c["alineacion"]["local"]["formacion"] == "4-3-3"
+    assert c["odds"] == (2.1, 3.6, 3.3) and c["goal_odds"] == (1.6, 2.3)
+    assert c["lineup"]["status"] == "predicted" and c["lineup"]["home"]["formation"] == "4-3-3"
     assert ("Arsenal", "Real Madrid") not in ctx
 
 
-def test_contexto_bsd_un_fallo_no_tumba_el_resto():
-    from frp.datos.bsd import contexto_bsd
+def test_bsd_context_one_failure_does_not_take_down_the_rest():
+    from frp.sources.bsd import bsd_context
 
-    class Medio(_Falso):
-        def eventos(self, competicion, desde, hasta, estado=None):
+    class Half(_Fake):
+        def events(self, competition, start, end, status=None):
             return [_ev(7, "FC Barcelona", "Manchester City"), _ev(8, "Arsenal", "Real Madrid")]
 
-        def cuotas(self, evento_id):
-            if evento_id == 7:
+        def odds(self, event_id):
+            if event_id == 7:
                 raise RuntimeError("BSD events/7/odds/: HTTP 429")
-            return super().cuotas(evento_id)
-    ctx = contexto_bsd(Medio(), "Champions", [("Barcelona", "Manchester City", T), ("Arsenal", "Real Madrid", T)], regs=[])
-    assert ctx[("Barcelona", "Manchester City")]["cuotas"] is None
-    assert ctx[("Barcelona", "Manchester City")]["alineacion"]["estado"] == "prevista"
-    assert ctx[("Arsenal", "Real Madrid")]["cuotas"] == (2.1, 3.6, 3.3)
+            return super().odds(event_id)
+    ctx = bsd_context(Half(), "Champions", [("Barcelona", "Manchester City", T), ("Arsenal", "Real Madrid", T)], regs=[])
+    assert ctx[("Barcelona", "Manchester City")]["odds"] is None
+    assert ctx[("Barcelona", "Manchester City")]["lineup"]["status"] == "predicted"
+    assert ctx[("Arsenal", "Real Madrid")]["odds"] == (2.1, 3.6, 3.3)
 
 
-def test_no_manda_la_clave_fuera_de_bsd():
+def test_key_is_never_sent_outside_bsd():
     import httpx
     import pytest
 
-    from frp.datos.bsd import ClienteBsd
-    vistas = []
+    from frp.sources.bsd import BsdClient
+    seen = []
 
-    def responder(req):
-        vistas.append((req.url.host, req.headers.get("Authorization")))
-        return httpx.Response(200, json={"results": [], "next": "https://otro.example.com/api/v2/events/?page=2"})
-    c = ClienteBsd("secreta", cliente=httpx.Client(transport=httpx.MockTransport(responder)))
-    with pytest.raises(RuntimeError, match="paginación fuera de BSD"):
-        c.eventos("LaLiga", date(2026, 12, 1), date(2026, 12, 2))
-    assert all(host == "sports.bzzoiro.com" for host, _ in vistas)
+    def respond(req):
+        seen.append((req.url.host, req.headers.get("Authorization")))
+        return httpx.Response(200, json={"results": [], "next": "https://other.example.com/api/v2/events/?page=2"})
+    c = BsdClient("secret", client=httpx.Client(transport=httpx.MockTransport(respond)))
+    with pytest.raises(RuntimeError, match="pagination outside BSD"):
+        c.events("LaLiga", date(2026, 12, 1), date(2026, 12, 2))
+    assert all(host == "sports.bzzoiro.com" for host, _ in seen)
 
 
-def test_actualizar_bsd_rellena_la_temporada_la_primera_vez(tmp_path, monkeypatch):
+def test_update_bsd_fills_the_season_the_first_time(tmp_path, monkeypatch):
     import frp.cli as cli
     monkeypatch.setattr(cli, "BSD", tmp_path)
-    desdes = []
+    starts = []
 
-    class F(_Falso):
-        def eventos(self, competicion, desde, hasta, estado=None):
-            desdes.append(desde)
+    class F(_Fake):
+        def events(self, competition, start, end, status=None):
+            starts.append(start)
             return []
-    cli._actualizar_bsd(F(), date(2026, 12, 8))
-    assert desdes[0] == date(2026, 7, 1)
-    desdes.clear()
-    cli._actualizar_bsd(F(), date(2026, 12, 8))
-    assert desdes[0] == date(2026, 11, 24)
+    cli._update_bsd(F(), date(2026, 12, 8))
+    assert starts[0] == date(2026, 7, 1)
+    starts.clear()
+    cli._update_bsd(F(), date(2026, 12, 8))
+    assert starts[0] == date(2026, 11, 24)

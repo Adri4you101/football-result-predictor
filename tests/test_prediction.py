@@ -1,0 +1,121 @@
+import json
+from datetime import datetime, timedelta, timezone
+
+import pytest
+from synthetic import simulate
+
+from frp.model.dixon_coles import fit, lambdas, matrix
+from frp.model.market import prob_1x2
+from frp.prediction import predict, write_json_atomic
+from frp.sources.fdorg import Match
+
+NOW = datetime(2026, 12, 8, 6, 17, tzinfo=timezone.utc)
+
+
+@pytest.fixture(scope="module")
+def context():
+    df = simulate()
+    model = fit(df, ref_date=df.date.max() + timedelta(days=1))
+    matches = [
+        Match(1, datetime(2026, 12, 12, 20, 0, tzinfo=timezone.utc), "Strong", "Weak", 16),
+        Match(2, datetime(2026, 12, 13, 15, 15, tzinfo=timezone.utc), "C", "B", 16),
+    ]
+    odds = {("Strong", "Weak"): (1.3, 5.5, 9.0)}
+    return df, model, matches, odds
+
+
+def test_schema_and_probabilities(context):
+    df, model, matches, odds = context
+    d = predict(model, matches, odds, 0.5, df, now=NOW)
+    assert d["updated"] == "2026-12-08T06:17:00Z" and d["competition"] == "LaLiga"
+    p = d["matches"][0]
+    assert set(p) == {"id", "start_utc", "home", "away", "matchday", "prob", "top3", "best",
+                      "lambda", "rho", "model_weight", "odds", "profile", "knockout", "scored_after",
+                      "model_prob", "draw", "trial"}
+    assert p["knockout"] is None and p["scored_after"] == "90"
+    # the 1X2 shown is the odds' one (better calibrated); the blend's goes in model_prob
+    from frp.model.market import implied_probs
+    assert [p["prob"][k] for k in ("1", "X", "2")] == pytest.approx(implied_probs(1.3, 5.5, 9.0), abs=1e-4)
+    assert sum(p["model_prob"].values()) == pytest.approx(1.0, abs=1e-6)
+    e = p["draw"]
+    assert set(e) == {"prob", "level", "points_1_1", "gap_1_1"}
+    assert e["level"] in ("low", "medium", "high") and e["gap_1_1"] >= 0
+    assert p["start_utc"] == "2026-12-12T20:00:00Z"
+    assert sum(p["prob"].values()) == pytest.approx(1.0, abs=1e-6)
+    ps = [t["p"] for t in p["top3"]]
+    assert len(ps) == 3 and ps == sorted(ps, reverse=True)
+    assert set(p["best"]) == {"score", "expected_points", "most_likely"}
+    assert p["odds"] == {"1": 1.3, "X": 5.5, "2": 9.0}
+    assert set(p["profile"]["home"]) == {"gf_home", "ga_home", "last5"}
+    assert set(p["profile"]["away"]) == {"gf_away", "ga_away", "last5"}
+    assert len(p["profile"]["home"]["last5"]) == 5 and set(p["profile"]["home"]["last5"]) <= set("WDL")
+    json.dumps(d)  # serialisable
+
+
+def test_without_odds_uses_model_only(context):
+    df, model, matches, odds = context
+    p = predict(model, matches, odds, 0.5, df, now=NOW)["matches"][1]
+    assert p["odds"] is None and p["trial"] is None
+    lh, la = lambdas(model, "C", "B")
+    expected = prob_1x2(matrix(lh, la, model.rho))
+    assert [p["prob"][k] for k in ("1", "X", "2")] == pytest.approx(expected, abs=1e-4)
+
+
+def test_atomic_write_keeps_previous(tmp_path):
+    path = tmp_path / "laliga.json"
+    write_json_atomic({"ok": 1}, path)
+    with pytest.raises(TypeError):
+        write_json_atomic({"bad": object()}, path)
+    assert json.loads(path.read_text()) == {"ok": 1}
+    assert not path.with_suffix(".tmp").exists()
+
+
+def _em(id_, day, home, away, round_, leg=None, status="SCHEDULED", hg=None, ag=None, odds=None, neutral=False):
+    from frp.sources.espn import EspnMatch
+    return EspnMatch(id_, "Champions", datetime(2026, 12, day, 20, 0, tzinfo=timezone.utc), home, away, round_, leg,
+                     neutral, status, hg, ag, None, None, odds)
+
+
+def test_knockout_json(context):
+    from frp.prediction import predict_espn
+    df, model, _, _ = context
+    first = _em("a", 1, "Strong", "Weak", "round-of-16", 1, "FT", 2, 1)
+    second = _em("b", 15, "Weak", "Strong", "round-of-16", 2, odds=(3.0, 3.5, 2.3))
+    league = _em("c", 16, "B", "C", "league-phase")
+    no_first = _em("d", 16, "D", "E", "quarterfinals", 2)
+    d = predict_espn(model, [second, league, no_first], [first, second, league, no_first], 0.5, df, "Champions", now=NOW)
+    assert d["competition"] == "Champions"
+    ps, pl, pn = d["matches"]
+    assert ps["knockout"] == {"type": "second_leg", "first_leg": "2-1", "warning": None, "extra_time": 1}
+    assert ps["scored_after"] == "penalties"
+    assert ps["prob"]["X"] > 0  # in the second leg the match (not the tie) can be "drawn" except with i-j == 1
+    assert pl["knockout"]["type"] == "league"
+    assert pn["knockout"]["warning"] is not None
+    assert set(ps) >= {"id", "start_utc", "home", "away", "prob", "top3", "best", "lambda", "rho", "odds", "profile"}
+
+
+def test_single_match_without_draw_in_json(context):
+    from frp.prediction import predict_espn
+    df, model, _, _ = context
+    single = _em("u", 20, "Strong", "B", "round-of-16")
+    p = predict_espn(model, [single], [single], 0.5, df, "Copa", now=NOW)["matches"][0]
+    assert p["knockout"]["type"] == "single" and p["knockout"]["extra_time"] == 0
+    assert p["prob"]["X"] == pytest.approx(0.0, abs=1e-6)
+    a, b = map(int, p["best"]["score"].split("-"))
+    assert a != b
+
+
+def test_trial_with_goal_odds(context):
+    df, model, matches, odds = context
+    d = predict(model, matches, odds, 0.5, df, now=NOW, goal_odds={("Strong", "Weak"): (1.6, 2.3)})
+    e = d["matches"][0]["trial"]
+    assert set(e) == {"model", "score", "expected_points"}
+    assert e["model"] == "1X2 odds + over/under 2.5"
+
+
+def test_espn_without_draw_indicator(context):
+    from frp.prediction import predict_espn
+    df, model, _, _ = context
+    league = _em("c", 16, "B", "C", "league-phase", odds=(2.0, 3.4, 3.6))
+    p = predict_espn(model, [league], [league], 0.5, df, "Champions", now=NOW)["matches"][0]
+    assert p["draw"] is None  # in the Champions League the levels aren't calibrated

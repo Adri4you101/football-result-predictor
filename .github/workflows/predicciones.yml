@@ -1,20 +1,23 @@
-name: predicciones
+# The file name (predicciones.yml) and the `modo` input with its values `completo` / `avisos` stay in Spanish on
+# purpose: they are the public interface the cron-job.org tasks call (see docs/ALERTS.md). Renaming them would
+# break those tasks until they are updated there.
+name: predictions
 on:
   schedule:
     - cron: "17 6 * * *"
-    # Onces confirmados: cada 10' en horario de partidos (UTC). Si nada empieza en la próxima hora, el job
-    # `comprobar` termina en segundos y no se hace nada más.
+    # Confirmed XIs: every 10' during match hours (UTC). If nothing starts in the next hour, the `check` job
+    # finishes in seconds and nothing else is done.
     - cron: "*/10 9-20 * * *"
-  # Disparo externo fiable (cron-job.org, ver docs/AVISOS.md): el `schedule` de GitHub se retrasa horas o se
-  # salta ejecuciones cuando hay carga, así que los dos `schedule` quedan solo de respaldo.
+  # Reliable external trigger (cron-job.org, see docs/ALERTS.md): GitHub's `schedule` is delayed by hours or
+  # skips runs under load, so both `schedule` entries are only a fallback.
   workflow_dispatch:
     inputs:
       modo:
-        description: "completo (descarga y predice todo) o avisos (solo si hay once por confirmar en la próxima hora)"
+        description: "completo (full: downloads and predicts everything) or avisos (alerts: only if an XI is awaiting confirmation in the next hour)"
         type: choice
         options: [completo, avisos]
         default: completo
-  push:  # cambios en la web: desplegar sin esperar a la ejecución diaria
+  push:  # website changes: deploy without waiting for the daily run
     branches: [main]
     paths: ["site/**", "!site/data/**", "!site/test/**"]
 permissions:
@@ -22,26 +25,26 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: predicciones
+  group: predictions
   cancel-in-progress: false
 jobs:
-  comprobar:
+  check:
     runs-on: ubuntu-latest
     outputs:
-      hay: ${{ steps.ventana.outputs.hay }}
+      pending: ${{ steps.window.outputs.pending }}
     steps:
       - uses: actions/checkout@v4
         if: (github.event.schedule == '*/10 9-20 * * *' || inputs.modo == 'avisos')
-      - id: ventana
+      - id: window
         if: (github.event.schedule == '*/10 9-20 * * *' || inputs.modo == 'avisos')
-        run: python3 -m frp.avisos  # solo biblioteca estándar: sin instalar nada
-  predecir:
-    needs: comprobar
-    if: ${{ !(github.event.schedule == '*/10 9-20 * * *' || inputs.modo == 'avisos') || needs.comprobar.outputs.hay == 'true' }}
+        run: python3 -m frp.alerts  # standard library only: nothing to install
+  predict:
+    needs: check
+    if: ${{ !(github.event.schedule == '*/10 9-20 * * *' || inputs.modo == 'avisos') || needs.check.outputs.pending == 'true' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.desplegar.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -49,70 +52,70 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -e .
-      # Datos de BSD (alineaciones): su licencia no permite redistribuirlos, así que NO van al repo público;
-      # se guardan en la caché privada de Actions entre ejecuciones.
-      - name: Recuperar caché privada de BSD
+      # BSD data (lineups): its licence doesn't allow redistributing it, so it does NOT go in the public repo;
+      # it's kept in the private Actions cache between runs.
+      - name: Restore private BSD cache
         if: github.event_name != 'push'
         uses: actions/cache/restore@v4
         with:
           path: data/raw/bsd
           key: bsd-${{ github.run_id }}
           restore-keys: bsd-
-      - name: Descargar datos y predecir
-        id: datos
-        if: github.event_name != 'push'  # un push de la web solo redespliega
-        # Si falla una fuente (p. ej. ESPN), se publica igualmente lo que sí se ha generado
-        # y el run se marca en rojo al final.
+      - name: Download data and predict
+        id: data
+        if: github.event_name != 'push'  # a website push only redeploys
+        # If a source fails (e.g. ESPN), whatever was generated is still published
+        # and the run is marked red at the end.
         continue-on-error: true
         env:
           FOOTBALL_DATA_ORG_TOKEN: ${{ secrets.FOOTBALL_DATA_ORG_TOKEN }}
           BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          AVISOS: ${{ (github.event.schedule == '*/10 9-20 * * *' || inputs.modo == 'avisos') }}
+          ALERTS: ${{ (github.event.schedule == '*/10 9-20 * * *' || inputs.modo == 'avisos') }}
         run: |
-          if [ "$AVISOS" = "true" ]; then python -m frp avisar; exit $?; fi
-          python -m frp actualizar; r1=$?
-          python -m frp predecir; r2=$?
+          if [ "$ALERTS" = "true" ]; then python -m frp alert; exit $?; fi
+          python -m frp update; r1=$?
+          python -m frp predict; r2=$?
           python -m frp backtest; r3=$?
           exit $(( r1 || r2 || r3 ))
-      - name: Guardar caché privada de BSD
+      - name: Save private BSD cache
         if: always() && github.event_name != 'push'
         uses: actions/cache/save@v4
         with:
           path: data/raw/bsd
           key: bsd-${{ github.run_id }}
-      - name: Comprobar que ninguna clave acaba en la web
+      - name: Check that no key ends up on the website
         if: github.event_name != 'push'
         env:
           T: ${{ secrets.FOOTBALL_DATA_ORG_TOKEN }}
           B: ${{ secrets.BZZOIRO_API_KEY }}
           G: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
-          for clave in "$T" "$B" "$G"; do
-            if [ -n "$clave" ] && grep -rqF -- "$clave" site/ data/; then echo "Una clave aparece en site/ o data/"; exit 1; fi
+          for key in "$T" "$B" "$G"; do
+            if [ -n "$key" ] && grep -rqF -- "$key" site/ data/; then echo "A key appears in site/ or data/"; exit 1; fi
           done
-      - name: Guardar datos actualizados
+      - name: Save updated data
         if: github.event_name != 'push'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ site/data/ docs/EVALUACION.md
+          git add data/ site/data/ docs/EVALUATION.md
           if ! git diff --cached --quiet; then
-            git commit -m "datos: actualización ${{ (github.event.schedule == '*/10 9-20 * * *' || inputs.modo == 'avisos') && 'por alineaciones' || 'diaria' }}"
+            git commit -m "data: ${{ (github.event.schedule == '*/10 9-20 * * *' || inputs.modo == 'avisos') && 'lineup update' || 'daily update' }}"
             git pull --rebase origin main
             git push
           fi
       - uses: actions/configure-pages@v5
-      - name: Preparar la web (sin los tests de JS)
+      - name: Prepare the website (without the JS tests)
         run: rsync -a --exclude test/ site/ _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
-      - id: desplegar
+      - id: deploy
         uses: actions/deploy-pages@v4
-      - name: Marcar el run como fallido si alguna fuente falló
-        if: steps.datos.outcome == 'failure'
+      - name: Mark the run as failed if any source failed
+        if: steps.data.outcome == 'failure'
         run: |
-          echo "::error::Alguna fuente o competición falló; revisa el paso 'Descargar datos y predecir'"
+          echo "::error::A source or competition failed; check the 'Download data and predict' step"
           exit 1

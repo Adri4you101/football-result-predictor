@@ -1,2 +1,0 @@
-# Caché de matrices del walk-forward (~10 MB); se regenera con comparar.py --rehacer
-resultados/walk_forward.pkl

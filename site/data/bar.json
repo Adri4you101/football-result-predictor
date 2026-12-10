@@ -1,54 +1,54 @@
 {
- "actualizado": "2026-12-09T21:01:11Z",
- "finde": {
-  "sabado": "2026-12-12",
-  "domingo": "2026-12-13"
+ "updated": "2026-12-10T18:33:48Z",
+ "weekend": {
+  "saturday": "2026-12-12",
+  "sunday": "2026-12-13"
  },
- "apuestas": [
+ "bets": [
   {
-   "equipo": "Real Madrid",
-   "partido": {
-    "local": "Real Madrid",
-    "visitante": "Osasuna",
-    "inicio_utc": "2026-12-13T20:00:00Z"
+   "team": "Real Madrid",
+   "match": {
+    "home": "Real Madrid",
+    "away": "Osasuna",
+    "start_utc": "2026-12-13T20:00:00Z"
    },
-   "tipo": "exacto",
-   "pronostico": "2-0",
-   "prob": 0.135
+   "type": "exact",
+   "pick": "2-0",
+   "prob": 0.1354
   },
   {
-   "equipo": "Barcelona",
-   "partido": {
-    "local": "Málaga",
-    "visitante": "Barcelona",
-    "inicio_utc": "2026-12-12T17:30:00Z"
+   "team": "Barcelona",
+   "match": {
+    "home": "Málaga",
+    "away": "Barcelona",
+    "start_utc": "2026-12-12T17:30:00Z"
    },
-   "tipo": "exacto",
-   "pronostico": "0-3",
-   "prob": 0.0851
+   "type": "exact",
+   "pick": "0-3",
+   "prob": 0.0855
   },
   {
-   "equipo": "Cacereño",
-   "partido": {
-    "local": "Racing Club de Ferrol",
-    "visitante": "Cacereño",
-    "inicio_utc": "2026-12-13T11:00:00Z"
+   "team": "Cacereño",
+   "match": {
+    "home": "Racing Club de Ferrol",
+    "away": "Cacereño",
+    "start_utc": "2026-12-13T11:00:00Z"
    },
-   "tipo": "1X2",
-   "pronostico": "1",
+   "type": "1X2",
+   "pick": "1",
    "prob": 0.4463,
    "prob_1x2": {
     "1": 0.4463,
     "X": 0.3187,
     "2": 0.235
    },
-   "acierto_historico": {
-    "desde": "2026-07-01",
+   "historical_accuracy": {
+    "since": "2026-07-01",
     "n": 150,
-    "modelo": 0.4133,
-    "siempre_local": 0.4333
+    "model": 0.4133,
+    "always_home": 0.4333
    }
   }
  ],
- "prob_conjunta": 0.00513
+ "joint_prob": 0.00517
 }

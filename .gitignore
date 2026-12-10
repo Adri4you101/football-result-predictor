@@ -3,7 +3,7 @@
 __pycache__/
 .venv/
 .env
-data/privado/
+data/private/
 .claude/
 .DS_Store
 *.egg-info/

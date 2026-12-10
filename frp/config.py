@@ -1,35 +1,35 @@
-"""Lectura de claves desde el entorno o un fichero .env local. Nunca imprime valores."""
+"""Reads keys from the environment or a local .env file. Never prints values."""
 import os
 from pathlib import Path
 
 
-def _leer_env_file(ruta: Path) -> dict[str, str]:
-    valores: dict[str, str] = {}
-    if not ruta.is_file():
-        return valores
-    for linea in ruta.read_text(encoding="utf-8").splitlines():
-        linea = linea.strip()
-        if not linea or linea.startswith("#") or "=" not in linea:
+def _read_env_file(path: Path) -> dict[str, str]:
+    values: dict[str, str] = {}
+    if not path.is_file():
+        return values
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
             continue
-        k, v = linea.split("=", 1)
-        valores[k.strip()] = v.strip().strip('"').strip("'")
-    return valores
+        k, v = line.split("=", 1)
+        values[k.strip()] = v.strip().strip('"').strip("'")
+    return values
 
 
-def clave(nombre: str) -> str | None:
-    valor = os.environ.get(nombre) or _leer_env_file(Path.cwd() / ".env").get(nombre)
-    return valor or None
+def secret(name: str) -> str | None:
+    value = os.environ.get(name) or _read_env_file(Path.cwd() / ".env").get(name)
+    return value or None
 
 
-COMPETICIONES = ("LaLiga", "Champions", "Copa")
-_POR_DEFECTO = {"peso_modelo": 0.5, "xi": 0.0019}
+COMPETITIONS = ("LaLiga", "Champions", "Copa")
+_DEFAULTS = {"model_weight": 0.5, "xi": 0.0019}
 
 
-def config_modelo(ruta: Path) -> dict[str, dict]:
-    """Parámetros por competición. Acepta el formato antiguo (un solo bloque) y lo aplica a todas."""
+def model_config(path: Path) -> dict[str, dict]:
+    """Parameters per competition. Accepts the old format (a single block) and applies it to all of them."""
     import json
-    datos = json.loads(Path(ruta).read_text()) if Path(ruta).exists() else {}
-    if "peso_modelo" in datos:
-        datos = {c: dict(datos) for c in COMPETICIONES}
-    base = datos.get("LaLiga", _POR_DEFECTO)
-    return {c: {**_POR_DEFECTO, **base, **datos.get(c, {})} for c in COMPETICIONES}
+    data = json.loads(Path(path).read_text()) if Path(path).exists() else {}
+    if "model_weight" in data:
+        data = {c: dict(data) for c in COMPETITIONS}
+    base = data.get("LaLiga", _DEFAULTS)
+    return {c: {**_DEFAULTS, **base, **data.get(c, {})} for c in COMPETITIONS}

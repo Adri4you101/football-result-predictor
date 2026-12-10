@@ -1,47 +1,47 @@
-"""Reglas de puntos de la porra de Kicktipp y elección del mejor pronóstico.
+"""Points rules of the Kicktipp pool and choice of the best prediction.
 
-Victoria: 2 tendencia, 3 diferencia de goles, 6 exacto.
-Empate:   3 tendencia, 6 exacto.
+Win:  2 tendency, 3 goal difference, 6 exact.
+Draw: 3 tendency, 6 exact.
 """
 import numpy as np
 
-Marcador = tuple[int, int]
+Score = tuple[int, int]
 
 
-def _signo(m: Marcador) -> int:
-    return (m[0] > m[1]) - (m[0] < m[1])
+def _sign(s: Score) -> int:
+    return (s[0] > s[1]) - (s[0] < s[1])
 
 
-def puntos(pred: Marcador, real: Marcador) -> int:
-    if pred == real:
+def points(pred: Score, actual: Score) -> int:
+    if pred == actual:
         return 6
-    if _signo(pred) != _signo(real):
+    if _sign(pred) != _sign(actual):
         return 0
-    if _signo(real) == 0:
+    if _sign(actual) == 0:
         return 3
-    if pred[0] - pred[1] == real[0] - real[1]:
+    if pred[0] - pred[1] == actual[0] - actual[1]:
         return 3
     return 2
 
 
-def _tabla_puntos(pred: Marcador, n: int) -> np.ndarray:
+def _points_table(pred: Score, n: int) -> np.ndarray:
     t = np.empty((n, n))
     for i in range(n):
         for j in range(n):
-            t[i, j] = puntos(pred, (i, j))
+            t[i, j] = points(pred, (i, j))
     return t
 
 
-def puntos_esperados(pred: Marcador, matriz: np.ndarray) -> float:
-    return float((_tabla_puntos(pred, matriz.shape[0]) * matriz).sum())
+def expected_points(pred: Score, matrix: np.ndarray) -> float:
+    return float((_points_table(pred, matrix.shape[0]) * matrix).sum())
 
 
-def mejor_pronostico(matriz: np.ndarray, max_goles: int = 5) -> tuple[Marcador, float]:
-    """Máximos puntos esperados. Desempate: mayor probabilidad, menos goles totales, menos goles del local."""
-    candidatos = []
-    for i in range(max_goles + 1):
-        for j in range(max_goles + 1):
-            ep = round(puntos_esperados((i, j), matriz), 9)
-            candidatos.append((-ep, -round(float(matriz[i, j]), 12), i + j, i, (i, j), ep))
-    mejor = min(candidatos)
-    return mejor[4], mejor[5]
+def best_prediction(matrix: np.ndarray, max_goals: int = 5) -> tuple[Score, float]:
+    """Maximum expected points. Tie-break: higher probability, fewer total goals, fewer home goals."""
+    candidates = []
+    for i in range(max_goals + 1):
+        for j in range(max_goals + 1):
+            ep = round(expected_points((i, j), matrix), 9)
+            candidates.append((-ep, -round(float(matrix[i, j]), 12), i + j, i, (i, j), ep))
+    best = min(candidates)
+    return best[4], best[5]

@@ -1,0 +1,64 @@
+# Progress
+
+## Current status
+**Phase:** phase 1 (LaLiga) in production since 2026-12-07: https://adri4you101.github.io/football-result-predictor/ (daily `predictions` workflow at 06:17 UTC, with the football-data.org token).
+
+## Done
+- 2026-12-07 — Model comparison (experiments branch, `experiments/models/`, report in `docs/research/MODELS.md`): weekly walk-forward 2024/25–2026/27 with baseline, Dixon-Coles, market (1X2 and 1X2 + over/under 2.5), bivariate Poisson, negative binomial, SARIMAX and ensemble. Nothing significantly beats the current blend (all three seasons: best alternative +0.03 pts/match, CI [−0.06; +0.12]); the market-only 1X2 is better calibrated though. Bivariate and negative binomial degenerate into Poisson; SARIMAX worse. ML/DL/Bayesian ruled out by Adrián. No changes in `frp/`.
+- 2026-12-07 — Draws research (`docs/research/DRAWS.md`, scripts in `experiments/draws/`): P(X) well calibrated on average in LaLiga (25.5% predicted, 25.0% actual over 901 matches); recommending few draws is Kicktipp arithmetic. 0-0 overestimated and 1-1 underestimated (z ≈ ±3), but none of 9 corrections improves out-of-sample points beyond noise. Model unchanged; "draw risk" indicator proposed for the website.
+- 2026-12-07 — Project definition with Adrián, mobile sketches approved (matchday list + match detail, in green), design document written and reviewed. Repo created.
+- 2026-12-07 — Phase 2 (branch `fase-2-champions-copa`): Champions League and Copa from ESPN, joint model, extra time and penalties as in Kicktipp (shootout goals are added). Backtest after penalties: Champions League 468 matches, 59.8% 1X2, 1.61 pts/match (fixed 2-1: 1.41); Copa from the round of 16 34 matches, 2.26 pts/match (small sample). After the review: ESPN isolated (doesn't take LaLiga down), correct first leg by round and date, 90' score of extra-time matches rebuilt from the goal minutes, Copa minnows with a lower-division prior and without their matches against each other.
+- 2026-12-07 — Final review: the backtest used Pinnacle closing odds (not available in production) and chose and measured the weight on the same matches. Fixed: `Avg` odds; weight chosen in 2025/26 (0.5) and measured out of sample in 2026/27: 56.0% 1X2, 13.5% exact, 1.79 pts/match (odds only 1.86; naive 1.74).
+- 2026-12-07 — Task 10: `tests`, `security` (gitleaks) and `predictions` workflows (daily 06:17 UTC + manual → GitHub Pages).
+- 2026-12-07 — Task 9: mobile website in `site/` (list + detail + adjustment chips), no build step, with a strict CSP. Tested at 390×844.
+- 2026-12-07 — Task 8: `python -m frp predict` generates `site/data/laliga.json` (atomic write). Without a token it uses `fixtures.csv` as fallback fixtures (current week only); with a token, football-data.org (10 days).
+- 2026-12-07 — Task 7: temporal backtest over 521 matches (since Jul-2025). 50/50 model-market blend: 53.7% 1X2, 14.8% exact, 1.80 pts/match (naive 1.70; Adrián ≈1.8 estimated). See `docs/EVALUATION.md`.
+- 2026-12-07 — Task 6: implied probabilities from the odds (without margin) and blend with the model keeping the shape of the scores.
+- 2026-12-07 — Task 5: own Dixon-Coles model (analytical gradient, ~10 ms per fit). With real data: home advantage 0.25, rho −0.04, Barça the best attack.
+- 2026-12-07 — Task 4: upcoming matches from football-data.org (drops postponed ones) and odds from `fixtures.csv`.
+- 2026-12-07 — Task 3: loading of the co.uk history (1,281 LaLiga matches 2023/24–2026/27, all with odds) and team name normalisation.
+- 2026-12-07 — Task 2: Kicktipp scoring and best prediction by expected points (tie-break: most likely, fewest goals).
+- 2026-12-07 — Task 1: Python skeleton (`frp`), safe key reading, gitleaks (pre-commit + CI), source probe. co.uk checked; the rest waits for keys.
+
+- 2026-12-07 — Improvements from the research: the website shows the odds' 1X2 (better calibrated), a draw-risk indicator in LaLiga (low <23% / medium / high ≥28%, with what picking 1-1 costs) and the prediction of the "1X2 odds + over/under 2.5" trial model; its tracking against production is updated daily in `docs/EVALUATION.md`.
+
+- 2026-12-08 — Phase 4, task 1: Champions League league-phase draws ×0.8, then ×0.6 after task 3 (Champions League backtest: log-loss 0.927 → 0.919, 1X2 59.8% → 60.0%, points unchanged at 1.61).
+- 2026-12-08 — Phase 4, task 2: JS mirror of the after-extra-time-and-penalties matrix (exact parity with Python); the adjustment buttons now work in knockouts; the JSON carries `knockout.extra_time`.
+- 2026-12-08 — Phase 4, task 3: 10 foreign co.uk leagues (E0, D1, I1, F1, N1, P1, B1, T1, SC0, G1; 2023/24-2026/27) in the joint model, with a hand-made ESPN ↔ co.uk name table. Champions League backtest after penalties (468 matches): 1X2 60.0% → 61.5%, exact 6.6% → 7.7%, points 1.61 → 1.68, log-loss 0.920 → 0.890. Copa: log-loss 0.662 → 0.654 (34 matches, points within noise).
+- 2026-12-08 — Phase 4 reviewed and on `main`: test that stops a Champions League club being split into two identities (list of clubs from leagues not included), European downloads validated and isolated per league, Champions League league-phase draw factor re-chosen ×0.6. Pending in phase 4: calibrate the Champions League and Copa model/odds weight when there are saved odds, and the live test in January/February.
+- 2026-12-08 — Phase 7 (quality): Trivy in CI (vulnerabilities, secrets and configuration; every push and on Mondays), `.DS_Store`/`egg-info` removed, validated and atomic downloads that only refresh the current and previous seasons, odds ≤ 1 dropped, fixtures rows without a time skipped, abnormal optimizer stop accepted if the gradient is small, ESPN empty-days index saved even if the download is interrupted, joint model fitted once, website with the date in the list and no race when switching tabs, workflow with `pull --rebase`, deploy when the website changes and without publishing the tests.
+- 2026-12-08 — Phase 6 (bar pool): Primera RFEF group 1 from TheSportsDB (471 matches, 2025-26 incomplete on the free plan), own model for Cacereño's 1X2, "Bar" tab with the most likely exact score for Madrid and Barça (Saturday/Sunday) and the probability of getting all three. Honest: the RFEF model's 1X2 gets 41.3% right against 43.3% for "the home side always wins" (150 matches of 2026/27), and the website says so. Review: empty matchdays are requested again every week (season change), honest warnings ("already played", "no pending match"), an RFEF failure doesn't take Madrid and Barça down.
+- 2026-12-08 — Phase X, version 1: Flashscore-style preview in the detail of each LaLiga match (headline with positions and favourite, form and streaks of each team, head-to-head, key stats chosen by rarity against the league average, probabilities), generated with templates and the co.uk CSVs.
+
+## Summary of the night of 7 to 8 December
+Done and merged into `main`, each with tests, independent review and fixes: **phase 4** (knockouts fine-tuned),
+**phase 7** (quality), **phase 6** (bar pool) and **phase X v1** (LaLiga preview). Pending on Adrián:
+**phase 3** (BSD key + Telegram bot) and **phase 5** (where to store his predictions). The minor review items
+are in `docs/PHASES.md`.
+
+- 2026-12-08 — Phase 3 (lineups, without Telegram): BSD integrated for LaLiga and the Champions League (and Copa when there are matches). Matches paired by time and name (18/18 in this week's Champions League). On the website: predicted/confirmed XI, missing usual starters and absences with reason. BSD's odds (fresher, they reflect absences and lineups) replace co.uk/ESPN's in the blend. Measured: absences don't move goals distinguishably from the model with the current data, so there's no automatic manual adjustment.
+- 2026-12-08 — Phase 3, Telegram alerts: `predictions` checks every 10' (09:00–20:59 UTC) whether any LaLiga/Champions League/Copa match starts in less than 1 h without an alert (`python -m frp.alerts`, nothing to install: seconds). If so, `python -m frp alert` recomputes, publishes the website and, when the XI is **confirmed**, sends a message (recommended score, whether it changed from before, 1X2 and missing usual starters) and records it in `data/alerts.json` so it isn't checked again. No external cron and no GitHub token.
+
+- 2026-12-08 — Research on goals in the Champions League league phase (`docs/research/CHAMPIONS_GOALS.md`): the model predicts 3.33 goals per match and 3.43 happen; 4+ goal matches and thrashings are underestimated (41% → 47% and 23% → 28%). No adjustment (raising goals, separating favourite and underdog, adding a goal to the recommended score) improves out-of-sample points. Model unchanged; repeated at the end of the season.
+
+- 2026-12-09 — The alerts didn't arrive on 8 Dec because GitHub barely launched the scheduled runs. `predicciones.yml` accepts `workflow_dispatch` with `modo=avisos|completo` so it can be triggered from cron-job.org (`docs/ALERTS.md`).
+
+- 2026-12-10 — Whole project translated into English (branch `english`): modules, functions, CLI commands (`update`, `predict`, `backtest`, `alert`), JSON keys of the website, website texts, Telegram messages, tests, experiments and docs. Stored data migrated (`data/config.json`, RFEF and ESPN caches, `data/raw/europe/`, `data/private/my_predictions.csv`). Same 175 Python tests and 7 JS tests passing; the backtest gives exactly the same 107 numbers as before. The workflow file `predicciones.yml` and its `modo` input stay in Spanish for cron-job.org (see `docs/DECISIONS.md`). The first run after the merge re-downloads the season's BSD lineups (the cache file names changed).
+
+## Next
+- Roadmap by phase in `docs/PHASES.md` (2026-12-07): 3 lineups + Telegram (parked), 4 knockouts fine-tuned (before January), 5 prediction log, 6 bar pool, 7 quality, X Flashscore-style preview.
+1. Website: "draw risk" indicator (low < 23%, medium 23–28%, high ≥ 28% with the blend's P(X)) and expected points of the best draw. See `docs/research/DRAWS.md`.
+2. Pending minor fixes: see `docs/BACKLOG.md`.
+2. Run `scripts/check_sources.py` with keys (API-Football, football-data.org, The Odds API) and note it in `docs/SOURCES.md`.
+3. Phase 2 plan: Champions League (with extra time and penalties in knockouts) and Copa del Rey (round of 16 in January).
+4. Decide (Adrián) whether to log the "market 1X2 + over/under 2.5" prediction in parallel to review it at the end of the season (proposal in `docs/research/MODELS.md`).
+
+## Blockers / pending on Adrián
+- To run the probe with keys: copy `.env.example` to `.env` and fill it in; then `.venv/bin/python scripts/check_sources.py`.
+- (Done) Repo on GitHub: https://github.com/Adri4you101/football-result-predictor
+- (Done) Telegram bot created; `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` in `.env`. Still to check that they're also Actions secrets.
+- (Done) Pages, `FOOTBALL_DATA_ORG_TOKEN` secret, Secret Protection + Push protection and CodeQL enabled on GitHub.
+- Check with a past knockout whether his Kicktipp adds the shootout goals to the score.
+
+## Adrián's baseline (Kicktipp, as of 2026-12-07)
+1X2 60% · exact 11.7% · difference 12.9% · 2nd in the league. Details in the design, §1.

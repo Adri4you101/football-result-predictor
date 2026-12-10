@@ -1,0 +1,2 @@
+# Cache of walk-forward matrices (~10 MB); regenerated with compare.py --redo
+results/walk_forward.pkl

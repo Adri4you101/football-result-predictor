@@ -2,7 +2,7 @@ import pytest
 
 
 @pytest.fixture(autouse=True)
-def _sin_bsd_real(monkeypatch):
-    """Ningún test llama a BSD de verdad aunque haya clave en .env."""
+def _no_real_bsd(monkeypatch):
+    """No test calls the real BSD even if there's a key in .env."""
     import frp.cli as cli
-    monkeypatch.setattr(cli, "cliente_bsd", lambda: None)
+    monkeypatch.setattr(cli, "bsd_client", lambda: None)

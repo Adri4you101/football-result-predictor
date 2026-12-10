@@ -1,7 +1,7 @@
-"""Porra del bar: exacto del Real Madrid + exacto del Barça + 1X2 del CP Cacereño, solo sábado y domingo.
+"""Bar pool: Real Madrid exact score + Barça exact score + CP Cacereño 1X2, Saturday and Sunday only.
 
-Hay que acertar los tres a la vez o no hay premio, así que cada pronóstico es el MÁS PROBABLE de su partido (no el de
-más puntos esperados como en Kicktipp), y se muestra la probabilidad de acertar los tres (partidos independientes).
+All three must be right at once or there is no prize, so each pick is the MOST LIKELY outcome of its match (not the
+one with most expected points as in Kicktipp), and the probability of getting all three is shown (independent matches).
 """
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -9,34 +9,34 @@ from zoneinfo import ZoneInfo
 import numpy as np
 
 MADRID = ZoneInfo("Europe/Madrid")
-EQUIPOS_EXACTO = ("Real Madrid", "Barcelona")
+EXACT_TEAMS = ("Real Madrid", "Barcelona")
 CACERENO = "Cacereño"
 
 
-def fin_de_semana(ahora: datetime) -> tuple[date, date]:
-    """(sábado, domingo) de este fin de semana si ya es sábado/domingo en Madrid; si no, del siguiente."""
-    hoy = ahora.astimezone(MADRID).date()
-    if hoy.weekday() == 5:
-        return hoy, hoy + timedelta(days=1)
-    if hoy.weekday() == 6:
-        return hoy - timedelta(days=1), hoy
-    sabado = hoy + timedelta(days=5 - hoy.weekday())
-    return sabado, sabado + timedelta(days=1)
+def weekend(now: datetime) -> tuple[date, date]:
+    """(Saturday, Sunday) of this weekend if it is already Saturday/Sunday in Madrid; otherwise, of the next one."""
+    today = now.astimezone(MADRID).date()
+    if today.weekday() == 5:
+        return today, today + timedelta(days=1)
+    if today.weekday() == 6:
+        return today - timedelta(days=1), today
+    saturday = today + timedelta(days=5 - today.weekday())
+    return saturday, saturday + timedelta(days=1)
 
 
-def partido_en_finde(partidos, equipo: str, finde: tuple[date, date]):
-    for p in sorted(partidos, key=lambda p: p.inicio_utc):
-        if equipo in (p.local, p.visitante) and p.inicio_utc.astimezone(MADRID).date() in finde:
+def weekend_match(matches, team: str, wknd: tuple[date, date]):
+    for p in sorted(matches, key=lambda p: p.start_utc):
+        if team in (p.home, p.away) and p.start_utc.astimezone(MADRID).date() in wknd:
             return p
     return None
 
 
-def apuesta_exacto(m: np.ndarray) -> tuple[str, float]:
+def exact_bet(m: np.ndarray) -> tuple[str, float]:
     i, j = np.unravel_index(np.argmax(m), m.shape)
     return f"{i}-{j}", float(m[i, j])
 
 
-def apuesta_1x2(prob: tuple[float, float, float]) -> tuple[str, float]:
+def bet_1x2(prob: tuple[float, float, float]) -> tuple[str, float]:
     k = int(np.argmax(prob))
     return ("1", "X", "2")[k], float(prob[k])
 
@@ -45,57 +45,57 @@ def _iso(dt: datetime) -> str:
     return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def info_partido(p) -> dict | None:
-    return None if p is None else {"local": p.local, "visitante": p.visitante, "inicio_utc": _iso(p.inicio_utc)}
+def match_info(p) -> dict | None:
+    return None if p is None else {"home": p.home, "away": p.away, "start_utc": _iso(p.start_utc)}
 
 
-def prediccion_bar(apuestas: list[dict], finde: tuple[date, date], ahora: datetime) -> dict:
-    probs = [a.get("prob") for a in apuestas]
-    conjunta = float(np.prod(probs)) if all(p is not None for p in probs) else None
-    return {"actualizado": _iso(ahora), "finde": {"sabado": finde[0].isoformat(), "domingo": finde[1].isoformat()},
-            "apuestas": apuestas, "prob_conjunta": None if conjunta is None else round(conjunta, 5)}
+def bar_prediction(bets: list[dict], wknd: tuple[date, date], now: datetime) -> dict:
+    probs = [a.get("prob") for a in bets]
+    joint = float(np.prod(probs)) if all(p is not None for p in probs) else None
+    return {"updated": _iso(now), "weekend": {"saturday": wknd[0].isoformat(), "sunday": wknd[1].isoformat()},
+            "bets": bets, "joint_prob": None if joint is None else round(joint, 5)}
 
 
-def construir_bar(partidos_laliga, modelo_laliga, cuotas: dict, peso_modelo: float, partidos_rfef, modelo_rfef,
-                  ahora: datetime, acierto_rfef: dict | None = None) -> dict:
-    """Las tres apuestas del fin de semana. Madrid y Barça: matriz de LaLiga mezclada con las cuotas (como la web);
-    Cacereño: Dixon-Coles de la Primera RFEF grupo 1 (sin cuotas)."""
-    from frp.modelo.dixon_coles import lambdas, matriz
-    from frp.modelo.mercado import mezclar, prob_1x2, prob_implicitas
+def build_bar(laliga_matches, laliga_model, odds: dict, model_weight: float, rfef_matches, rfef_model,
+              now: datetime, rfef_accuracy: dict | None = None) -> dict:
+    """The three bets of the weekend. Madrid and Barça: LaLiga matrix blended with the odds (like the website);
+    Cacereño: Dixon-Coles of Primera RFEF group 1 (no odds)."""
+    from frp.model.dixon_coles import lambdas, matrix
+    from frp.model.market import blend, implied_probs
 
-    finde = fin_de_semana(ahora)
-    apuestas = []
-    for equipo in EQUIPOS_EXACTO:
-        p = partido_en_finde(partidos_laliga, equipo, finde)
+    wknd = weekend(now)
+    bets = []
+    for team in EXACT_TEAMS:
+        p = weekend_match(laliga_matches, team, wknd)
         if p is None:
-            apuestas.append({"equipo": equipo, "partido": None, "tipo": "exacto", "pronostico": None, "prob": None,
-                             "aviso": "Sin partido pendiente en LaLiga este sábado o domingo (o ya se ha jugado)"})
+            bets.append({"team": team, "match": None, "type": "exact", "pick": None, "prob": None,
+                         "warning": "No pending LaLiga match this Saturday or Sunday (or it has already been played)"})
             continue
-        c = cuotas.get((p.local, p.visitante))
-        m = mezclar(matriz(*lambdas(modelo_laliga, p.local, p.visitante), modelo_laliga.rho),
-                    prob_implicitas(*c) if c else None, peso_modelo)
-        pron, prob = apuesta_exacto(m)
-        apuestas.append({"equipo": equipo, "partido": info_partido(p), "tipo": "exacto", "pronostico": pron,
-                         "prob": round(prob, 4)})
-    apuestas.append(_apuesta_cacereno(partidos_rfef, modelo_rfef, finde, acierto_rfef))
-    return prediccion_bar(apuestas, finde, ahora)
+        c = odds.get((p.home, p.away))
+        m = blend(matrix(*lambdas(laliga_model, p.home, p.away), laliga_model.rho),
+                  implied_probs(*c) if c else None, model_weight)
+        pick, prob = exact_bet(m)
+        bets.append({"team": team, "match": match_info(p), "type": "exact", "pick": pick,
+                     "prob": round(prob, 4)})
+    bets.append(_cacereno_bet(rfef_matches, rfef_model, wknd, rfef_accuracy))
+    return bar_prediction(bets, wknd, now)
 
 
-def _apuesta_cacereno(partidos_rfef, modelo_rfef, finde, acierto_rfef) -> dict:
-    from frp.modelo.dixon_coles import lambdas, matriz
-    from frp.modelo.mercado import prob_1x2
+def _cacereno_bet(rfef_matches, rfef_model, wknd, rfef_accuracy) -> dict:
+    from frp.model.dixon_coles import lambdas, matrix
+    from frp.model.market import prob_1x2
 
-    base = {"equipo": CACERENO, "partido": None, "tipo": "1X2", "pronostico": None, "prob": None}
-    if modelo_rfef is None:
-        return base | {"aviso": "Sin datos de la Primera RFEF hoy (fallo de la fuente)"}
-    p = partido_en_finde(partidos_rfef, CACERENO, finde)
+    base = {"team": CACERENO, "match": None, "type": "1X2", "pick": None, "prob": None}
+    if rfef_model is None:
+        return base | {"warning": "No Primera RFEF data today (source failure)"}
+    p = weekend_match(rfef_matches, CACERENO, wknd)
     if p is None:
-        return base | {"aviso": "Sin partido este sábado o domingo"}
-    if p.terminado:
-        return base | {"partido": info_partido(p),
-                       "aviso": f"Ya jugado: {p.local} {p.goles_local}-{p.goles_visitante} {p.visitante}"}
-    probs = prob_1x2(matriz(*lambdas(modelo_rfef, p.local, p.visitante), modelo_rfef.rho))
-    pron, prob = apuesta_1x2(probs)
-    return base | {"partido": info_partido(p), "pronostico": pron, "prob": round(prob, 4),
+        return base | {"warning": "No match this Saturday or Sunday"}
+    if p.finished:
+        return base | {"match": match_info(p),
+                       "warning": f"Already played: {p.home} {p.home_goals}-{p.away_goals} {p.away}"}
+    probs = prob_1x2(matrix(*lambdas(rfef_model, p.home, p.away), rfef_model.rho))
+    pick, prob = bet_1x2(probs)
+    return base | {"match": match_info(p), "pick": pick, "prob": round(prob, 4),
                    "prob_1x2": {k: round(v, 4) for k, v in zip(("1", "X", "2"), probs)},
-                   "acierto_historico": acierto_rfef}
+                   "historical_accuracy": rfef_accuracy}

@@ -1,0 +1,45 @@
+# Decisions
+
+Format: date — decision — reason. Newest at the bottom.
+
+- 2026-12-07 — Priority: the Kicktipp pool; the bar pool is postponed. — It takes him longer; the bar pool's matches change depending on the matchday.
+- 2026-12-07 — Python for data and model. — Specific libraries (penaltyblog, SciPy); they don't exist in Rust and Go.
+- 2026-12-07 — Poisson / Dixon-Coles goal model with time weighting; Champions League calibrated separately. — Captures per-team profiles (e.g. Barça concede but score 3+).
+- 2026-12-07 — Recommend the score with maximum expected points, not the most likely one. — Rules: win 2/3/6, draw 3/6.
+- 2026-12-07 — Success metric: points per matchday against his average; the 40% 1X2 / 20% exact targets are dropped. — He already gets 60% of the 1X2 right; 20% exact scores is unrealistic.
+- 2026-12-07 — Only free sources; no scraping of Flashscore, Forebet, BeSoccer or Transfermarkt. — €0 cost and robustness.
+- 2026-12-07 — Lineups plan B: unofficial ESPN or Sofascore JSON if free API-Football doesn't cover the season. — Chosen by Adrián.
+- 2026-12-07 — Pre-match odds are used as a model input; no betting and no value bets. — Adrián's request.
+- 2026-12-07 — GitHub Actions + GitHub Pages; free external cron via webhook every 10 min in the hour before each match; Telegram alerts. — Free, usable from the phone, GitHub's cron runs late.
+- 2026-12-07 — Public website. — His friends aren't technical and Kicktipp hides predictions until the deadline.
+- 2026-12-07 — Manual adjustments as something secondary. — Automatic lineups cover almost everything.
+- 2026-12-07 — Project memory in .md files (CLAUDE.md, PROGRESS, DECISIONS, SOURCES). — Resume without repeating context.
+- 2026-12-07 — Own Dixon-Coles instead of penaltyblog, with a `mean` term and L2 penalty `ridge=2.0` (prior ~ sd 0.7 on the log scale). — Full control for extra time and penalties later on; the plan's ridge (0.05) barely regularised.
+- 2026-12-07 — Fallback fixtures with co.uk's `fixtures.csv` when there's no football-data.org token (UK times converted to UTC; stable id via CRC32). — So the website works now, without waiting for keys.
+- 2026-12-07 — Provisional factors of the chips on λ: top scorer out ×0.85 (own); key defender out ×1.10 (rival); rotation ×0.92 own and ×1.05 rival; nothing at stake ×0.95 own and ×1.05 rival. — Calibrate in phase 4 with the log.
+- 2026-12-07 — Static website without a framework (HTML + ES modules), with the calculations duplicated in `site/calc.js` and a parity test with Python. — No build step; the chips recompute on the phone.
+- 2026-12-07 — Champions League and Copa from ESPN (unofficial JSON, no key). — The only free source with both competitions, round, first/second leg, extra time, penalties and odds.
+- 2026-12-07 — Kicktipp adds the shootout goals (Kicktipp help: 2-2 and 6-5 on penalties = 8:7). In knockouts the matrix is blended with the 90' odds and then extra time (Poisson λ/3) and shootout (fixed table of scores, winner 50/50) are applied. — The odds are 1X2 at 90'.
+- 2026-12-07 — Joint LaLiga + Champions League + Copa model with a goal level per competition, no home advantage at neutral grounds and Copa teams without history treated as lower division (attack −0.4, defence +0.4). LaLiga keeps using its own model (the one measured). — Spanish teams link the competitions.
+- 2026-12-07 — Champions League and Copa inherit LaLiga's model/odds weight. — ESPN doesn't keep past odds; it'll be calibrated once we have our own history.
+- 2026-12-07 — Copa: only from the round of 16 (what's in Kicktipp).
+- 2026-12-07 — No manual adjustments in matches with possible extra time. — The JS mirror of the after-penalties matrix is missing. *(Superseded on 2026-12-08: JS mirror done in phase 4.)*
+- 2026-12-07 — Matches with extra time: the 90' score is rebuilt from ESPN's goal minutes (validated: the sum matches the score in 30 matches; own goals are credited to the team that benefits). — Without them, the Copa had almost no draws at 90'.
+- 2026-12-07 — Copa: teams that aren't Primera/Champions League sides get the L2 penalty centred on the lower-division prior, and matches between two of them aren't used in the fit. — Their thrashings in early rounds put them above Primera sides.
+- 2026-12-07 — The first leg of a second leg is looked up in the same round and at most 60 days before. — Ties repeat across seasons.
+- 2026-12-07 — In the workflow, if a source fails whatever was generated is still published and the run is marked red at the end.
+- 2026-12-07 — Don't correct the model's draws or the maximum-expected-points rule. — P(X) is calibrated on average; 9 corrections (inflate diagonal, k00/k11, fixed rho, bivariate Poisson, P(X) from odds, recalibration, thresholds) with no out-of-sample improvement distinguishable from noise (best: +0.06 [−0.11, +0.22] pts/match in 521 matches). See `docs/research/DRAWS.md`.
+- 2026-12-07 — The model doesn't change after the research (no alternative or draw correction improves beyond noise). — `docs/research/MODELS.md` and `DRAWS.md`.
+- 2026-12-07 — The website shows the odds' 1X2 when available (no extra time) and the blend's goes in `model_prob`; the recommended score still comes from the blend. — Better market log-loss over 901 matches.
+- 2026-12-07 — Draw-risk indicator only in LaLiga (in the Champions League draws are overestimated and the levels don't hold).
+- 2026-12-07 — "1X2 odds + over/under 2.5" stays on trial: shown on the website and measured daily in the backtest; decided at the end of the season (~380 matches).
+- 2026-12-08 — Champions League and Copa are fitted with 10 foreign co.uk leagues as well as LaLiga, Champions League and Copa (own goal level per league). The lower-division prior and the filter of matches between minnows only apply to teams that appear only in the Copa. — Clear improvement of the Champions League log-loss (0.920 → 0.890).
+- 2026-12-08 — In the Champions League league phase, P(draw) at 90' ×0.6 (first ×0.8; re-chosen with temporal validation after adding the European leagues). — Overestimation measured in DRAWS.md.
+- 2026-12-08 — Trivy pinned by SHA (`57a97c7…`, v0.35.0, checked with `git ls-remote`): the `trivy-action` tags were rewritten with malicious code in March 2026 (GHSA-69fq-xp46-6x23). Rule: third-party actions with sensitive permissions, always by SHA.
+- 2026-12-08 — A website push only redeploys; data is updated in the daily or manual run.
+- 2026-12-08 — Bar pool: each pick is the most likely outcome of its match (not the one with most expected points), because all three must be right. Madrid and Barça come from the LaLiga blend; Cacereño from a Dixon-Coles with Primera RFEF group 1 only. The website shows the RFEF model's real accuracy against "always the home side". — Honesty: today it doesn't beat it.
+- 2026-12-08 — Lineups (phase 3): BSD as the source; matches paired by time (±3 h) and name similarity, without a manual table. λ isn't adjusted for absences because the measured effect (103 matches) can't be told apart from zero; lineups have an influence through BSD's odds (they replace co.uk/ESPN's when available) and are shown so Adrián can decide with the adjustments. — Data before the implementer's intuition.
+- 2026-12-08 — BSD raw data kept out of the public repo (licence: no redistribution); private Actions cache, filled with the season the first time. Usual XI only with ≥5 previous matches and at most 11 players. The bar pool uses the same odds as LaLiga. Each match states `odds_source` (bsd / co.uk / espn) to evaluate later whether BSD's odds perform as well as co.uk's.
+- 2026-12-08 — Lineup alerts with the Actions `schedule` every 10' (09–20 UTC) instead of cron-job.org: no GitHub token and no external service. A lightweight job without dependencies decides whether there's an un-alerted match in the next hour; only then is everything recomputed and deployed. A match is marked as alerted (`data/alerts.json`, match ids only) when the message with the **confirmed** XI is sent; with the predicted one it keeps being checked until kick-off. — Requested by Adrián: "1 h before and every 10'; if it's already out, don't check again".
+- 2026-12-09 — GitHub's `schedule` isn't reliable (on 8 Dec, 1 of ~70 runs and the daily one 12 h late): alerts and the daily run are triggered from cron-job.org with `workflow_dispatch` and a fine-grained token with only Actions read/write on this repo, stored only on cron-job.org. The `schedule` entries stay as fallback. — Replaces the 8 Dec decision not to use an external cron.
+- 2026-12-10 — The whole project (code, data keys, website, Telegram messages and docs) switches to English. Exception: the workflow file `predicciones.yml` and its `modo` input (`completo` / `avisos`) keep their Spanish names because they're the interface the cron-job.org tasks call. — Requested by Adrián; renaming them would break the alerts until cron-job.org is updated.

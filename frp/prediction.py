@@ -1,0 +1,155 @@
+"""Matchday prediction in the JSON the website reads."""
+import json
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from frp.kicktipp import best_prediction
+from frp.model.dixon_coles import DCModel, lambdas, matrix
+from frp.model.market import blend, draw_level, implied_probs, market_goals_matrix, prob_1x2, prob_over25
+from frp.sources.fdorg import Match
+
+PROFILE_LAST_MATCHES = 10
+
+
+def _iso(dt: datetime) -> str:
+    return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _score(i: int, j: int) -> str:
+    return f"{i}-{j}"
+
+
+def _top3(m: np.ndarray) -> list[dict]:
+    order = np.argsort(m, axis=None)[::-1][:3]
+    return [{"score": _score(*np.unravel_index(k, m.shape)), "p": round(float(m.flat[k]), 4)} for k in order]
+
+
+def _last5(history: pd.DataFrame, team: str) -> str:
+    played = history[(history["home"] == team) | (history["away"] == team)].tail(5)
+    letters = []
+    for f in played.itertuples():
+        own, other = ((f.home_goals, f.away_goals) if f.home == team else (f.away_goals, f.home_goals))
+        letters.append("W" if own > other else "D" if own == other else "L")
+    return "".join(letters)
+
+
+def _profile(history: pd.DataFrame, team: str, at_home: bool) -> dict:
+    col, gf, ga, suffix = (("home", "home_goals", "away_goals", "home") if at_home
+                           else ("away", "away_goals", "home_goals", "away"))
+    recent = history[history[col] == team].tail(PROFILE_LAST_MATCHES)
+    mean = lambda s: round(float(s.mean()), 2) if len(s) else None  # noqa: E731
+    return {f"gf_{suffix}": mean(recent[gf]), f"ga_{suffix}": mean(recent[ga]),
+            "last5": _last5(history, team)}
+
+
+def _prob(p) -> dict:
+    p1, px = round(p[0], 4), round(p[1], 4)
+    return {"1": p1, "X": px, "2": round(1 - p1 - px, 4)}
+
+
+def _draw(m90: np.ndarray, best_ep: float) -> dict:
+    """Draw risk (LaLiga, at 90') and what picking 1-1 instead of the recommended score would cost."""
+    from frp.kicktipp import expected_points
+    p_x = prob_1x2(m90)[1]
+    ep_11 = expected_points((1, 1), m90)
+    return {"prob": round(p_x, 4), "level": draw_level(p_x), "points_1_1": round(ep_11, 2),
+            "gap_1_1": round(max(best_ep - ep_11, 0.0), 2)}
+
+
+def _trial(p_market, goal_odds) -> dict | None:
+    """Candidate model "1X2 odds + over/under 2.5" (being tracked; see docs/research/MODELS.md)."""
+    m = market_goals_matrix(p_market, prob_over25(*goal_odds) if goal_odds else None)
+    if m is None:
+        return None
+    (i, j), ep = best_prediction(m)
+    return {"model": "1X2 odds + over/under 2.5", "score": _score(i, j), "expected_points": round(ep, 2)}
+
+
+def _entry(id_, start_utc, home, away, matchday, m90, lh, la, rho, odds, model_weight, hist,
+           extra_time=None, knockout=None, scored_after="90", goal_odds=None, with_draw=True) -> dict:
+    from frp.model.knockout import final_matrix
+    p_market = implied_probs(*odds) if odds else None
+    m = blend(m90, p_market, model_weight)  # odds = 1X2 at 90'
+    m_90 = m
+    if extra_time:
+        m = final_matrix(m, *extra_time)
+    (bi, bj), ep = best_prediction(m, max_goals=9 if extra_time else 5)
+    mi, mj = np.unravel_index(np.argmax(m), m.shape)
+    model_prob = prob_1x2(m)
+    # The 1X2 shown is the odds' one (better calibrated, see MODELS.md), unless there can be extra time:
+    # then the odds (at 90') are no use for the result after penalties.
+    prob = p_market if (p_market and not extra_time) else model_prob
+    return {
+        "id": id_,
+        "start_utc": _iso(start_utc),
+        "home": home,
+        "away": away,
+        "matchday": matchday,
+        "prob": _prob(prob),
+        "model_prob": _prob(model_prob),
+        "top3": _top3(m),
+        "best": {"score": _score(bi, bj), "expected_points": round(ep, 2),
+                 "most_likely": _score(int(mi), int(mj))},
+        "lambda": {"home": round(lh, 3), "away": round(la, 3)},
+        "rho": round(rho, 4),
+        "model_weight": model_weight,
+        "odds": {"1": odds[0], "X": odds[1], "2": odds[2]} if odds else None,
+        "profile": {"home": _profile(hist, home, True), "away": _profile(hist, away, False)},
+        "knockout": knockout,
+        "scored_after": scored_after,
+        "draw": _draw(m_90, ep) if (with_draw and not extra_time) else None,
+        "trial": None if extra_time else _trial(p_market, goal_odds),
+    }
+
+
+def predict(model: DCModel, matches: list[Match], odds: dict, model_weight: float,
+            history: pd.DataFrame, now: datetime | None = None, goal_odds: dict | None = None) -> dict:
+    now = now or datetime.now(timezone.utc)
+    hist = history.sort_values("date", kind="stable")
+    out = []
+    for p in matches:
+        lh, la = lambdas(model, p.home, p.away)
+        out.append(_entry(p.id, p.start_utc, p.home, p.away, p.matchday, matrix(lh, la, model.rho),
+                          lh, la, model.rho, odds.get((p.home, p.away)), model_weight, hist,
+                          goal_odds=(goal_odds or {}).get((p.home, p.away))))
+    return {"updated": _iso(now), "competition": "LaLiga", "matches": out}
+
+
+def _type(p) -> str:
+    if p.round in ("league-phase", "group-stage"):
+        return "league"
+    if p.round == "final":
+        return "final"
+    return {1: "first_leg", 2: "second_leg"}.get(p.leg, "single")
+
+
+def predict_espn(model: DCModel, upcoming: list, all_matches: list, model_weight: float, history: pd.DataFrame,
+                 competition: str, now: datetime | None = None) -> dict:
+    """Champions / Copa: Kicktipp scores after extra time and penalties (shootout goals are added)."""
+    from frp.evaluation import match_matrix
+    now = now or datetime.now(timezone.utc)
+    hist = history.sort_values("date", kind="stable")
+    out = []
+    for p in upcoming:
+        m90, extra_time, first_leg, warning = match_matrix(model, p, all_matches)
+        lh, la = (extra_time[0], extra_time[1]) if extra_time else lambdas(model, p.home, p.away, p.competition, p.neutral)
+        knockout = {"type": _type(p), "first_leg": f"{first_leg[0]}-{first_leg[1]}" if first_leg else None,
+                    "warning": warning, "extra_time": extra_time[2] if extra_time else None}
+        out.append(_entry(p.id, p.start_utc, p.home, p.away, None, m90, lh, la, model.rho, p.odds,
+                          model_weight, hist, extra_time, knockout, "penalties", with_draw=False))
+    return {"updated": _iso(now), "competition": competition, "matches": out}
+
+
+def write_json_atomic(data: dict, path: Path) -> None:
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    try:
+        tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1))
+        os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
