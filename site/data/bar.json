@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T19:22:10Z",
+ "updated": "2026-12-10T22:47:06Z",
  "weekend": {
   "saturday": "2026-12-12",
   "sunday": "2026-12-13"
@@ -14,7 +14,7 @@
    },
    "type": "exact",
    "pick": "2-0",
-   "prob": 0.136
+   "prob": 0.1361
   },
   {
    "team": "Barcelona",
@@ -50,5 +50,5 @@
    }
   }
  ],
- "joint_prob": 0.0052
+ "joint_prob": 0.00521
 }
