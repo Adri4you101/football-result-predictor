@@ -45,6 +45,8 @@ are in `docs/PHASES.md`.
 
 - 2026-12-10 — Whole project translated into English (branch `english`): modules, functions, CLI commands (`update`, `predict`, `backtest`, `alert`), JSON keys of the website, website texts, Telegram messages, tests, experiments and docs. Stored data migrated (`data/config.json`, RFEF and ESPN caches, `data/raw/europe/`, `data/private/my_predictions.csv`). Same 175 Python tests and 7 JS tests passing; the backtest gives exactly the same 107 numbers as before. The workflow file `predicciones.yml` and its `modo` input stay in Spanish for cron-job.org (see `docs/DECISIONS.md`). The first run after the merge re-downloads the season's BSD lineups (the cache file names changed).
 
+- 2026-12-10 — cron-job.org set up: fine-grained token and the two tasks (lineups every 10' 10:00–22:50 and daily 07:17, Europe/Madrid). Test dispatch received by GitHub: `check` ran in 5 s and `predict` was skipped (no match in the next hour).
+
 ## Next
 - Roadmap by phase in `docs/PHASES.md` (2026-12-07): 3 lineups + Telegram (parked), 4 knockouts fine-tuned (before January), 5 prediction log, 6 bar pool, 7 quality, X Flashscore-style preview.
 1. Website: "draw risk" indicator (low < 23%, medium 23–28%, high ≥ 28% with the blend's P(X)) and expected points of the best draw. See `docs/research/DRAWS.md`.

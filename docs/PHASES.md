@@ -29,7 +29,7 @@ Chosen source: **BSD / Bzzoiro** (details in `docs/SOURCES.md`), with ESPN as fa
 - [x] Telegram bot (@BotFather: token + chat id) with an alert when the XI comes out and the recommended score changes.
 - [x] ~~External cron~~: the Actions `schedule` every 10' with a dependency-free pre-check is enough (GitHub's typical 5–15' delay leaves margin: XIs come out ~1 h before).
 - [x] The Actions cron failed on the first day (1 of ~70 runs, the daily one 12 h late): external trigger with cron-job.org + `workflow_dispatch` (`modo=avisos|completo`), see `docs/ALERTS.md`.
-- [ ] Adrián: create the fine-grained token (Actions: read/write, this repo only) and the two tasks on cron-job.org.
+- [x] Adrián: create the fine-grained token (Actions: read/write, this repo only) and the two tasks on cron-job.org (done 2026-12-10; test dispatch OK).
 - [ ] Measure BSD's own predictions as another "on trial" model.
 
 ## Phase 4 — Knockouts and Champions League fine-tuned (deadline: January)
