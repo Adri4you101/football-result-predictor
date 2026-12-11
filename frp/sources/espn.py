@@ -97,15 +97,17 @@ def parse_scoreboard(data: dict, competition: str) -> list[EspnMatch]:
         status_name = comp["status"]["type"]["name"]
         status = _STATUSES.get(status_name, status_name.removeprefix("STATUS_"))
         played = status in ("FT", "AET", "PEN")
+        round_ = (e.get("season") or {}).get("slug") or ""
         out.append(EspnMatch(
             id=str(e["id"]),
             competition=competition,
             start_utc=datetime.fromisoformat(e["date"].replace("Z", "+00:00")),
             home=team_name(h["team"]["displayName"]),
             away=team_name(a["team"]["displayName"]),
-            round=(e.get("season") or {}).get("slug") or "",
+            round=round_,
             leg=_leg(comp),
-            neutral=bool(comp.get("neutralSite")),
+            # finals are always at a neutral ground, but ESPN sometimes says otherwise (2025/26 Copa and UCL finals)
+            neutral=bool(comp.get("neutralSite")) or round_ == "final",
             status=status,
             home_goals=_int(h.get("score")) if played else None,
             away_goals=_int(a.get("score")) if played else None,

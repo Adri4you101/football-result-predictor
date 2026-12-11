@@ -9,3 +9,4 @@ data/private/
 *.egg-info/
 *.tmp
 data/raw/bsd/
+experiments/knockouts/dry_run_output/

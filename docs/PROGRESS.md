@@ -49,6 +49,8 @@ are in `docs/PHASES.md`.
 
 - 2026-12-11 — First real Telegram alert received (confirmed XI before Elche–Sevilla): cron-job.org → GitHub Actions → Telegram works end to end.
 
+- 2026-12-11 — Phase 4 finished except the live check: Champions League model/odds weight measured with BSD's odds of 90 finished matches (stays at 0.5, no weight beats it beyond noise); BSD odds at least as good as co.uk's in LaLiga; knockout dry run with 9 real 2025/26 ties (single matches, both legs, extra time, finals), now a test; fixed finals not being neutral (ESPN marks them as home games). Checklist for January/February in `docs/KNOCKOUT_CHECKLIST.md`.
+
 ## Next
 - Roadmap by phase in `docs/PHASES.md` (2026-12-07): 3 lineups + Telegram (parked), 4 knockouts fine-tuned (before January), 5 prediction log, 6 bar pool, 7 quality, X Flashscore-style preview.
 1. Website: "draw risk" indicator (low < 23%, medium 23–28%, high ≥ 28% with the blend's P(X)) and expected points of the best draw. See `docs/research/DRAWS.md`.

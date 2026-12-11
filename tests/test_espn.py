@@ -61,3 +61,12 @@ def test_specific_canonical_espn_names():
 
 def test_foreign_team_stays_the_same():
     assert team_name("Paris Saint-Germain") == "Paris Saint-Germain"
+
+
+def test_finals_are_neutral_even_if_espn_says_otherwise():
+    data = json.loads((FIX / "espn_copa_pen.json").read_text())
+    e = data["events"][0]
+    e["season"]["slug"] = "final"
+    e["competitions"][0]["neutralSite"] = False  # ESPN marks the 2025/26 Copa and Champions League finals like this
+    p = parse_scoreboard(data, "Copa")[0]
+    assert p.round == "final" and p.neutral is True

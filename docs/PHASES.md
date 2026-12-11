@@ -8,7 +8,7 @@ When starting a phase: write its plan in `docs/superpowers/plans/` and move it t
 | 1 | LaLiga: model, Kicktipp recommendation, website, daily deployment | ✅ Done (2026-12-07) | — |
 | 2 | Champions League and Copa with extra time and penalties | ✅ Done (2026-12-07) | — |
 | 3 | Lineups (predicted and confirmed) + Telegram alerts | ✅ Done (2026-12-08): lineups + Telegram alerts | — |
-| 4 | Knockouts and Champions League fine-tuned | ✅ Done (2026-12-08), except calibrating the weight with odds and the live test | **Before the Copa round of 16 (January) and the Champions League knockouts (February)** |
+| 4 | Knockouts and Champions League fine-tuned | ✅ Done (2026-12-11): weight measured with BSD odds, knockouts rehearsed on real 2025/26 ties; only the live check is left | **Before the Copa round of 16 (January) and the Champions League knockouts (February)** |
 | 5 | Log of your predictions and automatic comparison | Pending | — |
 | 6 | Bar pool (Madrid + Barça exact scores + Cacereño 1X2) | ✅ Done (2026-12-08); the Cacereño model doesn't beat "always the home side" yet | — |
 | 7 | Quality: security (Trivy) and technical debt | ✅ Done (2026-12-08), except 3 optional improvements | — |
@@ -23,7 +23,7 @@ Chosen source: **BSD / Bzzoiro** (details in `docs/SOURCES.md`), with ESPN as fa
 - [x] "Usual XI" per team (starter in ≥60% of their last 10 matches, earlier matches only) and missing starters in attack/defence, with BSD's **predicted** or **confirmed** XI; absences with reason; all on the website (LaLiga and Champions League).
 - [x] Measured the effect of absences on goals (103 matches of 2026/27, `experiments/lineups/estimate.py`): ×1.03 per missing attacker and ×1.02 per missing defender, **no effect distinguishable from zero** → λ isn't adjusted by hand; lineups come in through **BSD's odds**, fresher than co.uk's.
 - [ ] Repeat the measurement at the end of the season (~2× matches) and, if there's an effect, adjust λ for absences (weighting by player importance).
-- [ ] (Phase 3 review) Evaluate performance with BSD odds against co.uk using `odds_source` (the 0.5 weight was chosen with co.uk's).
+- [x] (Phase 3 review) BSD odds against co.uk: on 151 LaLiga matches BSD's 1X2 is slightly better (log-loss −0.007 [−0.019, +0.002]); using them is at least as good (`docs/research/KNOCKOUT_ODDS.md`).
 - [x] (Phase 3 review) The **confirmed** XI arrives with the check every 10' in the hour before the match.
 - [ ] (Phase 3 review) Tests of the BSD odds integration in `_predict_laliga`/`_predict_espn` and JS of `lineupBlock`; close the httpx client.
 - [x] Telegram bot (@BotFather: token + chat id) with an alert when the XI comes out and the recommended score changes.
@@ -35,10 +35,11 @@ Chosen source: **BSD / Bzzoiro** (details in `docs/SOURCES.md`), with ESPN as fa
 ## Phase 4 — Knockouts and Champions League fine-tuned (deadline: January)
 - [x] JS mirror of `final_matrix` so the adjustment buttons work in knockouts with extra time.
 - [x] Champions League league phase: P(draw) overestimated (20% predicted, 14% actual). Multiplying the diagonal by ×0.8 improves the out-of-sample log-loss (only changes the % shown).
-- [ ] Calibrate the Champions League and Copa model/odds weight with the odds being saved.
+- [x] Calibrate the Champions League model/odds weight: measured with BSD's odds of 90 finished 2026/27 matches; no weight beats 0.5 beyond noise, so it stays (`docs/research/KNOCKOUT_ODDS.md`). Repeat at the end of the league phase and after the knockouts.
+- [x] Dry run of the knockouts with real 2025/26 ties (Copa single matches, semi-final legs, final; Champions League round of 16 legs, a second leg with extra time, final): `experiments/knockouts/dry_run.py`, also a test. Found and fixed: ESPN marks finals as not neutral.
 - [x] Foreign co.uk leagues (E0, D1, I1, F1…) in the joint model to rate European opponents better (co.uk ↔ ESPN name table).
 - [ ] Goals in the Champions League league phase (`docs/research/CHAMPIONS_GOALS.md`): the total falls ~3–6% short and there are more 4+ goal matches than predicted, but no correction improves the points. Repeat at the end of 2026/27; if ×1.025–1.05 holds, apply it to the Champions League level.
-- [ ] Check live the Copa round of 16 (January) and the first Champions League knockout (February): first leg, second leg, extra time and penalties on the website.
+- [ ] Check live the Copa round of 16 (January) and the first Champions League knockout (February) with `docs/KNOCKOUT_CHECKLIST.md`.
 
 ## Phase 5 — Prediction log and comparison
 - [ ] Record on the website what you enter in Kicktipp (personal data stays out of the public repo).
