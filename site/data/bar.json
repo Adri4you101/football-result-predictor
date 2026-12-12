@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T16:31:20Z",
+ "updated": "2026-12-12T19:01:31Z",
  "weekend": {
   "saturday": "2026-12-12",
   "sunday": "2026-12-13"
@@ -14,18 +14,15 @@
    },
    "type": "exact",
    "pick": "2-0",
-   "prob": 0.1373
+   "prob": 0.1372
   },
   {
    "team": "Barcelona",
-   "match": {
-    "home": "Málaga",
-    "away": "Barcelona",
-    "start_utc": "2026-12-12T17:30:00Z"
-   },
+   "match": null,
    "type": "exact",
-   "pick": "0-3",
-   "prob": 0.0845
+   "pick": null,
+   "prob": null,
+   "warning": "No pending LaLiga match this Saturday or Sunday (or it has already been played)"
   },
   {
    "team": "Cacereño",
@@ -50,5 +47,5 @@
    }
   }
  ],
- "joint_prob": 0.00518
+ "joint_prob": null
 }
