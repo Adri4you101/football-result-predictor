@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T12:01:28Z",
+ "updated": "2026-12-12T14:21:03Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -9,33 +9,33 @@
    "away": "Alavés",
    "matchday": 16,
    "prob": {
-    "1": 0.3501,
-    "X": 0.2746,
-    "2": 0.3753
+    "1": 0.6762,
+    "X": 0.2239,
+    "2": 0.0999
    },
    "model_prob": {
-    "1": 0.3736,
-    "X": 0.2723,
-    "2": 0.3541
+    "1": 0.5366,
+    "X": 0.2469,
+    "2": 0.2165
    },
    "top3": [
     {
-     "score": "1-1",
-     "p": 0.1296
-    },
-    {
-     "score": "0-1",
-     "p": 0.0896
-    },
-    {
      "score": "1-0",
-     "p": 0.0885
+     "p": 0.1271
+    },
+    {
+     "score": "1-1",
+     "p": 0.1176
+    },
+    {
+     "score": "2-1",
+     "p": 0.1165
     }
    ],
    "best": {
     "score": "1-0",
-    "expected_points": 1.21,
-    "most_likely": "1-1"
+    "expected_points": 1.74,
+    "most_likely": "1-0"
    },
    "lambda": {
     "home": 1.392,
@@ -44,9 +44,9 @@
    "rho": -0.038,
    "model_weight": 0.5,
    "odds": {
-    "1": 2.69,
-    "X": 3.43,
-    "2": 2.51
+    "1": 1.97,
+    "X": 5.95,
+    "2": 13.34
    },
    "profile": {
     "home": {
@@ -63,18 +63,18 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2723,
+    "prob": 0.2469,
     "level": "medium",
-    "points_1_1": 1.21,
-    "gap_1_1": 0.0
+    "points_1_1": 1.09,
+    "gap_1_1": 0.64
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
-    "score": "1-1",
-    "expected_points": 1.21
+    "score": "2-0",
+    "expected_points": 1.88
    },
    "preview": {
-    "headline": "Levante (18th) host Alavés (9th); a very even match.",
+    "headline": "Levante (18th) host Alavés (9th); Levante start as favourites.",
     "form": [
      "Levante are 18th with 12 points from 15 matches (19 goals scored and 27 conceded). In their last 5 matches they have 0 wins, 2 draws and 3 defeats (LDDLL). They are 6 matches without a win.",
      "Alavés are 9th with 20 points from 15 matches (22 goals scored and 21 conceded). In their last 5 matches they have 2 wins, 2 draws and 1 defeat (LDWWD). They are unbeaten in 4 matches."
@@ -86,7 +86,7 @@
      "Alavés average 3.7 corners per match away from home (away sides' average: 4.5).",
      "Both teams scored in 5 of Alavés's 7 matches away from home."
     ],
-    "probability": "Levante win 35%, draw 27%, Alavés win 38%."
+    "probability": "Levante win 68%, draw 22%, Alavés win 10%."
    },
    "lineup": {
     "status": "confirmed",
@@ -182,19 +182,19 @@
    "away": "Rayo Vallecano",
    "matchday": 16,
    "prob": {
-    "1": 0.5657,
-    "X": 0.2234,
-    "2": 0.2109
+    "1": 0.5658,
+    "X": 0.2228,
+    "2": 0.2114
    },
    "model_prob": {
     "1": 0.5848,
-    "X": 0.2242,
-    "2": 0.191
+    "X": 0.224,
+    "2": 0.1912
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1067
+     "p": 0.1066
     },
     {
      "score": "1-0",
@@ -218,8 +218,8 @@
    "model_weight": 0.5,
    "odds": {
     "1": 1.67,
-    "X": 4.23,
-    "2": 4.48
+    "X": 4.24,
+    "2": 4.47
    },
    "profile": {
     "home": {
@@ -236,10 +236,10 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2242,
+    "prob": 0.224,
     "level": "low",
     "points_1_1": 0.99,
-    "gap_1_1": 0.72
+    "gap_1_1": 0.73
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
@@ -262,28 +262,30 @@
     "probability": "Villarreal win 57%, draw 22%, Rayo Vallecano win 21%."
    },
    "lineup": {
-    "status": "predicted",
+    "status": "confirmed",
     "home": {
      "formation": "4-4-2",
      "starters": [
-      "P. Gulácsi",
-      "C. Romero",
-      "L. Costa",
-      "P. Navarro",
+      "L. Júnior",
+      "A. Freeman",
       "S. Mouriño",
-      "A. Moleiro",
-      "P. Gueye",
-      "C. Macia",
+      "L. Costa",
+      "S. Cardona",
       "N. Pépé",
-      "T. Oluwaseyi",
+      "C. Macia",
+      "S. Comesaña",
+      "C. Romero",
+      "A. Moleiro",
       "G. Mikautadze"
      ],
      "missing": {
       "attack": [
        "T. Buchanan",
-       "S. Comesaña"
+       "P. Gueye",
+       "T. Oluwaseyi"
       ],
       "defence": [
+       "P. Gulácsi",
        "R. Veiga"
       ]
      },
@@ -310,24 +312,25 @@
      "formation": "4-2-3-1",
      "starters": [
       "E. Audero",
-      "A. Pedrosa",
-      "F. Lejeune",
-      "P. Fernández",
       "A. Rațiu",
+      "F. Lejeune",
       "P. I. Ciss",
-      "G. B. Samake",
-      "Á. García",
+      "J. Vertrouwd",
+      "P. Díaz",
+      "Ó. Valentín",
+      "G. Tsitaishvili",
       "I. Palazón",
-      "J. de Frutos",
+      "Á. García",
       "S. Camello"
      ],
      "missing": {
       "attack": [
-       "U. López",
-       "P. Díaz"
+       "J. de Frutos",
+       "U. López"
       ],
       "defence": [
-       "M. Sadick"
+       "M. Sadick",
+       "A. Pedrosa"
       ]
      },
      "absences": [
@@ -355,27 +358,27 @@
    "away": "Barcelona",
    "matchday": 16,
    "prob": {
-    "1": 0.072,
-    "X": 0.1092,
-    "2": 0.8188
+    "1": 0.0702,
+    "X": 0.1072,
+    "2": 0.8226
    },
    "model_prob": {
-    "1": 0.0555,
-    "X": 0.0927,
-    "2": 0.8518
+    "1": 0.0546,
+    "X": 0.0917,
+    "2": 0.8537
    },
    "top3": [
     {
      "score": "0-3",
-     "p": 0.0843
+     "p": 0.0845
     },
     {
      "score": "0-4",
-     "p": 0.0811
+     "p": 0.0812
     },
     {
      "score": "1-3",
-     "p": 0.0709
+     "p": 0.071
     }
    ],
    "best": {
@@ -390,9 +393,9 @@
    "rho": -0.038,
    "model_weight": 0.5,
    "odds": {
-    "1": 13.19,
-    "X": 8.7,
-    "2": 1.16
+    "1": 13.47,
+    "X": 8.82,
+    "2": 1.15
    },
    "profile": {
     "home": {
@@ -409,15 +412,15 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.0927,
+    "prob": 0.0917,
     "level": "low",
     "points_1_1": 0.39,
-    "gap_1_1": 1.74
+    "gap_1_1": 1.75
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
     "score": "0-2",
-    "expected_points": 2.09
+    "expected_points": 2.1
    },
    "preview": {
     "headline": "Málaga (20th) host Barcelona (1st); Barcelona start as favourites.",
@@ -549,14 +552,14 @@
    "away": "Racing de Santander",
    "matchday": 16,
    "prob": {
-    "1": 0.6471,
-    "X": 0.1863,
-    "2": 0.1666
+    "1": 0.6472,
+    "X": 0.1864,
+    "2": 0.1664
    },
    "model_prob": {
-    "1": 0.6744,
+    "1": 0.6745,
     "X": 0.1721,
-    "2": 0.1535
+    "2": 0.1534
    },
    "top3": [
     {
@@ -586,7 +589,7 @@
    "odds": {
     "1": 1.46,
     "X": 5.07,
-    "2": 5.67
+    "2": 5.68
    },
    "profile": {
     "home": {
@@ -904,14 +907,14 @@
    "away": "Athletic Club",
    "matchday": 16,
    "prob": {
-    "1": 0.2876,
-    "X": 0.2791,
-    "2": 0.4333
+    "1": 0.2882,
+    "X": 0.2788,
+    "2": 0.433
    },
    "model_prob": {
-    "1": 0.3061,
-    "X": 0.2785,
-    "2": 0.4154
+    "1": 0.3065,
+    "X": 0.2783,
+    "2": 0.4152
    },
    "top3": [
     {
@@ -920,7 +923,7 @@
     },
     {
      "score": "0-1",
-     "p": 0.1078
+     "p": 0.1077
     },
     {
      "score": "1-2",
@@ -939,7 +942,7 @@
    "rho": -0.038,
    "model_weight": 0.5,
    "odds": {
-    "1": 3.27,
+    "1": 3.26,
     "X": 3.37,
     "2": 2.17
    },
@@ -958,7 +961,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2785,
+    "prob": 0.2783,
     "level": "medium",
     "points_1_1": 1.23,
     "gap_1_1": 0.14
@@ -1607,27 +1610,27 @@
    "away": "Racing de Santander",
    "matchday": 17,
    "prob": {
-    "1": 0.6245,
-    "X": 0.2054,
-    "2": 0.1701
+    "1": 0.622,
+    "X": 0.2078,
+    "2": 0.1702
    },
    "model_prob": {
-    "1": 0.6127,
-    "X": 0.1978,
-    "2": 0.1895
+    "1": 0.6114,
+    "X": 0.199,
+    "2": 0.1896
    },
    "top3": [
     {
      "score": "2-1",
-     "p": 0.0892
+     "p": 0.089
     },
     {
      "score": "1-1",
-     "p": 0.0758
+     "p": 0.0762
     },
     {
      "score": "3-1",
-     "p": 0.0741
+     "p": 0.0739
     }
    ],
    "best": {
@@ -1642,9 +1645,9 @@
    "rho": -0.038,
    "model_weight": 0.5,
    "odds": {
-    "1": 1.49,
-    "X": 4.53,
-    "2": 5.47
+    "1": 1.5,
+    "X": 4.49,
+    "2": 5.48
    },
    "profile": {
     "home": {
@@ -1661,10 +1664,10 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.1978,
+    "prob": 0.199,
     "level": "low",
-    "points_1_1": 0.82,
-    "gap_1_1": 0.88
+    "points_1_1": 0.83,
+    "gap_1_1": 0.87
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
