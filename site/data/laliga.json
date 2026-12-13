@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T12:01:33Z",
+ "updated": "2026-12-13T14:21:02Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -9,32 +9,32 @@
    "away": "Valencia",
    "matchday": 16,
    "prob": {
-    "1": 0.6799,
-    "X": 0.1998,
-    "2": 0.1203
+    "1": 0.6463,
+    "X": 0.2353,
+    "2": 0.1184
    },
    "model_prob": {
-    "1": 0.6641,
-    "X": 0.2056,
-    "2": 0.1303
+    "1": 0.6473,
+    "X": 0.2234,
+    "2": 0.1293
    },
    "top3": [
     {
      "score": "2-0",
-     "p": 0.1218
+     "p": 0.1187
     },
     {
      "score": "1-0",
-     "p": 0.1171
+     "p": 0.1141
     },
     {
-     "score": "2-1",
-     "p": 0.1002
+     "score": "1-1",
+     "p": 0.1064
     }
    ],
    "best": {
     "score": "1-0",
-    "expected_points": 1.93,
+    "expected_points": 1.88,
     "most_likely": "2-0"
    },
    "lambda": {
@@ -44,9 +44,9 @@
    "rho": -0.038,
    "model_weight": 0.5,
    "odds": {
-    "1": 1.39,
-    "X": 4.73,
-    "2": 7.86
+    "1": 1.5,
+    "X": 4.12,
+    "2": 8.19
    },
    "profile": {
     "home": {
@@ -63,15 +63,15 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2056,
+    "prob": 0.2234,
     "level": "low",
-    "points_1_1": 0.91,
-    "gap_1_1": 1.02
+    "points_1_1": 0.99,
+    "gap_1_1": 0.89
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
-    "score": "1-0",
-    "expected_points": 2.0
+    "score": "2-1",
+    "expected_points": 1.79
    },
    "preview": {
     "headline": "Atlético de Madrid (3rd) host Valencia (15th); Atlético de Madrid start as favourites.",
@@ -86,7 +86,7 @@
      "Valencia average 2.4 shots on target per match away from home (away sides' average: 4.2).",
      "Both teams scored in 2 of Valencia's 7 matches away from home."
     ],
-    "probability": "Atlético de Madrid win 68%, draw 20%, Valencia win 12%."
+    "probability": "Atlético de Madrid win 65%, draw 24%, Valencia win 12%."
    },
    "lineup": {
     "status": "confirmed",
@@ -100,10 +100,10 @@
       "A. Grimaldo",
       "G. Simeone",
       "J. Cardoso",
-      "M. Hjulmand",
+      "Koke",
       "P. Barrios",
-      "J. David",
-      "K. Lee"
+      "K. Lee",
+      "J. David"
      ],
      "missing": {
       "attack": [
@@ -138,25 +138,26 @@
      ]
     },
     "away": {
-     "formation": "4-2-3-1",
+     "formation": "4-4-2",
      "starters": [
       "S. Dimitrievski",
       "A. Martínez",
       "C. Tárrega",
       "J. Copete",
       "J. L. Gayà",
-      "Pepelu",
+      "L. Rioja",
       "G. Rodríguez",
-      "P. Maffeo",
-      "J. Guerra",
+      "F. Ugrinić",
       "A. Danjuma",
+      "J. Guerra",
       "U. Sadiq"
      ],
      "missing": {
-      "attack": [
-       "L. Rioja"
-      ],
-      "defence": []
+      "attack": [],
+      "defence": [
+       "Pepelu",
+       "P. Maffeo"
+      ]
      },
      "absences": [
       {
@@ -187,27 +188,27 @@
    "away": "Athletic Club",
    "matchday": 16,
    "prob": {
-    "1": 0.2826,
-    "X": 0.2784,
-    "2": 0.439
+    "1": 0.2782,
+    "X": 0.279,
+    "2": 0.4428
    },
    "model_prob": {
-    "1": 0.3036,
-    "X": 0.2782,
-    "2": 0.4182
+    "1": 0.3014,
+    "X": 0.2785,
+    "2": 0.4201
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1324
+     "p": 0.1325
     },
     {
      "score": "0-1",
-     "p": 0.1085
+     "p": 0.109
     },
     {
      "score": "1-2",
-     "p": 0.0894
+     "p": 0.0898
     }
    ],
    "best": {
@@ -222,9 +223,9 @@
    "rho": -0.038,
    "model_weight": 0.5,
    "odds": {
-    "1": 3.34,
-    "X": 3.39,
-    "2": 2.15
+    "1": 3.39,
+    "X": 3.38,
+    "2": 2.13
    },
    "profile": {
     "home": {
@@ -241,15 +242,15 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2782,
+    "prob": 0.2785,
     "level": "medium",
     "points_1_1": 1.23,
-    "gap_1_1": 0.15
+    "gap_1_1": 0.16
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
     "score": "0-1",
-    "expected_points": 1.37
+    "expected_points": 1.38
    },
    "preview": {
     "headline": "Deportivo de La Coruña (12th) host Athletic Club (6th); Athletic Club start as favourites.",
@@ -267,24 +268,27 @@
     "probability": "Deportivo de La Coruña win 28%, draw 28%, Athletic Club win 44%."
    },
    "lineup": {
-    "status": "predicted",
+    "status": "confirmed",
     "home": {
-     "formation": "4-2-3-1",
+     "formation": "4-4-2",
      "starters": [
       "L. Román",
-      "G. Quagliata",
+      "A. Altimira",
       "J. M. Giménez",
       "M. Loureiro",
-      "A. Altimira",
-      "M. Soriano",
-      "L. Amatucci",
-      "Y. Hernández",
-      "L. Cruz",
+      "G. Quagliata",
       "D. Mella",
-      "B. Nsongo"
+      "L. Amatucci",
+      "M. Casadó",
+      "M. Soriano",
+      "B. Nsongo",
+      "P. Aubameyang"
      ],
      "missing": {
-      "attack": [],
+      "attack": [
+       "Y. Hernández",
+       "L. Cruz"
+      ],
       "defence": []
      },
      "absences": [
@@ -298,23 +302,23 @@
      "formation": "4-2-3-1",
      "starters": [
       "U. Simón",
-      "Y. Berchiche",
+      "J. Areso",
       "A. Paredes",
-      "Y. Álvarez",
-      "H. Rincón",
-      "B. Gerenabarrena",
+      "A. Laporte",
+      "Y. Berchiche",
+      "I. R. d. Galarreta",
       "B. Prados",
+      "Á. Berenguer",
+      "O. Sancet",
       "N. Williams",
-      "P. Canales",
-      "I. Williams",
-      "J. V. Hurtado"
+      "I. Williams"
      ],
      "missing": {
       "attack": [
-       "Á. Berenguer"
+       "P. Canales"
       ],
       "defence": [
-       "A. Laporte"
+       "H. Rincón"
       ]
      },
      "absences": [
@@ -346,27 +350,27 @@
    "away": "Getafe",
    "matchday": 16,
    "prob": {
-    "1": 0.6159,
-    "X": 0.226,
-    "2": 0.1581
+    "1": 0.618,
+    "X": 0.2267,
+    "2": 0.1553
    },
    "model_prob": {
-    "1": 0.5558,
-    "X": 0.2544,
-    "2": 0.1898
+    "1": 0.5568,
+    "X": 0.2548,
+    "2": 0.1884
    },
    "top3": [
     {
      "score": "1-0",
-     "p": 0.1609
+     "p": 0.1612
     },
     {
      "score": "1-1",
-     "p": 0.1169
+     "p": 0.1171
     },
     {
      "score": "2-0",
-     "p": 0.1165
+     "p": 0.1168
     }
    ],
    "best": {
@@ -383,7 +387,7 @@
    "odds": {
     "1": 1.53,
     "X": 4.17,
-    "2": 5.96
+    "2": 6.09
    },
    "profile": {
     "home": {
@@ -400,9 +404,9 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2544,
+    "prob": 0.2548,
     "level": "medium",
-    "points_1_1": 1.11,
+    "points_1_1": 1.12,
     "gap_1_1": 0.76
    },
    "trial": {
@@ -531,14 +535,14 @@
    "away": "Osasuna",
    "matchday": 16,
    "prob": {
-    "1": 0.8497,
+    "1": 0.8496,
     "X": 0.0984,
-    "2": 0.0519
+    "2": 0.052
    },
    "model_prob": {
-    "1": 0.8041,
-    "X": 0.1289,
-    "2": 0.067
+    "1": 0.804,
+    "X": 0.1288,
+    "2": 0.0672
    },
    "top3": [
     {
@@ -568,7 +572,7 @@
    "odds": {
     "1": 1.12,
     "X": 9.67,
-    "2": 18.34
+    "2": 18.28
    },
    "profile": {
     "home": {
@@ -585,7 +589,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.1289,
+    "prob": 0.1288,
     "level": "low",
     "points_1_1": 0.57,
     "gap_1_1": 1.68
@@ -593,7 +597,7 @@
    "trial": {
     "model": "1X2 odds + over/under 2.5",
     "score": "2-0",
-    "expected_points": 2.22
+    "expected_points": 2.23
    },
    "preview": {
     "headline": "Real Madrid (2nd) host Osasuna (11th); Real Madrid start as favourites.",
@@ -710,19 +714,19 @@
    "away": "Celta",
    "matchday": 16,
    "prob": {
-    "1": 0.3689,
-    "X": 0.2987,
-    "2": 0.3324
+    "1": 0.3686,
+    "X": 0.2993,
+    "2": 0.3321
    },
    "model_prob": {
-    "1": 0.3729,
-    "X": 0.299,
-    "2": 0.3281
+    "1": 0.3728,
+    "X": 0.2993,
+    "2": 0.3279
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1384
+     "p": 0.1386
     },
     {
      "score": "1-0",
@@ -730,7 +734,7 @@
     },
     {
      "score": "0-0",
-     "p": 0.1135
+     "p": 0.1137
     }
    ],
    "best": {
@@ -746,7 +750,7 @@
    "model_weight": 0.5,
    "odds": {
     "1": 2.55,
-    "X": 3.15,
+    "X": 3.14,
     "2": 2.83
    },
    "profile": {
@@ -764,7 +768,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.299,
+    "prob": 0.2993,
     "level": "high",
     "points_1_1": 1.31,
     "gap_1_1": 0.01
@@ -772,7 +776,7 @@
    "trial": {
     "model": "1X2 odds + over/under 2.5",
     "score": "1-1",
-    "expected_points": 1.32
+    "expected_points": 1.33
    },
    "preview": {
     "headline": "Espanyol (14th) host Celta (16th); a very even match.",
@@ -1598,23 +1602,23 @@
    "away": "Málaga",
    "matchday": 17,
    "prob": {
-    "1": 0.5765,
-    "X": 0.2352,
-    "2": 0.1883
+    "1": 0.5755,
+    "X": 0.2354,
+    "2": 0.1891
    },
    "model_prob": {
-    "1": 0.603,
-    "X": 0.2287,
-    "2": 0.1683
+    "1": 0.6025,
+    "X": 0.2288,
+    "2": 0.1687
    },
    "top3": [
     {
      "score": "1-0",
-     "p": 0.1165
+     "p": 0.1164
     },
     {
      "score": "2-0",
-     "p": 0.115
+     "p": 0.1149
     },
     {
      "score": "1-1",
@@ -1634,8 +1638,8 @@
    "model_weight": 0.5,
    "odds": {
     "1": 1.62,
-    "X": 3.97,
-    "2": 4.96
+    "X": 3.96,
+    "2": 4.93
    },
    "profile": {
     "home": {
@@ -1652,15 +1656,15 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2287,
+    "prob": 0.2288,
     "level": "low",
     "points_1_1": 1.01,
     "gap_1_1": 0.78
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
-    "score": "1-0",
-    "expected_points": 1.69
+    "score": "2-1",
+    "expected_points": 1.68
    },
    "preview": {
     "headline": "Rayo Vallecano (13th) host Málaga (20th); Rayo Vallecano start as favourites.",
