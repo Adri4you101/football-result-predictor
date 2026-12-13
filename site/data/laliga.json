@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T16:51:11Z",
+ "updated": "2026-12-13T17:01:28Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -9,32 +9,32 @@
    "away": "Getafe",
    "matchday": 16,
    "prob": {
-    "1": 0.6206,
-    "X": 0.2273,
-    "2": 0.1521
+    "1": 0.6051,
+    "X": 0.2325,
+    "2": 0.1624
    },
    "model_prob": {
-    "1": 0.5581,
-    "X": 0.2551,
-    "2": 0.1868
+    "1": 0.5503,
+    "X": 0.2577,
+    "2": 0.192
    },
    "top3": [
     {
      "score": "1-0",
-     "p": 0.1616
+     "p": 0.1593
     },
     {
      "score": "1-1",
-     "p": 0.1172
+     "p": 0.1184
     },
     {
      "score": "2-0",
-     "p": 0.117
+     "p": 0.1154
     }
    ],
    "best": {
     "score": "1-0",
-    "expected_points": 1.88,
+    "expected_points": 1.86,
     "most_likely": "1-0"
    },
    "lambda": {
@@ -44,9 +44,9 @@
    "rho": -0.038,
    "model_weight": 0.5,
    "odds": {
-    "1": 1.52,
-    "X": 4.15,
-    "2": 6.2
+    "1": 1.56,
+    "X": 4.06,
+    "2": 5.81
    },
    "profile": {
     "home": {
@@ -63,15 +63,15 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2551,
+    "prob": 0.2577,
     "level": "medium",
-    "points_1_1": 1.12,
-    "gap_1_1": 0.77
+    "points_1_1": 1.13,
+    "gap_1_1": 0.73
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
     "score": "1-0",
-    "expected_points": 1.83
+    "expected_points": 1.79
    },
    "preview": {
     "headline": "Real Sociedad (7th) host Getafe (17th); Real Sociedad start as favourites.",
@@ -86,7 +86,7 @@
      "Getafe average 1.6 shots on target per match away from home (away sides' average: 4.2).",
      "Both teams scored in 0 of Getafe's 7 matches away from home."
     ],
-    "probability": "Real Sociedad win 62%, draw 23%, Getafe win 15%."
+    "probability": "Real Sociedad win 61%, draw 23%, Getafe win 16%."
    },
    "lineup": {
     "status": "predicted",
@@ -194,14 +194,14 @@
    "away": "Osasuna",
    "matchday": 16,
    "prob": {
-    "1": 0.8514,
+    "1": 0.8516,
     "X": 0.0973,
-    "2": 0.0513
+    "2": 0.0511
    },
    "model_prob": {
-    "1": 0.8049,
+    "1": 0.805,
     "X": 0.1283,
-    "2": 0.0668
+    "2": 0.0667
    },
    "top3": [
     {
@@ -214,7 +214,7 @@
     },
     {
      "score": "1-0",
-     "p": 0.1093
+     "p": 0.1094
     }
    ],
    "best": {
@@ -230,8 +230,8 @@
    "model_weight": 0.5,
    "odds": {
     "1": 1.11,
-    "X": 9.71,
-    "2": 18.45
+    "X": 9.72,
+    "2": 18.49
    },
    "profile": {
     "home": {
