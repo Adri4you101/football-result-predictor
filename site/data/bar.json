@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T19:01:25Z",
+ "updated": "2026-12-13T21:39:33Z",
  "weekend": {
   "saturday": "2026-12-12",
   "sunday": "2026-12-13"
@@ -14,7 +14,7 @@
    },
    "type": "exact",
    "pick": "2-0",
-   "prob": 0.1377
+   "prob": 0.1365
   },
   {
    "team": "Barcelona",
@@ -32,19 +32,9 @@
     "start_utc": "2026-12-13T11:00:00Z"
    },
    "type": "1X2",
-   "pick": "1",
-   "prob": 0.447,
-   "prob_1x2": {
-    "1": 0.447,
-    "X": 0.3197,
-    "2": 0.2333
-   },
-   "historical_accuracy": {
-    "since": "2026-07-01",
-    "n": 155,
-    "model": 0.4065,
-    "always_home": 0.4258
-   }
+   "pick": null,
+   "prob": null,
+   "warning": "Already played: Racing Club de Ferrol 1-1 Cacereño"
   }
  ],
  "joint_prob": null
