@@ -1,169 +1,7 @@
 {
- "updated": "2026-12-13T16:41:10Z",
+ "updated": "2026-12-13T16:51:11Z",
  "competition": "LaLiga",
  "matches": [
-  {
-   "id": 564781,
-   "start_utc": "2026-12-13T15:15:00Z",
-   "home": "Deportivo de La Coruña",
-   "away": "Athletic Club",
-   "matchday": 16,
-   "prob": {
-    "1": 0.3606,
-    "X": 0.3116,
-    "2": 0.3278
-   },
-   "model_prob": {
-    "1": 0.3426,
-    "X": 0.2948,
-    "2": 0.3626
-   },
-   "top3": [
-    {
-     "score": "1-1",
-     "p": 0.1403
-    },
-    {
-     "score": "1-0",
-     "p": 0.0957
-    },
-    {
-     "score": "0-1",
-     "p": 0.0941
-    }
-   ],
-   "best": {
-    "score": "1-1",
-    "expected_points": 1.31,
-    "most_likely": "1-1"
-   },
-   "lambda": {
-    "home": 1.18,
-    "away": 1.333
-   },
-   "rho": -0.038,
-   "model_weight": 0.5,
-   "odds": {
-    "1": 2.8,
-    "X": 3.24,
-    "2": 3.08
-   },
-   "profile": {
-    "home": {
-     "gf_home": 1.29,
-     "ga_home": 1.57,
-     "last5": "WDLLW"
-    },
-    "away": {
-     "gf_away": 1.9,
-     "ga_away": 1.7,
-     "last5": "WDLWD"
-    }
-   },
-   "knockout": null,
-   "scored_after": "90",
-   "draw": {
-    "prob": 0.2948,
-    "level": "high",
-    "points_1_1": 1.31,
-    "gap_1_1": 0.0
-   },
-   "trial": {
-    "model": "1X2 odds + over/under 2.5",
-    "score": "1-1",
-    "expected_points": 1.38
-   },
-   "preview": {
-    "headline": "Deportivo de La Coruña (12th) host Athletic Club (6th); a very even match.",
-    "form": [
-     "Deportivo de La Coruña are 12th with 18 points from 15 matches (19 goals scored and 23 conceded). In their last 5 matches they have 2 wins, 1 draw and 2 defeats (WDLLW).",
-     "Athletic Club are 6th with 23 points from 15 matches (25 goals scored and 16 conceded). In their last 5 matches they have 2 wins, 2 draws and 1 defeat (WDLWD)."
-    ],
-    "h2h": null,
-    "stats": [
-     "Deportivo de La Coruña concede 5.4 shots on target per match at home (away sides' average: 4.2).",
-     "Both teams scored in 6 of Deportivo de La Coruña's 7 matches at home.",
-     "Athletic Club average 6.1 corners per match away from home (away sides' average: 4.5).",
-     "Athletic Club: 3 of their 7 matches away from home had over 2.5 goals."
-    ],
-    "probability": "Deportivo de La Coruña win 36%, draw 31%, Athletic Club win 33%."
-   },
-   "lineup": {
-    "status": "confirmed",
-    "home": {
-     "formation": "4-4-2",
-     "starters": [
-      "L. Román",
-      "A. Altimira",
-      "J. M. Giménez",
-      "M. Loureiro",
-      "G. Quagliata",
-      "D. Mella",
-      "L. Amatucci",
-      "M. Casadó",
-      "M. Soriano",
-      "B. Nsongo",
-      "P. Aubameyang"
-     ],
-     "missing": {
-      "attack": [
-       "Y. Hernández",
-       "L. Cruz"
-      ],
-      "defence": []
-     },
-     "absences": [
-      {
-       "name": "N. Carrillo",
-       "reason": "injury (Muscle Injury)"
-      }
-     ]
-    },
-    "away": {
-     "formation": "4-2-3-1",
-     "starters": [
-      "U. Simón",
-      "J. Areso",
-      "A. Paredes",
-      "A. Laporte",
-      "Y. Berchiche",
-      "I. R. d. Galarreta",
-      "B. Prados",
-      "Á. Berenguer",
-      "O. Sancet",
-      "N. Williams",
-      "I. Williams"
-     ],
-     "missing": {
-      "attack": [
-       "P. Canales"
-      ],
-      "defence": [
-       "H. Rincón"
-      ]
-     },
-     "absences": [
-      {
-       "name": "D. Vivian",
-       "reason": "injury (Calf Injury)"
-      },
-      {
-       "name": "G. Guruzeta",
-       "reason": "injury (Cruciate Ligament Injury)"
-      },
-      {
-       "name": "M. Sannadi",
-       "reason": "injury (Hamstring Injury)"
-      },
-      {
-       "name": "U. Eguíluz",
-       "reason": "injury (Cruciate Ligament Injury)"
-      }
-     ]
-    }
-   },
-   "odds_source": "bsd"
-  },
   {
    "id": 564786,
    "start_utc": "2026-12-13T17:30:00Z",
@@ -357,13 +195,13 @@
    "matchday": 16,
    "prob": {
     "1": 0.8514,
-    "X": 0.0974,
-    "2": 0.0512
+    "X": 0.0973,
+    "2": 0.0513
    },
    "model_prob": {
     "1": 0.8049,
-    "X": 0.1284,
-    "2": 0.0667
+    "X": 0.1283,
+    "2": 0.0668
    },
    "top3": [
     {
@@ -392,8 +230,8 @@
    "model_weight": 0.5,
    "odds": {
     "1": 1.11,
-    "X": 9.7,
-    "2": 18.46
+    "X": 9.71,
+    "2": 18.45
    },
    "profile": {
     "home": {
@@ -410,7 +248,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.1284,
+    "prob": 0.1283,
     "level": "low",
     "points_1_1": 0.57,
     "gap_1_1": 1.69
@@ -879,27 +717,27 @@
    "away": "Espanyol",
    "matchday": 17,
    "prob": {
-    "1": 0.4323,
-    "X": 0.2847,
-    "2": 0.283
+    "1": 0.4316,
+    "X": 0.2855,
+    "2": 0.2829
    },
    "model_prob": {
-    "1": 0.4229,
-    "X": 0.2935,
-    "2": 0.2836
+    "1": 0.4226,
+    "X": 0.2939,
+    "2": 0.2835
    },
    "top3": [
     {
      "score": "1-0",
-     "p": 0.1382
+     "p": 0.1381
     },
     {
      "score": "1-1",
-     "p": 0.1338
+     "p": 0.1339
     },
     {
      "score": "0-0",
-     "p": 0.1181
+     "p": 0.1183
     }
    ],
    "best": {
@@ -914,9 +752,9 @@
    "rho": -0.038,
    "model_weight": 0.5,
    "odds": {
-    "1": 2.16,
+    "1": 2.17,
     "X": 3.28,
-    "2": 3.3
+    "2": 3.31
    },
    "profile": {
     "home": {
@@ -933,10 +771,10 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2935,
+    "prob": 0.2939,
     "level": "high",
     "points_1_1": 1.28,
-    "gap_1_1": 0.22
+    "gap_1_1": 0.21
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
@@ -956,7 +794,7 @@
      "Espanyol average 3.4 shots on target per match away from home (away sides' average: 4.2).",
      "Espanyol average 3.8 corners per match away from home (away sides' average: 4.5)."
     ],
-    "probability": "Valencia win 43%, draw 28%, Espanyol win 28%."
+    "probability": "Valencia win 43%, draw 29%, Espanyol win 28%."
    },
    "lineup": {
     "status": "predicted",
