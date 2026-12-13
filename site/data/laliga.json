@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T17:01:28Z",
+ "updated": "2026-12-13T17:11:03Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -89,25 +89,30 @@
     "probability": "Real Sociedad win 61%, draw 23%, Getafe win 16%."
    },
    "lineup": {
-    "status": "predicted",
+    "status": "confirmed",
     "home": {
-     "formation": "4-4-2",
+     "formation": "4-2-3-1",
      "starters": [
       "Á. Remiro",
-      "S. Gómez",
-      "M. Sarr",
-      "J. Martin",
       "J. Aramburu",
+      "J. Martin",
+      "M. Sarr",
+      "A. Muñoz",
       "J. Gorrotxategi",
-      "B. Turrientes",
       "C. Soler",
-      "L. Sučić",
-      "G. Guedes",
-      "M. Oyarzabal"
+      "T. Kubo",
+      "M. Oyarzabal",
+      "J. Ochieng",
+      "O. S. Óskarsson"
      ],
      "missing": {
-      "attack": [],
-      "defence": []
+      "attack": [
+       "L. Sučić",
+       "G. Guedes"
+      ],
+      "defence": [
+       "S. Gómez"
+      ]
      },
      "absences": [
       {
@@ -132,21 +137,19 @@
      "formation": "4-4-2",
      "starters": [
       "D. Soria",
-      "J. Mojica",
+      "A. García",
       "N. Gudelj",
       "Z. Romero",
-      "A. García",
+      "J. Mojica",
+      "R. Terrats",
       "F. Serrano",
-      "O. Mangala",
       "M. Martín",
-      "A. Risco",
-      "M. Satriano",
-      "E. Ünal"
+      "I. A. Monzón",
+      "E. Ünal",
+      "M. Satriano"
      ],
      "missing": {
-      "attack": [
-       "R. Terrats"
-      ],
+      "attack": [],
       "defence": []
      },
      "absences": [
