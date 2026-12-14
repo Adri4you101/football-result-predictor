@@ -250,12 +250,32 @@ function applyWidths() {
   app.querySelectorAll("[data-w]").forEach((el) => { el.style.width = `${el.dataset.w}%`; });
 }
 
+// GitHub Pages' CDN once kept serving an empty copy of a JSON for hours in some cities (Madrid, Dec 2026).
+// A query string that changes every 5 minutes keeps normal caching but never sticks to a broken copy for long;
+// if the body still isn't valid JSON, retry once with a unique URL.
+const CACHE_WINDOW_MS = 5 * 60 * 1000;
+
+async function fetchJson(file, bust) {
+  const r = await fetch(`${file}?v=${bust}`, { cache: "no-cache" });
+  if (r.status === 404) return { updated: null, matches: [] };
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const text = await r.text();
+  try {
+    return JSON.parse(text);
+  } catch {
+    throw new Error(text.length ? "invalid data" : "empty data");
+  }
+}
+
 async function load(comp) {
   if (!state.comps[comp]) {
-    const r = await fetch(COMPS[comp].file, { cache: "no-cache" });
-    if (r.status === 404) state.comps[comp] = { updated: null, matches: [] };
-    else if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    else state.comps[comp] = await r.json();
+    const file = COMPS[comp].file;
+    try {
+      state.comps[comp] = await fetchJson(file, Math.floor(Date.now() / CACHE_WINDOW_MS));
+    } catch (e) {
+      if (/^HTTP/.test(e.message)) throw e;
+      state.comps[comp] = await fetchJson(file, `${Date.now()}-retry`);
+    }
   }
   return state.comps[comp];
 }
@@ -276,7 +296,8 @@ async function route() {
     data = await load(comp);
   } catch (e) {
     if (current !== navigation) return;
-    app.innerHTML = `<div class="empty">Could not load the predictions (${esc(e.message)}).</div>`;
+    document.getElementById("subtitle").textContent = "";
+    app.innerHTML = `<div class="empty">Could not load the predictions (${esc(e.message)}). Try again in a few minutes.</div>`;
     return;
   }
   if (current !== navigation) return; // the user is already on another tab
