@@ -155,3 +155,15 @@ def test_rejects_abnormal_stop_with_nan(monkeypatch):
     df = _simulate()
     with pytest.raises(RuntimeError, match="does not converge"):
         dc.fit(df, ref_date=df.date.max() + timedelta(days=1))
+
+
+def test_joint_fit_survives_a_huge_trial_step(monkeypatch):
+    """Real data where L-BFGS-B tried a step that overflowed exp() and stopped far from the optimum (the joint model
+    at 2025-11-03, once finals became neutral): the daily backtest failed from 12 Dec 2026."""
+    from datetime import date
+    from pathlib import Path
+
+    import frp.cli as cli
+    monkeypatch.chdir(Path(__file__).resolve().parents[1])
+    m = fit(cli.training(), ref_date=date(2025, 11, 3), xi=0.0019)
+    assert all(np.isfinite(v) for v in m.attack.values()) and -0.25 <= m.rho <= 0.25

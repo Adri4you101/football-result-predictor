@@ -14,6 +14,7 @@ from scipy.stats import poisson
 
 RHO_LIMIT = 0.25
 GRADIENT_TOLERANCE = 1e-2
+ETA_LIMIT = 15.0  # cap on log λ inside the objective (see `fit`)
 BASE_COMPETITION = "LaLiga"
 # Copa team without history = lower division: (attack, defence) below the Primera average.
 LOWER_DIVISION_PRIOR = (-0.4, 0.4)
@@ -92,6 +93,10 @@ def fit(matches: pd.DataFrame, ref_date: date, xi: float = 0.0019, ridge: float 
         lvl = np.where(with_level, p[2 * n + 3:][np.maximum(cidx, 0)] if nc else 0.0, 0.0)
         eta_h = mu + lvl + home * at_home + at[h] + de[a]
         eta_a = mu + lvl + at[a] + de[h]
+        # A trial step of the line search can be huge: without a cap exp() overflows, everything turns NaN and
+        # L-BFGS-B stops far from the optimum. Capped, the objective stays finite and the line search backs off.
+        # The cap (λ ≤ e^15) is never active near the optimum (λ ≈ 0.2–4 goals).
+        eta_h, eta_a = np.clip(eta_h, -ETA_LIMIT, ETA_LIMIT), np.clip(eta_a, -ETA_LIMIT, ETA_LIMIT)
         lh, la = np.exp(eta_h), np.exp(eta_a)
         tau, t_lh, t_la, t_rho = _tau_and_derivatives(x, y, lh, la, rho)
         ll = w * (x * eta_h - lh + y * eta_a - la + np.log(np.maximum(tau, 1e-10)))  # log λ = η: no log(0)

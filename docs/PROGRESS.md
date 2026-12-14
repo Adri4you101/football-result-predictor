@@ -51,6 +51,8 @@ are in `docs/PHASES.md`.
 
 - 2026-12-11 — Phase 4 finished except the live check: Champions League model/odds weight measured with BSD's odds of 90 finished matches (stays at 0.5, no weight beats it beyond noise); BSD odds at least as good as co.uk's in LaLiga; knockout dry run with 9 real 2025/26 ties (single matches, both legs, extra time, finals), now a test; fixed finals not being neutral (ESPN marks them as home games). Checklist for January/February in `docs/KNOCKOUT_CHECKLIST.md`.
 
+- 2026-12-14 — Two incidents fixed. (1) The website stayed on "Loading…" in Spain: GitHub Pages' Madrid CDN nodes served an empty `laliga.json` for hours; the site now requests the JSON with a query that changes every 5 minutes and retries once if it isn't valid. (2) The daily backtest failed since 12 Dec: one week of the joint model stopped far from the optimum after an overflowing trial step (triggered by making finals neutral); `log λ` is now capped inside the objective (parameters identical in the other 100 weeks).
+
 ## Next
 - Roadmap by phase in `docs/PHASES.md` (2026-12-07): 3 lineups + Telegram (parked), 4 knockouts fine-tuned (before January), 5 prediction log, 6 bar pool, 7 quality, X Flashscore-style preview.
 1. Website: "draw risk" indicator (low < 23%, medium 23–28%, high ≥ 28% with the blend's P(X)) and expected points of the best draw. See `docs/research/DRAWS.md`.
