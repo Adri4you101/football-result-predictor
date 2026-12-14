@@ -1,41 +1,54 @@
 {
- "updated": "2026-12-13T21:39:33Z",
+ "updated": "2026-12-14T19:01:35Z",
  "weekend": {
-  "saturday": "2026-12-12",
-  "sunday": "2026-12-13"
+  "saturday": "2026-12-19",
+  "sunday": "2026-12-20"
  },
  "bets": [
   {
    "team": "Real Madrid",
    "match": {
-    "home": "Real Madrid",
-    "away": "Osasuna",
-    "start_utc": "2026-12-13T20:00:00Z"
+    "home": "Deportivo de La Coruña",
+    "away": "Real Madrid",
+    "start_utc": "2026-12-20T20:00:00Z"
    },
    "type": "exact",
-   "pick": "2-0",
-   "prob": 0.1365
+   "pick": "0-2",
+   "prob": 0.1185
   },
   {
    "team": "Barcelona",
-   "match": null,
+   "match": {
+    "home": "Barcelona",
+    "away": "Real Sociedad",
+    "start_utc": "2026-12-19T20:00:00Z"
+   },
    "type": "exact",
-   "pick": null,
-   "prob": null,
-   "warning": "No pending LaLiga match this Saturday or Sunday (or it has already been played)"
+   "pick": "3-0",
+   "prob": 0.077
   },
   {
    "team": "Cacereño",
    "match": {
-    "home": "Racing Club de Ferrol",
-    "away": "Cacereño",
-    "start_utc": "2026-12-13T11:00:00Z"
+    "home": "Cacereño",
+    "away": "CD Coria",
+    "start_utc": "2026-12-19T17:45:00Z"
    },
    "type": "1X2",
-   "pick": null,
-   "prob": null,
-   "warning": "Already played: Racing Club de Ferrol 1-1 Cacereño"
+   "pick": "1",
+   "prob": 0.3774,
+   "prob_1x2": {
+    "1": 0.3774,
+    "X": 0.2713,
+    "2": 0.3513
+   },
+   "historical_accuracy": {
+    "since": "2026-07-01",
+    "n": 159,
+    "model": 0.4088,
+    "always_home": 0.4277
+   }
   }
  ],
- "joint_prob": null
+ "joint_prob": 0.00344
 }
