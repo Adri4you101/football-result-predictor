@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T17:31:21Z",
+ "updated": "2026-12-15T19:01:35Z",
  "weekend": {
   "saturday": "2026-12-19",
   "sunday": "2026-12-20"
@@ -25,7 +25,7 @@
    },
    "type": "exact",
    "pick": "3-0",
-   "prob": 0.0773
+   "prob": 0.0774
   },
   {
    "team": "Cacereño",
