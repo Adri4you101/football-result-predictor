@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T06:53:31Z",
+ "updated": "2026-12-15T06:57:09Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -141,8 +141,8 @@
      ],
      "missing": {
       "attack": [
-       "I. Martín",
-       "I. Luque"
+       "I. Luque",
+       "I. Martín"
       ],
       "defence": [
        "P. Ramón"
@@ -278,10 +278,12 @@
       "U. Sadiq"
      ],
      "missing": {
-      "attack": [],
+      "attack": [
+       "L. Rioja"
+      ],
       "defence": [
        "P. Maffeo",
-       "J. De Haas"
+       "A. Martínez"
       ]
      },
      "absences": [
@@ -323,9 +325,7 @@
       "R. Fernández"
      ],
      "missing": {
-      "attack": [
-       "Q. Hartman"
-      ],
+      "attack": [],
       "defence": []
      },
      "absences": [
@@ -453,7 +453,9 @@
       "attack": [
        "M. Gómez"
       ],
-      "defence": []
+      "defence": [
+       "S. Herrera"
+      ]
      },
      "absences": [
       {
@@ -491,6 +493,7 @@
        "C. Macia"
       ],
       "defence": [
+       "A. Freeman",
        "R. Veiga"
       ]
      },
@@ -621,10 +624,10 @@
      ],
      "missing": {
       "attack": [
-       "Pedri",
-       "L. Yamal",
+       "F. López",
        "A. Gordon",
-       "F. López"
+       "Pedri",
+       "L. Yamal"
       ],
       "defence": [
        "J. Cancelo"
@@ -682,6 +685,7 @@
      ],
      "missing": {
       "attack": [
+       "O. S. Óskarsson",
        "G. Guedes"
       ],
       "defence": []
@@ -809,8 +813,8 @@
      ],
      "missing": {
       "attack": [
-       "S. Camello",
-       "P. Díaz"
+       "P. Díaz",
+       "S. Camello"
       ],
       "defence": [
        "F. Lejeune",
@@ -853,12 +857,10 @@
      ],
      "missing": {
       "attack": [
-       "D. Lorenzo",
-       "C. Dotor"
+       "C. Dotor",
+       "D. Lorenzo"
       ],
-      "defence": [
-       "R. Garrido"
-      ]
+      "defence": []
      },
      "absences": [
       {
@@ -1000,12 +1002,10 @@
      "missing": {
       "attack": [
        "H. Álvarez",
-       "J. Rueda",
-       "F. Jutglà"
+       "F. Jutglà",
+       "J. Rueda"
       ],
-      "defence": [
-       "S. Cáceres"
-      ]
+      "defence": []
      },
      "absences": [
       {
@@ -1174,8 +1174,7 @@
        "R. Terrats"
       ],
       "defence": [
-       "J. Mojica",
-       "Djené"
+       "J. Mojica"
       ]
      },
      "absences": [
@@ -1370,8 +1369,7 @@
       ],
       "defence": [
        "A. Sivera",
-       "A. Rebbach",
-       "J. Otto"
+       "A. Rebbach"
       ]
      },
      "absences": [
@@ -1417,8 +1415,8 @@
        "G. Villar"
       ],
       "defence": [
-       "F. Redondo",
-       "B. Sangaré"
+       "B. Sangaré",
+       "F. Redondo"
       ]
      },
      "absences": [
@@ -1548,12 +1546,11 @@
      ],
      "missing": {
       "attack": [
-       "D. Mella",
-       "Y. Hernández",
-       "L. Cruz"
+       "Y. Hernández"
       ],
       "defence": [
-       "G. Quagliata"
+       "G. Quagliata",
+       "D. Mella"
       ]
      },
      "absences": [
@@ -1580,8 +1577,8 @@
      ],
      "missing": {
       "attack": [
-       "B. Silva",
-       "A. Tchouaméni"
+       "A. Tchouaméni",
+       "B. Silva"
       ],
       "defence": [
        "F. Valverde"
@@ -1744,12 +1741,10 @@
      ],
      "missing": {
       "attack": [
-       "Antony",
-       "P. Fornals"
+       "Antony"
       ],
       "defence": [
-       "Natan",
-       "H. Bellerín"
+       "Natan"
       ]
      },
      "absences": [
