@@ -1,5 +1,2133 @@
 {
- "updated": "2026-12-15T01:46:55Z",
+ "updated": "2026-12-15T06:40:17Z",
  "competition": "Copa",
- "matches": []
+ "matches": [
+  {
+   "id": "401938071",
+   "start_utc": "2026-12-15T18:00:00Z",
+   "home": "Zamora CF",
+   "away": "Betis",
+   "matchday": null,
+   "prob": {
+    "1": 0.1849,
+    "X": 0.0,
+    "2": 0.8151
+   },
+   "model_prob": {
+    "1": 0.1849,
+    "X": 0.0,
+    "2": 0.8151
+   },
+   "top3": [
+    {
+     "score": "0-1",
+     "p": 0.1393
+    },
+    {
+     "score": "0-2",
+     "p": 0.1381
+    },
+    {
+     "score": "1-2",
+     "p": 0.1195
+    }
+   ],
+   "best": {
+    "score": "0-1",
+    "expected_points": 2.37,
+    "most_likely": "0-1"
+   },
+   "lambda": {
+    "home": 0.703,
+    "away": 2.108
+   },
+   "rho": -0.0377,
+   "model_weight": 0.5,
+   "odds": {
+    "1": 7.15,
+    "X": 4.85,
+    "2": 1.36
+   },
+   "profile": {
+    "home": {
+     "gf_home": 0.5,
+     "ga_home": 0.5,
+     "last5": "DWDWD"
+    },
+    "away": {
+     "gf_away": 2.9,
+     "ga_away": 1.3,
+     "last5": "WWLDW"
+    }
+   },
+   "knockout": {
+    "type": "single",
+    "first_leg": null,
+    "warning": null,
+    "extra_time": 0
+   },
+   "scored_after": "penalties",
+   "draw": null,
+   "trial": null,
+   "lineup": {
+    "status": "predicted",
+    "home": {
+     "formation": "4-4-2",
+     "starters": [
+      "F. Árbol",
+      "L. Luengo",
+      "A. Gorjón",
+      "I. Indias",
+      "D. Moreno",
+      "F. Urzain",
+      "C. Ramos",
+      "Isaiah",
+      "M. C. Bueso",
+      "P. Mascaró",
+      "J. Carbonell"
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": []
+    },
+    "away": {
+     "formation": "4-2-3-1",
+     "starters": [
+      "Á. Valles",
+      "F. Garcia",
+      "D. Llorente",
+      "M. Bartra",
+      "Á. Ortiz",
+      "N. Deossa",
+      "M. Roca",
+      "A. Ezzalzouli",
+      "Isco",
+      "J. Morante",
+      "C. Hernández"
+     ],
+     "missing": {
+      "attack": [
+       "Antony",
+       "P. Fornals"
+      ],
+      "defence": [
+       "Natan",
+       "H. Bellerín"
+      ]
+     },
+     "absences": [
+      {
+       "name": "Antony",
+       "reason": "injury (Hamstring Injury)"
+      },
+      {
+       "name": "D. Ceballos",
+       "reason": "injury (Muscle Injury)"
+      },
+      {
+       "name": "G. Lo Celso",
+       "reason": "injury (Ligament Injury)"
+      },
+      {
+       "name": "H. Bellerín",
+       "reason": "injury (Muscle Injury)"
+      },
+      {
+       "name": "Natan",
+       "reason": "injury (Muscle Injury)"
+      },
+      {
+       "name": "P. Fornals",
+       "reason": "injury (Muscle Injury)"
+      },
+      {
+       "name": "V. Gómez",
+       "reason": "injury (Back Injury)"
+      }
+     ]
+    }
+   },
+   "odds_source": "bsd"
+  },
+  {
+   "id": "401938086",
+   "start_utc": "2026-12-15T18:00:00Z",
+   "home": "CE Europa",
+   "away": "Málaga",
+   "matchday": null,
+   "prob": {
+    "1": 0.489,
+    "X": 0.0,
+    "2": 0.511
+   },
+   "model_prob": {
+    "1": 0.489,
+    "X": 0.0,
+    "2": 0.511
+   },
+   "top3": [
+    {
+     "score": "1-2",
+     "p": 0.0733
+    },
+    {
+     "score": "2-3",
+     "p": 0.0724
+    },
+    {
+     "score": "3-2",
+     "p": 0.0652
+    }
+   ],
+   "best": {
+    "score": "1-2",
+    "expected_points": 1.49,
+    "most_likely": "1-2"
+   },
+   "lambda": {
+    "home": 2.415,
+    "away": 2.226
+   },
+   "rho": -0.0377,
+   "model_weight": 0.5,
+   "odds": {
+    "1": 3.05,
+    "X": 3.44,
+    "2": 2.14
+   },
+   "profile": {
+    "home": {
+     "gf_home": 1.75,
+     "ga_home": 2.25,
+     "last5": "WLDWD"
+    },
+    "away": {
+     "gf_away": 1.67,
+     "ga_away": 0.67,
+     "last5": "DWLWW"
+    }
+   },
+   "knockout": {
+    "type": "single",
+    "first_leg": null,
+    "warning": null,
+    "extra_time": 0
+   },
+   "scored_after": "penalties",
+   "draw": null,
+   "trial": null,
+   "lineup": {
+    "status": "predicted",
+    "home": {
+     "formation": "3-4-3",
+     "starters": [
+      "L. Madrigal",
+      "A. Campeny",
+      "M. Sgró",
+      "A. Cano",
+      "E. Coto",
+      "Teto",
+      "Gori",
+      "A. T. Pérez",
+      "Y. Zayzoun",
+      "K. Noureddine",
+      "J. Mascaró"
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": []
+    },
+    "away": {
+     "formation": "4-4-2",
+     "starters": [
+      "A. Herrero",
+      "J. Salinas",
+      "C. Puga",
+      "Á. Recio",
+      "E. Galilea",
+      "D. Larrubia",
+      "P. Martínez",
+      "I. Merino",
+      "R. Enríquez",
+      "A. Niño",
+      "Chupete"
+     ],
+     "missing": {
+      "attack": [
+       "D. Lorenzo",
+       "C. Dotor"
+      ],
+      "defence": [
+       "R. Garrido"
+      ]
+     },
+     "absences": [
+      {
+       "name": "C. Dotor",
+       "reason": "injury (Muscle Injury)"
+      },
+      {
+       "name": "D. Lorenzo",
+       "reason": "injury (Calf Injury)"
+      },
+      {
+       "name": "D. Murillo",
+       "reason": "injury (Muscle Injury)"
+      },
+      {
+       "name": "F. Calero",
+       "reason": "injury (Hamstring Injury)"
+      },
+      {
+       "name": "J. Lobete",
+       "reason": "injury (Cruciate Ligament Injury)"
+      },
+      {
+       "name": "R. Garrido",
+       "reason": "injury (Hamstring Injury)"
+      }
+     ]
+    }
+   },
+   "odds_source": "bsd"
+  },
+  {
+   "id": "401938072",
+   "start_utc": "2026-12-15T20:00:00Z",
+   "home": "FC Cartagena",
+   "away": "Sevilla",
+   "matchday": null,
+   "prob": {
+    "1": 0.259,
+    "X": 0.0,
+    "2": 0.741
+   },
+   "model_prob": {
+    "1": 0.259,
+    "X": 0.0,
+    "2": 0.741
+   },
+   "top3": [
+    {
+     "score": "1-2",
+     "p": 0.106
+    },
+    {
+     "score": "1-3",
+     "p": 0.082
+    },
+    {
+     "score": "2-3",
+     "p": 0.0697
+    }
+   ],
+   "best": {
+    "score": "1-2",
+    "expected_points": 2.08,
+    "most_likely": "1-2"
+   },
+   "lambda": {
+    "home": 1.37,
+    "away": 2.549
+   },
+   "rho": -0.0377,
+   "model_weight": 0.5,
+   "odds": {
+    "1": 5.23,
+    "X": 4.25,
+    "2": 1.53
+   },
+   "profile": {
+    "home": {
+     "gf_home": 1.5,
+     "ga_home": 1.75,
+     "last5": "LWDDD"
+    },
+    "away": {
+     "gf_away": 2.7,
+     "ga_away": 1.1,
+     "last5": "WWLWW"
+    }
+   },
+   "knockout": {
+    "type": "single",
+    "first_leg": null,
+    "warning": null,
+    "extra_time": 0
+   },
+   "scored_after": "penalties",
+   "draw": null,
+   "trial": null,
+   "lineup": {
+    "status": "predicted",
+    "home": {
+     "formation": "4-2-3-1",
+     "starters": [
+      "J. Reyes",
+      "N. Martínez",
+      "I. Baz",
+      "R. Serrano",
+      "M. Jurado",
+      "P. Clavería",
+      "J. Jules Mvondo",
+      "B. Ramírez",
+      "T. Villa",
+      "Ibán",
+      "M. d. Santos"
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": []
+    },
+    "away": {
+     "formation": "4-2-3-1",
+     "starters": [
+      "O. Vlachodimos",
+      "G. Suazo",
+      "K. Salas",
+      "A. Castrin",
+      "J. Iglesias",
+      "L. Agoumé",
+      "Y. Fofana",
+      "F. Correia",
+      "P. Fernández",
+      "R. Vargas",
+      "L. Stassin"
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": [
+      {
+       "name": "A. González",
+       "reason": "injury (Cruciate Ligament Injury)"
+      },
+      {
+       "name": "I. Romero",
+       "reason": "injury (Hamstring Injury)"
+      },
+      {
+       "name": "J. Á. Carmona",
+       "reason": "injury (Broken Leg)"
+      }
+     ]
+    }
+   },
+   "odds_source": "bsd"
+  },
+  {
+   "id": "401938080",
+   "start_utc": "2026-12-15T20:00:00Z",
+   "home": "Real Zaragoza",
+   "away": "Barcelona",
+   "matchday": null,
+   "prob": {
+    "1": 0.047,
+    "X": 0.0,
+    "2": 0.953
+   },
+   "model_prob": {
+    "1": 0.047,
+    "X": 0.0,
+    "2": 0.953
+   },
+   "top3": [
+    {
+     "score": "0-5",
+     "p": 0.0771
+    },
+    {
+     "score": "0-4",
+     "p": 0.0766
+    },
+    {
+     "score": "0-6",
+     "p": 0.0647
+    }
+   ],
+   "best": {
+    "score": "0-4",
+    "expected_points": 2.3,
+    "most_likely": "0-5"
+   },
+   "lambda": {
+    "home": 0.78,
+    "away": 5.042
+   },
+   "rho": -0.0377,
+   "model_weight": 0.5,
+   "odds": {
+    "1": 15.94,
+    "X": 9.59,
+    "2": 1.11
+   },
+   "profile": {
+    "home": {
+     "gf_home": 2.33,
+     "ga_home": 0.67,
+     "last5": "DWDWW"
+    },
+    "away": {
+     "gf_away": 2.4,
+     "ga_away": 1.0,
+     "last5": "WWWLW"
+    }
+   },
+   "knockout": {
+    "type": "single",
+    "first_leg": null,
+    "warning": null,
+    "extra_time": 0
+   },
+   "scored_after": "penalties",
+   "draw": null,
+   "trial": null,
+   "lineup": {
+    "status": "predicted",
+    "home": {
+     "formation": "4-2-3-1",
+     "starters": [
+      "A. Peña",
+      "H. Pinilla",
+      "Y. Saidu",
+      "J. Gabilondo",
+      "P. Sans",
+      "T. Lucas",
+      "D. Monzón",
+      "J. Delgado",
+      "J. Tobajas",
+      "M. Cuenca",
+      "L. Torres"
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": []
+    },
+    "away": {
+     "formation": "4-3-3",
+     "starters": [
+      "J. García",
+      "A. Balde",
+      "P. Cubarsí",
+      "G. Martín",
+      "J. Koundé",
+      "Rodri",
+      "M. Bernal",
+      "Gavi",
+      "Raphinha",
+      "G. Jesus",
+      "K. Adeyemi"
+     ],
+     "missing": {
+      "attack": [
+       "Pedri",
+       "L. Yamal",
+       "A. Gordon",
+       "F. López"
+      ],
+      "defence": [
+       "J. Cancelo"
+      ]
+     },
+     "absences": [
+      {
+       "name": "A. Christensen",
+       "reason": "injury (Physical Discomfort)"
+      },
+      {
+       "name": "F. de Jong",
+       "reason": "injury (Calf Injury)"
+      },
+      {
+       "name": "H. Abdelkarim",
+       "reason": "injury (Thigh Injury)"
+      },
+      {
+       "name": "J. Cancelo",
+       "reason": "injury (Muscle Injury)"
+      },
+      {
+       "name": "L. Yamal",
+       "reason": "injury (Muscle Injury)"
+      },
+      {
+       "name": "Pedri",
+       "reason": "injury (Muscle Injury)"
+      },
+      {
+       "name": "R. Bardghji",
+       "reason": "injury (Cruciate Ligament Injury)"
+      },
+      {
+       "name": "X. Espart",
+       "reason": "injury"
+      }
+     ]
+    }
+   },
+   "odds_source": "bsd"
+  },
+  {
+   "id": "401938087",
+   "start_utc": "2026-12-15T20:00:00Z",
+   "home": "Antequera CF",
+   "away": "Villarreal",
+   "matchday": null,
+   "prob": {
+    "1": 0.2417,
+    "X": 0.0,
+    "2": 0.7583
+   },
+   "model_prob": {
+    "1": 0.2417,
+    "X": 0.0,
+    "2": 0.7583
+   },
+   "top3": [
+    {
+     "score": "1-2",
+     "p": 0.1266
+    },
+    {
+     "score": "0-2",
+     "p": 0.095
+    },
+    {
+     "score": "0-1",
+     "p": 0.091
+    }
+   ],
+   "best": {
+    "score": "1-2",
+    "expected_points": 2.21,
+    "most_likely": "1-2"
+   },
+   "lambda": {
+    "home": 1.127,
+    "away": 2.154
+   },
+   "rho": -0.0377,
+   "model_weight": 0.5,
+   "odds": {
+    "1": 6.63,
+    "X": 4.74,
+    "2": 1.39
+   },
+   "profile": {
+    "home": {
+     "gf_home": 1.33,
+     "ga_home": 0.67,
+     "last5": "WLDWW"
+    },
+    "away": {
+     "gf_away": 2.7,
+     "ga_away": 0.7,
+     "last5": "WDLWW"
+    }
+   },
+   "knockout": {
+    "type": "single",
+    "first_leg": null,
+    "warning": null,
+    "extra_time": 0
+   },
+   "scored_after": "penalties",
+   "draw": null,
+   "trial": null,
+   "lineup": {
+    "status": "predicted",
+    "home": {
+     "formation": "4-3-3",
+     "starters": [
+      "F. Perez",
+      "D. Cuenca",
+      "A. Quintana",
+      "I. P. Cuevas",
+      "J. Antón",
+      "L. Gutiérrez",
+      "R. Diz",
+      "J. Aspra",
+      "A. Gené",
+      "Agüero",
+      "D. Ilahude"
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": []
+    },
+    "away": {
+     "formation": "4-4-2",
+     "starters": [
+      "P. Gulácsi",
+      "C. Romero",
+      "L. Costa",
+      "P. Navarro",
+      "S. Mouriño",
+      "A. Moleiro",
+      "P. Gueye",
+      "S. Comesaña",
+      "N. Pépé",
+      "G. Mikautadze",
+      "A. Pérez"
+     ],
+     "missing": {
+      "attack": [
+       "T. Buchanan",
+       "C. Macia"
+      ],
+      "defence": [
+       "R. Veiga"
+      ]
+     },
+     "absences": [
+      {
+       "name": "A. Diatta",
+       "reason": "injury (Muscle Injury)"
+      },
+      {
+       "name": "N. Saliba",
+       "reason": "injury (Ankle Injury)"
+      },
+      {
+       "name": "R. Veiga",
+       "reason": "injury (Knee Injury)"
+      },
+      {
+       "name": "T. Buchanan",
+       "reason": "injury (Hamstring Injury)"
+      }
+     ]
+    }
+   },
+   "odds_source": "bsd"
+  },
+  {
+   "id": "401938082",
+   "start_utc": "2026-12-16T18:00:00Z",
+   "home": "Reus FC Reddis",
+   "away": "Real Sociedad",
+   "matchday": null,
+   "prob": {
+    "1": 0.2349,
+    "X": 0.0,
+    "2": 0.7651
+   },
+   "model_prob": {
+    "1": 0.2349,
+    "X": 0.0,
+    "2": 0.7651
+   },
+   "top3": [
+    {
+     "score": "1-2",
+     "p": 0.1324
+    },
+    {
+     "score": "0-2",
+     "p": 0.0943
+    },
+    {
+     "score": "0-1",
+     "p": 0.0918
+    }
+   ],
+   "best": {
+    "score": "1-2",
+    "expected_points": 2.26,
+    "most_likely": "1-2"
+   },
+   "lambda": {
+    "home": 1.223,
+    "away": 2.085
+   },
+   "rho": -0.0377,
+   "model_weight": 0.5,
+   "odds": {
+    "1": 9.01,
+    "X": 5.89,
+    "2": 1.25
+   },
+   "profile": {
+    "home": {
+     "gf_home": 1.25,
+     "ga_home": 1.25,
+     "last5": "DLDW"
+    },
+    "away": {
+     "gf_away": 2.4,
+     "ga_away": 0.8,
+     "last5": "DWWWD"
+    }
+   },
+   "knockout": {
+    "type": "single",
+    "first_leg": null,
+    "warning": null,
+    "extra_time": 0
+   },
+   "scored_after": "penalties",
+   "draw": null,
+   "trial": null,
+   "lineup": {
+    "status": "predicted",
+    "home": {
+     "formation": "5-4-1",
+     "starters": [
+      "D. Parra",
+      "A. Alarcón",
+      "L. Recasens",
+      "P. Fernández",
+      "S. Casals",
+      "R. Vaz",
+      "X. Jaime",
+      "A. Toscano",
+      "V. Koziello",
+      "A. Benito",
+      "A. Camara"
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": []
+    },
+    "away": {
+     "formation": "4-2-3-1",
+     "starters": [
+      "Á. Remiro",
+      "S. Gómez",
+      "J. Martin",
+      "M. Sarr",
+      "J. Aramburu",
+      "J. Gorrotxategi",
+      "C. Soler",
+      "J. Ochieng",
+      "L. Sučić",
+      "T. Kubo",
+      "M. Oyarzabal"
+     ],
+     "missing": {
+      "attack": [
+       "G. Guedes"
+      ],
+      "defence": []
+     },
+     "absences": [
+      {
+       "name": "Á. Odriozola",
+       "reason": "injury (Cruciate Ligament Injury)"
+      },
+      {
+       "name": "A. Barrenetxea",
+       "reason": "injury (Hamstring Injury)"
+      },
+      {
+       "name": "Y. Herrera",
+       "reason": "injury (Calf Injury)"
+      }
+     ]
+    }
+   },
+   "odds_source": "bsd"
+  },
+  {
+   "id": "401938085",
+   "start_utc": "2026-12-16T18:00:00Z",
+   "home": "Girona",
+   "away": "Alavés",
+   "matchday": null,
+   "prob": {
+    "1": 0.5051,
+    "X": 0.0,
+    "2": 0.4949
+   },
+   "model_prob": {
+    "1": 0.5051,
+    "X": 0.0,
+    "2": 0.4949
+   },
+   "top3": [
+    {
+     "score": "1-2",
+     "p": 0.1084
+    },
+    {
+     "score": "2-1",
+     "p": 0.1055
+    },
+    {
+     "score": "0-1",
+     "p": 0.0864
+    }
+   ],
+   "best": {
+    "score": "2-1",
+    "expected_points": 1.61,
+    "most_likely": "1-2"
+   },
+   "lambda": {
+    "home": 1.526,
+    "away": 1.393
+   },
+   "rho": -0.0377,
+   "model_weight": 0.5,
+   "odds": {
+    "1": 2.74,
+    "X": 3.4,
+    "2": 2.36
+   },
+   "profile": {
+    "home": {
+     "gf_home": 3.0,
+     "ga_home": 1.0,
+     "last5": "DDLWW"
+    },
+    "away": {
+     "gf_away": 3.44,
+     "ga_away": 0.44,
+     "last5": "WWLWW"
+    }
+   },
+   "knockout": {
+    "type": "single",
+    "first_leg": null,
+    "warning": null,
+    "extra_time": 0
+   },
+   "scored_after": "penalties",
+   "draw": null,
+   "trial": null,
+   "lineup": {
+    "status": "predicted",
+    "home": {
+     "formation": "4-4-2",
+     "starters": [
+      "P. Gazzaniga",
+      "M. Morey",
+      "A. Francés",
+      "H. J. Z. Muñoz",
+      "Á. Moreno",
+      "C. Pérez",
+      "F. Beltrán",
+      "I. González",
+      "Y. Asprilla",
+      "V. Vanat",
+      "O. Pyshchur"
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": [
+      {
+       "name": "D. van de Beek",
+       "reason": "injury (Hamstring Injury)"
+      },
+      {
+       "name": "M. Furtado",
+       "reason": "injury (Cruciate Ligament Injury)"
+      }
+     ]
+    },
+    "away": {
+     "formation": "5-3-2",
+     "starters": [
+      "A. Sivera",
+      "V. Koski",
+      "N. Valentini",
+      "X. Olaiz",
+      "N. Tenaglia",
+      "Á. Pérez",
+      "A. Blanco",
+      "P. Ibáñez",
+      "D. Suárez",
+      "T. Martínez",
+      "M. Díaz"
+     ],
+     "missing": {
+      "attack": [
+       "L. Boyé"
+      ],
+      "defence": [
+       "A. Rebbach",
+       "J. Otto"
+      ]
+     },
+     "absences": [
+      {
+       "name": "F. Garcés",
+       "reason": "injury (Cruciate Ligament Injury)"
+      },
+      {
+       "name": "H. N. Ramos",
+       "reason": "injury (Hamstring Injury)"
+      },
+      {
+       "name": "L. Boyé",
+       "reason": "injury (Groin Injury)"
+      },
+      {
+       "name": "M. Rodriguez",
+       "reason": "injury (Cruciate Ligament Injury)"
+      }
+     ]
+    }
+   },
+   "odds_source": "bsd"
+  },
+  {
+   "id": "401938088",
+   "start_utc": "2026-12-16T18:00:00Z",
+   "home": "Castellón",
+   "away": "Albacete",
+   "matchday": null,
+   "prob": {
+    "1": 0.4976,
+    "X": 0.0,
+    "2": 0.5024
+   },
+   "model_prob": {
+    "1": 0.4976,
+    "X": 0.0,
+    "2": 0.5024
+   },
+   "top3": [
+    {
+     "score": "2-1",
+     "p": 0.1248
+    },
+    {
+     "score": "1-0",
+     "p": 0.0987
+    },
+    {
+     "score": "1-2",
+     "p": 0.0898
+    }
+   ],
+   "best": {
+    "score": "2-1",
+    "expected_points": 1.68,
+    "most_likely": "2-1"
+   },
+   "lambda": {
+    "home": 1.117,
+    "away": 1.982
+   },
+   "rho": -0.0377,
+   "model_weight": 0.5,
+   "odds": {
+    "1": 1.51,
+    "X": 4.22,
+    "2": 5.38
+   },
+   "profile": {
+    "home": {
+     "gf_home": 1.0,
+     "ga_home": 0.5,
+     "last5": "WDLWW"
+    },
+    "away": {
+     "gf_away": 1.8,
+     "ga_away": 0.8,
+     "last5": "DWLWW"
+    }
+   },
+   "knockout": {
+    "type": "single",
+    "first_leg": null,
+    "warning": null,
+    "extra_time": 0
+   },
+   "scored_after": "penalties",
+   "draw": null,
+   "trial": null,
+   "lineup": {
+    "status": "predicted",
+    "home": {
+     "formation": "3-4-2-1",
+     "starters": [
+      "R. Matthys",
+      "L. Alcázar",
+      "A. Sienra",
+      "A. Jiménez",
+      "J. Mellot",
+      "M. Orozco",
+      "D. Barri",
+      "Á. Martín",
+      "P. Santiago",
+      "A. Jakobsen",
+      "I. Suero"
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": [
+      {
+       "name": "F. Brignani",
+       "reason": "injury (Cruciate Ligament Injury)"
+      },
+      {
+       "name": "F. Castillo",
+       "reason": "injury (Hamstring Injury)"
+      }
+     ]
+    },
+    "away": {
+     "formation": "4-4-2",
+     "starters": [
+      "D. Mariño",
+      "C. Neva",
+      "J. Vallejo",
+      "L. López",
+      "L. Aguado",
+      "A. Medina",
+      "A. Pacheco",
+      "S. Ortuño",
+      "R. González",
+      "A. Rubio",
+      "Higinio"
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": [
+      {
+       "name": "A. Puertas",
+       "reason": "injury (Cruciate Ligament Injury)"
+      },
+      {
+       "name": "V. Valverde",
+       "reason": "injury (Muscle Injury)"
+      }
+     ]
+    }
+   },
+   "odds_source": "bsd"
+  },
+  {
+   "id": "401938067",
+   "start_utc": "2026-12-16T20:00:00Z",
+   "home": "Rayo Majadahonda",
+   "away": "Osasuna",
+   "matchday": null,
+   "prob": {
+    "1": 0.3079,
+    "X": 0.0,
+    "2": 0.6921
+   },
+   "model_prob": {
+    "1": 0.3079,
+    "X": 0.0,
+    "2": 0.6921
+   },
+   "top3": [
+    {
+     "score": "0-1",
+     "p": 0.1503
+    },
+    {
+     "score": "1-2",
+     "p": 0.1223
+    },
+    {
+     "score": "0-2",
+     "p": 0.1151
+    }
+   ],
+   "best": {
+    "score": "0-1",
+    "expected_points": 2.18,
+    "most_likely": "0-1"
+   },
+   "lambda": {
+    "home": 0.849,
+    "away": 1.632
+   },
+   "rho": -0.0377,
+   "model_weight": 0.5,
+   "odds": {
+    "1": 4.12,
+    "X": 3.85,
+    "2": 1.72
+   },
+   "profile": {
+    "home": {
+     "gf_home": 0.5,
+     "ga_home": 2.0,
+     "last5": "LWD"
+    },
+    "away": {
+     "gf_away": 3.0,
+     "ga_away": 1.3,
+     "last5": "WDDWW"
+    }
+   },
+   "knockout": {
+    "type": "single",
+    "first_leg": null,
+    "warning": null,
+    "extra_time": 0
+   },
+   "scored_after": "penalties",
+   "draw": null,
+   "trial": null,
+   "lineup": {
+    "status": "predicted",
+    "home": {
+     "formation": "4-2-3-1",
+     "starters": [
+      "M. Prieto",
+      "Ó. Mesa",
+      "D. D. Pozo",
+      "D. Ramos",
+      "A. D. Salomón",
+      "Amaro",
+      "J. Cambra",
+      "M. Gonzaga",
+      "N. Celorio",
+      "Y. Yoshimura",
+      "R. Hernández"
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": []
+    },
+    "away": {
+     "formation": "4-2-3-1",
+     "starters": [
+      "R. Fernandez",
+      "A. Catena",
+      "E. Boyomo",
+      "U. Santos",
+      "V. Rosier",
+      "J. Moncayola",
+      "R. Moro",
+      "K. Barja",
+      "R. García",
+      "R. García",
+      "A. Budimir"
+     ],
+     "missing": {
+      "attack": [
+       "M. Gómez"
+      ],
+      "defence": []
+     },
+     "absences": [
+      {
+       "name": "A. Bretones",
+       "reason": "injury (Calf Injury)"
+      },
+      {
+       "name": "A. Fernández",
+       "reason": "injury (Calf Injury)"
+      },
+      {
+       "name": "M. Gómez",
+       "reason": "injury (Muscle Injury)"
+      }
+     ]
+    }
+   },
+   "odds_source": "bsd"
+  },
+  {
+   "id": "401938069",
+   "start_utc": "2026-12-16T20:00:00Z",
+   "home": "Sant Andreu",
+   "away": "Valencia",
+   "matchday": null,
+   "prob": {
+    "1": 0.2992,
+    "X": 0.0,
+    "2": 0.7008
+   },
+   "model_prob": {
+    "1": 0.2992,
+    "X": 0.0,
+    "2": 0.7008
+   },
+   "top3": [
+    {
+     "score": "0-1",
+     "p": 0.1353
+    },
+    {
+     "score": "1-2",
+     "p": 0.1199
+    },
+    {
+     "score": "0-2",
+     "p": 0.113
+    }
+   ],
+   "best": {
+    "score": "0-1",
+    "expected_points": 2.14,
+    "most_likely": "0-1"
+   },
+   "lambda": {
+    "home": 0.832,
+    "away": 1.796
+   },
+   "rho": -0.0377,
+   "model_weight": 0.5,
+   "odds": {
+    "1": 3.83,
+    "X": 3.55,
+    "2": 1.84
+   },
+   "profile": {
+    "home": {
+     "gf_home": 1.4,
+     "ga_home": 1.0,
+     "last5": "LDDDW"
+    },
+    "away": {
+     "gf_away": 2.6,
+     "ga_away": 0.2,
+     "last5": "WWLWW"
+    }
+   },
+   "knockout": {
+    "type": "single",
+    "first_leg": null,
+    "warning": null,
+    "extra_time": 0
+   },
+   "scored_after": "penalties",
+   "draw": null,
+   "trial": null,
+   "lineup": {
+    "status": "predicted",
+    "home": {
+     "formation": "4-3-3",
+     "starters": [
+      "I. Álvarez",
+      "E. Lucas",
+      "C. Blanco",
+      "J. Gómez",
+      "J. Méndez",
+      "Albertito",
+      "P. Darbra",
+      "D. Torices",
+      "S. Serrano",
+      "A. García",
+      "J. d. León"
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": []
+    },
+    "away": {
+     "formation": "4-4-2",
+     "starters": [
+      "S. Dimitrievski",
+      "C. Tárrega",
+      "I. Córdoba",
+      "M. Diakhaby",
+      "J. L. Gayà",
+      "R. Sato",
+      "J. Guerra",
+      "G. Rodríguez",
+      "Pepelu",
+      "A. Danjuma",
+      "U. Sadiq"
+     ],
+     "missing": {
+      "attack": [],
+      "defence": [
+       "P. Maffeo",
+       "J. De Haas"
+      ]
+     },
+     "absences": [
+      {
+       "name": "A. Dieng",
+       "reason": "injury (Hamstring Injury)"
+      },
+      {
+       "name": "D. López",
+       "reason": "injury (Cruciate Ligament Injury)"
+      },
+      {
+       "name": "J. Vázquez",
+       "reason": "injury (Muscle Injury)"
+      },
+      {
+       "name": "K. v. Oevelen",
+       "reason": "injury (Knee Injury)"
+      }
+     ]
+    }
+   },
+   "odds_source": "bsd"
+  },
+  {
+   "id": "401938081",
+   "start_utc": "2026-12-16T20:00:00Z",
+   "home": "Arosa",
+   "away": "Atlético de Madrid",
+   "matchday": null,
+   "prob": {
+    "1": 0.1259,
+    "X": 0.0,
+    "2": 0.8741
+   },
+   "model_prob": {
+    "1": 0.1259,
+    "X": 0.0,
+    "2": 0.8741
+   },
+   "top3": [
+    {
+     "score": "0-2",
+     "p": 0.1425
+    },
+    {
+     "score": "0-1",
+     "p": 0.1282
+    },
+    {
+     "score": "1-2",
+     "p": 0.1191
+    }
+   ],
+   "best": {
+    "score": "0-1",
+    "expected_points": 2.44,
+    "most_likely": "0-2"
+   },
+   "lambda": {
+    "home": 0.716,
+    "away": 2.308
+   },
+   "rho": -0.0377,
+   "model_weight": 0.5,
+   "odds": {
+    "1": 14.74,
+    "X": 8.21,
+    "2": 1.12
+   },
+   "profile": {
+    "home": {
+     "gf_home": 0.75,
+     "ga_home": 1.0,
+     "last5": "LLWW"
+    },
+    "away": {
+     "gf_away": 2.3,
+     "ga_away": 1.3,
+     "last5": "WWWLD"
+    }
+   },
+   "knockout": {
+    "type": "single",
+    "first_leg": null,
+    "warning": null,
+    "extra_time": 0
+   },
+   "scored_after": "penalties",
+   "draw": null,
+   "trial": null,
+   "lineup": {
+    "status": "predicted",
+    "home": {
+     "formation": "4-5-1",
+     "starters": [
+      "J. M. Leobalde",
+      "H. Torres",
+      "C. Pacheco",
+      "D. Morante",
+      "C. Torrado",
+      "H. Garcia",
+      "Iñaki",
+      "M. Remeseiro",
+      "M. Arellano",
+      "M. Diz",
+      "J. Rivera"
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": []
+    },
+    "away": {
+     "formation": "4-4-2",
+     "starters": [
+      "J. Oblak",
+      "M.Pubill",
+      "D. Hancko",
+      "R. Le Normand",
+      "M. Llorente",
+      "A. Grimaldo",
+      "P. Barrios",
+      "Koke",
+      "G. Simeone",
+      "K. Lee",
+      "J. David"
+     ],
+     "missing": {
+      "attack": [
+       "A. Baena",
+       "J. Álvarez"
+      ],
+      "defence": []
+     },
+     "absences": [
+      {
+       "name": "A. Lookman",
+       "reason": "injury (Knee Injury)"
+      },
+      {
+       "name": "A. Sørloth",
+       "reason": "injury (Muscle Injury)"
+      },
+      {
+       "name": "A. Baena",
+       "reason": "injury (Groin Injury)"
+      },
+      {
+       "name": "J. Álvarez",
+       "reason": "injury (Foot Injury)"
+      }
+     ]
+    }
+   },
+   "odds_source": "bsd"
+  },
+  {
+   "id": "401938084",
+   "start_utc": "2026-12-16T20:00:00Z",
+   "home": "Mirandés",
+   "away": "Deportivo de La Coruña",
+   "matchday": null,
+   "prob": {
+    "1": 0.3134,
+    "X": 0.0,
+    "2": 0.6866
+   },
+   "model_prob": {
+    "1": 0.3134,
+    "X": 0.0,
+    "2": 0.6866
+   },
+   "top3": [
+    {
+     "score": "1-2",
+     "p": 0.0769
+    },
+    {
+     "score": "2-3",
+     "p": 0.0713
+    },
+    {
+     "score": "1-3",
+     "p": 0.0684
+    }
+   ],
+   "best": {
+    "score": "1-2",
+    "expected_points": 1.85,
+    "most_likely": "1-2"
+   },
+   "lambda": {
+    "home": 1.67,
+    "away": 2.946
+   },
+   "rho": -0.0377,
+   "model_weight": 0.5,
+   "odds": {
+    "1": 3.42,
+    "X": 3.55,
+    "2": 1.95
+   },
+   "profile": {
+    "home": {
+     "gf_home": 2.0,
+     "ga_home": 3.0,
+     "last5": "LDLDD"
+    },
+    "away": {
+     "gf_away": 2.33,
+     "ga_away": 0.83,
+     "last5": "WWLWW"
+    }
+   },
+   "knockout": {
+    "type": "single",
+    "first_leg": null,
+    "warning": null,
+    "extra_time": 0
+   },
+   "scored_after": "penalties",
+   "draw": null,
+   "trial": null,
+   "lineup": {
+    "status": "predicted",
+    "home": {
+     "formation": "4-2-3-1",
+     "starters": [
+      "J. Ruiz Suarez",
+      "P. Pérez",
+      "A. Arambarri",
+      "C. Navarro",
+      "J. González",
+      "A. Verde",
+      "P. Rodríguez",
+      "A. Uzkudun",
+      "R. d. Moraes",
+      "A. Rodrigo",
+      "R. Puertolas"
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": []
+    },
+    "away": {
+     "formation": "4-4-2",
+     "starters": [
+      "L. Román",
+      "M. Loureiro",
+      "J. M. Giménez",
+      "B. Ede",
+      "A. Altimira",
+      "M. Soriano",
+      "Yayo",
+      "R. López",
+      "L. Amatucci",
+      "P. Aubameyang",
+      "B. Nsongo"
+     ],
+     "missing": {
+      "attack": [
+       "D. Mella",
+       "Y. Hernández",
+       "L. Cruz"
+      ],
+      "defence": [
+       "G. Quagliata"
+      ]
+     },
+     "absences": [
+      {
+       "name": "N. Carrillo",
+       "reason": "injury (Muscle Injury)"
+      }
+     ]
+    }
+   },
+   "odds_source": "bsd"
+  },
+  {
+   "id": "401938068",
+   "start_utc": "2026-12-17T18:00:00Z",
+   "home": "Cádiz",
+   "away": "Sporting Gijón",
+   "matchday": null,
+   "prob": {
+    "1": 0.778,
+    "X": 0.0,
+    "2": 0.222
+   },
+   "model_prob": {
+    "1": 0.778,
+    "X": 0.0,
+    "2": 0.222
+   },
+   "top3": [
+    {
+     "score": "1-0",
+     "p": 0.1497
+    },
+    {
+     "score": "2-0",
+     "p": 0.1326
+    },
+    {
+     "score": "2-1",
+     "p": 0.1248
+    }
+   ],
+   "best": {
+    "score": "1-0",
+    "expected_points": 2.35,
+    "most_likely": "1-0"
+   },
+   "lambda": {
+    "home": 1.887,
+    "away": 0.758
+   },
+   "rho": -0.0377,
+   "model_weight": 0.5,
+   "odds": null,
+   "profile": {
+    "home": {
+     "gf_home": 0.0,
+     "ga_home": 1.0,
+     "last5": "LWLWD"
+    },
+    "away": {
+     "gf_away": 1.62,
+     "ga_away": 0.5,
+     "last5": "WWLWW"
+    }
+   },
+   "knockout": {
+    "type": "single",
+    "first_leg": null,
+    "warning": null,
+    "extra_time": 0
+   },
+   "scored_after": "penalties",
+   "draw": null,
+   "trial": null,
+   "lineup": {
+    "status": "predicted",
+    "home": {
+     "formation": "4-4-2",
+     "starters": [
+      "D. Gil",
+      "N. Ukwuije",
+      "S. Arribas",
+      "G. Gocholeishvili",
+      "B. d. Jesús",
+      "J. Ontiveros",
+      "D. Z. Hidalgo",
+      "D. Rodríguez",
+      "A. Cordero",
+      "A. Garcia-Pascual",
+      "U. Izeta"
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": []
+    },
+    "away": {
+     "formation": "4-4-2",
+     "starters": [
+      "R. Yáñez",
+      "P. García",
+      "A. Cuenca",
+      "P. Vázquez",
+      "G. Rosas",
+      "G. Campos",
+      "Á. Corredera",
+      "I. Martín",
+      "N. Iosifov",
+      "J. Otero",
+      "A. Ferrari"
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": [
+      {
+       "name": "A. Sarco",
+       "reason": "injury (Muscle Injury)"
+      },
+      {
+       "name": "M. Rodriguez",
+       "reason": "injury (Muscle Injury)"
+      }
+     ]
+    }
+   },
+   "odds_source": null
+  },
+  {
+   "id": "401938073",
+   "start_utc": "2026-12-17T18:00:00Z",
+   "home": "FC Andorra",
+   "away": "Tenerife",
+   "matchday": null,
+   "prob": {
+    "1": 0.4371,
+    "X": 0.0,
+    "2": 0.5629
+   },
+   "model_prob": {
+    "1": 0.4371,
+    "X": 0.0,
+    "2": 0.5629
+   },
+   "top3": [
+    {
+     "score": "0-1",
+     "p": 0.1181
+    },
+    {
+     "score": "1-2",
+     "p": 0.1152
+    },
+    {
+     "score": "1-0",
+     "p": 0.0975
+    }
+   ],
+   "best": {
+    "score": "0-1",
+    "expected_points": 1.8,
+    "most_likely": "0-1"
+   },
+   "lambda": {
+    "home": 1.171,
+    "away": 1.407
+   },
+   "rho": -0.0377,
+   "model_weight": 0.5,
+   "odds": null,
+   "profile": {
+    "home": {
+     "gf_home": 0.0,
+     "ga_home": 1.0,
+     "last5": "LWLWD"
+    },
+    "away": {
+     "gf_away": 1.86,
+     "ga_away": 0.57,
+     "last5": "LWLWW"
+    }
+   },
+   "knockout": {
+    "type": "single",
+    "first_leg": null,
+    "warning": null,
+    "extra_time": 0
+   },
+   "scored_after": "penalties",
+   "draw": null,
+   "trial": null,
+   "lineup": {
+    "status": "predicted",
+    "home": {
+     "formation": "4-3-3",
+     "starters": [
+      "J. Owono",
+      "T. Carrique",
+      "M. Bombardo",
+      "L. Spatz",
+      "J. S. Serrano",
+      "M. Doménech",
+      "R. Schneider",
+      "E. Akman",
+      "E. Sali",
+      "H. Lopez",
+      "M. Sidibe"
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": []
+    },
+    "away": {
+     "formation": "4-4-2",
+     "starters": [
+      "D. Martín",
+      "D. R. Ramos",
+      "A. Landázuri",
+      "N. Viereck",
+      "J. Moreno",
+      "N. Gil",
+      "F. Assis",
+      "A. Krdžalić",
+      "Juanjo",
+      "E. Gallego",
+      "C. Gomis"
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": []
+    }
+   },
+   "odds_source": null
+  },
+  {
+   "id": "401938070",
+   "start_utc": "2026-12-17T20:00:00Z",
+   "home": "Granada",
+   "away": "Athletic Club",
+   "matchday": null,
+   "prob": {
+    "1": 0.4156,
+    "X": 0.0,
+    "2": 0.5844
+   },
+   "model_prob": {
+    "1": 0.4156,
+    "X": 0.0,
+    "2": 0.5844
+   },
+   "top3": [
+    {
+     "score": "1-2",
+     "p": 0.1177
+    },
+    {
+     "score": "0-1",
+     "p": 0.0936
+    },
+    {
+     "score": "2-1",
+     "p": 0.0934
+    }
+   ],
+   "best": {
+    "score": "1-2",
+    "expected_points": 1.83,
+    "most_likely": "1-2"
+   },
+   "lambda": {
+    "home": 1.304,
+    "away": 1.643
+   },
+   "rho": -0.0377,
+   "model_weight": 0.5,
+   "odds": null,
+   "profile": {
+    "home": {
+     "gf_home": 0.5,
+     "ga_home": 1.5,
+     "last5": "WWLWW"
+    },
+    "away": {
+     "gf_away": 2.0,
+     "ga_away": 0.6,
+     "last5": "WLLWW"
+    }
+   },
+   "knockout": {
+    "type": "single",
+    "first_leg": null,
+    "warning": null,
+    "extra_time": 0
+   },
+   "scored_after": "penalties",
+   "draw": null,
+   "trial": null,
+   "lineup": {
+    "status": "predicted",
+    "home": {
+     "formation": "4-3-3",
+     "starters": [
+      "A. Flores",
+      "D. Pampín",
+      "M. L. Maroto",
+      "J. Flores",
+      "S. Lopez",
+      "G. Gumbau",
+      "R. Alcaraz",
+      "K. Bamba",
+      "J. Pascual",
+      "J. M. Arnáiz",
+      "O. Emeka"
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": [
+      {
+       "name": "P. Jimenez",
+       "reason": "injury (Muscle Injury)"
+      },
+      {
+       "name": "S. Rodelas",
+       "reason": "injury (Muscle Injury)"
+      }
+     ]
+    },
+    "away": {
+     "formation": "4-2-3-1",
+     "starters": [
+      "U. Simón",
+      "Y. Berchiche",
+      "A. Laporte",
+      "A. Paredes",
+      "H. Rincón",
+      "B. Gerenabarrena",
+      "B. Prados",
+      "N. Williams",
+      "P. Canales",
+      "Á. Berenguer",
+      "I. Williams"
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": [
+      {
+       "name": "D. Vivian",
+       "reason": "injury (Calf Injury)"
+      },
+      {
+       "name": "U. Eguíluz",
+       "reason": "injury (Cruciate Ligament Injury)"
+      }
+     ]
+    }
+   },
+   "odds_source": null
+  },
+  {
+   "id": "401938083",
+   "start_utc": "2026-12-17T20:00:00Z",
+   "home": "Real Ávila",
+   "away": "Real Madrid",
+   "matchday": null,
+   "prob": {
+    "1": 0.0864,
+    "X": 0.0,
+    "2": 0.9136
+   },
+   "model_prob": {
+    "1": 0.0864,
+    "X": 0.0,
+    "2": 0.9136
+   },
+   "top3": [
+    {
+     "score": "0-2",
+     "p": 0.1163
+    },
+    {
+     "score": "0-3",
+     "p": 0.1133
+    },
+    {
+     "score": "1-2",
+     "p": 0.0948
+    }
+   ],
+   "best": {
+    "score": "0-2",
+    "expected_points": 2.41,
+    "most_likely": "0-2"
+   },
+   "lambda": {
+    "home": 0.695,
+    "away": 2.986
+   },
+   "rho": -0.0377,
+   "model_weight": 0.5,
+   "odds": null,
+   "profile": {
+    "home": {
+     "gf_home": 0.67,
+     "ga_home": 0.5,
+     "last5": "DDDDW"
+    },
+    "away": {
+     "gf_away": 2.62,
+     "ga_away": 1.5,
+     "last5": "WLDWL"
+    }
+   },
+   "knockout": {
+    "type": "single",
+    "first_leg": null,
+    "warning": null,
+    "extra_time": 0
+   },
+   "scored_after": "penalties",
+   "draw": null,
+   "trial": null,
+   "lineup": {
+    "status": "predicted",
+    "home": {
+     "formation": "3-4-3",
+     "starters": [
+      "Á. Cortés",
+      "Ó. d. Frutos",
+      "B. Diallo",
+      "J. d. Amo",
+      "A. M. García",
+      "F. Díaz",
+      "M. d. l. Peña",
+      "G. Castrillejo",
+      "D. Gonzalez",
+      "M. Ndiaye",
+      "A. Molina"
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": []
+    },
+    "away": {
+     "formation": "4-2-3-1",
+     "starters": [
+      "T. Courtois",
+      "M. Cucurella",
+      "D. Huijsen",
+      "A. Rüdiger",
+      "T. Alexander-Arnold",
+      "J. Bellingham",
+      "E. Camavinga",
+      "Vinícius Jr.",
+      "A. Güler",
+      "Y. Diomande",
+      "K. Mbappé"
+     ],
+     "missing": {
+      "attack": [
+       "B. Silva",
+       "A. Tchouaméni"
+      ],
+      "defence": [
+       "F. Valverde"
+      ]
+     },
+     "absences": [
+      {
+       "name": "F. Valverde",
+       "reason": "injury (Achilles Tendon Injury)"
+      },
+      {
+       "name": "I. Konaté",
+       "reason": "injury (Muscle Injury)"
+      },
+      {
+       "name": "R. Asencio",
+       "reason": "injury (Leg Injury)"
+      },
+      {
+       "name": "Rodrygo",
+       "reason": "injury (Cruciate Ligament Injury)"
+      }
+     ]
+    }
+   },
+   "odds_source": null
+  }
+ ]
 }

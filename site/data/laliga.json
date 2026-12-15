@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T01:46:55Z",
+ "updated": "2026-12-15T06:40:17Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -9,23 +9,23 @@
    "away": "Racing de Santander",
    "matchday": 17,
    "prob": {
-    "1": 0.6245,
-    "X": 0.2063,
-    "2": 0.1692
+    "1": 0.6243,
+    "X": 0.2067,
+    "2": 0.169
    },
    "model_prob": {
-    "1": 0.5999,
-    "X": 0.2056,
-    "2": 0.1945
+    "1": 0.5998,
+    "X": 0.2058,
+    "2": 0.1944
    },
    "top3": [
     {
      "score": "2-1",
-     "p": 0.0956
+     "p": 0.0955
     },
     {
      "score": "1-1",
-     "p": 0.0842
+     "p": 0.0843
     },
     {
      "score": "3-1",
@@ -45,7 +45,7 @@
    "model_weight": 0.5,
    "odds": {
     "1": 1.5,
-    "X": 4.54,
+    "X": 4.53,
     "2": 5.54
    },
    "profile": {
@@ -63,7 +63,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2056,
+    "prob": 0.2058,
     "level": "low",
     "points_1_1": 0.87,
     "gap_1_1": 0.83
@@ -128,21 +128,21 @@
      "formation": "4-2-3-1",
      "starters": [
       "L. Gómez",
-      "P. Felipe",
       "J. Salinas",
+      "P. Felipe",
       "J. Belocian",
       "F. González",
       "I. Vicente",
       "S. Canales",
-      "Y. Zabiri",
-      "M. Prati",
       "G. Guliashvili",
-      "J. Agirrezabala"
+      "M. Prati",
+      "J. Agirrezabala",
+      "Y. Zabiri"
      ],
      "missing": {
       "attack": [
-       "I. Luque",
-       "I. Martín"
+       "I. Martín",
+       "I. Luque"
       ],
       "defence": [
        "P. Ramón"
@@ -267,9 +267,9 @@
      "starters": [
       "S. Dimitrievski",
       "C. Tárrega",
-      "J. L. Gayà",
       "I. Córdoba",
-      "A. Martínez",
+      "M. Diakhaby",
+      "J. L. Gayà",
       "R. Sato",
       "J. Guerra",
       "G. Rodríguez",
@@ -278,11 +278,10 @@
       "U. Sadiq"
      ],
      "missing": {
-      "attack": [
-       "L. Rioja"
-      ],
+      "attack": [],
       "defence": [
-       "P. Maffeo"
+       "P. Maffeo",
+       "J. De Haas"
       ]
      },
      "absences": [
@@ -312,25 +311,22 @@
      "formation": "4-2-3-1",
      "starters": [
       "A. Fortuño",
-      "Q. Hartman",
+      "R. Hinojo",
       "L. Cabrera",
       "C. Riedel",
-      "J. Á. López",
+      "O. E. Hilali",
       "E. Expósito",
       "P. Lozano",
       "B. Zaragoza",
       "J. Hernández",
       "A. S. Vargas",
-      "P. Milla"
+      "R. Fernández"
      ],
      "missing": {
       "attack": [
-       "R. Fernández"
+       "Q. Hartman"
       ],
-      "defence": [
-       "O. E. Hilali",
-       "R. Hinojo"
-      ]
+      "defence": []
      },
      "absences": [
       {
@@ -340,14 +336,6 @@
       {
        "name": "G. Moscardo",
        "reason": "injury (Cruciate Ligament Injury)"
-      },
-      {
-       "name": "O. E. Hilali",
-       "reason": "red card suspension"
-      },
-      {
-       "name": "R. Fernández",
-       "reason": "injury (Knee Injury)"
       },
       {
        "name": "U. González",
@@ -365,32 +353,32 @@
    "away": "Villarreal",
    "matchday": 17,
    "prob": {
-    "1": 0.3254,
-    "X": 0.2655,
-    "2": 0.4091
+    "1": 0.324,
+    "X": 0.2653,
+    "2": 0.4107
    },
    "model_prob": {
-    "1": 0.2977,
+    "1": 0.2971,
     "X": 0.2593,
-    "2": 0.443
+    "2": 0.4436
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1221
+     "p": 0.122
     },
     {
      "score": "1-2",
-     "p": 0.0881
+     "p": 0.0883
     },
     {
      "score": "0-1",
-     "p": 0.0805
+     "p": 0.0807
     }
    ],
    "best": {
     "score": "1-2",
-    "expected_points": 1.35,
+    "expected_points": 1.36,
     "most_likely": "1-1"
    },
    "lambda": {
@@ -400,9 +388,9 @@
    "rho": -0.0559,
    "model_weight": 0.5,
    "odds": {
-    "1": 2.88,
+    "1": 2.89,
     "X": 3.53,
-    "2": 2.29
+    "2": 2.28
    },
    "profile": {
     "home": {
@@ -442,24 +430,24 @@
      "Villarreal concede 3.9 shots on target per match away from home (home sides' average: 5.2).",
      "Villarreal average 5.5 corners per match away from home (away sides' average: 4.4)."
     ],
-    "probability": "Osasuna win 33%, draw 27%, Villarreal win 41%."
+    "probability": "Osasuna win 32%, draw 27%, Villarreal win 41%."
    },
    "lineup": {
     "status": "predicted",
     "home": {
      "formation": "4-2-3-1",
      "starters": [
-      "S. Herrera",
-      "E. Boyomo",
+      "R. Fernandez",
       "A. Catena",
+      "E. Boyomo",
+      "U. Santos",
       "V. Rosier",
-      "D. Rico",
       "J. Moncayola",
       "R. Moro",
-      "A. Budimir",
-      "R. García",
       "K. Barja",
-      "R. García"
+      "R. García",
+      "R. García",
+      "A. Budimir"
      ],
      "missing": {
       "attack": [
@@ -486,20 +474,21 @@
      "formation": "4-4-2",
      "starters": [
       "P. Gulácsi",
-      "L. Costa",
-      "S. Mouriño",
-      "A. Freeman",
       "C. Romero",
+      "L. Costa",
+      "P. Navarro",
+      "S. Mouriño",
+      "A. Moleiro",
       "P. Gueye",
       "S. Comesaña",
-      "C. Macia",
-      "A. Moleiro",
+      "N. Pépé",
       "G. Mikautadze",
-      "T. Oluwaseyi"
+      "A. Pérez"
      ],
      "missing": {
       "attack": [
-       "T. Buchanan"
+       "T. Buchanan",
+       "C. Macia"
       ],
       "defence": [
        "R. Veiga"
@@ -534,14 +523,14 @@
    "away": "Real Sociedad",
    "matchday": 17,
    "prob": {
-    "1": 0.8426,
-    "X": 0.096,
+    "1": 0.8419,
+    "X": 0.0967,
     "2": 0.0614
    },
    "model_prob": {
-    "1": 0.8466,
-    "X": 0.0948,
-    "2": 0.0586
+    "1": 0.8463,
+    "X": 0.0952,
+    "2": 0.0585
    },
    "top3": [
     {
@@ -570,8 +559,8 @@
    "model_weight": 0.5,
    "odds": {
     "1": 1.12,
-    "X": 9.83,
-    "2": 15.38
+    "X": 9.75,
+    "2": 15.37
    },
    "profile": {
     "home": {
@@ -588,7 +577,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.0948,
+    "prob": 0.0952,
     "level": "low",
     "points_1_1": 0.39,
     "gap_1_1": 1.71
@@ -619,21 +608,23 @@
      "formation": "4-3-3",
      "starters": [
       "J. García",
+      "A. Balde",
       "P. Cubarsí",
       "G. Martín",
       "J. Koundé",
-      "E. García",
-      "Raphinha",
-      "F. López",
       "Rodri",
-      "A. Gordon",
-      "K. Adeyemi",
-      "G. Jesus"
+      "M. Bernal",
+      "Gavi",
+      "Raphinha",
+      "G. Jesus",
+      "K. Adeyemi"
      ],
      "missing": {
       "attack": [
        "Pedri",
-       "L. Yamal"
+       "L. Yamal",
+       "A. Gordon",
+       "F. López"
       ],
       "defence": [
        "J. Cancelo"
@@ -678,19 +669,21 @@
      "formation": "4-2-3-1",
      "starters": [
       "Á. Remiro",
+      "S. Gómez",
       "J. Martin",
       "M. Sarr",
-      "I. Zubeldia",
-      "S. Gómez",
+      "J. Aramburu",
       "J. Gorrotxategi",
-      "G. Guedes",
-      "M. Oyarzabal",
+      "C. Soler",
+      "J. Ochieng",
       "L. Sučić",
-      "O. S. Óskarsson",
-      "C. Soler"
+      "T. Kubo",
+      "M. Oyarzabal"
      ],
      "missing": {
-      "attack": [],
+      "attack": [
+       "G. Guedes"
+      ],
       "defence": []
      },
      "absences": [
@@ -718,14 +711,14 @@
    "away": "Málaga",
    "matchday": 17,
    "prob": {
-    "1": 0.5788,
-    "X": 0.2344,
-    "2": 0.1868
+    "1": 0.5791,
+    "X": 0.234,
+    "2": 0.1869
    },
    "model_prob": {
-    "1": 0.6163,
-    "X": 0.2248,
-    "2": 0.1589
+    "1": 0.6165,
+    "X": 0.2245,
+    "2": 0.159
    },
    "top3": [
     {
@@ -738,7 +731,7 @@
     },
     {
      "score": "1-1",
-     "p": 0.107
+     "p": 0.1069
     }
    ],
    "best": {
@@ -754,7 +747,7 @@
    "model_weight": 0.5,
    "odds": {
     "1": 1.62,
-    "X": 4.0,
+    "X": 4.01,
     "2": 5.02
    },
    "profile": {
@@ -772,9 +765,9 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2248,
+    "prob": 0.2245,
     "level": "low",
-    "points_1_1": 1.0,
+    "points_1_1": 0.99,
     "gap_1_1": 0.81
    },
    "trial": {
@@ -803,23 +796,25 @@
      "formation": "4-2-3-1",
      "starters": [
       "E. Audero",
-      "A. Rațiu",
+      "P. I. Ciss",
       "U. López",
       "A. Pedrosa",
-      "M. Sadick",
-      "P. I. Ciss",
+      "A. Rațiu",
       "Á. García",
-      "J. de Frutos",
       "G. B. Samake",
-      "S. Camello",
+      "G. Tsitaishvili",
+      "I. Palazón",
+      "J. de Frutos",
       "R. Nteka"
      ],
      "missing": {
       "attack": [
+       "S. Camello",
        "P. Díaz"
       ],
       "defence": [
-       "F. Lejeune"
+       "F. Lejeune",
+       "M. Sadick"
       ]
      },
      "absences": [
@@ -858,10 +853,12 @@
      ],
      "missing": {
       "attack": [
-       "C. Dotor",
-       "D. Lorenzo"
+       "D. Lorenzo",
+       "C. Dotor"
       ],
-      "defence": []
+      "defence": [
+       "R. Garrido"
+      ]
      },
      "absences": [
       {
@@ -988,25 +985,27 @@
     "home": {
      "formation": "3-4-3",
      "starters": [
-      "I. Radu",
-      "Y. Lago",
+      "I. Villar",
       "M. Alonso",
-      "A. Faye",
+      "Y. Lago",
       "J. Galán",
       "J. Rodríguez",
+      "A. Faye",
       "H. Burcio",
       "I. Moriba",
-      "W. Swedberg",
       "P. Durán",
-      "H. González"
+      "W. Swedberg",
+      "I. Radu"
      ],
      "missing": {
       "attack": [
        "H. Álvarez",
-       "F. Jutglà",
-       "J. Rueda"
+       "J. Rueda",
+       "F. Jutglà"
       ],
-      "defence": []
+      "defence": [
+       "S. Cáceres"
+      ]
      },
      "absences": [
       {
@@ -1027,22 +1026,21 @@
      "formation": "4-4-2",
      "starters": [
       "J. Oblak",
-      "M. Llorente",
-      "D. Hancko",
       "M.Pubill",
+      "D. Hancko",
       "R. Le Normand",
+      "M. Llorente",
       "A. Grimaldo",
-      "G. Simeone",
       "P. Barrios",
       "Koke",
-      "J. David",
-      "M. Domenech"
+      "G. Simeone",
+      "K. Lee",
+      "J. David"
      ],
      "missing": {
       "attack": [
        "A. Baena",
-       "J. Álvarez",
-       "K. Lee"
+       "J. Álvarez"
       ],
       "defence": []
      },
@@ -1161,9 +1159,9 @@
      "starters": [
       "D. Soria",
       "A. García",
-      "N. Gudelj",
       "S. Boselli",
-      "J. Mojica",
+      "S. Sazonov",
+      "N. Gudelj",
       "M. Martín",
       "F. Serrano",
       "A. Risco",
@@ -1175,7 +1173,10 @@
       "attack": [
        "R. Terrats"
       ],
-      "defence": []
+      "defence": [
+       "J. Mojica",
+       "Djené"
+      ]
      },
      "absences": [
       {
@@ -1217,19 +1218,20 @@
      "starters": [
       "M. Ryan",
       "A. Mandi",
-      "N. Pérez",
       "Adri",
-      "M. Santos",
+      "I. Ndukwe",
+      "N. Pérez",
       "J. A. Olasagasti",
       "R. Brugué",
       "T. Fernández",
       "V. García",
-      "I. Romero",
-      "P. Ratkov"
+      "E. Eyong",
+      "Y. Musuayi"
      ],
      "missing": {
       "attack": [
-       "D. Requena"
+       "D. Requena",
+       "I. Romero"
       ],
       "defence": []
      },
@@ -1266,27 +1268,27 @@
    "away": "Elche",
    "matchday": 17,
    "prob": {
-    "1": 0.5299,
-    "X": 0.2584,
-    "2": 0.2117
+    "1": 0.5295,
+    "X": 0.2589,
+    "2": 0.2116
    },
    "model_prob": {
-    "1": 0.4971,
-    "X": 0.2645,
+    "1": 0.4969,
+    "X": 0.2647,
     "2": 0.2384
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1261
+     "p": 0.1262
     },
     {
      "score": "1-0",
-     "p": 0.1133
+     "p": 0.1132
     },
     {
      "score": "2-1",
-     "p": 0.099
+     "p": 0.0989
     }
    ],
    "best": {
@@ -1302,7 +1304,7 @@
    "model_weight": 0.5,
    "odds": {
     "1": 1.77,
-    "X": 3.63,
+    "X": 3.62,
     "2": 4.43
    },
    "profile": {
@@ -1320,10 +1322,10 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2645,
+    "prob": 0.2647,
     "level": "medium",
     "points_1_1": 1.17,
-    "gap_1_1": 0.41
+    "gap_1_1": 0.4
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
@@ -1352,24 +1354,24 @@
      "starters": [
       "A. Rodríguez",
       "V. Koski",
-      "N. Tenaglia",
-      "J. Otto",
       "N. Valentini",
-      "Y. Enriquez",
+      "X. Olaiz",
+      "N. Tenaglia",
       "Á. Pérez",
       "A. Blanco",
       "P. Ibáñez",
+      "D. Suárez",
       "T. Martínez",
       "M. Díaz"
      ],
      "missing": {
       "attack": [
-       "D. Suárez",
        "L. Boyé"
       ],
       "defence": [
        "A. Sivera",
-       "A. Rebbach"
+       "A. Rebbach",
+       "J. Otto"
       ]
      },
      "absences": [
@@ -1415,8 +1417,8 @@
        "G. Villar"
       ],
       "defence": [
-       "B. Sangaré",
-       "F. Redondo"
+       "F. Redondo",
+       "B. Sangaré"
       ]
      },
      "absences": [
@@ -1448,14 +1450,14 @@
    "away": "Real Madrid",
    "matchday": 17,
    "prob": {
-    "1": 0.1085,
+    "1": 0.1084,
     "X": 0.1594,
-    "2": 0.7321
+    "2": 0.7322
    },
    "model_prob": {
-    "1": 0.1289,
+    "1": 0.1288,
     "X": 0.1874,
-    "2": 0.6837
+    "2": 0.6838
    },
    "top3": [
     {
@@ -1483,7 +1485,7 @@
    "rho": -0.0559,
    "model_weight": 0.5,
    "odds": {
-    "1": 8.64,
+    "1": 8.65,
     "X": 5.88,
     "2": 1.28
    },
@@ -1542,15 +1544,16 @@
       "R. López",
       "L. Amatucci",
       "P. Aubameyang",
-      "Y. Hernández"
+      "B. Nsongo"
      ],
      "missing": {
       "attack": [
-       "B. Nsongo"
+       "D. Mella",
+       "Y. Hernández",
+       "L. Cruz"
       ],
       "defence": [
-       "G. Quagliata",
-       "D. Mella"
+       "G. Quagliata"
       ]
      },
      "absences": [
@@ -1564,20 +1567,21 @@
      "formation": "4-2-3-1",
      "starters": [
       "T. Courtois",
-      "D. Huijsen",
       "M. Cucurella",
-      "A. Tchouaméni",
+      "D. Huijsen",
       "A. Rüdiger",
-      "A. Güler",
+      "T. Alexander-Arnold",
       "J. Bellingham",
-      "Y. Diomande",
       "E. Camavinga",
       "Vinícius Jr.",
+      "A. Güler",
+      "Y. Diomande",
       "K. Mbappé"
      ],
      "missing": {
       "attack": [
-       "B. Silva"
+       "B. Silva",
+       "A. Tchouaméni"
       ],
       "defence": [
        "F. Valverde"
@@ -1699,22 +1703,18 @@
       "U. Simón",
       "Y. Berchiche",
       "A. Laporte",
-      "B. Gerenabarrena",
       "A. Paredes",
-      "Á. Berenguer",
-      "I. Williams",
-      "C. I. Mitogo",
+      "H. Rincón",
+      "B. Gerenabarrena",
+      "B. Prados",
       "N. Williams",
-      "M. Sannadi",
-      "J. V. Hurtado"
+      "P. Canales",
+      "Á. Berenguer",
+      "I. Williams"
      ],
      "missing": {
-      "attack": [
-       "P. Canales"
-      ],
-      "defence": [
-       "H. Rincón"
-      ]
+      "attack": [],
+      "defence": []
      },
      "absences": [
       {
@@ -1731,23 +1731,25 @@
      "formation": "4-2-3-1",
      "starters": [
       "Á. Valles",
-      "D. Llorente",
       "F. Garcia",
+      "D. Llorente",
       "M. Bartra",
       "Á. Ortiz",
+      "N. Deossa",
+      "M. Roca",
       "A. Ezzalzouli",
       "Isco",
-      "C. Hernández",
-      "N. Deossa",
-      "T. Parrott",
-      "M. Roca"
+      "J. Morante",
+      "C. Hernández"
      ],
      "missing": {
       "attack": [
-       "Antony"
+       "Antony",
+       "P. Fornals"
       ],
       "defence": [
-       "Natan"
+       "Natan",
+       "H. Bellerín"
       ]
      },
      "absences": [

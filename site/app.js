@@ -12,7 +12,7 @@ const ADJUSTMENTS = {
 const COMPS = {
   laliga: { name: "LaLiga", file: "data/laliga.json", empty: "No upcoming matches yet." },
   champions: { name: "Champions", file: "data/champions.json", empty: "No Champions League matches in the next 10 days." },
-  copa: { name: "Copa", file: "data/copa.json", empty: "Kicktipp starts the Copa at the round of 16 (January). No matches yet." },
+  copa: { name: "Copa", file: "data/copa.json", empty: "Kicktipp counts the Copa from the round of 32. No matches yet." },
   bar: { name: "Bar pool", file: "data/bar.json", empty: "No predictions for the weekend yet." },
 };
 
