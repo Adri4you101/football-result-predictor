@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T17:21:04Z",
+ "updated": "2026-12-15T17:31:21Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -181,27 +181,27 @@
    "away": "Espanyol",
    "matchday": 17,
    "prob": {
-    "1": 0.4372,
-    "X": 0.2852,
-    "2": 0.2776
+    "1": 0.4375,
+    "X": 0.2846,
+    "2": 0.2779
    },
    "model_prob": {
-    "1": 0.4279,
-    "X": 0.295,
-    "2": 0.2771
+    "1": 0.4281,
+    "X": 0.2947,
+    "2": 0.2772
    },
    "top3": [
     {
      "score": "1-0",
-     "p": 0.1356
+     "p": 0.1357
     },
     {
      "score": "1-1",
-     "p": 0.1351
+     "p": 0.1349
     },
     {
      "score": "0-0",
-     "p": 0.1178
+     "p": 0.1177
     }
    ],
    "best": {
@@ -217,7 +217,7 @@
    "model_weight": 0.5,
    "odds": {
     "1": 2.14,
-    "X": 3.28,
+    "X": 3.29,
     "2": 3.37
    },
    "profile": {
@@ -235,7 +235,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.295,
+    "prob": 0.2947,
     "level": "high",
     "points_1_1": 1.29,
     "gap_1_1": 0.21
@@ -258,7 +258,7 @@
      "Espanyol average 3.4 shots on target per match away from home (away sides' average: 4.2).",
      "Espanyol average 3.8 corners per match away from home (away sides' average: 4.4)."
     ],
-    "probability": "Valencia win 44%, draw 29%, Espanyol win 28%."
+    "probability": "Valencia win 44%, draw 28%, Espanyol win 28%."
    },
    "lineup": {
     "status": "predicted",
@@ -715,14 +715,14 @@
    "away": "Málaga",
    "matchday": 17,
    "prob": {
-    "1": 0.587,
+    "1": 0.5868,
     "X": 0.2313,
-    "2": 0.1817
+    "2": 0.1819
    },
    "model_prob": {
-    "1": 0.6204,
+    "1": 0.6203,
     "X": 0.2232,
-    "2": 0.1564
+    "2": 0.1565
    },
    "top3": [
     {
@@ -752,7 +752,7 @@
    "odds": {
     "1": 1.6,
     "X": 4.06,
-    "2": 5.17
+    "2": 5.16
    },
    "profile": {
     "home": {
@@ -903,19 +903,19 @@
    "away": "Atlético de Madrid",
    "matchday": 17,
    "prob": {
-    "1": 0.2373,
-    "X": 0.2679,
-    "2": 0.4948
+    "1": 0.2369,
+    "X": 0.2681,
+    "2": 0.495
    },
    "model_prob": {
-    "1": 0.2642,
-    "X": 0.2674,
-    "2": 0.4684
+    "1": 0.264,
+    "X": 0.2675,
+    "2": 0.4685
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1272
+     "p": 0.1273
     },
     {
      "score": "0-1",
@@ -923,7 +923,7 @@
     },
     {
      "score": "1-2",
-     "p": 0.0969
+     "p": 0.097
     }
    ],
    "best": {
@@ -938,7 +938,7 @@
    "rho": -0.0559,
    "model_weight": 0.5,
    "odds": {
-    "1": 3.94,
+    "1": 3.95,
     "X": 3.49,
     "2": 1.89
    },
@@ -957,7 +957,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2674,
+    "prob": 0.2675,
     "level": "medium",
     "points_1_1": 1.18,
     "gap_1_1": 0.28
@@ -980,7 +980,7 @@
      "Atlético de Madrid average 5.8 shots on target per match away from home (away sides' average: 4.2).",
      "Atlético de Madrid average 5.9 corners per match away from home (away sides' average: 4.4)."
     ],
-    "probability": "Celta win 24%, draw 27%, Atlético de Madrid win 49%."
+    "probability": "Celta win 24%, draw 27%, Atlético de Madrid win 50%."
    },
    "lineup": {
     "status": "predicted",
@@ -1452,8 +1452,8 @@
    "away": "Real Madrid",
    "matchday": 17,
    "prob": {
-    "1": 0.1077,
-    "X": 0.1589,
+    "1": 0.1078,
+    "X": 0.1588,
     "2": 0.7334
    },
    "model_prob": {
@@ -1468,7 +1468,7 @@
     },
     {
      "score": "0-1",
-     "p": 0.1123
+     "p": 0.1122
     },
     {
      "score": "1-2",
@@ -1487,7 +1487,7 @@
    "rho": -0.0559,
    "model_weight": 0.5,
    "odds": {
-    "1": 8.72,
+    "1": 8.71,
     "X": 5.91,
     "2": 1.28
    },
@@ -1617,19 +1617,19 @@
    "away": "Betis",
    "matchday": 17,
    "prob": {
-    "1": 0.467,
-    "X": 0.2566,
-    "2": 0.2764
+    "1": 0.4671,
+    "X": 0.2573,
+    "2": 0.2756
    },
    "model_prob": {
     "1": 0.4485,
-    "X": 0.2631,
-    "2": 0.2884
+    "X": 0.2634,
+    "2": 0.2881
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1253
+     "p": 0.1254
     },
     {
      "score": "1-0",
@@ -1653,8 +1653,8 @@
    "model_weight": 0.5,
    "odds": {
     "1": 2.0,
-    "X": 3.64,
-    "2": 3.38
+    "X": 3.63,
+    "2": 3.39
    },
    "profile": {
     "home": {
@@ -1671,9 +1671,9 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2631,
+    "prob": 0.2634,
     "level": "medium",
-    "points_1_1": 1.16,
+    "points_1_1": 1.17,
     "gap_1_1": 0.25
    },
    "trial": {
