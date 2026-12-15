@@ -152,12 +152,12 @@ def find_first_leg(matches: list, second_leg) -> tuple[int, int] | None:
 
 def match_matrix(model, p, all_matches: list):
     """(90' matrix, extra-time parameters or None, first leg, warning) of an ESPN match."""
-    from frp.model.knockout import (CHAMPIONS_LEAGUE_PHASE_DRAW_FACTOR, ROUNDS_WITHOUT_EXTRA_TIME, adjust_draws,
-                                    extra_time_difference)
+    from frp.model.knockout import (CHAMPIONS_LEAGUE_PHASE_DRAW_FACTOR, ROUNDS_WITHOUT_EXTRA_TIME, SCORED_AT_90,
+                                    adjust_draws, extra_time_difference)
     lh, la = lambdas(model, p.home, p.away, competition=p.competition, neutral=p.neutral)
     first_leg = find_first_leg(all_matches, p) if p.leg == 2 else None
     warning = "First leg unknown: prediction at 90' only" if p.leg == 2 and first_leg is None else None
-    d = extra_time_difference(p.round, p.leg, first_leg)
+    d = None if p.competition in SCORED_AT_90 else extra_time_difference(p.round, p.leg, first_leg)
     m90 = matrix(lh, la, model.rho)
     if p.competition == "Champions" and p.round in ROUNDS_WITHOUT_EXTRA_TIME:
         m90 = adjust_draws(m90, CHAMPIONS_LEAGUE_PHASE_DRAW_FACTOR)
@@ -166,7 +166,7 @@ def match_matrix(model, p, all_matches: list):
 
 def espn_predictions(training: pd.DataFrame, matches: list, since: date,
                      xi: float = 0.0019) -> list[Prediction]:
-    """Like `predictions`, for Champions/Copa: actual result after extra time and penalties."""
+    """Like `predictions`, for Champions/Copa: actual result as the pool scores it (see `kicktipp_result`)."""
     from frp.sources.espn import kicktipp_result
     df = training.copy()
     df["date"] = pd.to_datetime(df["date"]).dt.date
@@ -177,7 +177,10 @@ def espn_predictions(training: pd.DataFrame, matches: list, since: date,
     for monday in sorted(by_week):
         model = fit(df, ref_date=monday, xi=xi)
         for p in by_week[monday]:
+            actual = kicktipp_result(p)
+            if actual is None:  # 90' score unknown
+                continue
             m90, extra_time, _, _ = match_matrix(model, p, matches)
             out.append(Prediction(p.start_utc.date(), p.home, p.away, m90,
-                                  implied_probs(*p.odds) if p.odds else None, kicktipp_result(p), extra_time))
+                                  implied_probs(*p.odds) if p.odds else None, actual, extra_time))
     return out

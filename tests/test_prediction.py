@@ -70,9 +70,10 @@ def test_atomic_write_keeps_previous(tmp_path):
     assert not path.with_suffix(".tmp").exists()
 
 
-def _em(id_, day, home, away, round_, leg=None, status="SCHEDULED", hg=None, ag=None, odds=None, neutral=False):
+def _em(id_, day, home, away, round_, leg=None, status="SCHEDULED", hg=None, ag=None, odds=None, neutral=False,
+        competition="Champions"):
     from frp.sources.espn import EspnMatch
-    return EspnMatch(id_, "Champions", datetime(2026, 12, day, 20, 0, tzinfo=timezone.utc), home, away, round_, leg,
+    return EspnMatch(id_, competition, datetime(2026, 12, day, 20, 0, tzinfo=timezone.utc), home, away, round_, leg,
                      neutral, status, hg, ag, None, None, odds)
 
 
@@ -97,12 +98,24 @@ def test_knockout_json(context):
 def test_single_match_without_draw_in_json(context):
     from frp.prediction import predict_espn
     df, model, _, _ = context
-    single = _em("u", 20, "Strong", "B", "round-of-16")
-    p = predict_espn(model, [single], [single], 0.5, df, "Copa", now=NOW)["matches"][0]
-    assert p["knockout"]["type"] == "single" and p["knockout"]["extra_time"] == 0
+    single = _em("u", 20, "Strong", "B", "final")
+    p = predict_espn(model, [single], [single], 0.5, df, "Champions", now=NOW)["matches"][0]
+    assert p["knockout"]["type"] == "final" and p["knockout"]["extra_time"] == 0
+    assert p["scored_after"] == "penalties"
     assert p["prob"]["X"] == pytest.approx(0.0, abs=1e-6)
     a, b = map(int, p["best"]["score"].split("-"))
     assert a != b
+
+
+def test_copa_is_scored_at_90_minutes(context):
+    # Since 2026-12-15 the pool scores the Copa on the 90' result: a draw is a draw
+    from frp.prediction import predict_espn
+    df, model, _, _ = context
+    single = _em("u", 20, "B", "C", "round-of-32", competition="Copa")
+    p = predict_espn(model, [single], [single], 0.5, df, "Copa", now=NOW)["matches"][0]
+    assert p["knockout"]["type"] == "single" and p["knockout"]["extra_time"] is None
+    assert p["scored_after"] == "90"
+    assert p["prob"]["X"] > 0.15
 
 
 def test_trial_with_goal_odds(context):

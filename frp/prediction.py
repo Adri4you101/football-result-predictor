@@ -129,8 +129,11 @@ def _type(p) -> str:
 
 def predict_espn(model: DCModel, upcoming: list, all_matches: list, model_weight: float, history: pd.DataFrame,
                  competition: str, now: datetime | None = None) -> dict:
-    """Champions / Copa: Kicktipp scores after extra time and penalties (shootout goals are added)."""
+    """Champions League: Kicktipp scores after extra time and penalties (shootout goals are added).
+    Copa: scored at 90' (`SCORED_AT_90`)."""
     from frp.evaluation import match_matrix
+    from frp.model.knockout import SCORED_AT_90
+    scored_after = "90" if competition in SCORED_AT_90 else "penalties"
     now = now or datetime.now(timezone.utc)
     hist = history.sort_values("date", kind="stable")
     out = []
@@ -140,7 +143,7 @@ def predict_espn(model: DCModel, upcoming: list, all_matches: list, model_weight
         knockout = {"type": _type(p), "first_leg": f"{first_leg[0]}-{first_leg[1]}" if first_leg else None,
                     "warning": warning, "extra_time": extra_time[2] if extra_time else None}
         out.append(_entry(p.id, p.start_utc, p.home, p.away, None, m90, lh, la, model.rho, p.odds,
-                          model_weight, hist, extra_time, knockout, "penalties", with_draw=False))
+                          model_weight, hist, extra_time, knockout, scored_after, with_draw=False))
     return {"updated": _iso(now), "competition": competition, "matches": out}
 
 

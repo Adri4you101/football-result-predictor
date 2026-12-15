@@ -227,6 +227,7 @@ def _rfef_section(xi: float) -> list[str]:
 
 
 def _espn_sections(xi: float) -> list[str]:
+    from frp.model.knockout import SCORED_AT_90
     from frp.evaluation import espn_predictions, evaluate, evaluate_fixed
     from frp.sources.espn import load
     lines = []
@@ -241,7 +242,8 @@ def _espn_sections(xi: float) -> list[str]:
         if not preds:
             continue
         lines += [
-            f"## {comp} (result after extra time and penalties, as Kicktipp scores it)",
+            f"## {comp} (" + ("result at 90'" if comp in SCORED_AT_90 else "result after extra time and penalties")
+            + ", as Kicktipp scores it)",
             "",
             f"Since {ESPN_BACKTEST_START.isoformat()}, {len(preds)} matches"
             + (" (round of 32 onwards only)" if rounds else "") + ". Model only: ESPN doesn't keep the odds of past "

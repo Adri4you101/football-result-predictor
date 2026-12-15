@@ -183,6 +183,7 @@ function knockoutBlock(p) {
   const parts = [`<b>${LABEL[e.type]}</b>`];
   if (e.first_leg) parts.push(`First leg: ${esc(p.away)} ${e.first_leg.split("-")[0]} – ${e.first_leg.split("-")[1]} ${esc(p.home)}`);
   if (withExtraTime(p)) parts.push("Kicktipp scores after extra time and penalties: shootout goals are added (2-2 and 4-3 on penalties = 6-5).");
+  else if (p.scored_after === "90") parts.push("Kicktipp scores the result at 90 minutes: a draw counts as a draw, extra time and penalties don't count.");
   const warning = e.warning ? `<div class="notice warn mt">${esc(e.warning)}</div>` : "";
   return `<section class="sec"><div class="notice">${parts.join("<br>")}</div>${warning}</section>`;
 }
@@ -205,7 +206,7 @@ function detailView(id) {
   }
   const ph = p.profile.home, pa = p.profile.away;
   app.innerHTML = `${knockoutBlock(p)}
-    <section class="sec"><div class="h">1X2${["single", "final"].includes(p.knockout?.type) ? " (who goes through)" : withExtraTime(p) ? " (of the match, extra time included)" : r.m ? " · adjusted" : p.odds ? " · from the odds" : " · from the model"}</div>${probBar(r.prob, true)}
+    <section class="sec"><div class="h">1X2${withExtraTime(p) && ["single", "final"].includes(p.knockout?.type) ? " (who goes through)" : withExtraTime(p) ? " (of the match, extra time included)" : r.m ? " · adjusted" : p.odds ? " · from the odds" : " · from the model"}</div>${probBar(r.prob, true)}
       <div class="meta">${p.odds ? `Odds: ${num(p.odds["1"])} · ${num(p.odds["X"])} · ${num(p.odds["2"])} · model weight ${num(p.model_weight)}` : "No odds: model only"}</div></section>
     <section class="sec"><div class="h">Best for Kicktipp</div>
       <div class="best"><div class="row"><b>${scoreText(r.best)}</b><span>≈ ${r.ep.toFixed(2)} pts on average</span></div>${gap}</div></section>

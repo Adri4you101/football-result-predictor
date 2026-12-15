@@ -17,16 +17,17 @@ from frp.cli import ESPN, training
 from frp.config import model_config
 from frp.kicktipp import points
 from frp.model.dixon_coles import fit, lambdas
+from frp.model.knockout import SCORED_AT_90
 from frp.prediction import predict_espn
 from frp.sources.espn import kicktipp_result, load
 
-# (competition, date, home, expected type, expected extra_time, why)
+# (competition, date, home, expected type, expected extra_time, why). The Copa is scored at 90': never extra time.
 CASES = [
-    ("Copa", date(2026, 1, 13), "Real Sociedad", "single", 0, "single match that went to penalties"),
-    ("Copa", date(2026, 1, 14), "Albacete", "single", 0, "single match, second-tier side against Real Madrid"),
+    ("Copa", date(2026, 1, 13), "Real Sociedad", "single", None, "single match that went to penalties"),
+    ("Copa", date(2026, 1, 14), "Albacete", "single", None, "single match, second-tier side against Real Madrid"),
     ("Copa", date(2026, 2, 12), "Atlético de Madrid", "first_leg", None, "Copa semi-final, first leg"),
-    ("Copa", date(2026, 3, 3), "Barcelona", "second_leg", 4, "Copa semi-final, second leg after 0-4"),
-    ("Copa", date(2026, 4, 18), "Atlético de Madrid", "final", 0, "Copa final (neutral), went to penalties"),
+    ("Copa", date(2026, 3, 3), "Barcelona", "second_leg", None, "Copa semi-final, second leg after 0-4"),
+    ("Copa", date(2026, 4, 18), "Atlético de Madrid", "final", None, "Copa final (neutral), went to penalties"),
     ("Champions", date(2026, 3, 11), "Real Madrid", "first_leg", None, "round of 16, first leg"),
     ("Champions", date(2026, 3, 17), "Manchester City", "second_leg", 3, "round of 16, second leg after 3-0"),
     ("Champions", date(2026, 3, 17), "Sporting CP", "second_leg", 3, "second leg after 0-3 that went to extra time"),
@@ -64,9 +65,9 @@ def main(out: Path) -> int:
             checks.append(f"type {k['type']} != {exp_type}")
         if k["extra_time"] != exp_et:
             checks.append(f"extra_time {k['extra_time']} != {exp_et}")
-        if p["scored_after"] != "penalties":
+        if p["scored_after"] != ("90" if comp in SCORED_AT_90 else "penalties"):
             checks.append("scored_after")
-        if exp_type in ("single", "final") and (p["prob"]["X"] > 1e-6 or pick[0] == pick[1]):
+        if comp not in SCORED_AT_90 and exp_type in ("single", "final") and (p["prob"]["X"] > 1e-6 or pick[0] == pick[1]):
             checks.append("a draw is possible in a single match")
         if exp_type == "first_leg" and p["prob"]["X"] < 0.1:
             checks.append("first leg without draws")

@@ -50,12 +50,13 @@ def test_split_by_date_without_overlap():
     assert before and after
 
 
-def _espn(id_, day, home, away, hg, ag, round_="round-of-16", leg=None, status="FT", hp=None, ap=None):
+def _espn(id_, day, home, away, hg, ag, round_="round-of-16", leg=None, status="FT", hp=None, ap=None,
+          competition="Champions", goals90=None):
     from datetime import datetime, timezone
 
     from frp.sources.espn import EspnMatch
-    return EspnMatch(id_, "Champions", datetime.combine(day, datetime.min.time(), tzinfo=timezone.utc).replace(hour=20),
-                     home, away, round_, leg, False, status, hg, ag, hp, ap, None)
+    return EspnMatch(id_, competition, datetime.combine(day, datetime.min.time(), tzinfo=timezone.utc).replace(hour=20),
+                     home, away, round_, leg, False, status, hg, ag, hp, ap, None, goals90)
 
 
 def test_knockouts_use_first_leg_and_score_after_penalties():
@@ -71,6 +72,19 @@ def test_knockouts_use_first_leg_and_score_after_penalties():
     assert m_second[2, 0] == 0  # the second-leg home side levelled the tie with 2-0: goes to extra time
     assert np.trace(evaluated_matrix(preds[0], 1.0)) > 0  # in the first leg a draw is possible
     assert preds[0].extra_time is None
+
+
+def test_copa_backtest_uses_the_90_minute_result():
+    from frp.evaluation import espn_predictions, evaluated_matrix
+    df = simulate()
+    end = df.date.max()
+    pen = _espn("1", end + timedelta(days=10), "Strong", "Weak", 2, 2, status="PEN", hp=4, ap=3,
+                competition="Copa", round_="round-of-32", goals90=(1, 1))
+    unknown = _espn("2", end + timedelta(days=10), "Weak", "Strong", 1, 2, status="AET",
+                    competition="Copa", round_="round-of-32")
+    preds = espn_predictions(df, [pen, unknown], since=end + timedelta(days=1))
+    assert [p.actual for p in preds] == [(1, 1)]  # without a known 90' score the match is left out
+    assert preds[0].extra_time is None and np.trace(evaluated_matrix(preds[0], 1.0)) > 0
 
 
 def test_blend_before_extra_time():

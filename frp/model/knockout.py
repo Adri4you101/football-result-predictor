@@ -13,6 +13,8 @@ ROUNDS_WITHOUT_EXTRA_TIME = {"league-phase", "group-stage"}
 CHAMPIONS_LEAGUE_PHASE_DRAW_FACTOR = 0.6
 EXTRA_TIME_FRACTION = 30 / 90
 MAX_EXTRA_TIME_GOALS = 6
+# Competitions the pool scores on the 90' result (a draw is a draw), not after extra time and penalties
+SCORED_AT_90 = {"Copa"}
 
 
 def extra_time_difference(round_: str, leg: int | None, first_leg: tuple[int, int] | None) -> int | None:

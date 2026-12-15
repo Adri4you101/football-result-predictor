@@ -1,4 +1,5 @@
 import json
+from dataclasses import replace
 from datetime import date
 from pathlib import Path
 
@@ -52,9 +53,11 @@ def test_dataframe_excludes_extra_time(tmp_path):
     df = to_dataframe(ps)
     assert len(df) == 0  # both went to extra time or penalties
     assert {"competition", "neutral", "round", "leg", "odds_1"} <= set(df.columns)
-    rs = {p.home: kicktipp_result(p) for p in ps}
+    rs = {p.home: kicktipp_result(replace(p, competition="Champions")) for p in ps}
     assert rs["Real Sociedad"] == (6, 5)  # 2-2 and 4-3 on penalties
     assert rs["Cultural Leonesa"] == (3, 4)
+    copa = {p.home: (kicktipp_result(p), p.goals90) for p in ps}  # the Copa is scored at 90'
+    assert all(r == g for r, g in copa.values())
 
 
 def _raw_event(status="STATUS_FINAL_AET", odds=None):

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T06:57:09Z",
+ "updated": "2026-12-15T16:11:03Z",
  "competition": "Copa",
  "matches": [
   {
@@ -9,43 +9,43 @@
    "away": "Betis",
    "matchday": null,
    "prob": {
-    "1": 0.1885,
-    "X": 0.0,
-    "2": 0.8115
+    "1": 0.1276,
+    "X": 0.1904,
+    "2": 0.682
    },
    "model_prob": {
-    "1": 0.1885,
-    "X": 0.0,
-    "2": 0.8115
+    "1": 0.1189,
+    "X": 0.1981,
+    "2": 0.683
    },
    "top3": [
     {
-     "score": "0-1",
-     "p": 0.1581
-    },
-    {
      "score": "0-2",
-     "p": 0.1467
+     "p": 0.1404
     },
     {
-     "score": "1-2",
-     "p": 0.1186
+     "score": "0-1",
+     "p": 0.1387
+    },
+    {
+     "score": "0-3",
+     "p": 0.0927
     }
    ],
    "best": {
     "score": "0-1",
-    "expected_points": 2.44,
-    "most_likely": "0-1"
+    "expected_points": 2.03,
+    "most_likely": "0-2"
    },
    "lambda": {
     "home": 0.655,
-    "away": 1.982
+    "away": 1.981
    },
    "rho": -0.0331,
    "model_weight": 0.5,
    "odds": {
-    "1": 7.15,
-    "X": 4.86,
+    "1": 7.27,
+    "X": 4.87,
     "2": 1.36
    },
    "profile": {
@@ -64,9 +64,9 @@
     "type": "single",
     "first_leg": null,
     "warning": null,
-    "extra_time": 0
+    "extra_time": null
    },
-   "scored_after": "penalties",
+   "scored_after": "90",
    "draw": null,
    "trial": null,
    "lineup": {
@@ -109,10 +109,12 @@
      ],
      "missing": {
       "attack": [
-       "Antony"
+       "Antony",
+       "P. Fornals"
       ],
       "defence": [
-       "Natan"
+       "Natan",
+       "H. Bellerín"
       ]
      },
      "absences": [
@@ -156,44 +158,44 @@
    "away": "Málaga",
    "matchday": null,
    "prob": {
-    "1": 0.3952,
-    "X": 0.0,
-    "2": 0.6048
+    "1": 0.3086,
+    "X": 0.2707,
+    "2": 0.4207
    },
    "model_prob": {
-    "1": 0.3952,
-    "X": 0.0,
-    "2": 0.6048
+    "1": 0.2991,
+    "X": 0.2286,
+    "2": 0.4723
    },
    "top3": [
     {
+     "score": "2-2",
+     "p": 0.0822
+    },
+    {
+     "score": "1-1",
+     "p": 0.0642
+    },
+    {
      "score": "1-2",
-     "p": 0.074
-    },
-    {
-     "score": "2-3",
-     "p": 0.0731
-    },
-    {
-     "score": "2-1",
-     "p": 0.0613
+     "p": 0.0607
     }
    ],
    "best": {
     "score": "1-2",
-    "expected_points": 1.68,
-    "most_likely": "1-2"
+    "expected_points": 1.29,
+    "most_likely": "2-2"
    },
    "lambda": {
-    "home": 1.993,
-    "away": 2.654
+    "home": 1.994,
+    "away": 2.653
    },
    "rho": -0.0331,
    "model_weight": 0.5,
    "odds": {
-    "1": 3.05,
-    "X": 3.44,
-    "2": 2.15
+    "1": 3.0,
+    "X": 3.42,
+    "2": 2.2
    },
    "profile": {
     "home": {
@@ -211,9 +213,9 @@
     "type": "single",
     "first_leg": null,
     "warning": null,
-    "extra_time": 0
+    "extra_time": null
    },
-   "scored_after": "penalties",
+   "scored_after": "90",
    "draw": null,
    "trial": null,
    "lineup": {
@@ -256,10 +258,12 @@
      ],
      "missing": {
       "attack": [
-       "C. Dotor",
-       "D. Lorenzo"
+       "D. Lorenzo",
+       "C. Dotor"
       ],
-      "defence": []
+      "defence": [
+       "R. Garrido"
+      ]
      },
      "absences": [
       {
@@ -298,32 +302,32 @@
    "away": "Sevilla",
    "matchday": null,
    "prob": {
-    "1": 0.2502,
-    "X": 0.0,
-    "2": 0.7498
+    "1": 0.1875,
+    "X": 0.2174,
+    "2": 0.5951
    },
    "model_prob": {
-    "1": 0.2502,
-    "X": 0.0,
-    "2": 0.7498
+    "1": 0.1774,
+    "X": 0.2085,
+    "2": 0.6141
    },
    "top3": [
     {
      "score": "1-2",
-     "p": 0.121
+     "p": 0.0952
+    },
+    {
+     "score": "1-1",
+     "p": 0.0951
     },
     {
      "score": "0-2",
-     "p": 0.0939
-    },
-    {
-     "score": "0-1",
-     "p": 0.0884
+     "p": 0.0893
     }
    ],
    "best": {
     "score": "1-2",
-    "expected_points": 2.17,
+    "expected_points": 1.73,
     "most_likely": "1-2"
    },
    "lambda": {
@@ -333,9 +337,9 @@
    "rho": -0.0331,
    "model_weight": 0.5,
    "odds": {
-    "1": 5.24,
-    "X": 4.25,
-    "2": 1.53
+    "1": 4.95,
+    "X": 4.27,
+    "2": 1.56
    },
    "profile": {
     "home": {
@@ -353,9 +357,9 @@
     "type": "single",
     "first_leg": null,
     "warning": null,
-    "extra_time": 0
+    "extra_time": null
    },
-   "scored_after": "penalties",
+   "scored_after": "90",
    "draw": null,
    "trial": null,
    "lineup": {
@@ -425,32 +429,32 @@
    "away": "Barcelona",
    "matchday": null,
    "prob": {
-    "1": 0.0773,
-    "X": 0.0,
-    "2": 0.9227
+    "1": 0.0535,
+    "X": 0.0897,
+    "2": 0.8568
    },
    "model_prob": {
-    "1": 0.0773,
-    "X": 0.0,
-    "2": 0.9227
+    "1": 0.0526,
+    "X": 0.0896,
+    "2": 0.8578
    },
    "top3": [
     {
      "score": "0-3",
-     "p": 0.0828
+     "p": 0.0825
     },
     {
      "score": "1-3",
-     "p": 0.0827
+     "p": 0.0769
     },
     {
      "score": "0-4",
-     "p": 0.0757
+     "p": 0.0759
     }
    ],
    "best": {
-    "score": "1-3",
-    "expected_points": 2.3,
+    "score": "0-3",
+    "expected_points": 2.15,
     "most_likely": "0-3"
    },
    "lambda": {
@@ -460,9 +464,9 @@
    "rho": -0.0331,
    "model_weight": 0.5,
    "odds": {
-    "1": 16.31,
-    "X": 9.65,
-    "2": 1.1
+    "1": 17.47,
+    "X": 10.41,
+    "2": 1.09
    },
    "profile": {
     "home": {
@@ -480,9 +484,9 @@
     "type": "single",
     "first_leg": null,
     "warning": null,
-    "extra_time": 0
+    "extra_time": null
    },
-   "scored_after": "penalties",
+   "scored_after": "90",
    "draw": null,
    "trial": null,
    "lineup": {
@@ -525,10 +529,10 @@
      ],
      "missing": {
       "attack": [
-       "F. López",
-       "A. Gordon",
        "Pedri",
-       "L. Yamal"
+       "L. Yamal",
+       "A. Gordon",
+       "F. López"
       ],
       "defence": [
        "J. Cancelo"
@@ -579,44 +583,44 @@
    "away": "Villarreal",
    "matchday": null,
    "prob": {
-    "1": 0.2245,
-    "X": 0.0,
-    "2": 0.7755
+    "1": 0.1196,
+    "X": 0.1721,
+    "2": 0.7083
    },
    "model_prob": {
-    "1": 0.2245,
-    "X": 0.0,
-    "2": 0.7755
+    "1": 0.1416,
+    "X": 0.1852,
+    "2": 0.6732
    },
    "top3": [
     {
      "score": "1-2",
-     "p": 0.1239
+     "p": 0.1035
     },
     {
      "score": "0-2",
-     "p": 0.0989
+     "p": 0.0983
     },
     {
      "score": "0-1",
-     "p": 0.092
+     "p": 0.0848
     }
    ],
    "best": {
     "score": "1-2",
-    "expected_points": 2.23,
+    "expected_points": 1.9,
     "most_likely": "1-2"
    },
    "lambda": {
     "home": 1.053,
-    "away": 2.238
+    "away": 2.237
    },
    "rho": -0.0331,
    "model_weight": 0.5,
    "odds": {
-    "1": 6.64,
-    "X": 4.75,
-    "2": 1.39
+    "1": 7.76,
+    "X": 5.39,
+    "2": 1.31
    },
    "profile": {
     "home": {
@@ -634,9 +638,9 @@
     "type": "single",
     "first_leg": null,
     "warning": null,
-    "extra_time": 0
+    "extra_time": null
    },
-   "scored_after": "penalties",
+   "scored_after": "90",
    "draw": null,
    "trial": null,
    "lineup": {
@@ -683,7 +687,6 @@
        "C. Macia"
       ],
       "defence": [
-       "A. Freeman",
        "R. Veiga"
       ]
      },
@@ -716,44 +719,44 @@
    "away": "Real Sociedad",
    "matchday": null,
    "prob": {
-    "1": 0.2288,
-    "X": 0.0,
-    "2": 0.7712
+    "1": 0.0986,
+    "X": 0.1561,
+    "2": 0.7453
    },
    "model_prob": {
-    "1": 0.2288,
-    "X": 0.0,
-    "2": 0.7712
+    "1": 0.1523,
+    "X": 0.1853,
+    "2": 0.6624
    },
    "top3": [
     {
      "score": "1-2",
-     "p": 0.1325
+     "p": 0.112
     },
     {
      "score": "0-2",
-     "p": 0.0978
+     "p": 0.0953
     },
     {
      "score": "0-1",
-     "p": 0.0959
+     "p": 0.0878
     }
    ],
    "best": {
     "score": "1-2",
-    "expected_points": 2.27,
+    "expected_points": 1.92,
     "most_likely": "1-2"
    },
    "lambda": {
     "home": 1.176,
-    "away": 2.086
+    "away": 2.085
    },
    "rho": -0.0331,
    "model_weight": 0.5,
    "odds": {
-    "1": 9.01,
-    "X": 5.89,
-    "2": 1.25
+    "1": 9.37,
+    "X": 5.92,
+    "2": 1.24
    },
    "profile": {
     "home": {
@@ -771,9 +774,9 @@
     "type": "single",
     "first_leg": null,
     "warning": null,
-    "extra_time": 0
+    "extra_time": null
    },
-   "scored_after": "penalties",
+   "scored_after": "90",
    "draw": null,
    "trial": null,
    "lineup": {
@@ -816,7 +819,6 @@
      ],
      "missing": {
       "attack": [
-       "O. S. Óskarsson",
        "G. Guedes"
       ],
       "defence": []
@@ -846,33 +848,33 @@
    "away": "Alavés",
    "matchday": null,
    "prob": {
-    "1": 0.5154,
-    "X": 0.0,
-    "2": 0.4846
+    "1": 0.3373,
+    "X": 0.271,
+    "2": 0.3917
    },
    "model_prob": {
-    "1": 0.5154,
-    "X": 0.0,
-    "2": 0.4846
+    "1": 0.3785,
+    "X": 0.2617,
+    "2": 0.3598
    },
    "top3": [
     {
+     "score": "1-1",
+     "p": 0.1221
+    },
+    {
      "score": "1-2",
-     "p": 0.1072
+     "p": 0.0852
     },
     {
      "score": "2-1",
-     "p": 0.1061
-    },
-    {
-     "score": "0-1",
-     "p": 0.0857
+     "p": 0.0806
     }
    ],
    "best": {
     "score": "2-1",
-    "expected_points": 1.63,
-    "most_likely": "1-2"
+    "expected_points": 1.19,
+    "most_likely": "1-1"
    },
    "lambda": {
     "home": 1.568,
@@ -882,7 +884,7 @@
    "model_weight": 0.5,
    "odds": {
     "1": 2.74,
-    "X": 3.4,
+    "X": 3.41,
     "2": 2.36
    },
    "profile": {
@@ -901,9 +903,9 @@
     "type": "single",
     "first_leg": null,
     "warning": null,
-    "extra_time": 0
+    "extra_time": null
    },
-   "scored_after": "penalties",
+   "scored_after": "90",
    "draw": null,
    "trial": null,
    "lineup": {
@@ -958,7 +960,8 @@
        "L. Boyé"
       ],
       "defence": [
-       "A. Rebbach"
+       "A. Rebbach",
+       "J. Otto"
       ]
      },
      "absences": [
@@ -990,36 +993,36 @@
    "away": "Albacete",
    "matchday": null,
    "prob": {
-    "1": 0.752,
-    "X": 0.0,
-    "2": 0.248
+    "1": 0.6113,
+    "X": 0.2187,
+    "2": 0.17
    },
    "model_prob": {
-    "1": 0.752,
-    "X": 0.0,
-    "2": 0.248
+    "1": 0.6224,
+    "X": 0.2081,
+    "2": 0.1695
    },
    "top3": [
     {
      "score": "2-1",
-     "p": 0.1203
+     "p": 0.0959
+    },
+    {
+     "score": "1-1",
+     "p": 0.0939
     },
     {
      "score": "2-0",
-     "p": 0.0912
-    },
-    {
-     "score": "1-0",
-     "p": 0.0843
+     "p": 0.0876
     }
    ],
    "best": {
     "score": "2-1",
-    "expected_points": 2.17,
+    "expected_points": 1.75,
     "most_likely": "2-1"
    },
    "lambda": {
-    "home": 2.263,
+    "home": 2.262,
     "away": 1.095
    },
    "rho": -0.0331,
@@ -1027,7 +1030,7 @@
    "odds": {
     "1": 1.51,
     "X": 4.22,
-    "2": 5.38
+    "2": 5.43
    },
    "profile": {
     "home": {
@@ -1045,9 +1048,9 @@
     "type": "single",
     "first_leg": null,
     "warning": null,
-    "extra_time": 0
+    "extra_time": null
    },
-   "scored_after": "penalties",
+   "scored_after": "90",
    "draw": null,
    "trial": null,
    "lineup": {
@@ -1122,44 +1125,44 @@
    "away": "Osasuna",
    "matchday": null,
    "prob": {
-    "1": 0.2912,
-    "X": 0.0,
-    "2": 0.7088
+    "1": 0.2337,
+    "X": 0.2475,
+    "2": 0.5188
    },
    "model_prob": {
-    "1": 0.2912,
-    "X": 0.0,
-    "2": 0.7088
+    "1": 0.2007,
+    "X": 0.2448,
+    "2": 0.5545
    },
    "top3": [
     {
      "score": "0-1",
-     "p": 0.1479
+     "p": 0.1257
     },
     {
-     "score": "1-2",
-     "p": 0.1206
+     "score": "1-1",
+     "p": 0.1154
     },
     {
      "score": "0-2",
-     "p": 0.119
+     "p": 0.1116
     }
    ],
    "best": {
     "score": "0-1",
-    "expected_points": 2.2,
+    "expected_points": 1.72,
     "most_likely": "0-1"
    },
    "lambda": {
     "home": 0.803,
-    "away": 1.728
+    "away": 1.729
    },
    "rho": -0.0331,
    "model_weight": 0.5,
    "odds": {
-    "1": 4.09,
-    "X": 3.83,
-    "2": 1.73
+    "1": 3.95,
+    "X": 3.73,
+    "2": 1.78
    },
    "profile": {
     "home": {
@@ -1177,9 +1180,9 @@
     "type": "single",
     "first_leg": null,
     "warning": null,
-    "extra_time": 0
+    "extra_time": null
    },
-   "scored_after": "penalties",
+   "scored_after": "90",
    "draw": null,
    "trial": null,
    "lineup": {
@@ -1224,9 +1227,7 @@
       "attack": [
        "M. Gómez"
       ],
-      "defence": [
-       "S. Herrera"
-      ]
+      "defence": []
      },
      "absences": [
       {
@@ -1253,44 +1254,44 @@
    "away": "Valencia",
    "matchday": null,
    "prob": {
-    "1": 0.39,
-    "X": 0.0,
-    "2": 0.61
+    "1": 0.2425,
+    "X": 0.2647,
+    "2": 0.4928
    },
    "model_prob": {
-    "1": 0.39,
-    "X": 0.0,
-    "2": 0.61
+    "1": 0.2687,
+    "X": 0.2665,
+    "2": 0.4648
    },
    "top3": [
     {
+     "score": "1-1",
+     "p": 0.127
+    },
+    {
      "score": "0-1",
-     "p": 0.1268
+     "p": 0.1103
     },
     {
      "score": "1-2",
-     "p": 0.1235
-    },
-    {
-     "score": "0-2",
-     "p": 0.0878
+     "p": 0.0957
     }
    ],
    "best": {
     "score": "0-1",
-    "expected_points": 1.94,
-    "most_likely": "0-1"
+    "expected_points": 1.5,
+    "most_likely": "1-1"
    },
    "lambda": {
-    "home": 1.148,
-    "away": 1.454
+    "home": 1.149,
+    "away": 1.453
    },
    "rho": -0.0331,
    "model_weight": 0.5,
    "odds": {
-    "1": 3.83,
-    "X": 3.55,
-    "2": 1.84
+    "1": 3.82,
+    "X": 3.5,
+    "2": 1.88
    },
    "profile": {
     "home": {
@@ -1308,9 +1309,9 @@
     "type": "single",
     "first_leg": null,
     "warning": null,
-    "extra_time": 0
+    "extra_time": null
    },
-   "scored_after": "penalties",
+   "scored_after": "90",
    "draw": null,
    "trial": null,
    "lineup": {
@@ -1352,12 +1353,10 @@
       "U. Sadiq"
      ],
      "missing": {
-      "attack": [
-       "L. Rioja"
-      ],
+      "attack": [],
       "defence": [
        "P. Maffeo",
-       "A. Martínez"
+       "J. De Haas"
       ]
      },
      "absences": [
@@ -1389,43 +1388,43 @@
    "away": "Atlético de Madrid",
    "matchday": null,
    "prob": {
-    "1": 0.1198,
-    "X": 0.0,
-    "2": 0.8802
+    "1": 0.0611,
+    "X": 0.1102,
+    "2": 0.8287
    },
    "model_prob": {
-    "1": 0.1198,
-    "X": 0.0,
-    "2": 0.8802
+    "1": 0.0747,
+    "X": 0.139,
+    "2": 0.7863
    },
    "top3": [
     {
      "score": "0-2",
-     "p": 0.1445
+     "p": 0.1401
     },
     {
      "score": "0-1",
-     "p": 0.1281
+     "p": 0.1164
     },
     {
-     "score": "1-2",
-     "p": 0.116
+     "score": "0-3",
+     "p": 0.1098
     }
    ],
    "best": {
     "score": "0-2",
-    "expected_points": 2.45,
+    "expected_points": 2.23,
     "most_likely": "0-2"
    },
    "lambda": {
-    "home": 0.686,
-    "away": 2.352
+    "home": 0.687,
+    "away": 2.351
    },
    "rho": -0.0331,
    "model_weight": 0.5,
    "odds": {
-    "1": 14.82,
-    "X": 8.21,
+    "1": 15.19,
+    "X": 8.42,
     "2": 1.12
    },
    "profile": {
@@ -1444,9 +1443,9 @@
     "type": "single",
     "first_leg": null,
     "warning": null,
-    "extra_time": 0
+    "extra_time": null
    },
-   "scored_after": "penalties",
+   "scored_after": "90",
    "draw": null,
    "trial": null,
    "lineup": {
@@ -1523,33 +1522,33 @@
    "away": "Deportivo de La Coruña",
    "matchday": null,
    "prob": {
-    "1": 0.3966,
-    "X": 0.0,
-    "2": 0.6034
+    "1": 0.2713,
+    "X": 0.2605,
+    "2": 0.4682
    },
    "model_prob": {
-    "1": 0.3966,
-    "X": 0.0,
-    "2": 0.6034
+    "1": 0.2848,
+    "X": 0.2481,
+    "2": 0.4671
    },
    "top3": [
     {
-     "score": "1-2",
-     "p": 0.1169
+     "score": "1-1",
+     "p": 0.111
     },
     {
-     "score": "2-1",
-     "p": 0.0873
+     "score": "1-2",
+     "p": 0.0924
     },
     {
      "score": "0-1",
-     "p": 0.0788
+     "p": 0.0691
     }
    ],
    "best": {
     "score": "1-2",
-    "expected_points": 1.86,
-    "most_likely": "1-2"
+    "expected_points": 1.42,
+    "most_likely": "1-1"
    },
    "lambda": {
     "home": 1.411,
@@ -1558,9 +1557,9 @@
    "rho": -0.0331,
    "model_weight": 0.5,
    "odds": {
-    "1": 3.42,
-    "X": 3.55,
-    "2": 1.95
+    "1": 3.4,
+    "X": 3.54,
+    "2": 1.97
    },
    "profile": {
     "home": {
@@ -1578,9 +1577,9 @@
     "type": "single",
     "first_leg": null,
     "warning": null,
-    "extra_time": 0
+    "extra_time": null
    },
-   "scored_after": "penalties",
+   "scored_after": "90",
    "draw": null,
    "trial": null,
    "lineup": {
@@ -1623,11 +1622,12 @@
      ],
      "missing": {
       "attack": [
-       "Y. Hernández"
+       "D. Mella",
+       "Y. Hernández",
+       "L. Cruz"
       ],
       "defence": [
-       "G. Quagliata",
-       "D. Mella"
+       "G. Quagliata"
       ]
      },
      "absences": [
@@ -1647,33 +1647,33 @@
    "away": "Sporting Gijón",
    "matchday": null,
    "prob": {
-    "1": 0.4869,
-    "X": 0.0,
-    "2": 0.5131
+    "1": 0.361,
+    "X": 0.255,
+    "2": 0.384
    },
    "model_prob": {
-    "1": 0.4869,
-    "X": 0.0,
-    "2": 0.5131
+    "1": 0.361,
+    "X": 0.255,
+    "2": 0.384
    },
    "top3": [
     {
+     "score": "1-1",
+     "p": 0.1192
+    },
+    {
      "score": "1-2",
-     "p": 0.109
+     "p": 0.0854
     },
     {
      "score": "2-1",
-     "p": 0.1051
-    },
-    {
-     "score": "0-1",
-     "p": 0.088
+     "p": 0.0824
     }
    ],
    "best": {
     "score": "1-2",
-    "expected_points": 1.64,
-    "most_likely": "1-2"
+    "expected_points": 1.22,
+    "most_likely": "1-1"
    },
    "lambda": {
     "home": 1.427,
@@ -1698,9 +1698,9 @@
     "type": "single",
     "first_leg": null,
     "warning": null,
-    "extra_time": 0
+    "extra_time": null
    },
-   "scored_after": "penalties",
+   "scored_after": "90",
    "draw": null,
    "trial": null,
    "lineup": {
@@ -1766,36 +1766,36 @@
    "away": "Tenerife",
    "matchday": null,
    "prob": {
-    "1": 0.5955,
-    "X": 0.0,
-    "2": 0.4045
+    "1": 0.4623,
+    "X": 0.2451,
+    "2": 0.2926
    },
    "model_prob": {
-    "1": 0.5955,
-    "X": 0.0,
-    "2": 0.4045
+    "1": 0.4623,
+    "X": 0.2451,
+    "2": 0.2926
    },
    "top3": [
     {
+     "score": "1-1",
+     "p": 0.1135
+    },
+    {
      "score": "2-1",
-     "p": 0.1182
+     "p": 0.0933
     },
     {
      "score": "1-0",
-     "p": 0.0913
-    },
-    {
-     "score": "1-2",
-     "p": 0.0912
+     "p": 0.0803
     }
    ],
    "best": {
     "score": "2-1",
-    "expected_points": 1.85,
-    "most_likely": "2-1"
+    "expected_points": 1.42,
+    "most_likely": "1-1"
    },
    "lambda": {
-    "home": 1.698,
+    "home": 1.697,
     "away": 1.309
    },
    "rho": -0.0331,
@@ -1817,9 +1817,9 @@
     "type": "single",
     "first_leg": null,
     "warning": null,
-    "extra_time": 0
+    "extra_time": null
    },
-   "scored_after": "penalties",
+   "scored_after": "90",
    "draw": null,
    "trial": null,
    "lineup": {
@@ -1876,37 +1876,37 @@
    "away": "Athletic Club",
    "matchday": null,
    "prob": {
-    "1": 0.3891,
-    "X": 0.0,
-    "2": 0.6109
+    "1": 0.2767,
+    "X": 0.2499,
+    "2": 0.4734
    },
    "model_prob": {
-    "1": 0.3891,
-    "X": 0.0,
-    "2": 0.6109
+    "1": 0.2767,
+    "X": 0.2499,
+    "2": 0.4734
    },
    "top3": [
     {
+     "score": "1-1",
+     "p": 0.1176
+    },
+    {
      "score": "1-2",
-     "p": 0.1208
+     "p": 0.0944
     },
     {
      "score": "0-1",
-     "p": 0.1027
-    },
-    {
-     "score": "2-1",
-     "p": 0.0886
+     "p": 0.0899
     }
    ],
    "best": {
     "score": "1-2",
-    "expected_points": 1.9,
-    "most_likely": "1-2"
+    "expected_points": 1.45,
+    "most_likely": "1-1"
    },
    "lambda": {
-    "home": 1.216,
-    "away": 1.657
+    "home": 1.215,
+    "away": 1.658
    },
    "rho": -0.0331,
    "model_weight": 0.5,
@@ -1927,9 +1927,9 @@
     "type": "single",
     "first_leg": null,
     "warning": null,
-    "extra_time": 0
+    "extra_time": null
    },
-   "scored_after": "penalties",
+   "scored_after": "90",
    "draw": null,
    "trial": null,
    "lineup": {
@@ -2004,37 +2004,37 @@
    "away": "Real Madrid",
    "matchday": null,
    "prob": {
-    "1": 0.0835,
-    "X": 0.0,
-    "2": 0.9165
+    "1": 0.0535,
+    "X": 0.1136,
+    "2": 0.8329
    },
    "model_prob": {
-    "1": 0.0835,
-    "X": 0.0,
-    "2": 0.9165
+    "1": 0.0535,
+    "X": 0.1136,
+    "2": 0.8329
    },
    "top3": [
     {
      "score": "0-2",
-     "p": 0.1186
+     "p": 0.1146
     },
     {
      "score": "0-3",
-     "p": 0.1156
+     "p": 0.1141
     },
     {
-     "score": "1-2",
-     "p": 0.0939
+     "score": "0-4",
+     "p": 0.0852
     }
    ],
    "best": {
     "score": "0-2",
-    "expected_points": 2.43,
+    "expected_points": 2.22,
     "most_likely": "0-2"
    },
    "lambda": {
     "home": 0.675,
-    "away": 2.988
+    "away": 2.987
    },
    "rho": -0.0331,
    "model_weight": 0.5,
@@ -2055,9 +2055,9 @@
     "type": "single",
     "first_leg": null,
     "warning": null,
-    "extra_time": 0
+    "extra_time": null
    },
-   "scored_after": "penalties",
+   "scored_after": "90",
    "draw": null,
    "trial": null,
    "lineup": {
@@ -2100,8 +2100,8 @@
      ],
      "missing": {
       "attack": [
-       "A. Tchouaméni",
-       "B. Silva"
+       "B. Silva",
+       "A. Tchouaméni"
       ],
       "defence": [
        "F. Valverde"

@@ -53,7 +53,7 @@ a correct draw gives at least 3 points and a win with only the right sign, 2. Th
 ```
 
 - **Model:** Poisson / Dixon-Coles goals per team, with more weight on recent matches, blended with the implied probabilities of the odds.
-- **Result that is scored:** at 90 min in LaLiga; in the Champions League and Copa, after extra time and penalties with the shootout goals added (2-2 and 4-3 on penalties = 6-5), simulating both.
+- **Result that is scored:** at 90 min in LaLiga and the Copa (a draw counts as a draw); in the Champions League, after extra time and penalties with the shootout goals added (2-2 and 4-3 on penalties = 6-5), simulating both.
 - **No servers, no cost:** everything runs on GitHub Actions and is published as a static website.
 
 ## Usage
@@ -88,7 +88,7 @@ With so few matches, ±0.1 points per match is noise.
 🚧 In progress. Progress is in [`docs/PROGRESS.md`](docs/PROGRESS.md) and decisions in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
 - [x] Phase 1: LaLiga
-- [x] Phase 2: Champions League and Copa del Rey (with extra time and penalties as Kicktipp scores them)
+- [x] Phase 2: Champions League and Copa del Rey (Champions League with extra time and penalties as Kicktipp scores them; Copa at 90')
 - [ ] Phase 3: lineups + Telegram alerts
 - [ ] Phase 4: knockouts fine-tuned
 - [ ] Phase 5: prediction log and comparison

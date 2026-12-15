@@ -1,6 +1,6 @@
 # Pool Predictor
 
-Adrián's personal co-pilot for his Kicktipp pool (LaLiga, Champions League, Copa del Rey from the round of 16). For each match it gives the 1X2 in %, the 3 most likely scores and the score with the most expected points under his Kicktipp rules. Later on: the bar pool (Madrid + Barça exact scores + Cacereño 1X2).
+Adrián's personal co-pilot for his Kicktipp pool (LaLiga, Champions League, Copa del Rey from the round of 32, scored at 90'). For each match it gives the 1X2 in %, the 3 most likely scores and the score with the most expected points under his Kicktipp rules. Later on: the bar pool (Madrid + Barça exact scores + Cacereño 1X2).
 
 ## At the start of every session
 1. Read `docs/PROGRESS.md` (where we are and what's next).

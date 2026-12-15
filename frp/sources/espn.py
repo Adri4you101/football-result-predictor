@@ -240,8 +240,14 @@ def load(competition_folder: Path) -> list[EspnMatch]:
     return sorted(out.values(), key=lambda p: (p.start_utc, p.id))
 
 
-def kicktipp_result(p: EspnMatch) -> tuple[int, int]:
-    """Result Kicktipp scores in the Champions League and Copa: extra time included and shootout goals added."""
+def kicktipp_result(p: EspnMatch) -> tuple[int, int] | None:
+    """Result the pool scores. Copa: at 90' (None if a match with extra time has no rebuilt 90' score).
+    Champions League: extra time included and shootout goals added."""
+    from frp.model.knockout import SCORED_AT_90
+    if p.competition in SCORED_AT_90:
+        if p.status in ("AET", "PEN"):
+            return tuple(p.goals90) if p.goals90 else None
+        return p.home_goals, p.away_goals
     return p.home_goals + (p.home_penalties or 0), p.away_goals + (p.away_penalties or 0)
 
 
