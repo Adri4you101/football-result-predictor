@@ -39,10 +39,12 @@ def test_joint_model_is_fitted_once(monkeypatch, tmp_path):
     real = dc.fit
     monkeypatch.setattr(dc, "fit", lambda *a, **k: calls.append(1) or real(*a, **k))
     monkeypatch.setattr(cli, "history", lambda: df)
-    monkeypatch.setattr(cli, "training", lambda: df)
+    sets = []
+    monkeypatch.setattr(cli, "training", lambda segunda=False: sets.append(segunda) or df)
     monkeypatch.setattr(cli, "_predict_laliga", lambda now, hist, cfg: 0)
     monkeypatch.setattr(cli, "_predict_bar", lambda now, hist, cfg: 0)
     monkeypatch.setattr(espn, "load", lambda folder: [])
     monkeypatch.setattr(pred, "write_json_atomic", lambda data, path: None)
     assert cli.cmd_predict() == 0
-    assert len(calls) == 1  # Champions and Copa share the same fit
+    # one fit per training set: Champions without the Segunda, Copa with it
+    assert len(calls) == 2 and sorted(sets) == [False, True]

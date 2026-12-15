@@ -119,3 +119,46 @@ def test_copa_only_team_gets_the_prior_and_foreign_league_teams_do_not():
     m = fit(pd.concat([league, extra], ignore_index=True), ref_date=day + timedelta(days=30), xi=0.0)
     assert m.attack["Minnow"] < LOWER_DIVISION_PRIOR[0] + 0.3  # pulled towards the lower-division prior
     assert all(abs(m.attack[f"X{k}"]) < 0.3 for k in range(4))  # foreign league: towards the mean, not the prior
+
+
+def test_segunda_uses_canonical_and_espn_names():
+    df = load_europe([FIX / "SP2_mini.csv"])
+    assert set(df.competition) == {"SP2"}
+    assert list(df.home) == ["Cádiz", "Sporting Gijón", "Sporting Gijón"]  # canonical (LaLiga) and ESPN Copa names
+    assert list(df.away) == ["Celta B", "CD Sabadell", "Burgos"]  # reserve sides keep their co.uk name
+
+
+def test_no_segunda_team_is_split_from_its_copa_name():
+    """Every first-team Segunda side of the last two seasons appears with the same name in the ESPN Copa data
+    (all of them enter the Copa). A new club with another name on co.uk would make this fail."""
+    from frp.cli import ESPN, EUROPE
+    from frp.sources.espn import load
+    paths = sorted(EUROPE.glob("SP2_*.csv"))[-2:]
+    assert paths, "no Segunda files downloaded"
+    df = load_europe(paths)
+    segunda = {n for n in set(df.home) | set(df.away) if not n.endswith(" B")}
+    copa = {n for p in load(ESPN / "Copa") for n in (p.home, p.away)}
+    assert segunda <= copa, f"Segunda names not in the Copa data: {sorted(segunda - copa)}"
+
+
+def test_copa_matches_against_segunda_sides_are_kept():
+    """A Copa match between a Segunda side and a minnow says how the minnow does against a rated team: kept."""
+    from frp.model.dixon_coles import fit
+    league = simulate().assign(competition="LaLiga", neutral=False)
+    day = league.date.max()
+    segunda = pd.DataFrame([(day + timedelta(days=k), f"S{k % 4}", f"S{(k + 1) % 4}", 1, 1) for k in range(1, 9)],
+                           columns=["date", "home", "away", "home_goals", "away_goals"])
+    copa = pd.DataFrame([(day + timedelta(days=20 + k), "Minnow", f"S{k}", 0, 0) for k in range(3)],
+                        columns=["date", "home", "away", "home_goals", "away_goals"])
+    data = pd.concat([league, segunda.assign(competition="SP2"), copa.assign(competition="Copa")], ignore_index=True)
+    data = data.assign(neutral=False)
+    m = fit(data, ref_date=day + timedelta(days=30), xi=0.0)
+    assert "Minnow" in m.attack
+
+
+def test_segunda_only_trains_the_copa_model():
+    """Measured: the Segunda improves the Copa (log-loss 0.610 → 0.583) and adds nothing to the Champions League."""
+    from frp.cli import training_for
+    assert "SP2" in set(training_for("Copa").competition)
+    assert "SP2" not in set(training_for("Champions").competition)
+    assert "E0" in set(training_for("Champions").competition)

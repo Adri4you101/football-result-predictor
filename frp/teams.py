@@ -63,3 +63,22 @@ def normalize(name: str) -> str:
         return ALIASES[_key(name)]
     except KeyError:
         raise UnknownTeam(name.strip()) from None
+
+
+# Segunda División (co.uk "SP2") -> ESPN Copa name, for clubs that never played LaLiga in our data (those are
+# covered by the aliases above). Reserve sides ("Celta B") can't play the Copa and keep their co.uk name.
+SEGUNDA_TO_ESPN: dict[str, str] = {
+    "Albacete": "Albacete", "Alcorcon": "AD Alcorcón", "Amorebieta": "Amorebieta", "Andorra": "FC Andorra",
+    "Burgos": "Burgos", "Cartagena": "FC Cartagena", "Castellon": "Castellón", "Ceuta": "Ceuta",
+    "Cordoba": "Córdoba", "Cultural Leonesa": "Cultural Leonesa", "Eibar": "Eibar", "Eldense": "Eldense",
+    "Ferrol": "Racing Ferrol", "Huesca": "Huesca", "Mirandes": "Mirandés", "Sabadell": "CD Sabadell",
+    "Sp Gijon": "Sporting Gijón", "Tenerife": "Tenerife", "Zaragoza": "Real Zaragoza",
+}
+
+
+def segunda_name(couk_name: str) -> str:
+    name = couk_name.strip()
+    try:
+        return normalize(name)
+    except UnknownTeam:
+        return SEGUNDA_TO_ESPN.get(name, name)

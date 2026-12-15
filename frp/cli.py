@@ -91,17 +91,26 @@ def rfef_data():
     return matches, to_dataframe(matches).drop(columns=["competition"], errors="ignore")
 
 
-def training(include_europe: bool = True):
+SEGUNDA_COMPETITIONS = {"Copa"}  # measured: improves the Copa, adds nothing to the Champions League
+
+
+def training(include_europe: bool = True, segunda: bool = False):
     """LaLiga (co.uk) + Champions and Copa (ESPN, results at 90') + foreign leagues (co.uk), to rate
-    European opponents better."""
+    European opponents better; with `segunda`, also the Segunda División, to rate Copa opponents better."""
     import pandas as pd
 
     from frp.sources.espn import load, to_dataframe
     from frp.sources.europe import load_europe
     league = history().assign(competition="LaLiga", neutral=False)
     espn = [to_dataframe(load(ESPN / c)) for c in ESPN_START if (ESPN / c).exists()]
-    europe = [load_europe(sorted(EUROPE.glob("*.csv")))] if include_europe and EUROPE.exists() else []
+    paths = [f for f in sorted(EUROPE.glob("*.csv")) if segunda or not f.name.startswith("SP2_")] \
+        if include_europe and EUROPE.exists() else []
+    europe = [load_europe(paths)] if paths else []
     return pd.concat([league, *[e for e in espn + europe if len(e)]], ignore_index=True)
+
+
+def training_for(comp: str):
+    return training(segunda=comp in SEGUNDA_COMPETITIONS)
 
 
 def cmd_update() -> int:
@@ -220,11 +229,11 @@ def _rfef_section(xi: float) -> list[str]:
 def _espn_sections(xi: float) -> list[str]:
     from frp.evaluation import espn_predictions, evaluate, evaluate_fixed
     from frp.sources.espn import load
-    train = training()
     lines = []
     for comp in ESPN_START:
         if not (ESPN / comp).exists():
             continue
+        train = training_for(comp)
         all_matches = load(ESPN / comp)
         rounds = KICKTIPP_ROUNDS[comp]
         kicktipp_matches = [p for p in all_matches if rounds is None or p.round in rounds]
@@ -235,9 +244,9 @@ def _espn_sections(xi: float) -> list[str]:
             f"## {comp} (result after extra time and penalties, as Kicktipp scores it)",
             "",
             f"Since {ESPN_BACKTEST_START.isoformat()}, {len(preds)} matches"
-            + (" (round of 16 onwards only)" if rounds else "") + ". Model only: ESPN doesn't keep the odds of past "
-            "matches (we're saving them from now on). Joint model LaLiga + Champions + Copa + 10 European leagues, with "
-            "a goal level per competition.",
+            + (" (round of 32 onwards only)" if rounds else "") + ". Model only: ESPN doesn't keep the odds of past "
+            "matches (we're saving them from now on). Joint model LaLiga + Champions + Copa + 10 European leagues"
+            + (" + Segunda" if comp in SEGUNDA_COMPETITIONS else "") + ", with a goal level per competition.",
             "",
             "| Strategy | 1X2 accuracy | Exact | Points/match | 1X2 log-loss |",
             "|---|---|---|---|---|",
@@ -424,20 +433,22 @@ def cmd_predict() -> int:
     failures = 0
     train_cache = {}
 
-    def train():  # only Champions/Copa need it; if it fails, LaLiga is already written
-        if "df" not in train_cache:
-            train_cache["df"] = training()
-        return train_cache["df"]
+    def train(comp):  # only Champions/Copa need it; if it fails, LaLiga is already written
+        key = comp in SEGUNDA_COMPETITIONS
+        if key not in train_cache:
+            train_cache[key] = training_for(comp)
+        return train_cache[key]
 
-    def joint_model(xi):  # a single fit for Champions and Copa (same data)
+    def joint_model(comp, xi):  # one fit per training set and xi (Champions and Copa share it if they can)
         from frp.model.dixon_coles import fit
-        if xi not in train_cache:
-            train_cache[xi] = fit(train(), ref_date=now.date(), xi=xi)
-        return train_cache[xi]
+        key = (comp in SEGUNDA_COMPETITIONS, xi)
+        if key not in train_cache:
+            train_cache[key] = fit(train(comp), ref_date=now.date(), xi=xi)
+        return train_cache[key]
 
     tasks = [("LaLiga", lambda: _predict_laliga(now, hist, cfg["LaLiga"])),
              ("Bar", lambda: _predict_bar(now, hist, cfg["LaLiga"]))]
-    tasks += [(c, lambda c=c: _predict_espn(c, now, train(), cfg[c], joint_model(cfg[c]["xi"])))
+    tasks += [(c, lambda c=c: _predict_espn(c, now, train(c), cfg[c], joint_model(c, cfg[c]["xi"])))
               for c in ESPN_START]
     for comp, task in tasks:
         try:

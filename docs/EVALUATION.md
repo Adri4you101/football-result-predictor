@@ -54,13 +54,13 @@ Since 2024-07-01, 486 matches. Model only: ESPN doesn't keep the odds of past ma
 
 ## Copa (result after extra time and penalties, as Kicktipp scores it)
 
-Since 2024-07-01, 34 matches (round of 16 onwards only). Model only: ESPN doesn't keep the odds of past matches (we're saving them from now on). Joint model LaLiga + Champions + Copa + 10 European leagues, with a goal level per competition.
+Since 2024-07-01, 66 matches (round of 32 onwards only). Model only: ESPN doesn't keep the odds of past matches (we're saving them from now on). Joint model LaLiga + Champions + Copa + 10 European leagues + Segunda, with a goal level per competition.
 
 | Strategy | 1X2 accuracy | Exact | Points/match | 1X2 log-loss |
 |---|---|---|---|---|
-| Model | 73.5% | 8.8% | 2.06 | 0.650 |
-| Fixed: 2-1 to the home side | 38.2% | 2.9% | 1.00 | 1.099 |
-| Fixed: 1-1 | 5.9% | 0.0% | 0.18 | 1.099 |
+| Model | 74.2% | 10.6% | 2.12 | 0.583 |
+| Fixed: 2-1 to the home side | 34.8% | 3.0% | 0.94 | 1.099 |
+| Fixed: 1-1 | 3.0% | 0.0% | 0.09 | 1.099 |
 
 ## Bar pool: Primera RFEF group 1 1X2
 

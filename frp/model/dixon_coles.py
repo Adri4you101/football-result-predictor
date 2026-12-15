@@ -56,11 +56,12 @@ def _tau_and_derivatives(x, y, lh, la, rho):
 def fit(matches: pd.DataFrame, ref_date: date, xi: float = 0.0019, ridge: float = 2.0) -> DCModel:
     df = matches[pd.to_datetime(matches["date"]) < pd.Timestamp(ref_date)]
     if "competition" in df:
-        # Copa matches between two teams that are neither Primera nor Champions League sides: they say nothing about
-        # how they'll do against a Primera side and, with thrashings in early rounds, they inflate the minnows.
+        # Copa matches between two teams that play no league we load (minnows): they say nothing about how
+        # they'll do against a rated side and, with thrashings in early rounds, they inflate the minnows.
+        # Against a Primera, Segunda or Champions League side they are kept.
         comp = df["competition"].fillna(BASE_COMPETITION)
-        top_flight = comp.isin([BASE_COMPETITION, "Champions"])
-        known = set(df.loc[top_flight, "home"]) | set(df.loc[top_flight, "away"])
+        rated = comp != "Copa"
+        known = set(df.loc[rated, "home"]) | set(df.loc[rated, "away"])
         # the filter is only for the Copa: foreign leagues stay whole
         df = df[(comp != "Copa") | df["home"].isin(known) | df["away"].isin(known)]
     if df.empty:
