@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T16:11:03Z",
+ "updated": "2026-12-15T17:01:32Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -141,8 +141,8 @@
      ],
      "missing": {
       "attack": [
-       "I. Martín",
-       "I. Luque"
+       "I. Luque",
+       "I. Martín"
       ],
       "defence": [
        "P. Ramón"
@@ -278,10 +278,12 @@
       "U. Sadiq"
      ],
      "missing": {
-      "attack": [],
+      "attack": [
+       "L. Rioja"
+      ],
       "defence": [
        "P. Maffeo",
-       "J. De Haas"
+       "A. Martínez"
       ]
      },
      "absences": [
@@ -323,9 +325,7 @@
       "R. Fernández"
      ],
      "missing": {
-      "attack": [
-       "Q. Hartman"
-      ],
+      "attack": [],
       "defence": []
      },
      "absences": [
@@ -453,7 +453,9 @@
       "attack": [
        "M. Gómez"
       ],
-      "defence": []
+      "defence": [
+       "S. Herrera"
+      ]
      },
      "absences": [
       {
@@ -491,6 +493,7 @@
        "C. Macia"
       ],
       "defence": [
+       "A. Freeman",
        "R. Veiga"
       ]
      },
@@ -621,10 +624,10 @@
      ],
      "missing": {
       "attack": [
-       "Pedri",
-       "L. Yamal",
+       "F. López",
        "A. Gordon",
-       "F. López"
+       "Pedri",
+       "L. Yamal"
       ],
       "defence": [
        "J. Cancelo"
@@ -682,6 +685,7 @@
      ],
      "missing": {
       "attack": [
+       "O. S. Óskarsson",
        "G. Guedes"
       ],
       "defence": []
@@ -809,8 +813,8 @@
      ],
      "missing": {
       "attack": [
-       "S. Camello",
-       "P. Díaz"
+       "P. Díaz",
+       "S. Camello"
       ],
       "defence": [
        "F. Lejeune",
@@ -853,12 +857,10 @@
      ],
      "missing": {
       "attack": [
-       "D. Lorenzo",
-       "C. Dotor"
+       "C. Dotor",
+       "D. Lorenzo"
       ],
-      "defence": [
-       "R. Garrido"
-      ]
+      "defence": []
      },
      "absences": [
       {
@@ -1000,12 +1002,10 @@
      "missing": {
       "attack": [
        "H. Álvarez",
-       "J. Rueda",
-       "F. Jutglà"
+       "F. Jutglà",
+       "J. Rueda"
       ],
-      "defence": [
-       "S. Cáceres"
-      ]
+      "defence": []
      },
      "absences": [
       {
@@ -1077,19 +1077,19 @@
    "away": "Levante",
    "matchday": 17,
    "prob": {
-    "1": 0.3956,
-    "X": 0.2973,
-    "2": 0.3071
+    "1": 0.396,
+    "X": 0.2967,
+    "2": 0.3073
    },
    "model_prob": {
-    "1": 0.3806,
-    "X": 0.3058,
-    "2": 0.3136
+    "1": 0.3808,
+    "X": 0.3054,
+    "2": 0.3138
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1385
+     "p": 0.1383
     },
     {
      "score": "1-0",
@@ -1097,7 +1097,7 @@
     },
     {
      "score": "0-0",
-     "p": 0.1265
+     "p": 0.1264
     }
    ],
    "best": {
@@ -1113,7 +1113,7 @@
    "model_weight": 0.5,
    "odds": {
     "1": 2.36,
-    "X": 3.14,
+    "X": 3.15,
     "2": 3.04
    },
    "profile": {
@@ -1131,7 +1131,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.3058,
+    "prob": 0.3054,
     "level": "high",
     "points_1_1": 1.33,
     "gap_1_1": 0.05
@@ -1178,8 +1178,7 @@
        "R. Terrats"
       ],
       "defence": [
-       "J. Mojica",
-       "Djené"
+       "J. Mojica"
       ]
      },
      "absences": [
@@ -1374,8 +1373,7 @@
       ],
       "defence": [
        "A. Sivera",
-       "A. Rebbach",
-       "J. Otto"
+       "A. Rebbach"
       ]
      },
      "absences": [
@@ -1421,8 +1419,8 @@
        "G. Villar"
       ],
       "defence": [
-       "F. Redondo",
-       "B. Sangaré"
+       "B. Sangaré",
+       "F. Redondo"
       ]
      },
      "absences": [
@@ -1454,14 +1452,14 @@
    "away": "Real Madrid",
    "matchday": 17,
    "prob": {
-    "1": 0.108,
-    "X": 0.159,
-    "2": 0.733
+    "1": 0.1077,
+    "X": 0.1589,
+    "2": 0.7334
    },
    "model_prob": {
-    "1": 0.1286,
-    "X": 0.1872,
-    "2": 0.6842
+    "1": 0.1285,
+    "X": 0.1871,
+    "2": 0.6844
    },
    "top3": [
     {
@@ -1470,11 +1468,11 @@
     },
     {
      "score": "0-1",
-     "p": 0.1122
+     "p": 0.1123
     },
     {
      "score": "1-2",
-     "p": 0.1064
+     "p": 0.1065
     }
    ],
    "best": {
@@ -1489,8 +1487,8 @@
    "rho": -0.0559,
    "model_weight": 0.5,
    "odds": {
-    "1": 8.69,
-    "X": 5.9,
+    "1": 8.72,
+    "X": 5.91,
     "2": 1.28
    },
    "profile": {
@@ -1508,7 +1506,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.1872,
+    "prob": 0.1871,
     "level": "low",
     "points_1_1": 0.83,
     "gap_1_1": 1.13
@@ -1552,12 +1550,11 @@
      ],
      "missing": {
       "attack": [
-       "D. Mella",
-       "Y. Hernández",
-       "L. Cruz"
+       "Y. Hernández"
       ],
       "defence": [
-       "G. Quagliata"
+       "G. Quagliata",
+       "D. Mella"
       ]
      },
      "absences": [
@@ -1584,8 +1581,8 @@
      ],
      "missing": {
       "attack": [
-       "B. Silva",
-       "A. Tchouaméni"
+       "A. Tchouaméni",
+       "B. Silva"
       ],
       "defence": [
        "F. Valverde"
@@ -1748,12 +1745,10 @@
      ],
      "missing": {
       "attack": [
-       "Antony",
-       "P. Fornals"
+       "Antony"
       ],
       "defence": [
-       "Natan",
-       "H. Bellerín"
+       "Natan"
       ]
      },
      "absences": [
