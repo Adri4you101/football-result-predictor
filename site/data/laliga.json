@@ -1,181 +1,7 @@
 {
- "updated": "2026-12-14T19:01:35Z",
+ "updated": "2026-12-15T01:46:55Z",
  "competition": "LaLiga",
  "matches": [
-  {
-   "id": 564778,
-   "start_utc": "2026-12-14T20:00:00Z",
-   "home": "Espanyol",
-   "away": "Celta",
-   "matchday": 16,
-   "prob": {
-    "1": 0.3614,
-    "X": 0.3004,
-    "2": 0.3382
-   },
-   "model_prob": {
-    "1": 0.3692,
-    "X": 0.2999,
-    "2": 0.3309
-   },
-   "top3": [
-    {
-     "score": "1-1",
-     "p": 0.1388
-    },
-    {
-     "score": "1-0",
-     "p": 0.1187
-    },
-    {
-     "score": "0-0",
-     "p": 0.1139
-    }
-   ],
-   "best": {
-    "score": "1-1",
-    "expected_points": 1.32,
-    "most_likely": "1-1"
-   },
-   "lambda": {
-    "home": 1.163,
-    "away": 1.057
-   },
-   "rho": -0.038,
-   "model_weight": 0.5,
-   "odds": {
-    "1": 2.61,
-    "X": 3.14,
-    "2": 2.79
-   },
-   "profile": {
-    "home": {
-     "gf_home": 0.9,
-     "ga_home": 1.0,
-     "last5": "WDWDD"
-    },
-    "away": {
-     "gf_away": 0.6,
-     "ga_away": 1.3,
-     "last5": "LDLLL"
-    }
-   },
-   "knockout": null,
-   "scored_after": "90",
-   "draw": {
-    "prob": 0.2999,
-    "level": "high",
-    "points_1_1": 1.32,
-    "gap_1_1": 0.0
-   },
-   "trial": {
-    "model": "1X2 odds + over/under 2.5",
-    "score": "1-1",
-    "expected_points": 1.33
-   },
-   "preview": {
-    "headline": "Espanyol (14th) host Celta (16th); a very even match.",
-    "form": [
-     "Espanyol are 14th with 17 points from 15 matches (16 goals scored and 16 conceded). In their last 5 matches they have 2 wins, 3 draws and 0 defeats (WDWDD). They are 6 matches without a win at home. They are unbeaten in 5 matches.",
-     "Celta are 16th with 13 points from 15 matches (13 goals scored and 18 conceded). In their last 5 matches they have 0 wins, 1 draw and 4 defeats (LDLLL). They are 6 matches without a win."
-    ],
-    "h2h": "In their last 4 meetings, Espanyol won 3, Celta 0 and there was 1 draw. The most recent: Espanyol 2-2 Celta.",
-    "stats": [
-     "Espanyol average 2.9 corners per match at home (home sides' average: 5.5).",
-     "Espanyol average 3.6 shots on target per match at home (home sides' average: 5.2).",
-     "Celta average 2.4 shots on target per match away from home (away sides' average: 4.2).",
-     "Celta average 3.0 corners per match away from home (away sides' average: 4.5)."
-    ],
-    "probability": "Espanyol win 36%, draw 30%, Celta win 34%."
-   },
-   "lineup": {
-    "status": "confirmed",
-    "home": {
-     "formation": "3-5-2",
-     "starters": [
-      "A. Fortuno",
-      "C. Riedel",
-      "V. Drkušić",
-      "Q. Hartman",
-      "A. S. Vargas",
-      "J. Hernández",
-      "E. Expósito",
-      "B. Zaragoza",
-      "R. Hinojo",
-      "R. Fernández",
-      "M. Fernández"
-     ],
-     "missing": {
-      "attack": [
-       "P. Lozano"
-      ],
-      "defence": [
-       "L. Cabrera",
-       "O. E. Hilali"
-      ]
-     },
-     "absences": [
-      {
-       "name": "Á. Calatrava",
-       "reason": "injury (Cruciate Ligament Injury)"
-      },
-      {
-       "name": "G. Moscardo",
-       "reason": "injury (Cruciate Ligament Injury)"
-      },
-      {
-       "name": "O. E. Hilali",
-       "reason": "red card suspension"
-      },
-      {
-       "name": "R. Fernández",
-       "reason": "injury (Knee Injury)"
-      },
-      {
-       "name": "U. González",
-       "reason": "injury (Muscle Injury)"
-      }
-     ]
-    },
-    "away": {
-     "formation": "3-4-3",
-     "starters": [
-      "I. Radu",
-      "J. Rodríguez",
-      "Y. Lago",
-      "M. Alonso",
-      "J. Rueda",
-      "H. Burcio",
-      "A. Febas",
-      "J. Galán",
-      "F. Jutglà",
-      "P. Durán",
-      "H. Álvarez"
-     ],
-     "missing": {
-      "attack": [
-       "I. Moriba"
-      ],
-      "defence": []
-     },
-     "absences": [
-      {
-       "name": "A. Núñez",
-       "reason": "injury (Appendicitis)"
-      },
-      {
-       "name": "I. Aspas",
-       "reason": "injury (Hamstring Injury)"
-      },
-      {
-       "name": "S. Cáceres",
-       "reason": "injury (Thigh Injury)"
-      }
-     ]
-    }
-   },
-   "odds_source": "bsd"
-  },
   {
    "id": 564797,
    "start_utc": "2026-12-19T13:00:00Z",
@@ -183,27 +9,27 @@
    "away": "Racing de Santander",
    "matchday": 17,
    "prob": {
-    "1": 0.6239,
-    "X": 0.2075,
-    "2": 0.1686
+    "1": 0.6245,
+    "X": 0.2063,
+    "2": 0.1692
    },
    "model_prob": {
-    "1": 0.6123,
-    "X": 0.1989,
-    "2": 0.1888
+    "1": 0.5999,
+    "X": 0.2056,
+    "2": 0.1945
    },
    "top3": [
     {
      "score": "2-1",
-     "p": 0.0892
+     "p": 0.0956
     },
     {
      "score": "1-1",
-     "p": 0.0762
+     "p": 0.0842
     },
     {
      "score": "3-1",
-     "p": 0.0741
+     "p": 0.0735
     }
    ],
    "best": {
@@ -212,35 +38,35 @@
     "most_likely": "2-1"
    },
    "lambda": {
-    "home": 2.491,
-    "away": 1.446
+    "home": 2.307,
+    "away": 1.393
    },
-   "rho": -0.038,
+   "rho": -0.0559,
    "model_weight": 0.5,
    "odds": {
     "1": 1.5,
-    "X": 4.51,
-    "2": 5.55
+    "X": 4.54,
+    "2": 5.54
    },
    "profile": {
     "home": {
      "gf_home": 1.6,
      "ga_home": 1.1,
-     "last5": "LDDWW"
+     "last5": "DDWWD"
     },
     "away": {
-     "gf_away": 1.29,
-     "ga_away": 2.86,
-     "last5": "LWWWL"
+     "gf_away": 1.25,
+     "ga_away": 2.62,
+     "last5": "WWWLD"
     }
    },
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.1989,
+    "prob": 0.2056,
     "level": "low",
-    "points_1_1": 0.83,
-    "gap_1_1": 0.88
+    "points_1_1": 0.87,
+    "gap_1_1": 0.83
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
@@ -250,15 +76,15 @@
    "preview": {
     "headline": "Sevilla (5th) host Racing de Santander (10th); Sevilla start as favourites.",
     "form": [
-     "Sevilla are 5th with 25 points from 15 matches (28 goals scored and 23 conceded). In their last 5 matches they have 2 wins, 2 draws and 1 defeat (LDDWW). They are unbeaten in 4 matches.",
-     "Racing de Santander are 10th with 20 points from 15 matches (24 goals scored and 35 conceded). In their last 5 matches they have 3 wins, 0 draws and 2 defeats (LWWWL)."
+     "Sevilla are 5th with 26 points from 16 matches (28 goals scored and 23 conceded). In their last 5 matches they have 2 wins, 3 draws and 0 defeats (DDWWD). They are unbeaten in 5 matches.",
+     "Racing de Santander are 10th with 21 points from 16 matches (25 goals scored and 36 conceded). In their last 5 matches they have 3 wins, 1 draw and 1 defeat (WWWLD). They are unbeaten in 3 matches away."
     ],
     "h2h": null,
     "stats": [
      "Sevilla concede 2.9 shots on target per match at home (away sides' average: 4.2).",
-     "Sevilla average 4.5 corners per match at home (home sides' average: 5.5).",
-     "Racing de Santander concede 6.7 shots on target per match away from home (home sides' average: 5.2).",
-     "Racing de Santander's matches away from home average 4.1 goals (league: 3.1)."
+     "Sevilla average 4.5 corners per match at home (home sides' average: 5.6).",
+     "Racing de Santander concede 6.6 shots on target per match away from home (home sides' average: 5.2).",
+     "Racing de Santander average 3.6 corners per match away from home (away sides' average: 4.4)."
     ],
     "probability": "Sevilla win 62%, draw 21%, Racing de Santander win 17%."
    },
@@ -287,6 +113,10 @@
       {
        "name": "A. González",
        "reason": "injury (Cruciate Ligament Injury)"
+      },
+      {
+       "name": "I. Romero",
+       "reason": "injury (Hamstring Injury)"
       },
       {
        "name": "J. Á. Carmona",
@@ -351,84 +181,84 @@
    "away": "Espanyol",
    "matchday": 17,
    "prob": {
-    "1": 0.4304,
-    "X": 0.2861,
-    "2": 0.2835
+    "1": 0.4383,
+    "X": 0.2851,
+    "2": 0.2766
    },
    "model_prob": {
-    "1": 0.422,
-    "X": 0.2942,
-    "2": 0.2838
+    "1": 0.4285,
+    "X": 0.2949,
+    "2": 0.2766
    },
    "top3": [
     {
      "score": "1-0",
-     "p": 0.1379
+     "p": 0.1358
     },
     {
      "score": "1-1",
-     "p": 0.1341
+     "p": 0.135
     },
     {
      "score": "0-0",
-     "p": 0.1184
+     "p": 0.1178
     }
    ],
    "best": {
     "score": "1-0",
-    "expected_points": 1.49,
+    "expected_points": 1.5,
     "most_likely": "1-0"
    },
    "lambda": {
-    "home": 1.202,
-    "away": 0.947
+    "home": 1.225,
+    "away": 0.944
    },
-   "rho": -0.038,
+   "rho": -0.0559,
    "model_weight": 0.5,
    "odds": {
-    "1": 2.18,
-    "X": 3.28,
-    "2": 3.31
+    "1": 2.14,
+    "X": 3.29,
+    "2": 3.39
    },
    "profile": {
     "home": {
      "gf_home": 0.8,
      "ga_home": 1.7,
-     "last5": "WLWDW"
+     "last5": "LWDWD"
     },
     "away": {
      "gf_away": 1.3,
      "ga_away": 1.2,
-     "last5": "WDWDD"
+     "last5": "DWDDD"
     }
    },
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2942,
+    "prob": 0.2949,
     "level": "high",
-    "points_1_1": 1.28,
+    "points_1_1": 1.29,
     "gap_1_1": 0.21
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
     "score": "1-0",
-    "expected_points": 1.4
+    "expected_points": 1.42
    },
    "preview": {
-    "headline": "Valencia (15th) host Espanyol (14th); a very even match.",
+    "headline": "Valencia (15th) host Espanyol (13th); Valencia start as favourites.",
     "form": [
-     "Valencia are 15th with 16 points from 15 matches (13 goals scored and 21 conceded). In their last 5 matches they have 3 wins, 1 draw and 1 defeat (WLWDW). They are 8 matches without a win at home. They are unbeaten in 3 matches.",
-     "Espanyol are 14th with 17 points from 15 matches (16 goals scored and 16 conceded). In their last 5 matches they have 2 wins, 3 draws and 0 defeats (WDWDD). They are unbeaten in 5 matches."
+     "Valencia are 15th with 17 points from 16 matches (15 goals scored and 23 conceded). In their last 5 matches they have 2 wins, 2 draws and 1 defeat (LWDWD). They are 8 matches without a win at home. They are unbeaten in 4 matches.",
+     "Espanyol are 13th with 18 points from 16 matches (17 goals scored and 17 conceded). In their last 5 matches they have 1 win, 4 draws and 0 defeats (DWDDD). They are 3 matches without a win. They are unbeaten in 6 matches."
     ],
     "h2h": "In their last 4 meetings, Valencia won 1, Espanyol 0 and there were 3 draws. The most recent: Valencia 3-2 Espanyol.",
     "stats": [
      "Valencia average 3.1 shots on target per match at home (home sides' average: 5.2).",
      "Valencia concede 5.4 shots on target per match at home (away sides' average: 4.2).",
      "Espanyol average 3.4 shots on target per match away from home (away sides' average: 4.2).",
-     "Espanyol average 3.8 corners per match away from home (away sides' average: 4.5)."
+     "Espanyol average 3.8 corners per match away from home (away sides' average: 4.4)."
     ],
-    "probability": "Valencia win 43%, draw 29%, Espanyol win 28%."
+    "probability": "Valencia win 44%, draw 29%, Espanyol win 28%."
    },
    "lineup": {
     "status": "predicted",
@@ -465,6 +295,10 @@
        "reason": "injury (Cruciate Ligament Injury)"
       },
       {
+       "name": "H. Duro",
+       "reason": "red card suspension"
+      },
+      {
        "name": "J. Vázquez",
        "reason": "injury (Muscle Injury)"
       },
@@ -477,7 +311,7 @@
     "away": {
      "formation": "4-2-3-1",
      "starters": [
-      "A. Fortuno",
+      "A. Fortuño",
       "Q. Hartman",
       "L. Cabrera",
       "C. Riedel",
@@ -531,84 +365,84 @@
    "away": "Villarreal",
    "matchday": 17,
    "prob": {
-    "1": 0.3291,
-    "X": 0.2649,
-    "2": 0.406
+    "1": 0.3254,
+    "X": 0.2655,
+    "2": 0.4091
    },
    "model_prob": {
-    "1": 0.3088,
-    "X": 0.2589,
-    "2": 0.4323
+    "1": 0.2977,
+    "X": 0.2593,
+    "2": 0.443
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1218
+     "p": 0.1221
     },
     {
      "score": "1-2",
-     "p": 0.0879
+     "p": 0.0881
     },
     {
      "score": "0-1",
-     "p": 0.0827
+     "p": 0.0805
     }
    ],
    "best": {
     "score": "1-2",
-    "expected_points": 1.33,
+    "expected_points": 1.35,
     "most_likely": "1-1"
    },
    "lambda": {
-    "home": 1.245,
-    "away": 1.627
+    "home": 1.214,
+    "away": 1.68
    },
-   "rho": -0.038,
+   "rho": -0.0559,
    "model_weight": 0.5,
    "odds": {
-    "1": 2.85,
-    "X": 3.54,
-    "2": 2.31
+    "1": 2.88,
+    "X": 3.53,
+    "2": 2.29
    },
    "profile": {
     "home": {
      "gf_home": 1.0,
      "ga_home": 0.8,
-     "last5": "LDWDW"
+     "last5": "DWDWL"
     },
     "away": {
      "gf_away": 1.4,
      "ga_away": 1.5,
-     "last5": "LWLWW"
+     "last5": "WLWWW"
     }
    },
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2589,
+    "prob": 0.2593,
     "level": "medium",
     "points_1_1": 1.14,
-    "gap_1_1": 0.19
+    "gap_1_1": 0.21
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
     "score": "1-2",
-    "expected_points": 1.28
+    "expected_points": 1.29
    },
    "preview": {
-    "headline": "Osasuna (11th) host Villarreal (8th); a very even match.",
+    "headline": "Osasuna (12th) host Villarreal (8th); a very even match.",
     "form": [
-     "Osasuna are 11th with 19 points from 15 matches (16 goals scored and 24 conceded). In their last 5 matches they have 2 wins, 2 draws and 1 defeat (LDWDW). They are unbeaten in 4 matches.",
-     "Villarreal are 8th with 21 points from 15 matches (24 goals scored and 20 conceded). In their last 5 matches they have 3 wins, 0 draws and 2 defeats (LWLWW)."
+     "Osasuna are 12th with 19 points from 16 matches (16 goals scored and 29 conceded). In their last 5 matches they have 2 wins, 2 draws and 1 defeat (DWDWL). They are unbeaten in 5 matches at home.",
+     "Villarreal are 8th with 24 points from 16 matches (26 goals scored and 20 conceded). In their last 5 matches they have 4 wins, 0 draws and 1 defeat (WLWWW). They have won 3 in a row."
     ],
     "h2h": "In their last 5 meetings, Osasuna won 0, Villarreal 2 and there were 3 draws. The most recent: Osasuna 2-2 Villarreal.",
     "stats": [
      "Osasuna: 0 of their 8 matches at home had over 2.5 goals.",
      "Osasuna concede 2.0 shots on target per match at home (away sides' average: 4.2).",
      "Villarreal concede 3.9 shots on target per match away from home (home sides' average: 5.2).",
-     "Villarreal average 5.5 corners per match away from home (away sides' average: 4.5)."
+     "Villarreal average 5.5 corners per match away from home (away sides' average: 4.4)."
     ],
-    "probability": "Osasuna win 33%, draw 26%, Villarreal win 41%."
+    "probability": "Osasuna win 33%, draw 27%, Villarreal win 41%."
    },
    "lineup": {
     "status": "predicted",
@@ -700,27 +534,27 @@
    "away": "Real Sociedad",
    "matchday": 17,
    "prob": {
-    "1": 0.8429,
-    "X": 0.0959,
-    "2": 0.0612
+    "1": 0.8426,
+    "X": 0.096,
+    "2": 0.0614
    },
    "model_prob": {
-    "1": 0.8458,
+    "1": 0.8466,
     "X": 0.0948,
-    "2": 0.0594
+    "2": 0.0586
    },
    "top3": [
     {
      "score": "3-0",
-     "p": 0.077
+     "p": 0.0773
     },
     {
      "score": "3-1",
-     "p": 0.0769
+     "p": 0.0766
     },
     {
      "score": "4-0",
-     "p": 0.0709
+     "p": 0.0714
     }
    ],
    "best": {
@@ -729,15 +563,15 @@
     "most_likely": "3-0"
    },
    "lambda": {
-    "home": 3.682,
-    "away": 0.998
+    "home": 3.696,
+    "away": 0.991
    },
-   "rho": -0.038,
+   "rho": -0.0559,
    "model_weight": 0.5,
    "odds": {
     "1": 1.12,
-    "X": 9.84,
-    "2": 15.44
+    "X": 9.83,
+    "2": 15.38
    },
    "profile": {
     "home": {
@@ -748,7 +582,7 @@
     "away": {
      "gf_away": 1.8,
      "ga_away": 2.1,
-     "last5": "WLLLL"
+     "last5": "LLLLW"
     }
    },
    "knockout": null,
@@ -757,7 +591,7 @@
     "prob": 0.0948,
     "level": "low",
     "points_1_1": 0.39,
-    "gap_1_1": 1.72
+    "gap_1_1": 1.71
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
@@ -765,16 +599,16 @@
     "expected_points": 2.11
    },
    "preview": {
-    "headline": "Barcelona (1st) host Real Sociedad (7th); Barcelona start as favourites.",
+    "headline": "Barcelona (1st) host Real Sociedad (6th); Barcelona start as favourites.",
     "form": [
-     "Barcelona are top with 45 points from 16 matches (62 goals scored and 18 conceded). In their last 5 matches they have 5 wins, 0 draws and 0 defeats (WWWWW). They have won 6 in a row.",
-     "Real Sociedad are 7th with 22 points from 16 matches (26 goals scored and 34 conceded). In their last 5 matches they have 1 win, 0 draws and 4 defeats (WLLLL). They are 4 matches without a win."
+     "Barcelona are top with 48 points from 17 matches (68 goals scored and 18 conceded). In their last 5 matches they have 5 wins, 0 draws and 0 defeats (WWWWW). They have won 7 in a row.",
+     "Real Sociedad are 6th with 25 points from 17 matches (28 goals scored and 34 conceded). In their last 5 matches they have 1 win, 0 draws and 4 defeats (LLLLW). They are 3 matches without a win away."
     ],
     "h2h": "In their last 5 meetings, Barcelona won 3, Real Sociedad 2 and there were 0 draws. The most recent: Real Sociedad 2-1 Barcelona. Barcelona won the last 3 played at their ground.",
     "stats": [
      "Barcelona average 7.9 shots on target per match at home (home sides' average: 5.2).",
-     "Barcelona average 8.2 corners per match at home (home sides' average: 5.5).",
-     "Real Sociedad average 7.1 corners per match away from home (away sides' average: 4.5).",
+     "Barcelona average 8.2 corners per match at home (home sides' average: 5.6).",
+     "Real Sociedad average 7.1 corners per match away from home (away sides' average: 4.4).",
      "Real Sociedad concede 7.1 shots on target per match away from home (home sides' average: 5.2)."
     ],
     "probability": "Barcelona win 84%, draw 10%, Real Sociedad win 6%."
@@ -884,50 +718,50 @@
    "away": "Málaga",
    "matchday": 17,
    "prob": {
-    "1": 0.5758,
-    "X": 0.2358,
-    "2": 0.1884
+    "1": 0.5788,
+    "X": 0.2344,
+    "2": 0.1868
    },
    "model_prob": {
-    "1": 0.6026,
-    "X": 0.229,
-    "2": 0.1684
+    "1": 0.6163,
+    "X": 0.2248,
+    "2": 0.1589
    },
    "top3": [
     {
-     "score": "1-0",
-     "p": 0.1165
+     "score": "2-0",
+     "p": 0.1175
     },
     {
-     "score": "2-0",
-     "p": 0.1149
+     "score": "1-0",
+     "p": 0.1128
     },
     {
      "score": "1-1",
-     "p": 0.1089
+     "p": 0.107
     }
    ],
    "best": {
     "score": "1-0",
-    "expected_points": 1.79,
-    "most_likely": "1-0"
+    "expected_points": 1.8,
+    "most_likely": "2-0"
    },
    "lambda": {
-    "home": 1.913,
-    "away": 0.811
+    "home": 1.993,
+    "away": 0.775
    },
-   "rho": -0.038,
+   "rho": -0.0559,
    "model_weight": 0.5,
    "odds": {
-    "1": 1.63,
-    "X": 3.98,
-    "2": 4.98
+    "1": 1.62,
+    "X": 4.0,
+    "2": 5.02
    },
    "profile": {
     "home": {
      "gf_home": 1.4,
      "ga_home": 1.5,
-     "last5": "WLLWW"
+     "last5": "LLWWL"
     },
     "away": {
      "gf_away": 0.5,
@@ -938,30 +772,30 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.229,
+    "prob": 0.2248,
     "level": "low",
-    "points_1_1": 1.01,
-    "gap_1_1": 0.78
+    "points_1_1": 1.0,
+    "gap_1_1": 0.81
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
     "score": "2-1",
-    "expected_points": 1.68
+    "expected_points": 1.69
    },
    "preview": {
-    "headline": "Rayo Vallecano (13th) host Málaga (20th); Rayo Vallecano start as favourites.",
+    "headline": "Rayo Vallecano (14th) host Málaga (20th); Rayo Vallecano start as favourites.",
     "form": [
-     "Rayo Vallecano are 13th with 18 points from 15 matches (18 goals scored and 28 conceded). In their last 5 matches they have 3 wins, 0 draws and 2 defeats (WLLWW).",
-     "Málaga are 20th with 5 points from 15 matches (13 goals scored and 34 conceded). In their last 5 matches they have 0 wins, 0 draws and 5 defeats (LLLLL). They are 15 matches without a win."
+     "Rayo Vallecano are 14th with 18 points from 16 matches (18 goals scored and 30 conceded). In their last 5 matches they have 2 wins, 0 draws and 3 defeats (LLWWL).",
+     "Málaga are 20th with 5 points from 16 matches (13 goals scored and 40 conceded). In their last 5 matches they have 0 wins, 0 draws and 5 defeats (LLLLL). They are 16 matches without a win."
     ],
     "h2h": null,
     "stats": [
      "Rayo Vallecano: 6 of their 8 matches at home had over 2.5 goals.",
-     "In Rayo Vallecano's matches at home, 48% of the goals come in the second half (league: 58%).",
+     "In Rayo Vallecano's matches at home, 48% of the goals come in the second half (league: 57%).",
      "Málaga average 2.1 shots on target per match away from home (away sides' average: 4.2).",
      "Málaga: 3 of their 8 matches away from home had over 2.5 goals."
     ],
-    "probability": "Rayo Vallecano win 58%, draw 24%, Málaga win 19%."
+    "probability": "Rayo Vallecano win 58%, draw 23%, Málaga win 19%."
    },
    "lineup": {
     "status": "predicted",
@@ -1017,14 +851,15 @@
       "J. Berrocal",
       "D. Larrubia",
       "P. Martínez",
-      "D. Lorenzo",
       "I. Merino",
+      "R. Enríquez",
       "A. Niño",
       "Chupete"
      ],
      "missing": {
       "attack": [
-       "C. Dotor"
+       "C. Dotor",
+       "D. Lorenzo"
       ],
       "defence": []
      },
@@ -1036,6 +871,10 @@
       {
        "name": "C. Puga",
        "reason": "suspension (yellow_card_accumulation_suspension)"
+      },
+      {
+       "name": "D. Lorenzo",
+       "reason": "injury (Calf Injury)"
       },
       {
        "name": "D. Murillo",
@@ -1070,34 +909,34 @@
     "2": 0.4948
    },
    "model_prob": {
-    "1": 0.2623,
-    "X": 0.2653,
-    "2": 0.4724
+    "1": 0.2642,
+    "X": 0.2674,
+    "2": 0.4684
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1262
+     "p": 0.1272
     },
     {
      "score": "0-1",
-     "p": 0.1029
+     "p": 0.0998
     },
     {
      "score": "1-2",
-     "p": 0.0965
+     "p": 0.0969
     }
    ],
    "best": {
     "score": "0-1",
-    "expected_points": 1.49,
+    "expected_points": 1.47,
     "most_likely": "1-1"
    },
    "lambda": {
-    "home": 1.173,
-    "away": 1.528
+    "home": 1.192,
+    "away": 1.522
    },
-   "rho": -0.038,
+   "rho": -0.0559,
    "model_weight": 0.5,
    "odds": {
     "1": 3.94,
@@ -1108,21 +947,21 @@
     "home": {
      "gf_home": 1.3,
      "ga_home": 1.1,
-     "last5": "LDLLL"
+     "last5": "DLLLD"
     },
     "away": {
      "gf_away": 1.9,
      "ga_away": 1.4,
-     "last5": "LWWLL"
+     "last5": "WWLLD"
     }
    },
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2653,
+    "prob": 0.2674,
     "level": "medium",
-    "points_1_1": 1.17,
-    "gap_1_1": 0.31
+    "points_1_1": 1.18,
+    "gap_1_1": 0.28
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
@@ -1132,15 +971,15 @@
    "preview": {
     "headline": "Celta (16th) host Atlético de Madrid (3rd); Atlético de Madrid start as favourites.",
     "form": [
-     "Celta are 16th with 13 points from 15 matches (13 goals scored and 18 conceded). In their last 5 matches they have 0 wins, 1 draw and 4 defeats (LDLLL). They are 6 matches without a win.",
-     "Atlético de Madrid are 3rd with 34 points from 16 matches (35 goals scored and 20 conceded). In their last 5 matches they have 2 wins, 0 draws and 3 defeats (LWWLL)."
+     "Celta are 16th with 14 points from 16 matches (14 goals scored and 19 conceded). In their last 5 matches they have 0 wins, 2 draws and 3 defeats (DLLLD). They are 7 matches without a win.",
+     "Atlético de Madrid are 3rd with 35 points from 17 matches (37 goals scored and 22 conceded). In their last 5 matches they have 2 wins, 1 draw and 2 defeats (WWLLD). They are 3 matches without a win."
     ],
     "h2h": "In their last 5 meetings, Celta won 1, Atlético de Madrid 2 and there were 2 draws. The most recent: Atlético de Madrid 0-1 Celta.",
     "stats": [
-     "Celta average 3.1 corners per match at home (home sides' average: 5.5).",
+     "Celta average 3.1 corners per match at home (home sides' average: 5.6).",
      "Celta's matches at home average 2.2 goals (league: 3.1).",
      "Atlético de Madrid average 5.8 shots on target per match away from home (away sides' average: 4.2).",
-     "Atlético de Madrid average 5.9 corners per match away from home (away sides' average: 4.5)."
+     "Atlético de Madrid average 5.9 corners per match away from home (away sides' average: 4.4)."
     ],
     "probability": "Celta win 24%, draw 27%, Atlético de Madrid win 49%."
    },
@@ -1236,84 +1075,84 @@
    "away": "Levante",
    "matchday": 17,
    "prob": {
-    "1": 0.3967,
-    "X": 0.2944,
-    "2": 0.3089
+    "1": 0.3945,
+    "X": 0.2959,
+    "2": 0.3096
    },
    "model_prob": {
-    "1": 0.3854,
-    "X": 0.3043,
-    "2": 0.3103
+    "1": 0.3801,
+    "X": 0.3051,
+    "2": 0.3148
    },
    "top3": [
     {
-     "score": "1-0",
-     "p": 0.1393
+     "score": "1-1",
+     "p": 0.1381
     },
     {
-     "score": "1-1",
-     "p": 0.1355
+     "score": "1-0",
+     "p": 0.1315
     },
     {
      "score": "0-0",
-     "p": 0.1307
+     "p": 0.1262
     }
    ],
    "best": {
     "score": "1-0",
-    "expected_points": 1.42,
-    "most_likely": "1-0"
+    "expected_points": 1.38,
+    "most_likely": "1-1"
    },
    "lambda": {
-    "home": 1.081,
-    "away": 0.961
+    "home": 1.094,
+    "away": 1.005
    },
-   "rho": -0.038,
+   "rho": -0.0559,
    "model_weight": 0.5,
    "odds": {
-    "1": 2.36,
-    "X": 3.18,
-    "2": 3.03
+    "1": 2.37,
+    "X": 3.16,
+    "2": 3.02
    },
    "profile": {
     "home": {
      "gf_home": 1.2,
      "ga_home": 1.1,
-     "last5": "WLLDL"
+     "last5": "LLDLL"
     },
     "away": {
      "gf_away": 0.8,
      "ga_away": 1.5,
-     "last5": "LDDLL"
+     "last5": "DDLLD"
     }
    },
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.3043,
+    "prob": 0.3051,
     "level": "high",
-    "points_1_1": 1.32,
-    "gap_1_1": 0.1
+    "points_1_1": 1.33,
+    "gap_1_1": 0.05
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
     "score": "1-0",
-    "expected_points": 1.33
+    "expected_points": 1.32
    },
    "preview": {
-    "headline": "Getafe (17th) host Levante (18th); a very even match.",
+    "headline": "Getafe (18th) host Levante (17th); a very even match.",
     "form": [
-     "Getafe are 17th with 13 points from 15 matches (8 goals scored and 24 conceded). In their last 5 matches they have 1 win, 1 draw and 3 defeats (WLLDL). They are 4 matches without a win.",
-     "Levante are 18th with 12 points from 15 matches (19 goals scored and 27 conceded). In their last 5 matches they have 0 wins, 2 draws and 3 defeats (LDDLL). They are 6 matches without a win."
+     "Getafe are 18th with 13 points from 16 matches (8 goals scored and 26 conceded). In their last 5 matches they have 0 wins, 1 draw and 4 defeats (LLDLL). They are 5 matches without a win.",
+     "Levante are 17th with 13 points from 16 matches (22 goals scored and 30 conceded). In their last 5 matches they have 0 wins, 3 draws and 2 defeats (DDLLD). They are 7 matches without a win."
     ],
     "h2h": "In their last 2 meetings, Getafe won 0, Levante 1 and there was 1 draw. The most recent: Levante 1-0 Getafe.",
     "stats": [
      "Getafe average 3.5 shots on target per match at home (home sides' average: 5.2).",
      "Getafe: 3 of their 8 matches at home had over 2.5 goals.",
      "Levante average 1.9 shots on target per match away from home (away sides' average: 4.2).",
-     "Levante average 3.1 corners per match away from home (away sides' average: 4.5)."
+     "Levante average 3.1 corners per match away from home (away sides' average: 4.4)."
     ],
-    "probability": "Getafe win 40%, draw 29%, Levante win 31%."
+    "probability": "Getafe win 39%, draw 30%, Levante win 31%."
    },
    "lineup": {
     "status": "predicted",
@@ -1427,27 +1266,27 @@
    "away": "Elche",
    "matchday": 17,
    "prob": {
-    "1": 0.5295,
-    "X": 0.2589,
-    "2": 0.2116
+    "1": 0.5299,
+    "X": 0.2584,
+    "2": 0.2117
    },
    "model_prob": {
-    "1": 0.4961,
-    "X": 0.2626,
-    "2": 0.2413
+    "1": 0.4971,
+    "X": 0.2645,
+    "2": 0.2384
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1251
+     "p": 0.1261
     },
     {
      "score": "1-0",
-     "p": 0.1147
+     "p": 0.1133
     },
     {
      "score": "2-1",
-     "p": 0.0989
+     "p": 0.099
     }
    ],
    "best": {
@@ -1456,35 +1295,35 @@
     "most_likely": "1-1"
    },
    "lambda": {
-    "home": 1.508,
-    "away": 1.096
+    "home": 1.513,
+    "away": 1.085
    },
-   "rho": -0.038,
+   "rho": -0.0559,
    "model_weight": 0.5,
    "odds": {
     "1": 1.77,
-    "X": 3.62,
+    "X": 3.63,
     "2": 4.43
    },
    "profile": {
     "home": {
      "gf_home": 1.8,
      "ga_home": 1.1,
-     "last5": "LDWWD"
+     "last5": "DWWDD"
     },
     "away": {
      "gf_away": 1.3,
      "ga_away": 1.2,
-     "last5": "LLDLL"
+     "last5": "LDLLD"
     }
    },
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2626,
+    "prob": 0.2645,
     "level": "medium",
-    "points_1_1": 1.16,
-    "gap_1_1": 0.42
+    "points_1_1": 1.17,
+    "gap_1_1": 0.41
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
@@ -1494,13 +1333,13 @@
    "preview": {
     "headline": "Alavés (9th) host Elche (19th); Alavés start as favourites.",
     "form": [
-     "Alavés are 9th with 20 points from 15 matches (22 goals scored and 21 conceded). In their last 5 matches they have 2 wins, 2 draws and 1 defeat (LDWWD). They are unbeaten in 4 matches.",
-     "Elche are 19th with 11 points from 15 matches (17 goals scored and 26 conceded). In their last 5 matches they have 0 wins, 1 draw and 4 defeats (LLDLL). They are 5 matches without a win."
+     "Alavés are 9th with 21 points from 16 matches (25 goals scored and 24 conceded). In their last 5 matches they have 2 wins, 3 draws and 0 defeats (DWWDD). They are unbeaten in 5 matches.",
+     "Elche are 19th with 12 points from 16 matches (17 goals scored and 26 conceded). In their last 5 matches they have 0 wins, 2 draws and 3 defeats (LDLLD). They are 6 matches without a win."
     ],
     "h2h": "In their last 2 meetings, Alavés won 1, Elche 0 and there was 1 draw. The most recent: Elche 1-1 Alavés.",
     "stats": [
-     "Alavés average 5.0 corners per match at home (home sides' average: 5.5).",
-     "Alavés average 5.0 shots on target per match at home (home sides' average: 5.2).",
+     "Alavés average 5.0 corners per match at home (home sides' average: 5.6).",
+     "Alavés: 5 of their 8 matches at home had over 2.5 goals.",
      "Elche: 3 of their 8 matches away from home had over 2.5 goals.",
      "Elche concede 4.2 shots on target per match away from home (home sides' average: 5.2)."
     ],
@@ -1609,27 +1448,27 @@
    "away": "Real Madrid",
    "matchday": 17,
    "prob": {
-    "1": 0.1082,
+    "1": 0.1085,
     "X": 0.1594,
-    "2": 0.7324
+    "2": 0.7321
    },
    "model_prob": {
-    "1": 0.1331,
-    "X": 0.1873,
-    "2": 0.6796
+    "1": 0.1289,
+    "X": 0.1874,
+    "2": 0.6837
    },
    "top3": [
     {
      "score": "0-2",
-     "p": 0.1185
+     "p": 0.1201
     },
     {
      "score": "0-1",
-     "p": 0.1138
+     "p": 0.1121
     },
     {
      "score": "1-2",
-     "p": 0.1075
+     "p": 0.1064
     }
    ],
    "best": {
@@ -1638,32 +1477,32 @@
     "most_likely": "0-2"
    },
    "lambda": {
-    "home": 0.907,
-    "away": 2.012
+    "home": 0.886,
+    "away": 2.036
    },
-   "rho": -0.038,
+   "rho": -0.0559,
    "model_weight": 0.5,
    "odds": {
-    "1": 8.66,
+    "1": 8.64,
     "X": 5.88,
     "2": 1.28
    },
    "profile": {
     "home": {
-     "gf_home": 1.29,
-     "ga_home": 1.57,
-     "last5": "WDLLW"
+     "gf_home": 1.25,
+     "ga_home": 1.5,
+     "last5": "DLLWD"
     },
     "away": {
      "gf_away": 2.0,
      "ga_away": 0.8,
-     "last5": "WWLWD"
+     "last5": "WLWDW"
     }
    },
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.1873,
+    "prob": 0.1874,
     "level": "low",
     "points_1_1": 0.83,
     "gap_1_1": 1.13
@@ -1674,17 +1513,17 @@
     "expected_points": 1.96
    },
    "preview": {
-    "headline": "Deportivo de La Coruña (12th) host Real Madrid (2nd); Real Madrid start as favourites.",
+    "headline": "Deportivo de La Coruña (11th) host Real Madrid (2nd); Real Madrid start as favourites.",
     "form": [
-     "Deportivo de La Coruña are 12th with 18 points from 15 matches (19 goals scored and 23 conceded). In their last 5 matches they have 2 wins, 1 draw and 2 defeats (WDLLW).",
-     "Real Madrid are 2nd with 37 points from 16 matches (39 goals scored and 14 conceded). In their last 5 matches they have 3 wins, 1 draw and 1 defeat (WWLWD). They are unbeaten in 5 matches away."
+     "Deportivo de La Coruña are 11th with 19 points from 16 matches (20 goals scored and 24 conceded). In their last 5 matches they have 1 win, 2 draws and 2 defeats (DLLWD).",
+     "Real Madrid are 2nd with 40 points from 17 matches (44 goals scored and 14 conceded). In their last 5 matches they have 3 wins, 1 draw and 1 defeat (WLWDW). They are unbeaten in 3 matches."
     ],
     "h2h": null,
     "stats": [
-     "Deportivo de La Coruña concede 5.4 shots on target per match at home (away sides' average: 4.2).",
-     "Both teams scored in 6 of Deportivo de La Coruña's 7 matches at home.",
+     "Both teams scored in 7 of Deportivo de La Coruña's 8 matches at home.",
+     "Deportivo de La Coruña concede 5.2 shots on target per match at home (away sides' average: 4.2).",
      "Real Madrid average 6.4 shots on target per match away from home (away sides' average: 4.2).",
-     "Real Madrid average 6.3 corners per match away from home (away sides' average: 4.5)."
+     "Real Madrid average 6.3 corners per match away from home (away sides' average: 4.4)."
     ],
     "probability": "Deportivo de La Coruña win 11%, draw 16%, Real Madrid win 73%."
    },
@@ -1741,8 +1580,7 @@
        "B. Silva"
       ],
       "defence": [
-       "F. Valverde",
-       "I. Konaté"
+       "F. Valverde"
       ]
      },
      "absences": [
@@ -1774,75 +1612,75 @@
    "away": "Betis",
    "matchday": 17,
    "prob": {
-    "1": 0.4597,
-    "X": 0.2592,
-    "2": 0.2811
+    "1": 0.4644,
+    "X": 0.2578,
+    "2": 0.2778
    },
    "model_prob": {
-    "1": 0.4449,
-    "X": 0.2609,
-    "2": 0.2942
+    "1": 0.4472,
+    "X": 0.2637,
+    "2": 0.2891
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1239
+     "p": 0.1256
     },
     {
      "score": "1-0",
-     "p": 0.0959
+     "p": 0.098
     },
     {
      "score": "2-1",
-     "p": 0.0934
+     "p": 0.0938
     }
    ],
    "best": {
     "score": "1-0",
-    "expected_points": 1.4,
+    "expected_points": 1.41,
     "most_likely": "1-1"
    },
    "lambda": {
-    "home": 1.503,
-    "away": 1.235
+    "home": 1.484,
+    "away": 1.203
    },
-   "rho": -0.038,
+   "rho": -0.0559,
    "model_weight": 0.5,
    "odds": {
-    "1": 2.03,
-    "X": 3.6,
-    "2": 3.32
+    "1": 2.01,
+    "X": 3.62,
+    "2": 3.36
    },
    "profile": {
     "home": {
      "gf_home": 1.3,
      "ga_home": 0.9,
-     "last5": "WDLWD"
+     "last5": "DLWDD"
     },
     "away": {
      "gf_away": 1.8,
      "ga_away": 1.8,
-     "last5": "WWDLW"
+     "last5": "WDLWD"
     }
    },
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2609,
+    "prob": 0.2637,
     "level": "medium",
-    "points_1_1": 1.15,
-    "gap_1_1": 0.25
+    "points_1_1": 1.17,
+    "gap_1_1": 0.24
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
     "score": "2-1",
-    "expected_points": 1.41
+    "expected_points": 1.42
    },
    "preview": {
-    "headline": "Athletic Club (6th) host Betis (4th); Athletic Club start as favourites.",
+    "headline": "Athletic Club (7th) host Betis (4th); Athletic Club start as favourites.",
     "form": [
-     "Athletic Club are 6th with 23 points from 15 matches (25 goals scored and 16 conceded). In their last 5 matches they have 2 wins, 2 draws and 1 defeat (WDLWD).",
-     "Betis are 4th with 30 points from 15 matches (27 goals scored and 22 conceded). In their last 5 matches they have 3 wins, 1 draw and 1 defeat (WWDLW). They are unbeaten in 6 matches away."
+     "Athletic Club are 7th with 24 points from 16 matches (26 goals scored and 17 conceded). In their last 5 matches they have 1 win, 3 draws and 1 defeat (DLWDD). They are unbeaten in 3 matches.",
+     "Betis are 4th with 31 points from 16 matches (28 goals scored and 23 conceded). In their last 5 matches they have 2 wins, 2 draws and 1 defeat (WDLWD). They are unbeaten in 6 matches away."
     ],
     "h2h": "In their last 5 meetings, Athletic Club won 2, Betis 1 and there were 2 draws. The most recent: Athletic Club 2-1 Betis.",
     "stats": [
