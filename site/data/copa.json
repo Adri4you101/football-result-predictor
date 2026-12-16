@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T02:22:09Z",
+ "updated": "2026-12-16T17:01:41Z",
  "competition": "Copa",
  "matches": [
   {
@@ -9,43 +9,43 @@
    "away": "Real Sociedad",
    "matchday": null,
    "prob": {
-    "1": 0.0961,
-    "X": 0.154,
-    "2": 0.7499
+    "1": 0.0995,
+    "X": 0.1544,
+    "2": 0.7461
    },
    "model_prob": {
-    "1": 0.1507,
-    "X": 0.1846,
-    "2": 0.6647
+    "1": 0.1524,
+    "X": 0.1849,
+    "2": 0.6627
    },
    "top3": [
     {
      "score": "1-2",
-     "p": 0.1126
+     "p": 0.1123
     },
     {
      "score": "0-2",
-     "p": 0.0965
+     "p": 0.0962
     },
     {
      "score": "0-1",
-     "p": 0.0894
+     "p": 0.0891
     }
    ],
    "best": {
     "score": "1-2",
-    "expected_points": 1.93,
+    "expected_points": 1.92,
     "most_likely": "1-2"
    },
    "lambda": {
     "home": 1.167,
-    "away": 2.075
+    "away": 2.076
    },
-   "rho": -0.0333,
+   "rho": -0.0332,
    "model_weight": 0.5,
    "odds": {
-    "1": 9.68,
-    "X": 6.04,
+    "1": 9.3,
+    "X": 5.99,
     "2": 1.24
    },
    "profile": {
@@ -70,21 +70,21 @@
    "draw": null,
    "trial": null,
    "lineup": {
-    "status": "predicted",
+    "status": "confirmed",
     "home": {
-     "formation": "5-4-1",
+     "formation": "5-3-2",
      "starters": [
       "D. Parra",
+      "A. Benito",
+      "M. Canteras",
       "A. Alarcón",
-      "L. Recasens",
       "P. Fernández",
       "S. Casals",
-      "R. Vaz",
-      "X. Jaime",
+      "L. Recasens",
       "A. Toscano",
-      "V. Koziello",
-      "A. Benito",
-      "A. Camara"
+      "X. Jaime",
+      "A. Camara",
+      "R. Vaz"
      ],
      "missing": {
       "attack": [],
@@ -95,25 +95,30 @@
     "away": {
      "formation": "4-2-3-1",
      "starters": [
-      "Á. Remiro",
-      "S. Gómez",
-      "J. Martin",
-      "M. Sarr",
+      "U. Marrero",
       "J. Aramburu",
-      "J. Gorrotxategi",
+      "I. Zubeldia",
+      "J. Pacheco",
+      "S. Gómez",
       "B. Turrientes",
-      "J. Ochieng",
+      "Y. Herrera",
+      "D. Díaz",
       "L. Sučić",
-      "T. Kubo",
-      "M. Oyarzabal"
+      "P. Marín",
+      "O. S. Óskarsson"
      ],
      "missing": {
       "attack": [
        "C. Soler",
-       "O. S. Óskarsson",
+       "M. Oyarzabal",
+       "J. Gorrotxategi",
        "G. Guedes"
       ],
-      "defence": []
+      "defence": [
+       "Á. Remiro",
+       "J. Martin",
+       "M. Sarr"
+      ]
      },
      "absences": [
       {
@@ -140,27 +145,27 @@
    "away": "Alavés",
    "matchday": null,
    "prob": {
-    "1": 0.3384,
-    "X": 0.2721,
-    "2": 0.3895
+    "1": 0.3412,
+    "X": 0.2708,
+    "2": 0.388
    },
    "model_prob": {
-    "1": 0.3783,
-    "X": 0.2631,
-    "2": 0.3586
+    "1": 0.3797,
+    "X": 0.2624,
+    "2": 0.3579
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1233
+     "p": 0.1229
     },
     {
      "score": "1-2",
-     "p": 0.0849
+     "p": 0.0848
     },
     {
      "score": "2-1",
-     "p": 0.0808
+     "p": 0.0811
     }
    ],
    "best": {
@@ -169,15 +174,15 @@
     "most_likely": "1-1"
    },
    "lambda": {
-    "home": 1.55,
+    "home": 1.551,
     "away": 1.347
    },
-   "rho": -0.0333,
+   "rho": -0.0332,
    "model_weight": 0.5,
    "odds": {
-    "1": 2.75,
-    "X": 3.42,
-    "2": 2.39
+    "1": 2.73,
+    "X": 3.44,
+    "2": 2.4
    },
    "profile": {
     "home": {
@@ -201,20 +206,20 @@
    "draw": null,
    "trial": null,
    "lineup": {
-    "status": "predicted",
+    "status": "confirmed",
     "home": {
      "formation": "4-4-2",
      "starters": [
-      "P. Gazzaniga",
-      "M. Morey",
-      "A. Francés",
+      "V. Krapyvtsov",
+      "J. Boñar",
       "H. J. Z. Muñoz",
-      "Á. Moreno",
+      "A. Mumin",
+      "G. Badía",
       "C. Pérez",
-      "F. Beltrán",
-      "I. González",
-      "Y. Asprilla",
-      "V. Vanat",
+      "I. Morante",
+      "L. Kourouma",
+      "Portu",
+      "A. Ruíz",
       "O. Pyshchur"
      ],
      "missing": {
@@ -233,26 +238,30 @@
      ]
     },
     "away": {
-     "formation": "5-3-2",
+     "formation": "3-4-3",
      "starters": [
       "A. Sivera",
       "V. Koski",
-      "N. Valentini",
       "X. Olaiz",
-      "N. Tenaglia",
-      "Á. Pérez",
-      "A. Blanco",
+      "C. Benavídez",
+      "H. N. Ramos",
       "P. Ibáñez",
-      "D. Suárez",
+      "C. Aleñá",
+      "J. Otto",
+      "M. Rodríguez",
       "T. Martínez",
-      "M. Díaz"
+      "A. Rebbach"
      ],
      "missing": {
       "attack": [
+       "D. Suárez",
+       "A. Blanco",
        "L. Boyé"
       ],
       "defence": [
-       "A. Rebbach"
+       "Á. Pérez",
+       "N. Tenaglia",
+       "N. Valentini"
       ]
      },
      "absences": [
@@ -284,44 +293,44 @@
    "away": "Albacete",
    "matchday": null,
    "prob": {
-    "1": 0.6139,
-    "X": 0.2176,
-    "2": 0.1685
+    "1": 0.602,
+    "X": 0.2218,
+    "2": 0.1762
    },
    "model_prob": {
-    "1": 0.6225,
-    "X": 0.2085,
-    "2": 0.169
+    "1": 0.6165,
+    "X": 0.2106,
+    "2": 0.1729
    },
    "top3": [
     {
      "score": "2-1",
-     "p": 0.0967
+     "p": 0.0957
     },
     {
      "score": "1-1",
-     "p": 0.0947
+     "p": 0.0956
     },
     {
      "score": "2-0",
-     "p": 0.0892
+     "p": 0.0884
     }
    ],
    "best": {
     "score": "2-1",
-    "expected_points": 1.76,
+    "expected_points": 1.74,
     "most_likely": "2-1"
    },
    "lambda": {
-    "home": 2.235,
+    "home": 2.236,
     "away": 1.083
    },
-   "rho": -0.0333,
+   "rho": -0.0332,
    "model_weight": 0.5,
    "odds": {
-    "1": 1.51,
-    "X": 4.26,
-    "2": 5.5
+    "1": 1.54,
+    "X": 4.18,
+    "2": 5.26
    },
    "profile": {
     "home": {
@@ -416,44 +425,44 @@
    "away": "Osasuna",
    "matchday": null,
    "prob": {
-    "1": 0.2332,
-    "X": 0.2496,
-    "2": 0.5172
+    "1": 0.2054,
+    "X": 0.2474,
+    "2": 0.5472
    },
    "model_prob": {
-    "1": 0.2001,
-    "X": 0.2464,
-    "2": 0.5535
+    "1": 0.1862,
+    "X": 0.2453,
+    "2": 0.5685
    },
    "top3": [
     {
      "score": "0-1",
-     "p": 0.1272
+     "p": 0.1307
     },
     {
      "score": "1-1",
-     "p": 0.1159
+     "p": 0.1154
     },
     {
      "score": "0-2",
-     "p": 0.1122
+     "p": 0.1152
     }
    ],
    "best": {
     "score": "0-1",
-    "expected_points": 1.73,
+    "expected_points": 1.77,
     "most_likely": "0-1"
    },
    "lambda": {
     "home": 0.795,
     "away": 1.717
    },
-   "rho": -0.0333,
+   "rho": -0.0332,
    "model_weight": 0.5,
    "odds": {
-    "1": 3.97,
-    "X": 3.71,
-    "2": 1.79
+    "1": 4.53,
+    "X": 3.76,
+    "2": 1.7
    },
    "profile": {
     "home": {
@@ -491,7 +500,7 @@
       "M. Gonzaga",
       "N. Celorio",
       "Y. Yoshimura",
-      "R. Hernández"
+      "G. Calçada"
      ],
      "missing": {
       "attack": [],
@@ -502,15 +511,15 @@
     "away": {
      "formation": "4-2-3-1",
      "starters": [
-      "R. Fernandez",
-      "A. Catena",
+      "S. Herrera",
+      "D. Rico",
       "E. Boyomo",
-      "U. Santos",
+      "A. Catena",
       "V. Rosier",
       "J. Moncayola",
+      "L. Torró",
       "R. Moro",
-      "K. Barja",
-      "R. García",
+      "A. Oroz",
       "R. García",
       "A. Budimir"
      ],
@@ -518,9 +527,7 @@
       "attack": [
        "M. Gómez"
       ],
-      "defence": [
-       "S. Herrera"
-      ]
+      "defence": []
      },
      "absences": [
       {
@@ -547,44 +554,44 @@
    "away": "Valencia",
    "matchday": null,
    "prob": {
-    "1": 0.2437,
-    "X": 0.2638,
-    "2": 0.4925
+    "1": 0.2169,
+    "X": 0.2557,
+    "2": 0.5274
    },
    "model_prob": {
-    "1": 0.2687,
-    "X": 0.2665,
-    "2": 0.4648
+    "1": 0.2552,
+    "X": 0.2625,
+    "2": 0.4823
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.127
+     "p": 0.125
     },
     {
      "score": "0-1",
-     "p": 0.1114
+     "p": 0.1156
     },
     {
      "score": "1-2",
-     "p": 0.0955
+     "p": 0.0991
     }
    ],
    "best": {
     "score": "0-1",
-    "expected_points": 1.5,
+    "expected_points": 1.56,
     "most_likely": "1-1"
    },
    "lambda": {
     "home": 1.14,
     "away": 1.447
    },
-   "rho": -0.0333,
+   "rho": -0.0332,
    "model_weight": 0.5,
    "odds": {
-    "1": 3.8,
-    "X": 3.51,
-    "2": 1.88
+    "1": 4.28,
+    "X": 3.63,
+    "2": 1.76
    },
    "profile": {
     "home": {
@@ -643,7 +650,7 @@
       "G. Rodríguez",
       "Pepelu",
       "A. Danjuma",
-      "U. Sadiq"
+      "A. Blázquez"
      ],
      "missing": {
       "attack": [
@@ -683,44 +690,44 @@
    "away": "Atlético de Madrid",
    "matchday": null,
    "prob": {
-    "1": 0.0557,
-    "X": 0.1047,
-    "2": 0.8396
+    "1": 0.0432,
+    "X": 0.0892,
+    "2": 0.8676
    },
    "model_prob": {
-    "1": 0.072,
-    "X": 0.1368,
-    "2": 0.7912
+    "1": 0.0657,
+    "X": 0.129,
+    "2": 0.8053
    },
    "top3": [
     {
      "score": "0-2",
-     "p": 0.1423
+     "p": 0.1447
     },
     {
      "score": "0-1",
-     "p": 0.119
+     "p": 0.121
     },
     {
      "score": "0-3",
-     "p": 0.1109
+     "p": 0.1128
     }
    ],
    "best": {
     "score": "0-2",
-    "expected_points": 2.24,
+    "expected_points": 2.28,
     "most_likely": "0-2"
    },
    "lambda": {
     "home": 0.681,
-    "away": 2.338
+    "away": 2.339
    },
-   "rho": -0.0333,
+   "rho": -0.0332,
    "model_weight": 0.5,
    "odds": {
-    "1": 16.73,
-    "X": 8.9,
-    "2": 1.11
+    "1": 21.69,
+    "X": 10.5,
+    "2": 1.08
    },
    "profile": {
     "home": {
@@ -817,44 +824,44 @@
    "away": "Deportivo de La Coruña",
    "matchday": null,
    "prob": {
-    "1": 0.2586,
-    "X": 0.2593,
-    "2": 0.4821
+    "1": 0.2423,
+    "X": 0.2614,
+    "2": 0.4963
    },
    "model_prob": {
-    "1": 0.2783,
-    "X": 0.2483,
-    "2": 0.4734
+    "1": 0.2702,
+    "X": 0.2494,
+    "2": 0.4804
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1119
+     "p": 0.1124
     },
     {
      "score": "1-2",
-     "p": 0.0942
+     "p": 0.0956
     },
     {
      "score": "0-1",
-     "p": 0.0721
+     "p": 0.0731
     }
    ],
    "best": {
     "score": "1-2",
-    "expected_points": 1.44,
+    "expected_points": 1.47,
     "most_likely": "1-1"
    },
    "lambda": {
     "home": 1.395,
     "away": 1.786
    },
-   "rho": -0.0333,
+   "rho": -0.0332,
    "model_weight": 0.5,
    "odds": {
-    "1": 3.58,
-    "X": 3.57,
-    "2": 1.92
+    "1": 3.83,
+    "X": 3.55,
+    "2": 1.87
    },
    "profile": {
     "home": {
@@ -904,23 +911,20 @@
      "formation": "4-4-2",
      "starters": [
       "L. Román",
+      "G. Quagliata",
       "M. Loureiro",
       "J. M. Giménez",
-      "B. Ede",
       "A. Altimira",
+      "Y. Hernández",
       "M. Soriano",
-      "Yayo",
-      "R. López",
       "L. Amatucci",
+      "L. Cruz",
       "P. Aubameyang",
       "B. Nsongo"
      ],
      "missing": {
-      "attack": [
-       "Y. Hernández"
-      ],
+      "attack": [],
       "defence": [
-       "G. Quagliata",
        "D. Mella"
       ]
      },
@@ -941,41 +945,45 @@
    "away": "Sporting Gijón",
    "matchday": null,
    "prob": {
-    "1": 0.3601,
-    "X": 0.2569,
-    "2": 0.383
+    "1": 0.3529,
+    "X": 0.2817,
+    "2": 0.3654
    },
    "model_prob": {
-    "1": 0.3601,
-    "X": 0.2569,
-    "2": 0.383
+    "1": 0.3565,
+    "X": 0.2693,
+    "2": 0.3742
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1206
+     "p": 0.1264
     },
     {
      "score": "1-2",
-     "p": 0.0852
+     "p": 0.0833
     },
     {
      "score": "2-1",
-     "p": 0.0823
+     "p": 0.0814
     }
    ],
    "best": {
     "score": "1-2",
-    "expected_points": 1.22,
+    "expected_points": 1.19,
     "most_likely": "1-1"
    },
    "lambda": {
     "home": 1.41,
     "away": 1.46
    },
-   "rho": -0.0333,
+   "rho": -0.0332,
    "model_weight": 0.5,
-   "odds": null,
+   "odds": {
+    "1": 2.61,
+    "X": 3.27,
+    "2": 2.52
+   },
    "profile": {
     "home": {
      "gf_home": 0.0,
@@ -1003,14 +1011,14 @@
      "formation": "4-4-2",
      "starters": [
       "D. Gil",
+      "A. Cordero",
       "N. Ukwuije",
       "S. Arribas",
       "G. Gocholeishvili",
-      "B. d. Jesús",
       "J. Ontiveros",
       "D. Z. Hidalgo",
       "D. Rodríguez",
-      "A. Cordero",
+      "I. Sánchez",
       "A. Garcia-Pascual",
       "U. Izeta"
      ],
@@ -1051,7 +1059,7 @@
      ]
     }
    },
-   "odds_source": null
+   "odds_source": "bsd"
   },
   {
    "id": "401938073",
@@ -1060,27 +1068,27 @@
    "away": "Tenerife",
    "matchday": null,
    "prob": {
-    "1": 0.4609,
-    "X": 0.247,
-    "2": 0.2921
+    "1": 0.4654,
+    "X": 0.2801,
+    "2": 0.2545
    },
    "model_prob": {
-    "1": 0.4609,
-    "X": 0.247,
-    "2": 0.2921
+    "1": 0.4632,
+    "X": 0.2635,
+    "2": 0.2733
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.115
+     "p": 0.1227
     },
     {
      "score": "2-1",
-     "p": 0.0933
+     "p": 0.0937
     },
     {
      "score": "1-0",
-     "p": 0.0824
+     "p": 0.0828
     }
    ],
    "best": {
@@ -1090,11 +1098,15 @@
    },
    "lambda": {
     "home": 1.677,
-    "away": 1.292
+    "away": 1.293
    },
-   "rho": -0.0333,
+   "rho": -0.0332,
    "model_weight": 0.5,
-   "odds": null,
+   "odds": {
+    "1": 1.98,
+    "X": 3.29,
+    "2": 3.62
+   },
    "profile": {
     "home": {
      "gf_home": 0.0,
@@ -1121,17 +1133,17 @@
     "home": {
      "formation": "4-3-3",
      "starters": [
-      "J. Owono",
-      "T. Carrique",
+      "P. López",
+      "A. López",
       "M. Bombardo",
       "L. Spatz",
-      "J. S. Serrano",
+      "T. Carrique",
+      "G. Alonso",
       "M. Doménech",
       "R. Schneider",
-      "E. Akman",
-      "E. Sali",
-      "H. Lopez",
-      "M. Sidibe"
+      "M. Sidibe",
+      "L. D. León",
+      "H. Lopez"
      ],
      "missing": {
       "attack": [],
@@ -1146,11 +1158,11 @@
       "D. R. Ramos",
       "A. Landázuri",
       "N. Viereck",
-      "J. Moreno",
+      "C. Álvarez",
       "N. Gil",
       "F. Assis",
-      "A. Krdžalić",
       "Juanjo",
+      "G. Valentín",
       "E. Gallego",
       "C. Gomis"
      ],
@@ -1161,7 +1173,7 @@
      "absences": []
     }
    },
-   "odds_source": null
+   "odds_source": "bsd"
   },
   {
    "id": "401938070",
@@ -1170,41 +1182,45 @@
    "away": "Athletic Club",
    "matchday": null,
    "prob": {
-    "1": 0.276,
-    "X": 0.2516,
-    "2": 0.4724
+    "1": 0.2245,
+    "X": 0.2575,
+    "2": 0.518
    },
    "model_prob": {
-    "1": 0.276,
-    "X": 0.2516,
-    "2": 0.4724
+    "1": 0.2503,
+    "X": 0.2546,
+    "2": 0.4951
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1188
+     "p": 0.1202
     },
     {
      "score": "1-2",
-     "p": 0.0943
+     "p": 0.0988
     },
     {
      "score": "0-1",
-     "p": 0.0919
+     "p": 0.0963
     }
    ],
    "best": {
     "score": "1-2",
-    "expected_points": 1.45,
+    "expected_points": 1.52,
     "most_likely": "1-1"
    },
    "lambda": {
     "home": 1.201,
     "away": 1.64
    },
-   "rho": -0.0333,
+   "rho": -0.0332,
    "model_weight": 0.5,
-   "odds": null,
+   "odds": {
+    "1": 4.13,
+    "X": 3.6,
+    "2": 1.79
+   },
    "profile": {
     "home": {
      "gf_home": 0.5,
@@ -1236,11 +1252,11 @@
       "M. L. Maroto",
       "J. Flores",
       "S. Lopez",
+      "P. Alemañ",
       "G. Gumbau",
       "R. Alcaraz",
       "K. Bamba",
       "J. Pascual",
-      "J. M. Arnáiz",
       "O. Emeka"
      ],
      "missing": {
@@ -1297,7 +1313,7 @@
      ]
     }
    },
-   "odds_source": null
+   "odds_source": "bsd"
   },
   {
    "id": "401938083",
@@ -1306,41 +1322,45 @@
    "away": "Real Madrid",
    "matchday": null,
    "prob": {
-    "1": 0.0536,
-    "X": 0.1146,
-    "2": 0.8318
+    "1": 0.0295,
+    "X": 0.0646,
+    "2": 0.9059
    },
    "model_prob": {
-    "1": 0.0536,
-    "X": 0.1146,
-    "2": 0.8318
+    "1": 0.0416,
+    "X": 0.0896,
+    "2": 0.8688
    },
    "top3": [
     {
      "score": "0-2",
-     "p": 0.116
+     "p": 0.1212
     },
     {
      "score": "0-3",
-     "p": 0.1148
+     "p": 0.1199
     },
     {
      "score": "0-4",
-     "p": 0.0851
+     "p": 0.0889
     }
    ],
    "best": {
     "score": "0-2",
-    "expected_points": 2.23,
+    "expected_points": 2.33,
     "most_likely": "0-2"
    },
    "lambda": {
     "home": 0.669,
     "away": 2.967
    },
-   "rho": -0.0333,
+   "rho": -0.0332,
    "model_weight": 0.5,
-   "odds": null,
+   "odds": {
+    "1": 31.98,
+    "X": 14.59,
+    "2": 1.04
+   },
    "profile": {
     "home": {
      "gf_home": 0.67,
@@ -1429,7 +1449,7 @@
      ]
     }
    },
-   "odds_source": null
+   "odds_source": "bsd"
   }
  ]
 }
