@@ -1,6 +1,6 @@
 # Model evaluation (LaLiga)
 
-Generated on 2026-12-15 with `python -m frp backtest`. Temporal validation: each week the model is fitted only with earlier matches. Prediction = score with maximum expected points (win 2/3/6, draw 3/6). Odds: pre-match average (`Avg`), the same ones available in production.
+Generated on 2026-12-16 with `python -m frp backtest`. Temporal validation: each week the model is fitted only with earlier matches. Prediction = score with maximum expected points (win 2/3/6, draw 3/6). Odds: pre-match average (`Avg`), the same ones available in production.
 
 - **Weight selection** model/market: 2025/26 season (380 matches) → model weight **0.5**.
 - **Measurement** (out of sample): 2026/27 season to date (162 matches), not used to choose anything.
@@ -54,13 +54,13 @@ Since 2024-07-01, 486 matches. Model only: ESPN doesn't keep the odds of past ma
 
 ## Copa (result at 90', as Kicktipp scores it)
 
-Since 2024-07-01, 66 matches (round of 32 onwards only). Model only: ESPN doesn't keep the odds of past matches (we're saving them from now on). Joint model LaLiga + Champions + Copa + 10 European leagues + Segunda, with a goal level per competition.
+Since 2024-07-01, 71 matches (round of 32 onwards only). Model only: ESPN doesn't keep the odds of past matches (we're saving them from now on). Joint model LaLiga + Champions + Copa + 10 European leagues + Segunda, with a goal level per competition.
 
 | Strategy | 1X2 accuracy | Exact | Points/match | 1X2 log-loss |
 |---|---|---|---|---|
-| Model | 62.1% | 10.6% | 1.82 | 0.922 |
-| Fixed: 2-1 to the home side | 28.8% | 3.0% | 0.79 | 1.099 |
-| Fixed: 1-1 | 16.7% | 1.5% | 0.55 | 1.099 |
+| Model | 60.6% | 11.3% | 1.80 | 0.927 |
+| Fixed: 2-1 to the home side | 28.2% | 2.8% | 0.77 | 1.099 |
+| Fixed: 1-1 | 18.3% | 4.2% | 0.68 | 1.099 |
 
 ## Bar pool: Primera RFEF group 1 1X2
 
