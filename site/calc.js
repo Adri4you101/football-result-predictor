@@ -87,6 +87,12 @@ export function splitOptions(m, maxGoals = 5, tolerance = SPLIT_TOLERANCE) {
   return out;
 }
 
+// Next best score with the same tendency as the best (e.g. 0-4 next to 0-3): for the partner in the pairs pool.
+export function partnerScore(m, maxGoals = 5) {
+  const [top, ...rest] = ranked(m, maxGoals);
+  return rest.find((c) => tendency(c.score) === tendency(top.score));
+}
+
 // Maximum expected points. Tie-break: higher probability, fewer total goals, fewer home goals.
 export function bestPrediction(m, maxGoals = 5) {
   let best = null;

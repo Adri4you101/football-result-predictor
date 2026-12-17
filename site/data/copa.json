@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T13:00:14Z",
+ "updated": "2026-12-17T13:04:36Z",
  "competition": "Copa",
  "matches": [
   {
@@ -36,6 +36,10 @@
     "score": "1-1",
     "expected_points": 1.2,
     "most_likely": "1-1"
+   },
+   "partner": {
+    "score": "0-0",
+    "expected_points": 1.01
    },
    "split": [
     {
@@ -170,6 +174,10 @@
     "expected_points": 1.5,
     "most_likely": "1-1"
    },
+   "partner": {
+    "score": "1-0",
+    "expected_points": 1.47
+   },
    "split": [],
    "lambda": {
     "home": 1.677,
@@ -284,6 +292,10 @@
     "score": "1-2",
     "expected_points": 1.57,
     "most_likely": "1-1"
+   },
+   "partner": {
+    "score": "0-1",
+    "expected_points": 1.57
    },
    "split": [],
    "lambda": {
@@ -425,6 +437,10 @@
     "score": "0-2",
     "expected_points": 2.35,
     "most_likely": "0-2"
+   },
+   "partner": {
+    "score": "0-3",
+    "expected_points": 2.31
    },
    "split": [],
    "lambda": {

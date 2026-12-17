@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { matrix, blend, points, bestPrediction, splitOptions, top3, prob1x2, finalMatrix } from "../calc.js";
+import { matrix, blend, points, bestPrediction, splitOptions, partnerScore, top3, prob1x2, finalMatrix } from "../calc.js";
 import { formatTime, formatDayTime } from "../format.js";
 
 const table = [
@@ -76,4 +76,11 @@ test("splitOptions: same as Python (other tendencies only, the best score of eac
   homeWins[1][1] = 0.2;
   for (const [i, j] of [[1, 0], [2, 1], [2, 0], [3, 1], [3, 0]]) homeWins[i][j] = 0.16;
   assert.deepEqual(splitOptions(homeWins), []);
+});
+
+test("partnerScore: next best with the same tendency (same as Python)", () => {
+  const m = Array.from({ length: 11 }, () => Array(11).fill(0));
+  m[1][1] = 0.2;
+  for (const [i, j] of [[1, 0], [2, 1], [2, 0], [3, 1], [3, 0]]) m[i][j] = 0.16;
+  assert.deepEqual(partnerScore(m).score, [2, 0]);
 });

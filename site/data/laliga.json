@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T13:00:14Z",
+ "updated": "2026-12-17T13:04:36Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -36,6 +36,10 @@
     "score": "2-1",
     "expected_points": 1.7,
     "most_likely": "2-1"
+   },
+   "partner": {
+    "score": "3-1",
+    "expected_points": 1.6
    },
    "split": [],
    "lambda": {
@@ -211,6 +215,10 @@
     "expected_points": 1.5,
     "most_likely": "1-0"
    },
+   "partner": {
+    "score": "2-1",
+    "expected_points": 1.35
+   },
    "split": [],
    "lambda": {
     "home": 1.225,
@@ -377,6 +385,10 @@
     "score": "1-2",
     "expected_points": 1.36,
     "most_likely": "1-1"
+   },
+   "partner": {
+    "score": "0-1",
+    "expected_points": 1.34
    },
    "split": [],
    "lambda": {
@@ -550,6 +562,10 @@
     "score": "3-1",
     "expected_points": 2.12,
     "most_likely": "3-0"
+   },
+   "partner": {
+    "score": "3-0",
+    "expected_points": 2.11
    },
    "split": [],
    "lambda": {
@@ -725,6 +741,10 @@
     "score": "1-0",
     "expected_points": 1.82,
     "most_likely": "2-0"
+   },
+   "partner": {
+    "score": "2-0",
+    "expected_points": 1.8
    },
    "split": [],
    "lambda": {
@@ -911,6 +931,10 @@
     "expected_points": 1.47,
     "most_likely": "1-1"
    },
+   "partner": {
+    "score": "1-2",
+    "expected_points": 1.46
+   },
    "split": [],
    "lambda": {
     "home": 1.192,
@@ -1088,6 +1112,10 @@
     "score": "1-0",
     "expected_points": 1.38,
     "most_likely": "1-1"
+   },
+   "partner": {
+    "score": "2-1",
+    "expected_points": 1.21
    },
    "split": [
     {
@@ -1284,6 +1312,10 @@
     "expected_points": 1.58,
     "most_likely": "1-1"
    },
+   "partner": {
+    "score": "2-1",
+    "expected_points": 1.54
+   },
    "split": [],
    "lambda": {
     "home": 1.513,
@@ -1463,6 +1495,10 @@
     "expected_points": 1.99,
     "most_likely": "0-2"
    },
+   "partner": {
+    "score": "1-2",
+    "expected_points": 1.97
+   },
    "split": [],
    "lambda": {
     "home": 0.886,
@@ -1638,6 +1674,10 @@
     "score": "1-0",
     "expected_points": 1.43,
     "most_likely": "1-1"
+   },
+   "partner": {
+    "score": "2-1",
+    "expected_points": 1.41
    },
    "split": [],
    "lambda": {

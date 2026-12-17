@@ -74,3 +74,10 @@ def split_options(matrix: np.ndarray, max_goals: int = 5, tolerance: float = SPL
         if top[5] - c[5] <= tolerance + 1e-9:
             out.append((c[4], c[5]))
     return out
+
+
+def partner_score(matrix: np.ndarray, max_goals: int = 5) -> tuple[Score, float]:
+    """Next best score with the same tendency as the best (e.g. 0-4 next to 0-3): for the partner in the pairs pool."""
+    ranked = _ranked(matrix, max_goals)
+    c = next(c for c in ranked[1:] if _tendency(c[4]) == _tendency(ranked[0][4]))
+    return c[4], c[5]

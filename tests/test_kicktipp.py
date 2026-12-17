@@ -62,3 +62,9 @@ def test_no_split_options_when_the_best_is_clear():
     m = np.zeros((11, 11))
     m[2, 0] = 1.0
     assert split_options(m) == []
+
+
+def test_partner_score_is_the_next_best_with_the_same_tendency():
+    from frp.kicktipp import partner_score
+    assert partner_score(_example_matrix()) == ((2, 0), pytest.approx(2.40))  # 1-0 is the best; 2-0 ties, fewer goals
+    assert partner_score(_close_matrix()) == ((1, 0), pytest.approx(0.93))  # best 2-1; 1-0 is the next home win

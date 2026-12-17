@@ -4,6 +4,7 @@
 **Phase:** phase 1 (LaLiga) in production since 2026-12-07: https://adri4you101.github.io/football-result-predictor/ (daily `predictions` workflow at 06:17 UTC, with the football-data.org token).
 
 ## Done
+- 2026-12-17 — "For your partner" block: next best score with the same tendency (`partner` in the JSON, `partner_score` / `partnerScore`) with its cost, plus the "split it" options when another tendency is almost as good.
 - 2026-12-17 — "Split it" tag and "Match to split with your partner" block (`split` in the JSON, `split_options` / `splitOptions`): other tendencies within 0.05 expected points of the best. Today: Getafe–Levante (1-1) and Cádiz–Sporting (1-2 / 2-1).
 - 2026-12-15 — The Copa is now scored at 90' (draws possible, no extra time or penalties); Champions League unchanged. Copa backtest at 90' (66 matches): 62.1% 1X2, 10.6% exact, 1.82 pts/match (fixed 2-1: 0.79; fixed 1-1: 0.55). Not comparable with the earlier 2.12, which scored who went through.
 - 2026-12-07 — Model comparison (experiments branch, `experiments/models/`, report in `docs/research/MODELS.md`): weekly walk-forward 2024/25–2026/27 with baseline, Dixon-Coles, market (1X2 and 1X2 + over/under 2.5), bivariate Poisson, negative binomial, SARIMAX and ensemble. Nothing significantly beats the current blend (all three seasons: best alternative +0.03 pts/match, CI [−0.06; +0.12]); the market-only 1X2 is better calibrated though. Bivariate and negative binomial degenerate into Poisson; SARIMAX worse. ML/DL/Bayesian ruled out by Adrián. No changes in `frp/`.

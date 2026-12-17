@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from frp.kicktipp import best_prediction, split_options
+from frp.kicktipp import best_prediction, partner_score, split_options
 from frp.model.dixon_coles import DCModel, lambdas, matrix
 from frp.model.market import blend, draw_level, implied_probs, market_goals_matrix, prob_1x2, prob_over25
 from frp.sources.fdorg import Match
@@ -79,6 +79,7 @@ def _entry(id_, start_utc, home, away, matchday, m90, lh, la, rho, odds, model_w
         m = final_matrix(m, *extra_time)
     (bi, bj), ep = best_prediction(m, max_goals=9 if extra_time else 5)
     split = split_options(m, max_goals=9 if extra_time else 5)
+    partner, partner_ep = partner_score(m, max_goals=9 if extra_time else 5)
     mi, mj = np.unravel_index(np.argmax(m), m.shape)
     model_prob = prob_1x2(m)
     # The 1X2 shown is the odds' one (better calibrated, see MODELS.md), unless there can be extra time:
@@ -95,6 +96,7 @@ def _entry(id_, start_utc, home, away, matchday, m90, lh, la, rho, odds, model_w
         "top3": _top3(m),
         "best": {"score": _score(bi, bj), "expected_points": round(ep, 2),
                  "most_likely": _score(int(mi), int(mj))},
+        "partner": {"score": _score(*partner), "expected_points": round(partner_ep, 2)},
         "split": [{"score": _score(*s), "expected_points": round(e, 2)} for s, e in split],
         "lambda": {"home": round(lh, 3), "away": round(la, 3)},
         "rho": round(rho, 4),

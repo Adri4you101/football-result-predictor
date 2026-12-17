@@ -30,7 +30,7 @@ def test_schema_and_probabilities(context):
     assert d["updated"] == "2026-12-08T06:17:00Z" and d["competition"] == "LaLiga"
     p = d["matches"][0]
     assert set(p) == {"id", "start_utc", "home", "away", "matchday", "prob", "top3", "best",
-                      "split", "lambda", "rho", "model_weight", "odds", "profile", "knockout", "scored_after",
+                      "partner", "split", "lambda", "rho", "model_weight", "odds", "profile", "knockout", "scored_after",
                       "model_prob", "draw", "trial"}
     assert p["knockout"] is None and p["scored_after"] == "90"
     # the 1X2 shown is the odds' one (better calibrated); the blend's goes in model_prob
@@ -139,3 +139,11 @@ def test_split_options_in_json(context):
     for p in predict(model, matches, odds, 0.5, df, now=NOW)["matches"]:
         best = p["best"]["expected_points"]
         assert all(o["score"] != p["best"]["score"] and best - o["expected_points"] <= 0.05 + 1e-9 for o in p["split"])
+
+
+def test_partner_score_in_json(context):
+    df, model, matches, odds = context
+    for p in predict(model, matches, odds, 0.5, df, now=NOW)["matches"]:
+        (a, b), (c, d) = (map(int, s.split("-")) for s in (p["best"]["score"], p["partner"]["score"]))
+        assert (a, b) != (c, d) and (a > b) - (a < b) == (c > d) - (c < d)
+        assert p["partner"]["expected_points"] <= p["best"]["expected_points"]

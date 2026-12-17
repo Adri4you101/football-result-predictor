@@ -1,4 +1,4 @@
-import { matrix, finalMatrix, blend, bestPrediction, splitOptions, prob1x2, expectedPoints, top3 } from "./calc.js";
+import { matrix, finalMatrix, blend, bestPrediction, splitOptions, partnerScore, prob1x2, expectedPoints, top3 } from "./calc.js";
 import { formatDayTime, formatDate, scoreText, pct } from "./format.js";
 
 // Provisional factors on λ (to be calibrated in phase 4). own = the team's λ, rival = the opponent's λ.
@@ -49,7 +49,8 @@ function compute(p) {
   if (!active) {
     return { prob: [p.prob["1"], p.prob["X"], p.prob["2"]], top3: p.top3.map((t) => ({ score: parse(t.score), p: t.p })),
       best: parse(p.best.score), ep: p.best.expected_points, mostLikely: parse(p.best.most_likely), m: null,
-      split: (p.split ?? []).map((o) => ({ score: parse(o.score), ep: o.expected_points })) };
+      split: (p.split ?? []).map((o) => ({ score: parse(o.score), ep: o.expected_points })),
+      partner: p.partner ? { score: parse(p.partner.score), ep: p.partner.expected_points } : null };
   }
   let lh = p.lambda.home, la = p.lambda.away;
   for (const k of adj.home) { lh *= ADJUSTMENTS[k].own; la *= ADJUSTMENTS[k].rival; }
@@ -57,7 +58,9 @@ function compute(p) {
   const m = matchMatrix(p, lh, la);
   const best = bestPrediction(m, withExtraTime(p) ? 9 : 5), t = top3(m);
   const split = splitOptions(m, withExtraTime(p) ? 9 : 5).map((o) => ({ score: o.score, ep: o.expectedPoints }));
-  return { prob: prob1x2(m), top3: t, best: best.score, ep: best.expectedPoints, mostLikely: t[0].score, m, split };
+  const ps = partnerScore(m, withExtraTime(p) ? 9 : 5);
+  return { prob: prob1x2(m), top3: t, best: best.score, ep: best.expectedPoints, mostLikely: t[0].score, m, split,
+    partner: { score: ps.score, ep: ps.expectedPoints } };
 }
 
 const probBar = (prob, large = false) => `
@@ -179,13 +182,18 @@ function trialBlock(p) {
     <div class="small">≈ ${num(e.expected_points.toFixed(2))} pts on average. Being tracked until the end of the season; not reliable yet.</div></section>`;
 }
 
-// Pairs pool: when other scores are almost as good, each partner can take a different one at almost no cost.
-function splitBlock(r) {
-  if (!r.split.length) return "";
-  const rows = r.split.map((o) => `<div class="row"><span>${scoreText(o.score)}</span><span>≈ ${o.ep.toFixed(2)} pts (−${Math.max(r.ep - o.ep, 0).toFixed(2)})</span></div>`).join("");
-  return `<section class="sec"><div class="h">Match to split with your partner</div>
-    <div class="notice">These scores are almost as good as ${scoreText(r.best)}: one of you picks ${scoreText(r.best)} and the other one of these.</div>
-    ${rows}</section>`;
+// Pairs pool: a different score for the partner. Same tendency (e.g. 0-4 next to 0-3) always; another tendency
+// only when it's almost as good (then the match is flagged "split it").
+function partnerBlock(r) {
+  const row = (o) => `<div class="row"><span>${scoreText(o.score)}</span><span>≈ ${o.ep.toFixed(2)} pts (−${Math.max(r.ep - o.ep, 0).toFixed(2)})</span></div>`;
+  let html = "";
+  if (r.partner) {
+    html += `<div class="small">Same result, another score:</div>${row(r.partner)}`;
+  }
+  if (r.split.length) {
+    html += `<div class="notice mt">Split it: these other results are almost as good as ${scoreText(r.best)}. One of you picks ${scoreText(r.best)} and the other one of these.</div>${r.split.map(row).join("")}`;
+  }
+  return html ? `<section class="sec"><div class="h">For your partner</div>${html}</section>` : "";
 }
 
 function knockoutBlock(p) {
@@ -221,7 +229,7 @@ function detailView(id) {
       <div class="meta">${p.odds ? `Odds: ${num(p.odds["1"])} · ${num(p.odds["X"])} · ${num(p.odds["2"])} · model weight ${num(p.model_weight)}` : "No odds: model only"}</div></section>
     <section class="sec"><div class="h">Best for Kicktipp</div>
       <div class="best"><div class="row"><b>${scoreText(r.best)}</b><span>≈ ${r.ep.toFixed(2)} pts on average</span></div>${gap}</div></section>
-    ${splitBlock(r)}
+    ${partnerBlock(r)}
     ${drawBlock(p)}
     ${lineupBlock(p)}
     ${previewBlock(p)}
