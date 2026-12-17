@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T17:11:17Z",
+ "updated": "2026-12-17T17:21:11Z",
  "competition": "Copa",
  "matches": [
   {
@@ -9,32 +9,32 @@
    "away": "Sporting Gijón",
    "matchday": null,
    "prob": {
-    "1": 0.3548,
-    "X": 0.2903,
-    "2": 0.3549
+    "1": 0.3574,
+    "X": 0.2893,
+    "2": 0.3533
    },
    "model_prob": {
-    "1": 0.3575,
-    "X": 0.2736,
-    "2": 0.3689
+    "1": 0.3588,
+    "X": 0.2731,
+    "2": 0.3681
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1284
-    },
-    {
-     "score": "1-2",
-     "p": 0.0821
+     "p": 0.1282
     },
     {
      "score": "2-1",
-     "p": 0.0817
+     "p": 0.0819
+    },
+    {
+     "score": "1-2",
+     "p": 0.0819
     }
    ],
    "best": {
     "score": "1-1",
-    "expected_points": 1.21,
+    "expected_points": 1.2,
     "most_likely": "1-1"
    },
    "partner": {
@@ -44,7 +44,11 @@
    "split": [
     {
      "score": "1-2",
-     "expected_points": 1.18
+     "expected_points": 1.17
+    },
+    {
+     "score": "2-1",
+     "expected_points": 1.15
     }
    ],
    "lambda": {
@@ -54,9 +58,9 @@
    "rho": -0.0332,
    "model_weight": 0.5,
    "odds": {
-    "1": 2.61,
-    "X": 3.19,
-    "2": 2.61
+    "1": 2.59,
+    "X": 3.2,
+    "2": 2.62
    },
    "profile": {
     "home": {
@@ -80,21 +84,21 @@
    "draw": null,
    "trial": null,
    "lineup": {
-    "status": "predicted",
+    "status": "confirmed",
     "home": {
-     "formation": "4-4-2",
+     "formation": "4-2-3-1",
      "starters": [
-      "D. Gil",
-      "A. Cordero",
-      "N. Ukwuije",
-      "S. Arribas",
+      "J. Ezkieta",
       "G. Gocholeishvili",
-      "J. Ontiveros",
-      "D. Z. Hidalgo",
+      "B. Kovačević",
+      "M. Fernández",
+      "M. Rivera",
       "D. Rodríguez",
-      "I. Sánchez",
+      "J. Orellana",
       "A. Garcia-Pascual",
-      "U. Izeta"
+      "I. Sánchez",
+      "E. Ugiagbe",
+      "G. Petit"
      ],
      "missing": {
       "attack": [],
@@ -105,17 +109,17 @@
     "away": {
      "formation": "4-4-2",
      "starters": [
-      "R. Yáñez",
+      "E. Arana",
+      "I. Martinez",
+      "A. Duñabeitia",
+      "J. Sáenz",
+      "D. Sánchez",
+      "B. Rubio",
+      "H. Guillamón",
+      "M. Loum",
       "P. García",
-      "A. Cuenca",
-      "P. Vázquez",
-      "G. Rosas",
-      "G. Campos",
-      "Á. Corredera",
-      "I. Martín",
-      "N. Iosifov",
-      "J. Otero",
-      "A. Ferrari"
+      "A. Ferrari",
+      "E. Prendes"
      ],
      "missing": {
       "attack": [],
@@ -142,23 +146,23 @@
    "away": "Tenerife",
    "matchday": null,
    "prob": {
-    "1": 0.5071,
-    "X": 0.2714,
-    "2": 0.2215
+    "1": 0.507,
+    "X": 0.2705,
+    "2": 0.2225
    },
    "model_prob": {
     "1": 0.484,
-    "X": 0.2591,
-    "2": 0.2569
+    "X": 0.2587,
+    "2": 0.2573
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1206
+     "p": 0.1204
     },
     {
      "score": "2-1",
-     "p": 0.098
+     "p": 0.0979
     },
     {
      "score": "1-0",
@@ -183,8 +187,8 @@
    "model_weight": 0.5,
    "odds": {
     "1": 1.83,
-    "X": 3.42,
-    "2": 4.19
+    "X": 3.43,
+    "2": 4.17
    },
    "profile": {
     "home": {
@@ -261,27 +265,27 @@
    "away": "Athletic Club",
    "matchday": null,
    "prob": {
-    "1": 0.1895,
-    "X": 0.2421,
-    "2": 0.5684
+    "1": 0.19,
+    "X": 0.2424,
+    "2": 0.5676
    },
    "model_prob": {
-    "1": 0.2328,
-    "X": 0.2469,
-    "2": 0.5203
+    "1": 0.233,
+    "X": 0.247,
+    "2": 0.52
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1165
+     "p": 0.1166
     },
     {
      "score": "1-2",
-     "p": 0.1039
+     "p": 0.1038
     },
     {
      "score": "0-1",
-     "p": 0.1012
+     "p": 0.1011
     }
    ],
    "best": {
@@ -301,8 +305,8 @@
    "rho": -0.0332,
    "model_weight": 0.5,
    "odds": {
-    "1": 4.92,
-    "X": 3.85,
+    "1": 4.9,
+    "X": 3.84,
     "2": 1.64
    },
    "profile": {
@@ -406,14 +410,14 @@
    "away": "Real Madrid",
    "matchday": null,
    "prob": {
-    "1": 0.0255,
-    "X": 0.051,
-    "2": 0.9235
+    "1": 0.0257,
+    "X": 0.0513,
+    "2": 0.923
    },
    "model_prob": {
-    "1": 0.0396,
-    "X": 0.0828,
-    "2": 0.8776
+    "1": 0.0397,
+    "X": 0.0829,
+    "2": 0.8774
    },
    "top3": [
     {
@@ -446,8 +450,8 @@
    "rho": -0.0332,
    "model_weight": 0.5,
    "odds": {
-    "1": 37.32,
-    "X": 18.64,
+    "1": 37.0,
+    "X": 18.55,
     "2": 1.03
    },
    "profile": {

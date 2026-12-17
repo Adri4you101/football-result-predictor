@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T17:11:17Z",
+ "updated": "2026-12-17T17:21:11Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -9,27 +9,27 @@
    "away": "Racing de Santander",
    "matchday": 17,
    "prob": {
-    "1": 0.6222,
-    "X": 0.2038,
-    "2": 0.174
+    "1": 0.6186,
+    "X": 0.2053,
+    "2": 0.1761
    },
    "model_prob": {
-    "1": 0.5987,
-    "X": 0.2044,
-    "2": 0.1969
+    "1": 0.5969,
+    "X": 0.2051,
+    "2": 0.198
    },
    "top3": [
     {
      "score": "2-1",
-     "p": 0.0954
+     "p": 0.0951
     },
     {
      "score": "1-1",
-     "p": 0.0837
+     "p": 0.084
     },
     {
      "score": "3-1",
-     "p": 0.0734
+     "p": 0.0731
     }
    ],
    "best": {
@@ -39,7 +39,7 @@
    },
    "partner": {
     "score": "3-1",
-    "expected_points": 1.6
+    "expected_points": 1.59
    },
    "split": [],
    "lambda": {
@@ -49,9 +49,9 @@
    "rho": -0.0559,
    "model_weight": 0.5,
    "odds": {
-    "1": 1.51,
-    "X": 4.61,
-    "2": 5.4
+    "1": 1.52,
+    "X": 4.58,
+    "2": 5.34
    },
    "profile": {
     "home": {
@@ -68,15 +68,15 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2044,
+    "prob": 0.2051,
     "level": "low",
-    "points_1_1": 0.86,
-    "gap_1_1": 0.84
+    "points_1_1": 0.87,
+    "gap_1_1": 0.83
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
     "score": "2-1",
-    "expected_points": 1.76
+    "expected_points": 1.75
    },
    "preview": {
     "headline": "Sevilla (5th) host Racing de Santander (10th); Sevilla start as favourites.",
@@ -91,7 +91,7 @@
      "Racing de Santander concede 6.6 shots on target per match away from home (home sides' average: 5.2).",
      "Racing de Santander average 3.6 corners per match away from home (away sides' average: 4.4)."
     ],
-    "probability": "Sevilla win 62%, draw 20%, Racing de Santander win 17%."
+    "probability": "Sevilla win 62%, draw 21%, Racing de Santander win 18%."
    },
    "lineup": {
     "status": "predicted",
@@ -1078,27 +1078,27 @@
    "away": "Levante",
    "matchday": 17,
    "prob": {
-    "1": 0.394,
-    "X": 0.2986,
-    "2": 0.3074
+    "1": 0.3953,
+    "X": 0.2975,
+    "2": 0.3072
    },
    "model_prob": {
-    "1": 0.3798,
-    "X": 0.3064,
-    "2": 0.3138
+    "1": 0.3805,
+    "X": 0.3058,
+    "2": 0.3137
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1388
+     "p": 0.1385
     },
     {
      "score": "1-0",
-     "p": 0.1314
+     "p": 0.1316
     },
     {
      "score": "0-0",
-     "p": 0.1268
+     "p": 0.1265
     }
    ],
    "best": {
@@ -1108,12 +1108,12 @@
    },
    "partner": {
     "score": "2-1",
-    "expected_points": 1.21
+    "expected_points": 1.22
    },
    "split": [
     {
      "score": "1-1",
-     "expected_points": 1.34
+     "expected_points": 1.33
     }
    ],
    "lambda": {
@@ -1123,8 +1123,8 @@
    "rho": -0.0559,
    "model_weight": 0.5,
    "odds": {
-    "1": 2.38,
-    "X": 3.14,
+    "1": 2.37,
+    "X": 3.15,
     "2": 3.05
    },
    "profile": {
@@ -1142,14 +1142,14 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.3064,
+    "prob": 0.3058,
     "level": "high",
-    "points_1_1": 1.34,
-    "gap_1_1": 0.04
+    "points_1_1": 1.33,
+    "gap_1_1": 0.05
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
-    "score": "1-1",
+    "score": "1-0",
     "expected_points": 1.32
    },
    "preview": {
@@ -1165,7 +1165,7 @@
      "Levante average 1.9 shots on target per match away from home (away sides' average: 4.2).",
      "Levante average 3.1 corners per match away from home (away sides' average: 4.4)."
     ],
-    "probability": "Getafe win 39%, draw 30%, Levante win 31%."
+    "probability": "Getafe win 40%, draw 30%, Levante win 31%."
    },
    "lineup": {
     "status": "predicted",
@@ -1273,27 +1273,27 @@
    "away": "Elche",
    "matchday": 17,
    "prob": {
-    "1": 0.5321,
-    "X": 0.258,
-    "2": 0.2099
+    "1": 0.5295,
+    "X": 0.2589,
+    "2": 0.2116
    },
    "model_prob": {
-    "1": 0.4982,
-    "X": 0.2642,
-    "2": 0.2376
+    "1": 0.4969,
+    "X": 0.2647,
+    "2": 0.2384
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.126
+     "p": 0.1262
     },
     {
      "score": "1-0",
-     "p": 0.1135
+     "p": 0.1132
     },
     {
      "score": "2-1",
-     "p": 0.0992
+     "p": 0.0989
     }
    ],
    "best": {
@@ -1303,7 +1303,7 @@
    },
    "partner": {
     "score": "2-1",
-    "expected_points": 1.54
+    "expected_points": 1.53
    },
    "split": [],
    "lambda": {
@@ -1313,9 +1313,9 @@
    "rho": -0.0559,
    "model_weight": 0.5,
    "odds": {
-    "1": 1.76,
-    "X": 3.63,
-    "2": 4.46
+    "1": 1.77,
+    "X": 3.62,
+    "2": 4.43
    },
    "profile": {
     "home": {
@@ -1332,15 +1332,15 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2642,
+    "prob": 0.2647,
     "level": "medium",
     "points_1_1": 1.17,
-    "gap_1_1": 0.41
+    "gap_1_1": 0.4
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
     "score": "1-0",
-    "expected_points": 1.62
+    "expected_points": 1.61
    },
    "preview": {
     "headline": "Alavés (9th) host Elche (19th); Alavés start as favourites.",
@@ -1453,27 +1453,27 @@
    "away": "Real Madrid",
    "matchday": 17,
    "prob": {
-    "1": 0.0991,
-    "X": 0.1496,
-    "2": 0.7513
+    "1": 0.0984,
+    "X": 0.1491,
+    "2": 0.7525
    },
    "model_prob": {
-    "1": 0.1242,
-    "X": 0.1825,
-    "2": 0.6933
+    "1": 0.1239,
+    "X": 0.1822,
+    "2": 0.6939
    },
    "top3": [
     {
      "score": "0-2",
-     "p": 0.1218
+     "p": 0.1219
     },
     {
      "score": "0-1",
-     "p": 0.1137
+     "p": 0.1138
     },
     {
      "score": "1-2",
-     "p": 0.1079
+     "p": 0.108
     }
    ],
    "best": {
@@ -1493,8 +1493,8 @@
    "rho": -0.0559,
    "model_weight": 0.5,
    "odds": {
-    "1": 9.48,
-    "X": 6.28,
+    "1": 9.56,
+    "X": 6.31,
     "2": 1.25
    },
    "profile": {
@@ -1512,7 +1512,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.1825,
+    "prob": 0.1822,
     "level": "low",
     "points_1_1": 0.81,
     "gap_1_1": 1.18
