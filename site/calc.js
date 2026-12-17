@@ -53,6 +53,40 @@ export function expectedPoints(pred, m) {
   return s;
 }
 
+// Mirror of frp.kicktipp: a score with another tendency within this many expected points of the best can be split
+// by the pair (one each). Only other tendencies count.
+export const SPLIT_TOLERANCE = 0.05;
+const tendency = ([a, b]) => Math.sign(a - b);
+
+// Every score, best first. Tie-break: higher probability, fewer total goals, fewer home goals.
+function ranked(m, maxGoals) {
+  const out = [];
+  for (let i = 0; i <= maxGoals; i++) {
+    for (let j = 0; j <= maxGoals; j++) {
+      out.push({ score: [i, j], expectedPoints: expectedPoints([i, j], m), p: m[i][j] });
+    }
+  }
+  const key = (c) => [-Math.round(c.expectedPoints * 1e9), -Math.round(c.p * 1e12), c.score[0] + c.score[1], c.score[0]];
+  return out.sort((x, y) => {
+    const a = key(x), b = key(y);
+    for (let k = 0; k < a.length; k++) if (a[k] !== b[k]) return a[k] - b[k];
+    return 0;
+  });
+}
+
+// For each tendency other than the best's, its best score if it's almost as good: the pair can split the match.
+export function splitOptions(m, maxGoals = 5, tolerance = SPLIT_TOLERANCE) {
+  const [top, ...rest] = ranked(m, maxGoals);
+  const seen = new Set([tendency(top.score)]), out = [];
+  for (const c of rest) {
+    const t = tendency(c.score);
+    if (seen.has(t)) continue;
+    seen.add(t);
+    if (top.expectedPoints - c.expectedPoints <= tolerance + 1e-9) out.push(c);
+  }
+  return out;
+}
+
 // Maximum expected points. Tie-break: higher probability, fewer total goals, fewer home goals.
 export function bestPrediction(m, maxGoals = 5) {
   let best = null;

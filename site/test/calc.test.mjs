@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { matrix, blend, points, bestPrediction, top3, prob1x2, finalMatrix } from "../calc.js";
+import { matrix, blend, points, bestPrediction, splitOptions, top3, prob1x2, finalMatrix } from "../calc.js";
 import { formatTime, formatDayTime } from "../format.js";
 
 const table = [
@@ -65,4 +65,15 @@ test("finalMatrix: parity with frp.model.knockout.final_matrix", () => {
 test("formatDayTime: Madrid day, date and time", () => {
   assert.equal(formatDayTime("2026-12-12T20:00:00Z"), "Sat 12 Dec 21:00");
   assert.equal(formatDayTime("2026-08-15T19:00:00Z"), "Sat 15 Aug 21:00");
+});
+
+test("splitOptions: same as Python (other tendencies only, the best score of each)", () => {
+  const zeros = () => Array.from({ length: 11 }, () => Array(11).fill(0));
+  const close = zeros();
+  [close[2][1], close[1][2], close[1][1], close[0][0]] = [0.31, 0.28, 0.21, 0.2];
+  assert.deepEqual(splitOptions(close).map((o) => o.score), [[1, 1]]);
+  const homeWins = zeros();
+  homeWins[1][1] = 0.2;
+  for (const [i, j] of [[1, 0], [2, 1], [2, 0], [3, 1], [3, 0]]) homeWins[i][j] = 0.16;
+  assert.deepEqual(splitOptions(homeWins), []);
 });

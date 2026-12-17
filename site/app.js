@@ -1,4 +1,4 @@
-import { matrix, finalMatrix, blend, bestPrediction, prob1x2, expectedPoints, top3 } from "./calc.js";
+import { matrix, finalMatrix, blend, bestPrediction, splitOptions, prob1x2, expectedPoints, top3 } from "./calc.js";
 import { formatDayTime, formatDate, scoreText, pct } from "./format.js";
 
 // Provisional factors on λ (to be calibrated in phase 4). own = the team's λ, rival = the opponent's λ.
@@ -48,14 +48,16 @@ function compute(p) {
   const active = adj && (adj.home.size || adj.away.size);
   if (!active) {
     return { prob: [p.prob["1"], p.prob["X"], p.prob["2"]], top3: p.top3.map((t) => ({ score: parse(t.score), p: t.p })),
-      best: parse(p.best.score), ep: p.best.expected_points, mostLikely: parse(p.best.most_likely), m: null };
+      best: parse(p.best.score), ep: p.best.expected_points, mostLikely: parse(p.best.most_likely), m: null,
+      split: (p.split ?? []).map((o) => ({ score: parse(o.score), ep: o.expected_points })) };
   }
   let lh = p.lambda.home, la = p.lambda.away;
   for (const k of adj.home) { lh *= ADJUSTMENTS[k].own; la *= ADJUSTMENTS[k].rival; }
   for (const k of adj.away) { la *= ADJUSTMENTS[k].own; lh *= ADJUSTMENTS[k].rival; }
   const m = matchMatrix(p, lh, la);
   const best = bestPrediction(m, withExtraTime(p) ? 9 : 5), t = top3(m);
-  return { prob: prob1x2(m), top3: t, best: best.score, ep: best.expectedPoints, mostLikely: t[0].score, m };
+  const split = splitOptions(m, withExtraTime(p) ? 9 : 5).map((o) => ({ score: o.score, ep: o.expectedPoints }));
+  return { prob: prob1x2(m), top3: t, best: best.score, ep: best.expectedPoints, mostLikely: t[0].score, m, split };
 }
 
 const probBar = (prob, large = false) => `
@@ -112,7 +114,7 @@ function listView() {
     return `<a class="match" href="#/${state.comp}/p/${encodeURIComponent(p.id)}">
       <div class="row"><span class="teams">${esc(p.home)} – ${esc(p.away)}</span><span class="pick">${scoreText(r.best)}</span></div>
       ${probBar(r.prob)}
-      <div class="meta">${formatDayTime(p.start_utc)}${type ? ` · ${type}` : ""}${p.lineup?.status === "confirmed" ? '<span class="tag ok">XI confirmed</span>' : ""}${p.odds ? "" : '<span class="tag">no odds</span>'}${p.draw && p.draw.level === "high" ? '<span class="tag draw">draw likely</span>' : ""}</div>
+      <div class="meta">${formatDayTime(p.start_utc)}${type ? ` · ${type}` : ""}${p.lineup?.status === "confirmed" ? '<span class="tag ok">XI confirmed</span>' : ""}${p.odds ? "" : '<span class="tag">no odds</span>'}${p.draw && p.draw.level === "high" ? '<span class="tag draw">draw likely</span>' : ""}${r.split.length ? '<span class="tag split">split it</span>' : ""}</div>
     </a>`;
   }).join("");
 }
@@ -177,6 +179,15 @@ function trialBlock(p) {
     <div class="small">≈ ${num(e.expected_points.toFixed(2))} pts on average. Being tracked until the end of the season; not reliable yet.</div></section>`;
 }
 
+// Pairs pool: when other scores are almost as good, each partner can take a different one at almost no cost.
+function splitBlock(r) {
+  if (!r.split.length) return "";
+  const rows = r.split.map((o) => `<div class="row"><span>${scoreText(o.score)}</span><span>≈ ${o.ep.toFixed(2)} pts (−${Math.max(r.ep - o.ep, 0).toFixed(2)})</span></div>`).join("");
+  return `<section class="sec"><div class="h">Match to split with your partner</div>
+    <div class="notice">These scores are almost as good as ${scoreText(r.best)}: one of you picks ${scoreText(r.best)} and the other one of these.</div>
+    ${rows}</section>`;
+}
+
 function knockoutBlock(p) {
   const e = p.knockout;
   if (!e || e.type === "league") return "";
@@ -210,6 +221,7 @@ function detailView(id) {
       <div class="meta">${p.odds ? `Odds: ${num(p.odds["1"])} · ${num(p.odds["X"])} · ${num(p.odds["2"])} · model weight ${num(p.model_weight)}` : "No odds: model only"}</div></section>
     <section class="sec"><div class="h">Best for Kicktipp</div>
       <div class="best"><div class="row"><b>${scoreText(r.best)}</b><span>≈ ${r.ep.toFixed(2)} pts on average</span></div>${gap}</div></section>
+    ${splitBlock(r)}
     ${drawBlock(p)}
     ${lineupBlock(p)}
     ${previewBlock(p)}

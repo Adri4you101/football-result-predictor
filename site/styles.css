@@ -47,3 +47,4 @@ main { background: #fff; }
 .tag.ok { background: #dcfce7; color: #166534; }
 .lineups { display: grid; gap: 10px; font-size: 14px; }
 .missing { color: #b91c1c; }
+.tag.split { background: #e0f2fe; color: #075985; }

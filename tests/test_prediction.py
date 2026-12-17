@@ -30,7 +30,7 @@ def test_schema_and_probabilities(context):
     assert d["updated"] == "2026-12-08T06:17:00Z" and d["competition"] == "LaLiga"
     p = d["matches"][0]
     assert set(p) == {"id", "start_utc", "home", "away", "matchday", "prob", "top3", "best",
-                      "lambda", "rho", "model_weight", "odds", "profile", "knockout", "scored_after",
+                      "split", "lambda", "rho", "model_weight", "odds", "profile", "knockout", "scored_after",
                       "model_prob", "draw", "trial"}
     assert p["knockout"] is None and p["scored_after"] == "90"
     # the 1X2 shown is the odds' one (better calibrated); the blend's goes in model_prob
@@ -132,3 +132,10 @@ def test_espn_without_draw_indicator(context):
     league = _em("c", 16, "B", "C", "league-phase", odds=(2.0, 3.4, 3.6))
     p = predict_espn(model, [league], [league], 0.5, df, "Champions", now=NOW)["matches"][0]
     assert p["draw"] is None  # in the Champions League the levels aren't calibrated
+
+
+def test_split_options_in_json(context):
+    df, model, matches, odds = context
+    for p in predict(model, matches, odds, 0.5, df, now=NOW)["matches"]:
+        best = p["best"]["expected_points"]
+        assert all(o["score"] != p["best"]["score"] and best - o["expected_points"] <= 0.05 + 1e-9 for o in p["split"])
