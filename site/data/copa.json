@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T17:21:11Z",
+ "updated": "2026-12-17T17:31:24Z",
  "competition": "Copa",
  "matches": [
   {
@@ -55,7 +55,7 @@
     "home": 1.41,
     "away": 1.46
    },
-   "rho": -0.0332,
+   "rho": -0.0331,
    "model_weight": 0.5,
    "odds": {
     "1": 2.59,
@@ -181,9 +181,9 @@
    "split": [],
    "lambda": {
     "home": 1.677,
-    "away": 1.293
+    "away": 1.292
    },
-   "rho": -0.0332,
+   "rho": -0.0331,
    "model_weight": 0.5,
    "odds": {
     "1": 1.83,
@@ -212,21 +212,21 @@
    "draw": null,
    "trial": null,
    "lineup": {
-    "status": "predicted",
+    "status": "confirmed",
     "home": {
      "formation": "4-3-3",
      "starters": [
-      "P. López",
-      "A. López",
-      "M. Bombardo",
+      "K. Ratti",
+      "Á. Calvo",
       "L. Spatz",
-      "T. Carrique",
-      "G. Alonso",
-      "M. Doménech",
+      "D. Alende",
+      "A. López",
+      "E. Akman",
+      "S. Molina",
       "R. Schneider",
-      "M. Sidibe",
-      "L. D. León",
-      "H. Lopez"
+      "J. Cano",
+      "N. Quintana",
+      "J. Rijkhoff"
      ],
      "missing": {
       "attack": [],
@@ -237,17 +237,17 @@
     "away": {
      "formation": "4-4-2",
      "starters": [
-      "D. Martín",
-      "D. R. Ramos",
-      "A. Landázuri",
-      "N. Viereck",
+      "G. De Vuyst",
       "C. Álvarez",
-      "N. Gil",
+      "J. Moreno",
+      "D. R. Ramos",
+      "S. Huecas",
+      "N. Lopez",
       "F. Assis",
-      "Juanjo",
-      "G. Valentín",
-      "E. Gallego",
-      "C. Gomis"
+      "J. Álvarez",
+      "R. Jureškin",
+      "A. Krdžalić",
+      "M. Pečar"
      ],
      "missing": {
       "attack": [],
@@ -285,7 +285,7 @@
     },
     {
      "score": "0-1",
-     "p": 0.1011
+     "p": 0.1012
     }
    ],
    "best": {
@@ -302,7 +302,7 @@
     "home": 1.201,
     "away": 1.64
    },
-   "rho": -0.0332,
+   "rho": -0.0331,
    "model_weight": 0.5,
    "odds": {
     "1": 4.9,
@@ -410,14 +410,14 @@
    "away": "Real Madrid",
    "matchday": null,
    "prob": {
-    "1": 0.0257,
-    "X": 0.0513,
-    "2": 0.923
+    "1": 0.0254,
+    "X": 0.0502,
+    "2": 0.9244
    },
    "model_prob": {
-    "1": 0.0397,
-    "X": 0.0829,
-    "2": 0.8774
+    "1": 0.0395,
+    "X": 0.0824,
+    "2": 0.8781
    },
    "top3": [
     {
@@ -430,7 +430,7 @@
     },
     {
      "score": "0-4",
-     "p": 0.0898
+     "p": 0.0899
     }
    ],
    "best": {
@@ -447,12 +447,12 @@
     "home": 0.669,
     "away": 2.968
    },
-   "rho": -0.0332,
+   "rho": -0.0331,
    "model_weight": 0.5,
    "odds": {
-    "1": 37.0,
-    "X": 18.55,
-    "2": 1.03
+    "1": 37.19,
+    "X": 18.77,
+    "2": 1.02
    },
    "profile": {
     "home": {
