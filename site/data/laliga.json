@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T17:01:57Z",
+ "updated": "2026-12-17T17:11:17Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -707,14 +707,14 @@
    "away": "Málaga",
    "matchday": 17,
    "prob": {
-    "1": 0.5948,
-    "X": 0.2265,
-    "2": 0.1787
+    "1": 0.595,
+    "X": 0.226,
+    "2": 0.179
    },
    "model_prob": {
-    "1": 0.6243,
-    "X": 0.2208,
-    "2": 0.1549
+    "1": 0.6244,
+    "X": 0.2206,
+    "2": 0.155
    },
    "top3": [
     {
@@ -727,7 +727,7 @@
     },
     {
      "score": "1-1",
-     "p": 0.1051
+     "p": 0.105
     }
    ],
    "best": {
@@ -748,8 +748,8 @@
    "model_weight": 0.5,
    "odds": {
     "1": 1.58,
-    "X": 4.15,
-    "2": 5.26
+    "X": 4.16,
+    "2": 5.25
    },
    "profile": {
     "home": {
@@ -766,7 +766,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2208,
+    "prob": 0.2206,
     "level": "low",
     "points_1_1": 0.98,
     "gap_1_1": 0.85
@@ -789,7 +789,7 @@
      "Málaga average 2.1 shots on target per match away from home (away sides' average: 4.2).",
      "Málaga: 3 of their 8 matches away from home had over 2.5 goals."
     ],
-    "probability": "Rayo Vallecano win 59%, draw 23%, Málaga win 18%."
+    "probability": "Rayo Vallecano win 60%, draw 23%, Málaga win 18%."
    },
    "lineup": {
     "status": "predicted",
