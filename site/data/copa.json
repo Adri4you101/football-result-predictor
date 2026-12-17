@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T19:01:33Z",
+ "updated": "2026-12-17T19:11:04Z",
  "competition": "Copa",
  "matches": [
   {
@@ -9,27 +9,27 @@
    "away": "Sporting Gijón",
    "matchday": null,
    "prob": {
-    "1": 0.5327,
-    "X": 0.2983,
-    "2": 0.169
+    "1": 0.5365,
+    "X": 0.2998,
+    "2": 0.1637
    },
    "model_prob": {
-    "1": 0.4464,
-    "X": 0.2776,
-    "2": 0.276
+    "1": 0.4483,
+    "X": 0.2784,
+    "2": 0.2733
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1303
+     "p": 0.1307
     },
     {
      "score": "2-1",
-     "p": 0.102
+     "p": 0.1024
     },
     {
      "score": "1-0",
-     "p": 0.0943
+     "p": 0.0947
     }
    ],
    "best": {
@@ -39,19 +39,19 @@
    },
    "partner": {
     "score": "1-0",
-    "expected_points": 1.41
+    "expected_points": 1.42
    },
    "split": [],
    "lambda": {
     "home": 1.41,
     "away": 1.46
    },
-   "rho": -0.0331,
+   "rho": -0.0332,
    "model_weight": 0.5,
    "odds": {
-    "1": 1.91,
-    "X": 3.41,
-    "2": 6.02
+    "1": 1.9,
+    "X": 3.4,
+    "2": 6.23
    },
    "profile": {
     "home": {
@@ -172,9 +172,9 @@
    "split": [],
    "lambda": {
     "home": 1.677,
-    "away": 1.292
+    "away": 1.293
    },
-   "rho": -0.0331,
+   "rho": -0.0332,
    "model_weight": 0.5,
    "odds": {
     "1": 1.87,
@@ -293,7 +293,7 @@
     "home": 1.201,
     "away": 1.64
    },
-   "rho": -0.0331,
+   "rho": -0.0332,
    "model_weight": 0.5,
    "odds": {
     "1": 5.52,
@@ -322,21 +322,21 @@
    "draw": null,
    "trial": null,
    "lineup": {
-    "status": "predicted",
+    "status": "confirmed",
     "home": {
      "formation": "4-3-3",
      "starters": [
-      "A. Flores",
-      "D. Pampín",
-      "M. L. Maroto",
-      "J. Flores",
-      "S. Lopez",
-      "P. Alemañ",
+      "R. Lizoain",
+      "P. Jimenez",
+      "B. Dembelé",
+      "B. Gimber",
+      "D. Hormigo",
+      "M. J. Gambin",
+      "D. Rodríguez",
       "G. Gumbau",
-      "R. Alcaraz",
-      "K. Bamba",
-      "J. Pascual",
-      "O. Emeka"
+      "Chinaza",
+      "A. Marqués",
+      "K. Bamba"
      ],
      "missing": {
       "attack": [],
@@ -356,21 +356,27 @@
     "away": {
      "formation": "4-2-3-1",
      "starters": [
-      "U. Simón",
-      "Y. Berchiche",
-      "A. Laporte",
-      "A. Paredes",
+      "Á. Padilla",
       "H. Rincón",
+      "D. Vivian",
       "B. Gerenabarrena",
-      "B. Prados",
-      "N. Williams",
+      "Y. Berchiche",
+      "M. Jauregizar",
+      "A. Rego Mora",
+      "R. Navarro",
       "P. Canales",
-      "Á. Berenguer",
+      "N. Williams",
       "I. Williams"
      ],
      "missing": {
-      "attack": [],
-      "defence": []
+      "attack": [
+       "Á. Berenguer"
+      ],
+      "defence": [
+       "U. Simón",
+       "A. Paredes",
+       "A. Laporte"
+      ]
      },
      "absences": [
       {
@@ -438,7 +444,7 @@
     "home": 0.669,
     "away": 2.968
    },
-   "rho": -0.0331,
+   "rho": -0.0332,
    "model_weight": 0.5,
    "odds": {
     "1": 39.13,
