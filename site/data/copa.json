@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T17:31:24Z",
+ "updated": "2026-12-17T19:01:33Z",
  "competition": "Copa",
  "matches": [
   {
@@ -9,48 +9,39 @@
    "away": "Sporting Gijón",
    "matchday": null,
    "prob": {
-    "1": 0.3574,
-    "X": 0.2893,
-    "2": 0.3533
+    "1": 0.5327,
+    "X": 0.2983,
+    "2": 0.169
    },
    "model_prob": {
-    "1": 0.3588,
-    "X": 0.2731,
-    "2": 0.3681
+    "1": 0.4464,
+    "X": 0.2776,
+    "2": 0.276
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1282
+     "p": 0.1303
     },
     {
      "score": "2-1",
-     "p": 0.0819
+     "p": 0.102
     },
     {
-     "score": "1-2",
-     "p": 0.0819
+     "score": "1-0",
+     "p": 0.0943
     }
    ],
    "best": {
-    "score": "1-1",
-    "expected_points": 1.2,
+    "score": "2-1",
+    "expected_points": 1.44,
     "most_likely": "1-1"
    },
    "partner": {
-    "score": "0-0",
-    "expected_points": 1.01
+    "score": "1-0",
+    "expected_points": 1.41
    },
-   "split": [
-    {
-     "score": "1-2",
-     "expected_points": 1.17
-    },
-    {
-     "score": "2-1",
-     "expected_points": 1.15
-    }
-   ],
+   "split": [],
    "lambda": {
     "home": 1.41,
     "away": 1.46
@@ -58,9 +49,9 @@
    "rho": -0.0331,
    "model_weight": 0.5,
    "odds": {
-    "1": 2.59,
-    "X": 3.2,
-    "2": 2.62
+    "1": 1.91,
+    "X": 3.41,
+    "2": 6.02
    },
    "profile": {
     "home": {
@@ -146,37 +137,37 @@
    "away": "Tenerife",
    "matchday": null,
    "prob": {
-    "1": 0.507,
-    "X": 0.2705,
-    "2": 0.2225
+    "1": 0.4948,
+    "X": 0.2721,
+    "2": 0.2331
    },
    "model_prob": {
-    "1": 0.484,
-    "X": 0.2587,
-    "2": 0.2573
+    "1": 0.4779,
+    "X": 0.2595,
+    "2": 0.2626
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1204
+     "p": 0.1208
     },
     {
      "score": "2-1",
-     "p": 0.0979
+     "p": 0.0967
     },
     {
      "score": "1-0",
-     "p": 0.0865
+     "p": 0.0854
     }
    ],
    "best": {
     "score": "2-1",
-    "expected_points": 1.49,
+    "expected_points": 1.47,
     "most_likely": "1-1"
    },
    "partner": {
     "score": "1-0",
-    "expected_points": 1.45
+    "expected_points": 1.44
    },
    "split": [],
    "lambda": {
@@ -186,9 +177,9 @@
    "rho": -0.0331,
    "model_weight": 0.5,
    "odds": {
-    "1": 1.83,
-    "X": 3.43,
-    "2": 4.17
+    "1": 1.87,
+    "X": 3.4,
+    "2": 3.97
    },
    "profile": {
     "home": {
@@ -265,37 +256,37 @@
    "away": "Athletic Club",
    "matchday": null,
    "prob": {
-    "1": 0.19,
-    "X": 0.2424,
-    "2": 0.5676
+    "1": 0.1703,
+    "X": 0.231,
+    "2": 0.5987
    },
    "model_prob": {
-    "1": 0.233,
-    "X": 0.247,
-    "2": 0.52
+    "1": 0.2232,
+    "X": 0.2413,
+    "2": 0.5355
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1166
+     "p": 0.1139
     },
     {
      "score": "1-2",
-     "p": 0.1038
+     "p": 0.1069
     },
     {
      "score": "0-1",
-     "p": 0.1012
+     "p": 0.1042
     }
    ],
    "best": {
     "score": "1-2",
-    "expected_points": 1.6,
+    "expected_points": 1.64,
     "most_likely": "1-1"
    },
    "partner": {
     "score": "0-1",
-    "expected_points": 1.59
+    "expected_points": 1.64
    },
    "split": [],
    "lambda": {
@@ -305,9 +296,9 @@
    "rho": -0.0331,
    "model_weight": 0.5,
    "odds": {
-    "1": 4.9,
-    "X": 3.84,
-    "2": 1.64
+    "1": 5.52,
+    "X": 4.07,
+    "2": 1.57
    },
    "profile": {
     "home": {
@@ -410,27 +401,27 @@
    "away": "Real Madrid",
    "matchday": null,
    "prob": {
-    "1": 0.0254,
-    "X": 0.0502,
-    "2": 0.9244
+    "1": 0.0241,
+    "X": 0.0496,
+    "2": 0.9263
    },
    "model_prob": {
-    "1": 0.0395,
-    "X": 0.0824,
-    "2": 0.8781
+    "1": 0.0389,
+    "X": 0.0821,
+    "2": 0.879
    },
    "top3": [
     {
      "score": "0-2",
-     "p": 0.1224
+     "p": 0.1226
     },
     {
      "score": "0-3",
-     "p": 0.1211
+     "p": 0.1213
     },
     {
      "score": "0-4",
-     "p": 0.0899
+     "p": 0.09
     }
    ],
    "best": {
@@ -440,7 +431,7 @@
    },
    "partner": {
     "score": "0-3",
-    "expected_points": 2.31
+    "expected_points": 2.32
    },
    "split": [],
    "lambda": {
@@ -450,8 +441,8 @@
    "rho": -0.0331,
    "model_weight": 0.5,
    "odds": {
-    "1": 37.19,
-    "X": 18.77,
+    "1": 39.13,
+    "X": 19.04,
     "2": 1.02
    },
    "profile": {
@@ -476,21 +467,21 @@
    "draw": null,
    "trial": null,
    "lineup": {
-    "status": "predicted",
+    "status": "confirmed",
     "home": {
-     "formation": "3-4-3",
+     "formation": "4-4-2",
      "starters": [
       "Á. Cortés",
+      "C. Luengo",
       "Ó. d. Frutos",
-      "B. Diallo",
       "J. d. Amo",
-      "A. M. García",
-      "F. Díaz",
-      "M. d. l. Peña",
-      "G. Castrillejo",
+      "F. D. Garrido",
+      "A. Molina",
+      "B. Diallo",
       "D. Gonzalez",
-      "M. Ndiaye",
-      "A. Molina"
+      "M. Sarr",
+      "Safrai",
+      "M. Ndiaye"
      ],
      "missing": {
       "attack": [],
@@ -502,24 +493,27 @@
      "formation": "4-2-3-1",
      "starters": [
       "T. Courtois",
-      "M. Cucurella",
-      "A. Rüdiger",
-      "É. Militão",
       "T. Alexander-Arnold",
-      "J. Bellingham",
-      "E. Camavinga",
-      "Vinícius Jr.",
-      "A. Güler",
+      "É. Militão",
+      "A. Rüdiger",
+      "Á. Carreras",
+      "A. Tchouaméni",
+      "B. Silva",
+      "Endrick",
+      "B. Díaz",
       "Y. Diomande",
-      "K. Mbappé"
+      "C. Espí"
      ],
      "missing": {
       "attack": [
-       "A. Tchouaméni",
-       "B. Silva"
+       "A. Güler",
+       "K. Mbappé",
+       "J. Bellingham",
+       "Vinícius Jr."
       ],
       "defence": [
        "D. Huijsen",
+       "M. Cucurella",
        "F. Valverde"
       ]
      },

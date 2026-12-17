@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T17:31:24Z",
+ "updated": "2026-12-17T19:01:33Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -9,27 +9,27 @@
    "away": "Racing de Santander",
    "matchday": 17,
    "prob": {
-    "1": 0.6186,
-    "X": 0.2053,
-    "2": 0.1761
+    "1": 0.6204,
+    "X": 0.2045,
+    "2": 0.1751
    },
    "model_prob": {
-    "1": 0.5969,
-    "X": 0.2051,
-    "2": 0.198
+    "1": 0.5978,
+    "X": 0.2047,
+    "2": 0.1975
    },
    "top3": [
     {
      "score": "2-1",
-     "p": 0.0951
+     "p": 0.0953
     },
     {
      "score": "1-1",
-     "p": 0.084
+     "p": 0.0838
     },
     {
      "score": "3-1",
-     "p": 0.0731
+     "p": 0.0732
     }
    ],
    "best": {
@@ -49,9 +49,9 @@
    "rho": -0.0559,
    "model_weight": 0.5,
    "odds": {
-    "1": 1.52,
+    "1": 1.51,
     "X": 4.58,
-    "2": 5.34
+    "2": 5.35
    },
    "profile": {
     "home": {
@@ -68,7 +68,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2051,
+    "prob": 0.2047,
     "level": "low",
     "points_1_1": 0.87,
     "gap_1_1": 0.83
@@ -76,7 +76,7 @@
    "trial": {
     "model": "1X2 odds + over/under 2.5",
     "score": "2-1",
-    "expected_points": 1.75
+    "expected_points": 1.76
    },
    "preview": {
     "headline": "Sevilla (5th) host Racing de Santander (10th); Sevilla start as favourites.",
@@ -91,7 +91,7 @@
      "Racing de Santander concede 6.6 shots on target per match away from home (home sides' average: 5.2).",
      "Racing de Santander average 3.6 corners per match away from home (away sides' average: 4.4)."
     ],
-    "probability": "Sevilla win 62%, draw 21%, Racing de Santander win 18%."
+    "probability": "Sevilla win 62%, draw 20%, Racing de Santander win 18%."
    },
    "lineup": {
     "status": "predicted",
@@ -189,27 +189,27 @@
    "away": "Espanyol",
    "matchday": 17,
    "prob": {
-    "1": 0.4382,
-    "X": 0.2859,
-    "2": 0.2759
+    "1": 0.4394,
+    "X": 0.2853,
+    "2": 0.2753
    },
    "model_prob": {
-    "1": 0.4285,
-    "X": 0.2953,
-    "2": 0.2762
+    "1": 0.4291,
+    "X": 0.295,
+    "2": 0.2759
    },
    "top3": [
     {
      "score": "1-0",
-     "p": 0.1358
+     "p": 0.1359
     },
     {
      "score": "1-1",
-     "p": 0.1352
+     "p": 0.1351
     },
     {
      "score": "0-0",
-     "p": 0.1179
+     "p": 0.1178
     }
    ],
    "best": {
@@ -229,7 +229,7 @@
    "rho": -0.0559,
    "model_weight": 0.5,
    "odds": {
-    "1": 2.14,
+    "1": 2.13,
     "X": 3.28,
     "2": 3.4
    },
@@ -248,7 +248,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2953,
+    "prob": 0.295,
     "level": "high",
     "points_1_1": 1.29,
     "gap_1_1": 0.21
@@ -357,23 +357,23 @@
    "away": "Villarreal",
    "matchday": 17,
    "prob": {
-    "1": 0.3138,
-    "X": 0.2673,
-    "2": 0.4189
+    "1": 0.3145,
+    "X": 0.267,
+    "2": 0.4185
    },
    "model_prob": {
-    "1": 0.292,
-    "X": 0.2603,
-    "2": 0.4477
+    "1": 0.2923,
+    "X": 0.2601,
+    "2": 0.4476
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1225
+     "p": 0.1224
     },
     {
      "score": "1-2",
-     "p": 0.0891
+     "p": 0.089
     },
     {
      "score": "0-1",
@@ -397,7 +397,7 @@
    "rho": -0.0559,
    "model_weight": 0.5,
    "odds": {
-    "1": 2.99,
+    "1": 2.98,
     "X": 3.51,
     "2": 2.24
    },
@@ -416,7 +416,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2603,
+    "prob": 0.2601,
     "level": "medium",
     "points_1_1": 1.15,
     "gap_1_1": 0.22
@@ -529,14 +529,14 @@
    "away": "Real Sociedad",
    "matchday": 17,
    "prob": {
-    "1": 0.8495,
-    "X": 0.0915,
-    "2": 0.059
+    "1": 0.8491,
+    "X": 0.0917,
+    "2": 0.0592
    },
    "model_prob": {
-    "1": 0.8501,
-    "X": 0.0926,
-    "2": 0.0573
+    "1": 0.8499,
+    "X": 0.0927,
+    "2": 0.0574
    },
    "top3": [
     {
@@ -570,8 +570,8 @@
    "model_weight": 0.5,
    "odds": {
     "1": 1.11,
-    "X": 10.3,
-    "2": 16.0
+    "X": 10.28,
+    "2": 15.93
    },
    "profile": {
     "home": {
@@ -588,7 +588,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.0926,
+    "prob": 0.0927,
     "level": "low",
     "points_1_1": 0.38,
     "gap_1_1": 1.73
@@ -707,19 +707,19 @@
    "away": "Málaga",
    "matchday": 17,
    "prob": {
-    "1": 0.595,
-    "X": 0.226,
-    "2": 0.179
+    "1": 0.5952,
+    "X": 0.2261,
+    "2": 0.1787
    },
    "model_prob": {
-    "1": 0.6244,
+    "1": 0.6245,
     "X": 0.2206,
-    "2": 0.155
+    "2": 0.1549
    },
    "top3": [
     {
      "score": "2-0",
-     "p": 0.119
+     "p": 0.1191
     },
     {
      "score": "1-0",
@@ -749,7 +749,7 @@
    "odds": {
     "1": 1.58,
     "X": 4.16,
-    "2": 5.25
+    "2": 5.26
    },
    "profile": {
     "home": {
@@ -894,27 +894,27 @@
    "away": "Atlético de Madrid",
    "matchday": 17,
    "prob": {
-    "1": 0.234,
-    "X": 0.2682,
-    "2": 0.4978
+    "1": 0.2346,
+    "X": 0.2689,
+    "2": 0.4965
    },
    "model_prob": {
-    "1": 0.2625,
-    "X": 0.2675,
-    "2": 0.47
+    "1": 0.2628,
+    "X": 0.2679,
+    "2": 0.4693
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1273
+     "p": 0.1275
     },
     {
      "score": "0-1",
-     "p": 0.1001
+     "p": 0.1
     },
     {
      "score": "1-2",
-     "p": 0.0973
+     "p": 0.0971
     }
    ],
    "best": {
@@ -936,7 +936,7 @@
    "odds": {
     "1": 4.0,
     "X": 3.49,
-    "2": 1.88
+    "2": 1.89
    },
    "profile": {
     "home": {
@@ -953,15 +953,15 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2675,
+    "prob": 0.2679,
     "level": "medium",
-    "points_1_1": 1.18,
-    "gap_1_1": 0.29
+    "points_1_1": 1.19,
+    "gap_1_1": 0.28
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
     "score": "0-1",
-    "expected_points": 1.55
+    "expected_points": 1.54
    },
    "preview": {
     "headline": "Celta (16th) host Atlético de Madrid (3rd); Atlético de Madrid start as favourites.",
@@ -1453,14 +1453,14 @@
    "away": "Real Madrid",
    "matchday": 17,
    "prob": {
-    "1": 0.0984,
-    "X": 0.1491,
-    "2": 0.7525
+    "1": 0.0983,
+    "X": 0.1493,
+    "2": 0.7524
    },
    "model_prob": {
-    "1": 0.1239,
-    "X": 0.1822,
-    "2": 0.6939
+    "1": 0.1238,
+    "X": 0.1824,
+    "2": 0.6938
    },
    "top3": [
     {
@@ -1493,8 +1493,8 @@
    "rho": -0.0559,
    "model_weight": 0.5,
    "odds": {
-    "1": 9.56,
-    "X": 6.31,
+    "1": 9.57,
+    "X": 6.3,
     "2": 1.25
    },
    "profile": {
@@ -1512,7 +1512,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.1822,
+    "prob": 0.1824,
     "level": "low",
     "points_1_1": 0.81,
     "gap_1_1": 1.18
@@ -1632,27 +1632,27 @@
    "away": "Betis",
    "matchday": 17,
    "prob": {
-    "1": 0.4732,
-    "X": 0.256,
-    "2": 0.2708
+    "1": 0.4748,
+    "X": 0.2549,
+    "2": 0.2703
    },
    "model_prob": {
-    "1": 0.4516,
-    "X": 0.2628,
-    "2": 0.2856
+    "1": 0.4524,
+    "X": 0.2622,
+    "2": 0.2854
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1251
+     "p": 0.1248
     },
     {
      "score": "1-0",
-     "p": 0.099
+     "p": 0.0992
     },
     {
      "score": "2-1",
-     "p": 0.0947
+     "p": 0.0949
     }
    ],
    "best": {
@@ -1662,7 +1662,7 @@
    },
    "partner": {
     "score": "2-1",
-    "expected_points": 1.41
+    "expected_points": 1.42
    },
    "split": [],
    "lambda": {
@@ -1672,8 +1672,8 @@
    "rho": -0.0559,
    "model_weight": 0.5,
    "odds": {
-    "1": 1.98,
-    "X": 3.66,
+    "1": 1.97,
+    "X": 3.67,
     "2": 3.46
    },
    "profile": {
@@ -1691,10 +1691,10 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2628,
+    "prob": 0.2622,
     "level": "medium",
     "points_1_1": 1.16,
-    "gap_1_1": 0.26
+    "gap_1_1": 0.27
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
@@ -1714,7 +1714,7 @@
      "Betis average 6.0 shots on target per match away from home (away sides' average: 4.2).",
      "Betis: 3 of their 8 matches away from home had over 2.5 goals."
     ],
-    "probability": "Athletic Club win 47%, draw 26%, Betis win 27%."
+    "probability": "Athletic Club win 47%, draw 25%, Betis win 27%."
    },
    "lineup": {
     "status": "predicted",
