@@ -4,6 +4,7 @@
 **Phase:** phase 1 (LaLiga) in production since 2026-12-07: https://adri4you101.github.io/football-result-predictor/ (daily `predictions` workflow at 06:17 UTC, with the football-data.org token).
 
 ## Done
+- 2026-12-18 — Session handoff written (`docs/HANDOFF.md`); private pool notes (pairs, standings) in `data/private/POOL_NOTES.md`, not versioned.
 - 2026-12-17 — "For your partner" block: next best score with the same tendency (`partner` in the JSON, `partner_score` / `partnerScore`) with its cost, plus the "split it" options when another tendency is almost as good.
 - 2026-12-17 — "Split it" tag and "Match to split with your partner" block (`split` in the JSON, `split_options` / `splitOptions`): other tendencies within 0.05 expected points of the best. Today: Getafe–Levante (1-1) and Cádiz–Sporting (1-2 / 2-1).
 - 2026-12-15 — The Copa is now scored at 90' (draws possible, no extra time or penalties); Champions League unchanged. Copa backtest at 90' (66 matches): 62.1% 1X2, 10.6% exact, 1.82 pts/match (fixed 2-1: 0.79; fixed 1-1: 0.55). Not comparable with the earlier 2.12, which scored who went through.
@@ -58,20 +59,17 @@ are in `docs/PHASES.md`.
 
 - 2026-12-14 — Two incidents fixed. (1) The website stayed on "Loading…" in Spain: GitHub Pages' Madrid CDN nodes served an empty `laliga.json` for hours; the site now requests the JSON with a query that changes every 5 minutes and retries once if it isn't valid. (2) The daily backtest failed since 12 Dec: one week of the joint model stopped far from the optimum after an overflowing trial step (triggered by making finals neutral); `log λ` is now capped inside the objective (parameters identical in the other 100 weeks).
 
-## Next
-- Roadmap by phase in `docs/PHASES.md` (2026-12-07): 3 lineups + Telegram (parked), 4 knockouts fine-tuned (before January), 5 prediction log, 6 bar pool, 7 quality, X Flashscore-style preview.
-1. Website: "draw risk" indicator (low < 23%, medium 23–28%, high ≥ 28% with the blend's P(X)) and expected points of the best draw. See `docs/research/DRAWS.md`.
-2. Pending minor fixes: see `docs/BACKLOG.md`.
-2. Run `scripts/check_sources.py` with keys (API-Football, football-data.org, The Odds API) and note it in `docs/SOURCES.md`.
-3. Phase 2 plan: Champions League (with extra time and penalties in knockouts) and Copa del Rey (round of 16 in January).
-4. Decide (Adrián) whether to log the "market 1X2 + over/under 2.5" prediction in parallel to review it at the end of the season (proposal in `docs/research/MODELS.md`).
+## Next (updated 2026-12-18)
+Start a new session by reading `docs/HANDOFF.md` (state, how things run, open items).
+1. **Live check of knockouts**: Copa round of 16 (January) and Champions League knockouts (February), with `docs/KNOCKOUT_CHECKLIST.md`.
+2. **Phase 5**: log of Adrián's predictions and automatic comparison (where to store them is still his call; `data/private/my_predictions.csv` exists).
+3. Optional, offered to Adrián: add his partner to the Telegram chat; track rivals' picks for late-season contrarian play; BTTS button.
+4. End of season: repeat the Champions League goals study, the absences measurement (phase 3) and review the "1X2 odds + over/under 2.5" trial model.
+5. Minor items per phase in `docs/PHASES.md`.
 
 ## Blockers / pending on Adrián
-- To run the probe with keys: copy `.env.example` to `.env` and fill it in; then `.venv/bin/python scripts/check_sources.py`.
-- (Done) Repo on GitHub: https://github.com/Adri4you101/football-result-predictor
-- (Done) Telegram bot created; `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` in `.env`. Still to check that they're also Actions secrets.
-- (Done) Pages, `FOOTBALL_DATA_ORG_TOKEN` secret, Secret Protection + Push protection and CodeQL enabled on GitHub.
-- Check with a past knockout whether his Kicktipp adds the shootout goals to the score.
+- Phase 5: decide where to store his predictions.
+- Whether his partner joins the Telegram alerts chat.
 
 ## Adrián's baseline (Kicktipp, as of 2026-12-07)
 1X2 60% · exact 11.7% · difference 12.9% · 2nd in the league. Details in the design, §1.

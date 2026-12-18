@@ -18,3 +18,5 @@ Adrián's personal co-pilot for his Kicktipp pool (LaLiga, Champions League, Cop
 - Don't promise accuracy figures that haven't been measured; always evaluate with temporal validation.
 - Keep it simple. Look: simple, green.
 - The code, docs and website are in English; talk to Adrián in Spanish.
+
+When resuming a session, read `docs/HANDOFF.md` first, then `docs/PROGRESS.md`.
