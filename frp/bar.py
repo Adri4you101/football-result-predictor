@@ -1,7 +1,7 @@
 """Bar pool: Real Madrid exact score + Barça exact score + CP Cacereño 1X2, Saturday and Sunday only.
 
-All three must be right at once or there is no prize, so each pick is the MOST LIKELY outcome of its match (not the
-one with most expected points as in Kicktipp), and the probability of getting all three is shown (independent matches).
+All three must be right at once or there is no prize, so Madrid's and Barça's picks are the MOST LIKELY score (not the
+one with most expected points as in Kicktipp) and Cacereño's follows `bet_rfef`, and the probability of getting all three is shown (independent matches).
 """
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -11,6 +11,10 @@ import numpy as np
 MADRID = ZoneInfo("Europe/Madrid")
 EXACT_TEAMS = ("Real Madrid", "Barcelona")
 CACERENO = "Cacereño"
+# Cacereño's 1X2: "home side unless the away side is a clear favourite". The model's plain argmax got fewer right
+# than "always the home side" (41.0% vs 42.9%, 2026/27); this rule 46.0% (flat for margins 0.10-0.20; still within
+# noise, ±3.9 points). Never a draw: the model rarely gets them right. See experiments/bar/cacereno.py.
+AWAY_MARGIN = 0.10
 
 
 def weekend(now: datetime) -> tuple[date, date]:
@@ -38,6 +42,11 @@ def exact_bet(m: np.ndarray) -> tuple[str, float]:
 
 def bet_1x2(prob: tuple[float, float, float]) -> tuple[str, float]:
     k = int(np.argmax(prob))
+    return ("1", "X", "2")[k], float(prob[k])
+
+
+def bet_rfef(prob: tuple[float, float, float], margin: float = AWAY_MARGIN) -> tuple[str, float]:
+    k = 2 if prob[2] - prob[0] > margin else 0
     return ("1", "X", "2")[k], float(prob[k])
 
 
@@ -88,6 +97,8 @@ def _cacereno_bet(rfef_matches, rfef_model, wknd, rfef_accuracy) -> dict:
     base = {"team": CACERENO, "match": None, "type": "1X2", "pick": None, "prob": None}
     if rfef_model is None:
         return base | {"warning": "No Primera RFEF data today (source failure)"}
+    if not any(CACERENO in (m.home, m.away) for m in rfef_matches):
+        return base | {"warning": f"'{CACERENO}' doesn't appear in the Primera RFEF data (renamed at the source?)"}
     p = weekend_match(rfef_matches, CACERENO, wknd)
     if p is None:
         return base | {"warning": "No match this Saturday or Sunday"}
@@ -95,7 +106,7 @@ def _cacereno_bet(rfef_matches, rfef_model, wknd, rfef_accuracy) -> dict:
         return base | {"match": match_info(p),
                        "warning": f"Already played: {p.home} {p.home_goals}-{p.away_goals} {p.away}"}
     probs = prob_1x2(matrix(*lambdas(rfef_model, p.home, p.away), rfef_model.rho))
-    pick, prob = bet_1x2(probs)
+    pick, prob = bet_rfef(probs)
     return base | {"match": match_info(p), "pick": pick, "prob": round(prob, 4),
                    "prob_1x2": {k: round(v, 4) for k, v in zip(("1", "X", "2"), probs)},
                    "historical_accuracy": rfef_accuracy}
