@@ -1,6 +1,6 @@
 # Model evaluation (LaLiga)
 
-Generated on 2026-12-18 with `python -m frp backtest`. Temporal validation: each week the model is fitted only with earlier matches. Prediction = score with maximum expected points (win 2/3/6, draw 3/6). Odds: pre-match average (`Avg`), the same ones available in production.
+Generated on 2026-12-19 with `python -m frp backtest`. Temporal validation: each week the model is fitted only with earlier matches. Prediction = score with maximum expected points (win 2/3/6, draw 3/6). Odds: pre-match average (`Avg`), the same ones available in production.
 
 - **Weight selection** model/market: 2025/26 season (380 matches) → model weight **0.5**.
 - **Measurement** (out of sample): 2026/27 season to date (162 matches), not used to choose anything.
@@ -64,9 +64,9 @@ Since 2024-07-01, 82 matches (round of 32 onwards only). Model only: ESPN doesn'
 
 ## Bar pool: Primera RFEF group 1 1X2
 
-Temporal validation since 2026-07-01 (159 matches). Dixon-Coles model with that league only (no odds). The most likely result is picked.
+Temporal validation since 2026-07-01 (161 matches). Dixon-Coles model with that league only (no odds). The most likely result is picked.
 
 | Strategy | 1X2 accuracy |
 |---|---|
-| Model | 40.9% |
-| Home side always wins | 42.8% |
+| Model | 41.0% |
+| Home side always wins | 42.9% |
