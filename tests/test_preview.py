@@ -96,3 +96,68 @@ def test_single_meeting_and_singular_forms():
 def test_different_season_gives_no_preview_from_the_previous_one():
     from frp.preview import csv_season
     assert csv_season(date(2027, 8, 20)) == "2728" and csv_season(date(2027, 3, 1)) == "2627"
+
+
+# --------------------------------------------------------------------------- phase X v2: Champions and Copa
+def _cup_df():
+    import datetime as dt
+    import pandas as pd
+    rows = []
+    d0 = dt.date(2026, 9, 1)
+    for k in range(6):  # domestic leagues
+        rows.append((d0 + dt.timedelta(days=7 * k), "Arsenal", f"E{k}", 2, 0, "E0", None))
+        rows.append((d0 + dt.timedelta(days=7 * k), "Real Madrid", f"S{k}", 1, 1, "LaLiga", None))
+        rows.append((d0 + dt.timedelta(days=7 * k), "Sporting Gijón", f"G{k}", 0, 1, "SP2", None))
+    rows.append((dt.date(2026, 10, 1), "Arsenal", "Real Madrid", 3, 1, "Champions", "league-phase"))
+    rows.append((dt.date(2026, 10, 1), "Lens", "Bodø/Glimt", 1, 1, "Champions", "league-phase"))
+    return pd.DataFrame(rows, columns=["date", "home", "away", "home_goals", "away_goals", "competition", "round"])
+
+
+def test_cup_preview_champions_league_phase():
+    import datetime as dt
+    from frp.preview import cup_preview
+    m = {"home": "Real Madrid", "away": "Arsenal", "prob": {"1": 0.45, "X": 0.25, "2": 0.30},
+         "knockout": {"type": "league"}, "scored_after": "penalties"}
+    v = cup_preview(m, "Champions", _cup_df(), dt.date(2026, 12, 9))
+    assert v["headline"].startswith("Real Madrid (4th in the league phase) host Arsenal (1st)")
+    assert "in LaLiga" in v["form"][0] and "in the Premier League" in v["form"][1]
+    assert "Arsenal 3-1 Real Madrid" in v["h2h"]
+    assert len(v["stats"]) == 2 and "draw 25%" in v["probability"]
+
+
+def test_cup_preview_copa_levels_second_leg_and_knockout_probability():
+    import datetime as dt
+    from frp.preview import cup_preview
+    m = {"home": "Sporting Gijón", "away": "Real Madrid", "prob": {"1": 0.1, "X": 0.2, "2": 0.7},
+         "knockout": {"type": "single"}, "scored_after": "90"}
+    v = cup_preview(m, "Copa", _cup_df(), dt.date(2026, 12, 9))
+    assert "Sporting Gijón (Segunda División), Real Madrid (LaLiga)" in v["headline"]
+    assert "Real Madrid start as favourites" in v["headline"] and v["probability"].endswith("(at 90').")
+    m = {"home": "Real Madrid", "away": "Arsenal", "prob": {"1": 0.55, "X": 0.0, "2": 0.45},
+         "knockout": {"type": "second_leg", "first_leg": "2-1"}, "scored_after": "penalties"}
+    v = cup_preview(m, "Champions", _cup_df(), dt.date(2026, 12, 9))
+    assert v["headline"].startswith("Second leg: Real Madrid host Arsenal after a Arsenal 2-1 Real Madrid first leg")
+    assert "extra time and penalties included" in v["probability"] and "draw" not in v["probability"]
+
+
+def test_cup_preview_team_without_league_data():
+    import datetime as dt
+    from frp.preview import cup_preview
+    m = {"home": "Lens", "away": "Arsenal", "prob": {"1": 0.3, "X": 0.3, "2": 0.4}, "knockout": None}
+    v = cup_preview(m, "Champions", _cup_df(), dt.date(2026, 12, 9))
+    assert v["form"][0].startswith("Lens: in their last match")
+
+
+def test_team_news():
+    from frp.preview import team_news
+    side = lambda absences, missing: {"absences": absences, "missing": missing}  # noqa: E731
+    m = {"home": "Barcelona", "away": "Real Sociedad", "lineup": {
+        "status": "confirmed",
+        "home": side([{"name": "Pedri", "reason": "injury (Muscle Injury)"},
+                      {"name": "Gavi", "reason": "red card suspension"}],
+                     {"attack": ["Pedri", "L. Yamal"], "defence": []}),
+        "away": side([], {"attack": [], "defence": []})}}
+    assert team_news(m) == ["Barcelona: out: Pedri (muscle injury), Gavi (suspended); "
+                            "usual starters not in the XI: L. Yamal."]
+    m["lineup"]["status"] = "no data"
+    assert team_news(m) == []

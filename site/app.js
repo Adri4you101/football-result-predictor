@@ -168,10 +168,11 @@ function previewBlock(p) {
   if (!v) return "";
   const paragraphs = [...v.form, v.h2h].filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join("");
   const stats = v.stats.length ? `<div class="h mt">Key stats</div><ul>${v.stats.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : "";
+  const news = v.news?.length ? `<div class="h mt">Team news</div><ul>${v.news.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : "";
   return `<section class="sec"><details class="preview" open>
     <summary class="h">Match preview</summary>
-    <p><b>${esc(v.headline)}</b></p>${paragraphs}${stats}
-    <p class="small">${esc(v.probability)}</p></details></section>`;
+    <p><b>${esc(v.headline)}</b></p>${paragraphs}${stats}${news}
+    ${v.probability ? `<p class="small">${esc(v.probability)}</p>` : ""}</details></section>`;
 }
 
 function trialBlock(p) {

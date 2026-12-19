@@ -12,7 +12,7 @@ When starting a phase: write its plan in `docs/superpowers/plans/` and move it t
 | 5 | Log of your predictions and automatic comparison | First version done (2026-12-19): model log + `compare` + weekly Telegram; waiting for Adrián's private repo | — |
 | 6 | Bar pool (Madrid + Barça exact scores + Cacereño 1X2) | ✅ Done (2026-12-08); the Cacereño model doesn't beat "always the home side" yet | — |
 | 7 | Quality: security (Trivy) and technical debt | ✅ Done (2026-12-08), except 3 optional improvements | — |
-| X | Flashscore-style match preview | **Version 1 done (LaLiga, 2026-12-08)**; Champions League/Copa and players/absences (with BSD) missing | — |
+| X | Flashscore-style match preview | Version 1 (LaLiga, 2026-12-08) and version 2 (Champions League/Copa + team news, 2026-12-19) done; minor review items left | — |
 
 ---
 
@@ -86,10 +86,11 @@ Idea: in each match's detail, a preview written like Flashscore's, **generated b
 - [x] **Current form**: latest results, streaks (winless, unbeaten, home/away), comparison with previous seasons, midweek Copa matches.
 - [x] **Head-to-head (H2H)**: latest meetings, streaks at that ground.
 - [x] **Key stats and streaks** in LaLiga with the co.uk CSVs (goals per half, shots on target, corners, over 2.5, both teams score).
-- [ ] Preview for the Champions League and Copa too (needs per-match stats: BSD).
+- [x] Preview for the Champions League and Copa (2026-12-19): with the joint model's results (all competitions); no shots/corners outside LaLiga.
 - [ ] (Phase X review) Head-to-head tie-break in the standings once both legs have been played (today: points, difference, goals).
 - [ ] (Phase X review) More variety in the key stats (today shots on target and corners dominate) and better wording for streaks that look contradictory ("4 without a win" and "5 unbeaten away").
 - [ ] (Phase X review) JS test of `previewBlock` (escaping, no H2H, no stats).
-- [ ] **Key players and absences** (BSD: player stats and availability).
+- [x] **Absences and usual starters out** in a "Team news" block (BSD lineup), every competition.
+- [ ] Key players by stats (goals, assists) — BSD player stats, not done.
 - [x] **Win probability** with our 1X2 and the Kicktipp recommendation.
 - [x] Text generated with templates that pick the most striking data (no cost; no paid LLM).

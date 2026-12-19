@@ -360,6 +360,7 @@ def _predict_laliga(now, hist, cfg) -> int:
     data = predict(model, matches, odds, cfg["model_weight"], hist, now=now, goal_odds=goal_odds)
     _add_previews(data)
     _set_lineups(data, ctx, "co.uk")
+    _add_news(data)
     write_json_atomic(data, OUTPUT)
     return len(matches)
 
@@ -383,6 +384,8 @@ def _predict_espn(comp, now, train, cfg, model=None) -> int:
     data = predict_espn(model, upcoming, all_matches, cfg["model_weight"], train[train["competition"] == comp],
                         comp, now=now)
     _set_lineups(data, ctx, "espn")
+    _add_cup_previews(data, comp, train, now.date())
+    _add_news(data)
     write_json_atomic(data, OUTPUT.with_name(f"{comp.lower()}.json"))
     return len(upcoming)
 
@@ -403,6 +406,29 @@ def _add_previews(data: dict) -> None:
             p["preview"] = generate_preview(p["home"], p["away"], everything, season, prob)
         except Exception as e:
             print(f"Preview {p['home']}-{p['away']}: ERROR {type(e).__name__}: {e}")
+
+
+def _add_cup_previews(data: dict, comp: str, train, today) -> None:
+    """Phase X v2: preview of each Champions League / Copa match; if it fails, the match goes out without one."""
+    from frp.preview import cup_preview
+    for p in data["matches"]:
+        try:
+            p["preview"] = cup_preview(p, comp, train, today)
+        except Exception as e:
+            print(f"Preview {p['home']}-{p['away']}: ERROR {type(e).__name__}: {e}")
+
+
+def _add_news(data: dict) -> None:
+    """Team news (absences, usual starters out) inside the preview, from the BSD lineup."""
+    from frp.preview import team_news
+    for p in data["matches"]:
+        news = team_news(p)
+        if news:
+            p.setdefault("preview", None)
+            if p["preview"] is None:
+                p["preview"] = {"headline": f"{p['home']} – {p['away']}", "form": [], "h2h": None, "stats": [],
+                                "probability": ""}
+            p["preview"]["news"] = news
 
 
 def _predict_bar(now, hist, cfg) -> int:

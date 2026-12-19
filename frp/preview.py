@@ -1,6 +1,8 @@
 """Match preview (Flashscore style) generated from our data with templates, without copying anyone else's text.
 
 Version 1: LaLiga, with the football-data.co.uk CSVs (results, half-time goals, shots, shots on target, corners).
+Version 2: Champions League and Copa (`cup_preview`), with the joint model's results (all competitions, no shots or
+corners) and, for every competition, the team news from BSD (`team_news`).
 """
 from pathlib import Path
 
@@ -147,19 +149,20 @@ def key_stats(df: pd.DataFrame, team: str, where: str, maximum: int = 2) -> list
 
 
 # ------------------------------------------------------------------------------------------------ texts
-def _form_text(df: pd.DataFrame, team: str, where: str, table: pd.DataFrame) -> str:
+def _form_text(df: pd.DataFrame, team: str, where: str, table: pd.DataFrame, league: str | None = None) -> str:
     row = table.set_index("team").loc[team] if team in set(table["team"]) else None
     parts = []
     if row is not None:
         pos = int(row["pos"])
-        parts.append(f"{team} are {'top' if pos == 1 else _ordinal(pos)} with {_plural(int(row['pts']), 'point')} from "
+        where_in = f" in {league}" if league else ""
+        parts.append(f"{team} are {'top' if pos == 1 else _ordinal(pos)}{where_in} with {_plural(int(row['pts']), 'point')} from "
                      f"{_plural(int(row['played']), 'match', 'matches')} ({_plural(int(row['gf']), 'goal')} scored and "
                      f"{int(row['ga'])} conceded).")
     f = form(df, team)
     if f:
         w, d, l = f.count("W"), f.count("D"), f.count("L")
         last = "their last match" if len(f) == 1 else f"their last {len(f)} matches"
-        parts.append(f"In {last} they have {_plural(w, 'win')}, {_plural(d, 'draw')} and "
+        parts.append(f"{'In' if parts else team + ': in'} {last} they have {_plural(w, 'win')}, {_plural(d, 'draw')} and "
                      f"{_plural(l, 'defeat')} ({f}).")
     place = "at home" if where == "home" else "away"
     for kind, template in (("wins", "They have won {n} in a row{l}."),
@@ -217,3 +220,114 @@ def generate_preview(home: str, away: str, df_all: pd.DataFrame, df_season: pd.D
         "probability": f"{home} win {round(p1 * 100)}%, draw {round(px * 100)}%, "
                        f"{away} win {round(p2 * 100)}%.",
     }
+
+
+# ------------------------------------------------------------------------------- Champions League and Copa
+LEAGUE_NAMES = {"LaLiga": "LaLiga", "SP2": "Segunda División", "E0": "the Premier League", "D1": "the Bundesliga",
+                "I1": "Serie A", "F1": "Ligue 1", "N1": "the Eredivisie", "P1": "the Primeira Liga",
+                "B1": "the Belgian Pro League", "T1": "the Süper Lig", "SC0": "the Scottish Premiership",
+                "G1": "the Greek Super League"}
+_CUPS = {"Champions", "Copa"}
+
+
+def _season_start(d):
+    return d.replace(year=d.year if d.month >= 7 else d.year - 1, month=7, day=1)
+
+
+def _league_of(season: pd.DataFrame, team: str) -> str | None:
+    """The team's domestic league this season (the one with most matches), if we have it."""
+    own = _matches(season, team)
+    own = own[~own["competition"].isin(_CUPS)]
+    return own["competition"].mode().iloc[0] if len(own) else None
+
+
+def _last10_text(season: pd.DataFrame, team: str) -> str | None:
+    ps = _matches(season, team).tail(10)
+    if len(ps) < 3:
+        return None
+    gf = sum(f.home_goals if f.home == team else f.away_goals for f in ps.itertuples())
+    ga = sum(f.away_goals if f.home == team else f.home_goals for f in ps.itertuples())
+    clean = sum((f.away_goals if f.home == team else f.home_goals) == 0 for f in ps.itertuples())
+    return (f"{team}, last {len(ps)} matches (all competitions): {_num(gf / len(ps))} goals scored and "
+            f"{_num(ga / len(ps))} conceded per match, {_plural(clean, 'clean sheet')}.")
+
+
+def cup_preview(match: dict, comp: str, df_all: pd.DataFrame, today) -> dict:
+    """Preview of a Champions League or Copa match from the website JSON (`match`) and the joint model's data."""
+    home, away = match["home"], match["away"]
+    season = df_all[df_all["date"] >= _season_start(today)]
+    ko = match.get("knockout") or {}
+    leagues = {t: _league_of(season, t) for t in (home, away)}
+    if comp == "Champions" and ko.get("type") in (None, "league"):
+        rounds = season["round"] if "round" in season else pd.Series("", index=season.index)
+        phase = season[(season["competition"] == "Champions") & (rounds == "league-phase")]
+        pos = standings(phase).set_index("team")["pos"].to_dict() if len(phase) else {}
+        if home in pos and away in pos:
+            headline = (f"{home} ({_ordinal(pos[home])} in the league phase) host {away} "
+                        f"({_ordinal(pos[away])})")
+        else:
+            headline = f"{home} host {away} in the Champions League"
+    elif ko.get("type") == "second_leg" and ko.get("first_leg"):
+        a, b = ko["first_leg"].split("-")  # first-leg orientation: the current away side was at home
+        headline = f"Second leg: {home} host {away} after a {away} {a}-{b} {home} first leg"
+    else:
+        name = "the Champions League" if comp == "Champions" else "the Copa del Rey"
+        headline = f"{home} host {away} in {name}"
+    if comp == "Copa":
+        level = {t: ("LaLiga" if l == "LaLiga" else "Segunda" if l == "SP2" else "lower") for t, l in leagues.items()}
+        if level[home] != level[away]:
+            headline += f": {', '.join(f'{t} ({_level_text(level[t])})' for t in (home, away))}"
+    p1, px, p2 = match["prob"]["1"], match["prob"]["X"], match["prob"]["2"]
+    favourite = home if p1 > p2 else away
+    headline += f"; {favourite} start as favourites." if abs(p1 - p2) > 0.15 else "; a very even match."
+
+    def form_for(team, where):
+        league = leagues[team]
+        table = standings(season[season["competition"] == league]) if league else pd.DataFrame(columns=["team"])
+        return _form_text(season, team, where, table, LEAGUE_NAMES.get(league))
+    if px > 0:
+        prob = f"{home} win {round(p1 * 100)}%, draw {round(px * 100)}%, {away} win {round(p2 * 100)}%"
+        prob += " (at 90')." if match.get("scored_after") == "90" else "."
+    else:  # Champions League knockouts: the pool counts extra time and penalties
+        prob = f"{home} {round(p1 * 100)}%, {away} {round(p2 * 100)}% (extra time and penalties included)."
+    return {"headline": headline,
+            "form": [form_for(home, "home"), form_for(away, "away")],
+            "h2h": _h2h_text(df_all, home, away),
+            "stats": [t for t in (_last10_text(season, home), _last10_text(season, away)) if t],
+            "probability": prob}
+
+
+def _level_text(level: str) -> str:
+    return {"LaLiga": "LaLiga", "Segunda": "Segunda División", "lower": "lower division"}[level]
+
+
+# ----------------------------------------------------------------------------------- team news (BSD)
+def _reason(r: str) -> str:
+    """"injury (Muscle Injury)" → "muscle injury"; "suspension (…)" → "suspended"; the rest as it is."""
+    if r.startswith("injury (") and r.endswith(")"):
+        return r[8:-1].lower()
+    return "suspended" if r.startswith("suspension") or r == "red card suspension" else r
+
+
+def team_news(match: dict) -> list[str]:
+    """One sentence per team with its absences and the usual starters out of the XI (from the lineup summary)."""
+    lineup = match.get("lineup") or {}
+    if lineup.get("status") not in ("predicted", "confirmed"):
+        return []
+    out = []
+    for side in ("home", "away"):
+        b = lineup.get(side) or {}
+        team = match[side]
+        absences = [f"{a['name']} ({_reason(a['reason'])})" for a in b.get("absences") or []]
+        names = {a["name"] for a in b.get("absences") or []}
+        benched = [n for n in (b.get("missing") or {}).get("attack", []) + (b.get("missing") or {}).get("defence", [])
+                   if n not in names]
+        parts = []
+        if absences:
+            parts.append(f"out: {', '.join(absences)}")
+        if benched:
+            verb = "not in the XI" if lineup["status"] == "confirmed" else "not in the predicted XI"
+            parts.append(f"usual starters {verb}: {', '.join(benched)}")
+        if parts:
+            out.append(f"{team}: {'; '.join(parts)}.")
+    return out
