@@ -5,7 +5,7 @@ Read this first when resuming in a new session. Talk to Adrián in Spanish; code
 ## State
 - Everything is on `main` and deployed: https://adri4you101.github.io/football-result-predictor/
 - Last feature commits: `5de9574` Copa scored at 90', `60dd20a` "split it" tag, `71c9fa7` "For your partner" block. CI green.
-- Tests: `.venv/bin/pytest` (193) and `node --test 'site/test/*.test.mjs'` (9).
+- Tests: `.venv/bin/pytest` (195) and `node --test 'site/test/*.test.mjs'` (9).
 
 ## Scoring rules in force
 - Win: 2 tendency / 3 goal difference / 6 exact. Draw: 3 tendency / 6 exact.
@@ -13,7 +13,7 @@ Read this first when resuming in a new session. Talk to Adrián in Spanish; code
 - Champions League: after extra time and penalties, shootout goals added.
 
 ## How it runs
-- Daily `predicciones.yml` (workflow name "predictions") + cron-job.org dispatch every 10' (`modo=avisos`) for lineup alerts to Telegram (LaLiga, Copa, Champions). State in `data/alerts.json`. Details in `docs/ALERTS.md`.
+- Daily `predicciones.yml` (workflow name "predictions") + cron-job.org dispatch every 10' (`modo=avisos`) for lineup alerts to Telegram (LaLiga, Copa, Champions). State in `data/alerts.json` (start + XI sent; rechecked until kick-off, correction sent if the confirmed XI changes). Details in `docs/ALERTS.md`.
 - No `gh` CLI: check runs with `curl -s https://api.github.com/repos/Adri4you101/football-result-predictor/actions/runs`.
 - Pushes touching `site/` redeploy Pages.
 

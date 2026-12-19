@@ -37,3 +37,8 @@ Both tasks use the same request. Only the schedule and the body's `modo` change:
 
 With `modo=avisos` (alerts), the `check` job finishes in seconds if no match starts in the next hour without an
 alert. With `modo=completo` (full), the usual download and prediction run.
+
+## Corrections
+BSD's "confirmed" XI is not always final (it was fixed 10' later in Zaragoza–Barcelona). An alerted match keeps
+being checked every 10' until kick-off; if the confirmed XI changes, a "⚠️ XI corrected" message is sent with who
+comes in and out, and the website is refreshed. `data/alerts.json` stores `{"start", "xi"}` per match.

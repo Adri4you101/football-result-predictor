@@ -3,7 +3,9 @@
 Every 10 minutes (GitHub Actions) we check whether any match starts in less than an hour and hasn't been alerted yet.
 `python -m frp.alerts` only does that check (no dependencies, so an empty run takes seconds) and writes
 `pending=true|false` to $GITHUB_OUTPUT. If there is one, `python -m frp alert` recomputes everything; once the XI
-is confirmed, it sends a message and records it in data/alerts.json so it is not checked again.
+is confirmed, it sends a message and records it (with the XI sent) in data/alerts.json. BSD sometimes marks a
+provisional XI as confirmed and fixes it minutes later (Zaragoza–Barcelona, 15 Dec), so alerted matches keep being
+checked until kick-off and a correction is sent if the confirmed XI changes.
 
 The token and chat go in TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID (.env or secrets), never in the repo or in logs.
 """
@@ -39,14 +41,25 @@ def read_data(web: Path = WEB) -> dict[str, dict]:
     return out
 
 
-def read_alerted(path: Path = ALERTS) -> dict[str, str]:
+def read_alerted(path: Path = ALERTS) -> dict:
+    """key → {"start": start_utc, "xi": {"home": [...], "away": [...]}}. Old entries are just the start (a string)."""
     return json.loads(path.read_text()) if path.exists() else {}
 
 
+def _alert_start(v) -> str:
+    return v if isinstance(v, str) else v["start"]
+
+
 def pending(data: dict[str, dict], alerted, now: datetime, before: timedelta = BEFORE) -> list[tuple[str, dict]]:
-    """Matches starting in (now, now + before] whose confirmed XI hasn't been alerted yet."""
+    """Matches starting in (now, now + before] that haven't been alerted, or were alerted but can still have their
+    confirmed XI corrected (until kick-off). Old-format entries (no XI saved) are done."""
     return [(comp, p) for comp, d in data.items() for p in d.get("matches", [])
-            if now < _start(p) <= now + before and _key(comp, p) not in alerted]
+            if now < _start(p) <= now + before and not isinstance(alerted.get(_key(comp, p)), str)]
+
+
+def _xi(p: dict) -> dict[str, list[str]]:
+    lineup = p.get("lineup") or {}
+    return {side: list((lineup.get(side) or {}).get("starters") or []) for side in ("home", "away")}
 
 
 def _missing(lineup: dict, side: str) -> list[str]:
@@ -68,6 +81,22 @@ def alert_text(comp: str, new: dict, previous: dict | None) -> str:
         out = _missing(lineup, side)
         if out:
             lines.append(f"Usual starters missing for {team}: {', '.join(out)}")
+    return "\n".join(lines)
+
+
+def correction_text(comp: str, new: dict, sent: dict[str, list[str]]) -> str:
+    """The confirmed XI changed after the alert: who comes in and who goes out, and the pick now."""
+    time = _start(new).astimezone(MADRID).strftime("%H:%M")
+    p = new["prob"]
+    lines = [f"⚠️ XI corrected · {COMPETITIONS[comp]} {time}", f"{new['home']} – {new['away']}"]
+    now = _xi(new)
+    for side, team in (("home", new["home"]), ("away", new["away"])):
+        before = sent.get(side) or []
+        ins = [n for n in now[side] if n not in before]
+        outs = [n for n in before if n not in now[side]]
+        if ins or outs:
+            lines.append(f"{team}: in {', '.join(ins) or '—'} · out {', '.join(outs) or '—'}")
+    lines.append(f"Pick {new['best']['score']} · {p['1']:.0%} / {p['X']:.0%} / {p['2']:.0%}")
     return "\n".join(lines)
 
 
@@ -105,10 +134,17 @@ def alert(predict, now: datetime, token: str | None, chat: str | None,
     messages, keys = [], []
     for comp, previous in pend:
         new = next((p for p in after.get(comp, {}).get("matches", []) if p["id"] == previous["id"]), None)
-        if new and (new.get("lineup") or {}).get("status") == "confirmed":
+        if not new or (new.get("lineup") or {}).get("status") != "confirmed":
+            continue
+        xi, sent = _xi(new), alerted.get(_key(comp, new))
+        if sent is None:
             messages.append(alert_text(comp, new, previous))
-            keys.append((_key(comp, new), new["start_utc"]))
-    print(f"Alerts: {len(pend)} pending, {len(messages)} with confirmed XI")
+        elif xi != sent["xi"]:
+            messages.append(correction_text(comp, new, sent["xi"]))
+        else:
+            continue
+        keys.append((_key(comp, new), {"start": new["start_utc"], "xi": xi}))
+    print(f"Alerts: {len(pend)} pending, {len(messages)} new or corrected confirmed XI")
     if not messages:
         return 1 if failure else 0
     if not (token and chat):
@@ -117,7 +153,8 @@ def alert(predict, now: datetime, token: str | None, chat: str | None,
         return 1
     send_telegram(token, chat, "\n\n".join(messages) + f"\n\n{WEB_URL}")
     limit = now - timedelta(days=3)  # don't pile up old matches
-    alerted = {k: v for k, v in alerted.items() if datetime.fromisoformat(v.replace("Z", "+00:00")) > limit}
+    alerted = {k: v for k, v in alerted.items()
+               if datetime.fromisoformat(_alert_start(v).replace("Z", "+00:00")) > limit}
     alerted.update(keys)
     _write(alerted, alerts_path)
     return 1 if failure else 0
