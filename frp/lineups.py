@@ -11,6 +11,13 @@ USUAL_THRESHOLD = 0.6
 ATTACK, DEFENCE = {"M", "F"}, {"G", "D"}
 
 
+def _names(players: list[dict]) -> list[str]:
+    """Display names: the short name, or the full one when two players of the same team share it (Osasuna's
+    Rubén García and Raúl García are both "R. García" in BSD)."""
+    short = [j.get("short_name") or j.get("name") for j in players]
+    return [(j.get("name") or s) if short.count(s) > 1 else s for j, s in zip(players, short)]
+
+
 def _date(e: dict) -> datetime:
     return datetime.fromisoformat(e["event_date"].replace("Z", "+00:00"))
 
@@ -28,8 +35,8 @@ def records(events: list[dict], lineups: dict) -> list[dict]:
             if len(players) < 11:
                 continue
             out.append({"date": _date(e), "event": e["id"], "team": block.get("team_id"),
-                        "starters": {j["id"]: (j.get("short_name") or j.get("name"), j.get("position"))
-                                     for j in players}})
+                        "starters": {j["id"]: (name, j.get("position"))
+                                     for j, name in zip(players, _names(players))}})
     return sorted(out, key=lambda r: r["date"])
 
 
@@ -80,10 +87,15 @@ def lineup_summary(lineup: dict, regs: list[dict], before: datetime) -> dict:
         b = lineups.get(side) or {}
         players = b.get("players") or []
         usual = usual_xi(regs, b.get("team_id"), before=before) if players else {}
+        absent = (lineup.get("unavailable_players") or {}).get(side) or []
+        if status == "confirmed":  # BSD's absence list can be stale: a confirmed starter is not absent
+            ids = {j.get("id") for j in players} - {None}
+            names = {j.get("name") for j in players} - {None}
+            absent = [j for j in absent if j.get("id") not in ids and j.get("name") not in names]
         out[side] = {
             "formation": b.get("formation"),
-            "starters": [j.get("short_name") or j.get("name") for j in players],
+            "starters": _names(players),
             "missing": missing(usual, {j["id"] for j in players}) if usual else {"attack": [], "defence": []},
-            "absences": [_absence(j) for j in ((lineup.get("unavailable_players") or {}).get(side) or [])],
+            "absences": [_absence(j) for j in absent],
         }
     return out

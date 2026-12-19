@@ -4,6 +4,7 @@
 **Phase:** phase 1 (LaLiga) in production since 2026-12-07: https://adri4you101.github.io/football-result-predictor/ (daily `predictions` workflow at 06:17 UTC, with the football-data.org token).
 
 ## Done
+- 2026-12-19 — Lineup fixes (`frp/lineups.py`): (1) with a confirmed XI, players BSD still lists as absent but who are starting are dropped from the absences (BSD's list goes stale: Valverde, Cancelo, M. Gómez, R. Terrats… shown as injured while in the XI, 13 cases since 12 Dec); (2) two players of the same team sharing a short name show their full name (Osasuna's Rubén and Raúl García were both "R. García", so the XI looked duplicated).
 - 2026-12-18 — Session handoff written (`docs/HANDOFF.md`); private pool notes (pairs, standings) in `data/private/POOL_NOTES.md`, not versioned.
 - 2026-12-17 — "For your partner" block: next best score with the same tendency (`partner` in the JSON, `partner_score` / `partnerScore`) with its cost, plus the "split it" options when another tendency is almost as good.
 - 2026-12-17 — "Split it" tag and "Match to split with your partner" block (`split` in the JSON, `split_options` / `splitOptions`): other tendencies within 0.05 expected points of the best. Today: Getafe–Levante (1-1) and Cádiz–Sporting (1-2 / 2-1).

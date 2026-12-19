@@ -74,3 +74,28 @@ def test_usual_xi_needs_5_matches_and_at_most_11():
     for r in regs:  # force 13 "usual" players: all always starting
         r["starters"].update({50: ("Extra 1", "M"), 51: ("Extra 2", "D")})
     assert len(usual_xi(regs, 100, before=T0 + timedelta(days=100))) == 11
+
+
+def test_confirmed_starter_is_not_listed_as_absent():
+    from frp.lineups import lineup_summary
+    a = _lineup(99, set(range(1, 12)))
+    a["unavailable_players"] = {"home": [{"id": 9, "name": "Winger", "status": "injured", "reason": "Muscle Injury"},
+                                         {"id": 12, "name": "Substitute", "status": "injured"}], "away": []}
+    r = lineup_summary(a, [], before=T0)
+    assert [b["name"] for b in r["home"]["absences"]] == ["Substitute"]  # the winger starts: stale absence dropped
+    a["lineup_status"] = "predicted"  # only a prediction: BSD's absence is kept
+    assert len(lineup_summary(a, [], before=T0)["home"]["absences"]) == 2
+
+
+def test_same_short_name_shows_full_name():
+    from frp.lineups import lineup_summary
+    a = _lineup(99, set(range(1, 12)))
+    players = a["lineups"]["home"]["players"]
+    players[6].update(name="Rubén García", short_name="R. García")
+    players[7].update(name="Raúl García", short_name="R. García")
+    players[8].update(short_name="W.")
+    starters = lineup_summary(a, [], before=T0)["home"]["starters"]
+    assert "Rubén García" in starters and "Raúl García" in starters and "W." in starters
+    assert len(set(starters)) == 11
+    regs = records([{"id": 99, "event_date": T0.isoformat()}], {99: a})
+    assert {n for n, _ in regs[0]["starters"].values()} >= {"Rubén García", "Raúl García"}
