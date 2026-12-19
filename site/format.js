@@ -57,11 +57,14 @@ function surname(name) {
 }
 
 export function pitchBlock(lineup, home, away) {
-  const h = pitchRows(lineup.home?.starters || [], lineup.home?.formation);
-  const a = pitchRows(lineup.away?.starters || [], lineup.away?.formation);
-  if (!h || !a) return "";
-  const player = (name, side) => `<div class="pl"><span class="dot ${side}"></span><span class="pn">${esc(surname(name))}</span></div>`;
-  const row = (names, side) => `<div class="prow">${names.map((n) => player(n, side)).join("")}</div>`;
+  if (!pitchRows(lineup.home?.starters || [], lineup.home?.formation)
+      || !pitchRows(lineup.away?.starters || [], lineup.away?.formation)) return "";
+  // each player keeps its shirt number (if BSD sends it) through the row split and the mirroring
+  const tagged = (d) => d.starters.map((name, i) => ({ name, num: (d.numbers || [])[i] }));
+  const h = pitchRows(tagged(lineup.home), lineup.home.formation);
+  const a = pitchRows(tagged(lineup.away), lineup.away.formation);
+  const player = (p, side) => `<div class="pl"><span class="dot ${side}">${Number.isInteger(p.num) ? p.num : ""}</span><span class="pn">${esc(surname(p.name))}</span></div>`;
+  const row = (players, side) => `<div class="prow">${players.map((p) => player(p, side)).join("")}</div>`;
   const label = (team, f, side) => `<div class="plabel ${side}">${esc(team)} · ${esc(f)}</div>`;
   return `<div class="pitch">
     ${label(home, lineup.home.formation, "home")}

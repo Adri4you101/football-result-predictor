@@ -32,3 +32,11 @@ test("reasonText", () => {
   assert.equal(reasonText("suspension (yellow_card_accumulation_suspension)"), "suspended");
   assert.equal(reasonText("with national team"), "with national team");
 });
+
+test("pitchBlock: shirt numbers in the circles when BSD sends them, mirrored with their player", () => {
+  const nums = [1, 23, 5, 24, 18, 7, 16, 20, 14, 11, 17];
+  const html = pitchBlock({ home: { starters: xi, numbers: nums, formation: "4-3-3" },
+                            away: { starters: xi, formation: "4-3-3" } }, "a", "b");
+  assert.ok(html.includes('<span class="dot home">23</span><span class="pn">RB</span>'));
+  assert.ok(html.includes('<span class="dot away"></span><span class="pn">RB</span>')); // no numbers: empty circle
+});
