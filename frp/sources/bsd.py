@@ -67,6 +67,9 @@ class BsdClient:
         self._c = client or httpx.Client(base_url=BASE, timeout=30)
         self._h = {"Authorization": f"Token {token}"}
 
+    def close(self) -> None:
+        self._c.close()
+
     def _get(self, path: str, params: dict | None = None) -> dict:
         try:
             r = self._c.get(path if path.startswith("http") else BASE + path, params=params, headers=self._h)

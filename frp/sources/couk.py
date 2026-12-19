@@ -24,6 +24,10 @@ def read_couk_csv(content: bytes) -> pd.DataFrame:
     return pd.read_csv(io.StringIO(content.decode("latin-1")))
 
 
+def _played(df) -> int:
+    return int(df[["HomeTeam", "AwayTeam", "FTHG", "FTAG"]].notna().all(axis=1).sum()) if "FTHG" in df else 0
+
+
 def download(url: str, dest: Path, client: httpx.Client | None = None) -> Path:
     """Downloads a co.uk CSV; only replaces the file if what was received is a CSV with matches."""
     r = client.get(url) if client else httpx.get(url, timeout=30, follow_redirects=True)
@@ -35,6 +39,13 @@ def download(url: str, dest: Path, client: httpx.Client | None = None) -> Path:
     if not {"HomeTeam", "AwayTeam"} <= set(df.columns):
         raise ValueError(f"{url}: CSV without match columns")
     dest = Path(dest)
+    if dest.exists():  # a season only grows: fewer played matches than the saved copy means a truncated download
+        try:
+            before = _played(read_couk_csv(dest.read_bytes()))
+        except Exception:
+            before = 0  # an unreadable saved copy: replace it
+        if _played(df) < before:
+            raise ValueError(f"{url}: {_played(df)} matches, fewer than the {before} saved (truncated?)")
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(".tmp")
     tmp.write_bytes(r.content)

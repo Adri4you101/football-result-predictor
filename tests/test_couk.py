@@ -53,3 +53,21 @@ def test_previous_season_failure_does_not_abort(tmp_path, capsys):
     paths = download_seasons(["2526", "2627"], tmp_path, client=httpx.Client(transport=httpx.MockTransport(respond)))
     assert (tmp_path / "SP1_2627.csv").exists() and len(paths) == 2
     assert "2526" in capsys.readouterr().out
+
+
+def test_truncated_download_does_not_replace_the_saved_copy(tmp_path):
+    import httpx
+    import pytest
+
+    from frp.sources.couk import download
+    full = MINI.read_bytes()
+    lines = full.split(b"\n")
+    truncated = b"\n".join(lines[:3]) + b"\n"
+    dest = tmp_path / "SP1_2627.csv"
+    dest.write_bytes(full)
+    client = httpx.Client(transport=httpx.MockTransport(lambda req: httpx.Response(200, content=truncated)))
+    with pytest.raises(ValueError, match="truncated"):
+        download("https://x/SP1.csv", dest, client=client)
+    assert dest.read_bytes() == full
+    client = httpx.Client(transport=httpx.MockTransport(lambda req: httpx.Response(200, content=full)))
+    download("https://x/SP1.csv", dest, client=client)  # same size: fine
