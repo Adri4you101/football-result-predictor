@@ -61,6 +61,22 @@ jobs:
           path: data/raw/bsd
           key: bsd-${{ github.run_id }}
           restore-keys: bsd-
+      # Phase 5: Adrián's picks live in a private repo (never in this public one). It's checked out into
+      # data/private/ (gitignored) only if the PRIVATE_REPO_TOKEN secret exists.
+      - name: Is the private picks repo configured?
+        id: private
+        if: github.event_name != 'push'
+        env:
+          T: ${{ secrets.PRIVATE_REPO_TOKEN }}
+        run: echo "ready=$([ -n "$T" ] && [ -n "${{ vars.PRIVATE_REPO }}" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - name: Check out the private picks
+        if: steps.private.outputs.ready == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.PRIVATE_REPO }}
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          path: data/private
+          persist-credentials: false
       - name: Download data and predict
         id: data
         if: github.event_name != 'push'  # a website push only redeploys
@@ -79,6 +95,14 @@ jobs:
           python -m frp predict; r2=$?
           python -m frp backtest; r3=$?
           exit $(( r1 || r2 || r3 ))
+      - name: Weekly comparison you vs model (Mondays, Telegram)
+        if: steps.private.outputs.ready == 'true' && !(github.event.schedule == '*/10 9-20 * * *' || inputs.modo == 'avisos')
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ "$(date -u +%u)" = "1" ]; then python -m frp compare --telegram; fi  # only aggregates, never in the log
       - name: Save private BSD cache
         if: always() && github.event_name != 'push'
         uses: actions/cache/save@v4

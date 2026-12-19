@@ -4,6 +4,7 @@
 **Phase:** phase 1 (LaLiga) in production since 2026-12-07: https://adri4you101.github.io/football-result-predictor/ (daily `predictions` workflow at 06:17 UTC, with the football-data.org token).
 
 ## Done
+- 2026-12-19 — Phase 5 (first version): `data/model_log.csv` keeps the model's last pick before each match (updated by every `predict`, rebuilt from the website's git history since 7 Dec: 56 matches); `python -m frp compare` crosses it with Adrián's private CSV and the results (co.uk / ESPN, Kicktipp scoring) and gives you vs model vs "on trial" per week and competition. Adrián's picks live in a private repo checked out by the workflow into `data/private/`; the summary goes to Telegram on Mondays and is never printed in the public logs. Setup in `docs/PREDICTIONS.md`.
 - 2026-12-19 — Alerts keep checking until kick-off. BSD sometimes marks a provisional XI as confirmed and fixes it minutes later: Zaragoza–Barcelona (15 Dec) went from Livaković and a different Zaragoza XI at 19:02 to the real one at 19:12, but the alert had already gone out and the match was never checked again (likely the same with Real Ávila–Real Madrid, alerted with Diomande, no later check). Now `data/alerts.json` stores the XI sent, alerted matches are rechecked every 10' until kick-off (website refreshed too), and a "⚠️ XI corrected" message lists who comes in and out. Old entries (plain start time) count as done.
 - 2026-12-19 — Lineup fixes (`frp/lineups.py`): (1) with a confirmed XI, players BSD still lists as absent but who are starting are dropped from the absences (BSD's list goes stale: Valverde, Cancelo, M. Gómez, R. Terrats… shown as injured while in the XI, 13 cases since 12 Dec); (2) two players of the same team sharing a short name show their full name (Osasuna's Rubén and Raúl García were both "R. García", so the XI looked duplicated).
 - 2026-12-18 — Session handoff written (`docs/HANDOFF.md`); private pool notes (pairs, standings) in `data/private/POOL_NOTES.md`, not versioned.
@@ -64,13 +65,13 @@ are in `docs/PHASES.md`.
 ## Next (updated 2026-12-18)
 Start a new session by reading `docs/HANDOFF.md` (state, how things run, open items).
 1. **Live check of knockouts**: Copa round of 16 (January) and Champions League knockouts (February), with `docs/KNOCKOUT_CHECKLIST.md`.
-2. **Phase 5**: log of Adrián's predictions and automatic comparison (where to store them is still his call; `data/private/my_predictions.csv` exists).
+2. **Phase 5**: Adrián creates the private repo, token, secret and variable (`docs/PREDICTIONS.md`); then calibrate the adjustment buttons with the log.
 3. Optional, offered to Adrián: add his partner to the Telegram chat; track rivals' picks for late-season contrarian play; BTTS button.
 4. End of season: repeat the Champions League goals study, the absences measurement (phase 3) and review the "1X2 odds + over/under 2.5" trial model.
 5. Minor items per phase in `docs/PHASES.md`.
 
 ## Blockers / pending on Adrián
-- Phase 5: decide where to store his predictions.
+- Phase 5: create the private picks repo + token (`docs/PREDICTIONS.md`).
 - Whether his partner joins the Telegram alerts chat.
 
 ## Adrián's baseline (Kicktipp, as of 2026-12-07)

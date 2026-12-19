@@ -22,6 +22,8 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("predict", help="Generates site/data/laliga.json")
     sub.add_parser("backtest", help="Evaluates the model and chooses the model/market weight")
     sub.add_parser("alert", help="If the confirmed XI of a match in the next hour is out, recomputes and alerts")
+    c = sub.add_parser("compare", help="Your logged picks vs the model's (phase 5)")
+    c.add_argument("--telegram", action="store_true", help="send the summary to Telegram instead of printing it")
     return p
 
 
@@ -458,7 +460,66 @@ def cmd_predict() -> int:
         except Exception as e:  # each competition on its own: one failure doesn't take down the others
             failures += 1
             print(f"{comp}: ERROR {type(e).__name__}: {e} (the previous JSON is kept)")
+    try:  # phase 5: the model's last pick before each match
+        from frp.alerts import read_data
+        from frp.picklog import update_log
+        print(f"Model log: {update_log(read_data(), now)} upcoming matches")
+    except Exception as e:
+        failures += 1
+        print(f"Model log: ERROR {type(e).__name__}: {e}")
     return 1 if failures else 0
+
+
+def results(log: dict) -> dict:
+    """Kicktipp result of each finished match of the model log: LaLiga from co.uk (same teams, ±1 day), the
+    Champions League and Copa from ESPN by id."""
+    from datetime import timedelta
+
+    from frp.sources.espn import kicktipp_result, load
+    out = {}
+    hist = history()
+    by_teams = {}
+    for row in hist.itertuples():
+        by_teams.setdefault((row.home, row.away), []).append((row.date, (int(row.home_goals), int(row.away_goals))))
+    espn = {(c, p.id): p for c in ESPN_START if (ESPN / c).exists() for p in load(ESPN / c)}
+    for key, r in log.items():
+        comp = r["competition"]
+        if comp == "LaLiga":
+            start = datetime.fromisoformat(r["start_utc"].replace("Z", "+00:00")).date()
+            hits = [res for d, res in by_teams.get((r["home"], r["away"]), []) if abs(d - start) <= timedelta(days=1)]
+            if hits:
+                out[key] = hits[0]
+        elif (p := espn.get((comp, r["id"]))) and p.finished and (res := kicktipp_result(p)):
+            out[key] = res
+    return out
+
+
+def cmd_compare(telegram: bool = False) -> int:
+    from datetime import timedelta
+
+    from frp.compare import MINE, build_rows, read_mine, report
+    from frp.picklog import read_log
+    now = datetime.now(timezone.utc)
+    mine = read_mine()
+    if not mine:
+        print(f"Compare: no picks in {MINE} (the private repo isn't checked out?)")
+        return 0
+    log = read_log()
+    rows, unmatched = build_rows(log, results(log), mine, now)
+    today = now.date()
+    text = report(rows, unmatched, week=today - timedelta(days=today.weekday() + 7))  # last week (Mon–Sun)
+    if not telegram:  # in Actions the logs of a public repo are public: there it only goes to Telegram
+        print(text)
+    else:
+        from frp.alerts import send_telegram
+        from frp.config import secret
+        token, chat = secret("TELEGRAM_BOT_TOKEN"), secret("TELEGRAM_CHAT_ID")
+        if not (token and chat):
+            print("Compare: TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID missing; not sent")
+            return 1
+        send_telegram(token, chat, text)
+        print("Compare: summary sent to Telegram")
+    return 0
 
 
 def cmd_alert() -> int:
@@ -478,4 +539,6 @@ def main(argv: list[str] | None = None) -> int:
         cmd_backtest()
     elif args.command == "alert":
         return cmd_alert()
+    elif args.command == "compare":
+        return cmd_compare(args.telegram)
     return 0

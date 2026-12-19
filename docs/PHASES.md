@@ -9,7 +9,7 @@ When starting a phase: write its plan in `docs/superpowers/plans/` and move it t
 | 2 | Champions League and Copa with extra time and penalties | ✅ Done (2026-12-07) | — |
 | 3 | Lineups (predicted and confirmed) + Telegram alerts | ✅ Done (2026-12-08): lineups + Telegram alerts | — |
 | 4 | Knockouts and Champions League fine-tuned | ✅ Done (2026-12-11): weight measured with BSD odds, knockouts rehearsed on real 2025/26 ties; only the live check is left | **Before the Copa round of 16 (January) and the Champions League knockouts (February)** |
-| 5 | Log of your predictions and automatic comparison | Pending | — |
+| 5 | Log of your predictions and automatic comparison | First version done (2026-12-19): model log + `compare` + weekly Telegram; waiting for Adrián's private repo | — |
 | 6 | Bar pool (Madrid + Barça exact scores + Cacereño 1X2) | ✅ Done (2026-12-08); the Cacereño model doesn't beat "always the home side" yet | — |
 | 7 | Quality: security (Trivy) and technical debt | ✅ Done (2026-12-08), except 3 optional improvements | — |
 | X | Flashscore-style match preview | **Version 1 done (LaLiga, 2026-12-08)**; Champions League/Copa and players/absences (with BSD) missing | — |
@@ -42,8 +42,9 @@ Chosen source: **BSD / Bzzoiro** (details in `docs/SOURCES.md`), with ESPN as fa
 - [ ] Check live the Copa round of 16 (January) and the first Champions League knockout (February) with `docs/KNOCKOUT_CHECKLIST.md`.
 
 ## Phase 5 — Prediction log and comparison
-- [ ] Record on the website what you enter in Kicktipp (personal data stays out of the public repo).
-- [ ] Automatic comparison you vs model vs "on trial" per matchday and competition (today done by hand with `data/private/my_predictions.csv`).
+- [x] Record what you enter in Kicktipp: CSV in a private repo, checked out by the workflow (`docs/PREDICTIONS.md`); not on the public website, to keep it private.
+- [x] Automatic comparison you vs model vs "on trial" per week and competition: `python -m frp compare`, Telegram on Mondays; model picks in `data/model_log.csv`.
+- [ ] Adrián: private repo + token + `PRIVATE_REPO_TOKEN` secret + `PRIVATE_REPO` variable.
 - [ ] Calibrate the adjustment buttons' factors with the log.
 - [ ] **End of season:** decide whether "1X2 odds + over/under 2.5" replaces production (daily tracking in `docs/EVALUATION.md`) and repeat `experiments/draws/corrections.py` with the full 2026/27 (0-0 too high / 1-1 too low bias).
 
