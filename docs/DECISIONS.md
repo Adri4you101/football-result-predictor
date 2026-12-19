@@ -53,3 +53,10 @@ Format: date — decision — reason. Newest at the bottom.
 
 ## 2026-12-19 — Where Adrián's picks are stored (phase 5)
 In a private GitHub repo (CSV), checked out by the workflow with a read-only fine-grained token into `data/private/` (gitignored). The website doesn't collect them (public repo and site). Only totals leave it, by Telegram, never in the public Actions logs. The model's picks (`data/model_log.csv`) are public.
+
+## 2026-12-19 — Cacereño's 1X2 rule
+"Home side unless the model makes the away side a clear favourite (P(2) − P(1) > 0.10); never a draw" instead of the model's most likely outcome. Measured on 2026/27 (161 matches): 46.0% vs 41.0% (model) and 42.9% (always home). The margin was looked at on that same season (only 20 earlier matches to choose with), but the result is flat from 0.10 to 0.20 and the rule is the simplest one that never does worse than "always home" except with clear away favourites. Within noise: the website says so.
+
+## 2026-12-19 — No strength per league in the joint model
+Tried (`docs/research/LEAGUE_STRENGTH.md`): no gain in the Champions League, fewer points in the Copa. Option kept off.
+

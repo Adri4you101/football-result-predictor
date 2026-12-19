@@ -10,7 +10,7 @@ When starting a phase: write its plan in `docs/superpowers/plans/` and move it t
 | 3 | Lineups (predicted and confirmed) + Telegram alerts | ✅ Done (2026-12-08): lineups + Telegram alerts | — |
 | 4 | Knockouts and Champions League fine-tuned | ✅ Done (2026-12-11): weight measured with BSD odds, knockouts rehearsed on real 2025/26 ties; only the live check is left | **Before the Copa round of 16 (January) and the Champions League knockouts (February)** |
 | 5 | Log of your predictions and automatic comparison | First version done (2026-12-19): model log + `compare` + weekly Telegram; waiting for Adrián's private repo | — |
-| 6 | Bar pool (Madrid + Barça exact scores + Cacereño 1X2) | ✅ Done (2026-12-08); the Cacereño model doesn't beat "always the home side" yet | — |
+| 6 | Bar pool (Madrid + Barça exact scores + Cacereño 1X2) | ✅ Done (2026-12-08); Cacereño rule improved 2026-12-19 (46% vs 43% always home, within noise) | — |
 | 7 | Quality: security (Trivy) and technical debt | ✅ Done (2026-12-08), except 3 optional improvements | — |
 | X | Flashscore-style match preview | Version 1 (LaLiga, 2026-12-08) and version 2 (Champions League/Copa + team news, 2026-12-19) done; minor review items left | — |
 
@@ -25,7 +25,7 @@ Chosen source: **BSD / Bzzoiro** (details in `docs/SOURCES.md`), with ESPN as fa
 - [ ] Repeat the measurement at the end of the season (~2× matches) and, if there's an effect, adjust λ for absences (weighting by player importance).
 - [x] (Phase 3 review) BSD odds against co.uk: on 151 LaLiga matches BSD's 1X2 is slightly better (log-loss −0.007 [−0.019, +0.002]); using them is at least as good (`docs/research/KNOCKOUT_ODDS.md`).
 - [x] (Phase 3 review) The **confirmed** XI arrives with the check every 10' in the hour before the match.
-- [ ] (Phase 3 review) Tests of the BSD odds integration in `_predict_laliga`/`_predict_espn` and JS of `lineupBlock`; close the httpx client.
+- [x] (Phase 3 review) Tests of the BSD odds integration in `_predict_laliga`/`_predict_espn`; close the httpx client (2026-12-19). JS of `lineupBlock` still without a test.
 - [x] Telegram bot (@BotFather: token + chat id) with an alert when the XI comes out and the recommended score changes.
 - [x] ~~External cron~~: the Actions `schedule` every 10' with a dependency-free pre-check is enough (GitHub's typical 5–15' delay leaves margin: XIs come out ~1 h before).
 - [x] The Actions cron failed on the first day (1 of ~70 runs, the daily one 12 h late): external trigger with cron-job.org + `workflow_dispatch` (`modo=avisos|completo`), see `docs/ALERTS.md`.
@@ -54,10 +54,10 @@ Source: **TheSportsDB** for Primera RFEF group 1 (details in `docs/SOURCES.md`).
 - [x] Model for Cacereño's 1X2: Dixon-Coles with Primera RFEF group 1 only (no odds).
 - [x] "Bar" tab: Madrid and Barça exact scores for the weekend (Saturday and Sunday) + Cacereño 1X2; all three at once, so the most likely outcome of each is chosen.
 
-- [ ] (Phase 6 review) Warn if the name "Cacereño" stops appearing in the season (TheSportsDB could rename it).
-- [ ] (Phase 6 review) Cache the LaLiga fit and the RFEF backtest (today they're repeated in `predict` and `backtest`).
-- [ ] (Phase 6 review) Second reference from the plan for the RFEF ("the most frequent result to date").
-- [ ] Improve Cacereño's 1X2 (today 41.3% against 43.3% for "always the home side", 2026/27 season): more history (2025-26 comes incomplete), the league's own home advantage, or simply recommend "1" unless there's a clear favourite.
+- [x] (Phase 6 review) Warn if the name "Cacereño" stops appearing in the data (2026-12-19).
+- [x] (Phase 6 review) The LaLiga fit is shared by LaLiga and the bar pool within a run (2026-12-19). The RFEF backtest still runs in both `predict` and `backtest` (separate processes; seconds).
+- [x] (Phase 6 review) Second reference for the RFEF: "the most frequent outcome to date" (2026-12-19, 41.0%).
+- [x] Improve Cacereño's 1X2 (2026-12-19): "home unless the away side is a clear favourite (P2 − P1 > 0.10)", 46.0% vs 42.9% always home (161 matches, within noise). More history would still help (2025-26 comes incomplete).
 
 ## Phase 7 — Quality
 - [x] **Trivy** in CI, pinned by SHA to v0.35.0 (the only version not affected by the March 2026 attack): dependencies frozen with `pip freeze`, secrets and configuration.
@@ -70,12 +70,12 @@ Source: **TheSportsDB** for Primera RFEF group 1 (details in `docs/SOURCES.md`).
 - [x] Close the `httpx.Client`; clear error if a fixtures row has no time; "It beats X by N pts" with the unrounded value.
 - [x] ESPN: save `_days_without_matches.txt` even if the download is interrupted.
 - [ ] ESPN: parallel download for the first history (only affects the first download; little value).
-- [ ] (Phase 7 review) Projected gradient check when rho hits its bound (±0.25); today rho is around −0.05 and it doesn't happen.
-- [ ] (Phase 7 review) Also validate that a downloaded CSV isn't truncated (compare the number of rows with the previous copy).
-- [ ] (Phase 7 review) Website: clear the view when switching tabs while loading (today, an instant with the previous tab's data).
+- [x] (Phase 7 review) Projected gradient check when rho hits its bound (2026-12-19).
+- [x] (Phase 7 review) A downloaded CSV with fewer played matches than the saved copy is rejected (2026-12-19).
+- [x] (Phase 7 review) Website: "Loading…" while a new tab loads (2026-12-19).
 - [x] Website: check the hash after `await load` (quick tab switch).
 - [x] Fit the joint model only once for the Champions League and Copa.
-- [ ] (Phase 4 review) Strength per league, not just goal level: today Celtic or Olympiacos come out close to the elite because each league's level raises or lowers both teams' goals equally; try a strength shift per league.
+- [x] (Phase 4 review) Strength per league tried (2026-12-19): no improvement (Champions +0.01 pts/match, noise; Copa −0.085); not adopted, option kept off. `docs/research/LEAGUE_STRENGTH.md`. Repeat at the end of the season.
 - [x] (Phase 4 review) Season change: when adding "2728" to `EUROPEAN_SEASONS`, also refresh the previous one for a few days so the last matchdays aren't lost.
 - [x] (Phase 4 review) Strengthen `test_copa_filter_does_not_remove_foreign_leagues` (Copa-only team next to foreign-league teams) and `test_adjust_draws` (don't repeat the implementation's formula).
 - [ ] (Phase 4 review) Keep an eye on the repo size because of the European CSVs that are updated every day.
@@ -87,9 +87,9 @@ Idea: in each match's detail, a preview written like Flashscore's, **generated b
 - [x] **Head-to-head (H2H)**: latest meetings, streaks at that ground.
 - [x] **Key stats and streaks** in LaLiga with the co.uk CSVs (goals per half, shots on target, corners, over 2.5, both teams score).
 - [x] Preview for the Champions League and Copa (2026-12-19): with the joint model's results (all competitions); no shots/corners outside LaLiga.
-- [ ] (Phase X review) Head-to-head tie-break in the standings once both legs have been played (today: points, difference, goals).
-- [ ] (Phase X review) More variety in the key stats (today shots on target and corners dominate) and better wording for streaks that look contradictory ("4 without a win" and "5 unbeaten away").
-- [ ] (Phase X review) JS test of `previewBlock` (escaping, no H2H, no stats).
+- [x] (Phase X review) Head-to-head tie-break in the standings once both legs have been played (2026-12-19).
+- [x] (Phase X review) At most one shots/corners stat per team; no contradictory streaks (2026-12-19).
+- [x] (Phase X review) JS test of `previewBlock` (2026-12-19; moved to `site/format.js`).
 - [x] **Absences and usual starters out** in a "Team news" block (BSD lineup), every competition.
 - [ ] Key players by stats (goals, assists) — BSD player stats, not done.
 - [x] **Win probability** with our 1X2 and the Kicktipp recommendation.
