@@ -1,5 +1,5 @@
 import { matrix, finalMatrix, blend, bestPrediction, splitOptions, partnerScore, prob1x2, expectedPoints, top3 } from "./calc.js";
-import { formatDayTime, formatDate, scoreText, pct, esc, previewBlock } from "./format.js";
+import { formatDayTime, formatDate, scoreText, pct, esc, previewBlock, pitchBlock, reasonText } from "./format.js";
 
 // Provisional factors on λ (to be calibrated in phase 4). own = the team's λ, rival = the opponent's λ.
 const ADJUSTMENTS = {
@@ -149,16 +149,17 @@ function drawBlock(p) {
 function lineupBlock(p) {
   const a = p.lineup;
   if (!a || a.status === "no data") return "";
+  const pitch = pitchBlock(a, p.home, p.away);
   const side = (team, d) => {
     const out = [...d.missing.attack, ...d.missing.defence];
-    const absences = d.absences.map((b) => `${esc(b.name)} <span class="small">(${esc(b.reason)})</span>`).join(", ");
+    const absences = d.absences.map((b) => `${esc(b.name)} <span class="small">(${esc(reasonText(b.reason))})</span>`).join(", ");
     return `<div><b>${esc(team)}</b>${d.formation ? ` · ${esc(d.formation)}` : ""}
       ${out.length ? `<div class="small missing">Usual starters not starting: ${out.map(esc).join(", ")}</div>` : ""}
       ${absences ? `<div class="small">Absences: ${absences}</div>` : ""}
-      ${d.starters.length ? `<div class="small">XI: ${d.starters.map(esc).join(", ")}</div>` : ""}</div>`;
+      ${d.starters.length && !pitch ? `<div class="small">XI: ${d.starters.map(esc).join(", ")}</div>` : ""}</div>`;
   };
   const tag = a.status === "confirmed" ? '<span class="tag ok">confirmed</span>' : '<span class="tag">predicted</span>';
-  return `<section class="sec"><div class="h">Lineups ${tag}</div>
+  return `<section class="sec"><div class="h">Lineups ${tag}</div>${pitch}
     <div class="lineups">${side(p.home, a.home)}${side(p.away, a.away)}</div>
     <div class="small mt">Absences are already priced into the bookmakers' odds, which weigh ${pct(1 - p.model_weight)} in the prediction. If you think an absence matters more, use the adjustments.</div></section>`;
 }

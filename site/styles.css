@@ -48,3 +48,19 @@ main { background: #fff; }
 .lineups { display: grid; gap: 10px; font-size: 14px; }
 .missing { color: #b91c1c; }
 .tag.split { background: #e0f2fe; color: #075985; }
+/* lineups on a pitch */
+.pitch { position: relative; background: repeating-linear-gradient(180deg, #1f7a3a 0 40px, #1b6e34 40px 80px); border-radius: 10px; padding: 6px 4px; overflow: hidden; margin-bottom: 10px; }
+.pitch::before { content: ""; position: absolute; left: 6px; right: 6px; top: 50%; border-top: 2px solid rgba(255,255,255,.45); }
+.pitch::after { content: ""; position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border: 2px solid rgba(255,255,255,.45); border-radius: 50%; }
+.half { position: relative; display: flex; flex-direction: column; justify-content: space-around; min-height: 230px; padding: 4px 0; }
+.half::before { content: ""; position: absolute; left: 25%; right: 25%; height: 44px; border: 2px solid rgba(255,255,255,.45); }
+.half.h-top::before { top: -6px; border-top: 0; }
+.half.h-bottom::before { bottom: -6px; border-bottom: 0; }
+.prow { display: flex; justify-content: space-around; position: relative; z-index: 1; }
+.pl { display: flex; flex-direction: column; align-items: center; width: 22%; min-width: 0; }
+.dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; }
+.dot.home { background: #f8fafc; border-color: #14532d; }
+.dot.away { background: #111827; }
+.pn { margin-top: 2px; font-size: 11px; line-height: 1.15; color: #fff; text-align: center; background: rgba(0,0,0,.35); border-radius: 4px; padding: 1px 4px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.plabel { position: relative; z-index: 1; font-size: 11px; font-weight: 700; color: #fff; padding: 2px 6px; }
+.plabel.away { text-align: right; }

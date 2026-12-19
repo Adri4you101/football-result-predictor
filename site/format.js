@@ -37,3 +37,43 @@ export function previewBlock(p) {
     <p><b>${esc(v.headline)}</b></p>${paragraphs}${stats}${news}
     ${v.probability ? `<p class="small">${esc(v.probability)}</p>` : ""}</details></section>`;
 }
+
+// Lineups on a pitch (Flashscore style, no pictures). BSD lists the XI goalkeeper first, then each line from the
+// right back / right side, in the order of the formation ("4-3-3" → 1 + 4 + 3 + 3). Home side on top attacking down,
+// away side at the bottom attacking up (its lines mirrored, so both right sides face each other as on TV).
+export function pitchRows(starters, formation) {
+  const lines = String(formation || "").split("-").map(Number);
+  if (starters.length !== 11 || lines.some((n) => !Number.isInteger(n) || n < 1)
+      || lines.reduce((a, b) => a + b, 0) !== 10) return null;
+  const rows = [[starters[0]]];
+  let i = 1;
+  for (const n of lines) { rows.push(starters.slice(i, i + n)); i += n; }
+  return rows;
+}
+
+function surname(name) {
+  const parts = String(name).trim().split(/\s+/);
+  return parts.length > 1 && /\.$/.test(parts[0]) ? parts.slice(1).join(" ") : String(name);
+}
+
+export function pitchBlock(lineup, home, away) {
+  const h = pitchRows(lineup.home?.starters || [], lineup.home?.formation);
+  const a = pitchRows(lineup.away?.starters || [], lineup.away?.formation);
+  if (!h || !a) return "";
+  const player = (name, side) => `<div class="pl"><span class="dot ${side}"></span><span class="pn">${esc(surname(name))}</span></div>`;
+  const row = (names, side) => `<div class="prow">${names.map((n) => player(n, side)).join("")}</div>`;
+  const label = (team, f, side) => `<div class="plabel ${side}">${esc(team)} · ${esc(f)}</div>`;
+  return `<div class="pitch">
+    ${label(home, lineup.home.formation, "home")}
+    <div class="half h-top">${h.map((r) => row(r, "home")).join("")}</div>
+    <div class="half h-bottom">${[...a].reverse().map((r) => row([...r].reverse(), "away")).join("")}</div>
+    ${label(away, lineup.away.formation, "away")}
+  </div>`;
+}
+
+// "injury (Muscle Injury)" → "muscle injury"; "suspension (…)" → "suspended"; the rest as it is (same as Python)
+export function reasonText(r) {
+  const m = /^injury \((.*)\)$/.exec(String(r));
+  if (m) return m[1].toLowerCase();
+  return /^suspension|^red card suspension$/.test(String(r)) ? "suspended" : String(r);
+}
