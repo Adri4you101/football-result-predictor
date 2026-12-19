@@ -161,3 +161,32 @@ def test_team_news():
                             "usual starters not in the XI: L. Yamal."]
     m["lineup"]["status"] = "no data"
     assert team_news(m) == []
+
+
+def test_standings_head_to_head_tie_break():
+    import datetime as dt
+    import pandas as pd
+    from frp.preview import standings
+    d = dt.date(2026, 9, 1)
+    cols = ["date", "home", "away", "home_goals", "away_goals"]
+    # A and B on 6 points; B better overall goal difference (+4 vs +2) but A won the head-to-head (2-0, 0-1)
+    both = pd.DataFrame([(d, "A", "B", 2, 0), (d, "B", "A", 1, 0), (d, "B", "C", 5, 0), (d, "A", "C", 1, 0)],
+                        columns=cols)
+    assert list(standings(both)["team"]) == ["A", "B", "C"]
+    # only one leg played: goal difference decides (A 4 pts +2, B 4 pts +3)
+    one = pd.DataFrame([(d, "A", "B", 2, 0), (d, "B", "C", 5, 0), (d, "C", "B", 0, 0), (d, "A", "C", 0, 0)],
+                       columns=cols)
+    assert list(standings(one)["team"][:2]) == ["B", "A"]
+
+
+def test_streaks_do_not_contradict_each_other():
+    import datetime as dt
+    import pandas as pd
+    from frp.preview import _form_text, standings
+    d = dt.date(2026, 9, 1)
+    # X: drawn 4 away (unbeaten away), lost 4 at home → winless overall: only the first tone is kept
+    rows = [(d + dt.timedelta(days=k), "X", f"H{k}", 0, 1) if k % 2 else (d + dt.timedelta(days=k), f"A{k}", "X", 1, 1)
+            for k in range(8)]
+    df = pd.DataFrame(rows, columns=["date", "home", "away", "home_goals", "away_goals"])
+    text = _form_text(df, "X", "away", standings(df))
+    assert "without a win" in text and "unbeaten" not in text
