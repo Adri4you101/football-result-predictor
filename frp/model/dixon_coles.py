@@ -28,6 +28,7 @@ class DCModel:
     rho: float
     mean: float
     level: dict[str, float] = field(default_factory=lambda: {BASE_COMPETITION: 0.0})
+    strength: dict[str, float] = field(default_factory=dict)  # per league (only with league_strength)
 
 
 def _tau_and_derivatives(x, y, lh, la, rho):
@@ -53,7 +54,23 @@ def _tau_and_derivatives(x, y, lh, la, rho):
     return tau, d_lh, d_la, d_rho
 
 
-def fit(matches: pd.DataFrame, ref_date: date, xi: float = 0.0019, ridge: float = 2.0) -> DCModel:
+CUPS = {"Champions", "Copa"}
+
+
+def _home_leagues(df: pd.DataFrame, comp_col: pd.Series, teams: list[str]) -> list[str | None]:
+    """Each team's league: that of its most recent league match (None if it only plays cups)."""
+    league = df[~comp_col.isin(CUPS)].assign(c=comp_col).sort_values("date", kind="stable")
+    last = {}
+    for r in league.itertuples():
+        last[r.home] = last[r.away] = r.c
+    return [last.get(e) for e in teams]
+
+
+def fit(matches: pd.DataFrame, ref_date: date, xi: float = 0.0019, ridge: float = 2.0,
+        league_strength: bool = False) -> DCModel:
+    """With `league_strength`, the L2 penalty pulls each team towards its league's strength s[league] (attack +s,
+    defence −s) instead of towards 0; s[LaLiga] = 0 and the other leagues' s are learnt from the matches between
+    leagues (Champions League, Copa). Without it, every team is pulled towards the same average."""
     df = matches[pd.to_datetime(matches["date"]) < pd.Timestamp(ref_date)]
     if "competition" in df:
         # Copa matches between two teams that play no league we load (minnows): they say nothing about how
@@ -88,6 +105,13 @@ def fit(matches: pd.DataFrame, ref_date: date, xi: float = 0.0019, ridge: float 
     top_level = set(df.loc[comp_col != "Copa", "home"]) | set(df.loc[comp_col != "Copa", "away"])
     target_at = np.array([0.0 if e in top_level else LOWER_DIVISION_PRIOR[0] for e in teams])
     target_de = np.array([0.0 if e in top_level else LOWER_DIVISION_PRIOR[1] for e in teams])
+    # league strength: team i is pulled towards (s[g], −s[g]) + its base target; g = its league group
+    leagues = _home_leagues(df, comp_col, teams) if league_strength else [None] * n
+    groups = sorted({g for g in leagues if g and g != BASE_COMPETITION})
+    gidx = np.array([groups.index(g) if g in groups else -1 for g in leagues], dtype=int)
+    ng = len(groups)
+    in_group = gidx >= 0
+    off = 2 * n + 3 + nc  # where the strengths start in p
 
     def objective(p):
         at, de, mu, home, rho = p[:n], p[n:2 * n], p[2 * n], p[2 * n + 1], p[2 * n + 2]
@@ -110,22 +134,30 @@ def fit(matches: pd.DataFrame, ref_date: date, xi: float = 0.0019, ridge: float 
         grad[2 * n + 1] = (g_lh * at_home).sum()
         grad[2 * n + 2] = (w * t_rho).sum()
         if nc:
-            grad[2 * n + 3:] = np.bincount(cidx[with_level], (g_lh + g_la)[with_level], nc)
-        da, dd = at - target_at, de - target_de
+            grad[2 * n + 3:off] = np.bincount(cidx[with_level], (g_lh + g_la)[with_level], nc)
+        sg = np.where(in_group, p[off:][np.maximum(gidx, 0)] if ng else 0.0, 0.0)
+        da, dd = at - target_at - sg, de - target_de + sg
         f = -ll.sum() + ridge * (da @ da + dd @ dd)
         grad = -grad
         grad[:n] += 2 * ridge * da
         grad[n:2 * n] += 2 * ridge * dd
+        if ng:
+            grad[off:] = np.bincount(gidx[in_group], (-2 * ridge * da + 2 * ridge * dd)[in_group], ng)
         return f, grad
 
-    p0 = np.zeros(2 * n + 3 + nc)
+    p0 = np.zeros(2 * n + 3 + nc + ng)
     p0[:n], p0[n:2 * n] = target_at, target_de
     p0[2 * n] = np.log(max((x.mean() + y.mean()) / 2, 0.1))
     p0[2 * n + 1] = 0.25
-    bounds = [(None, None)] * (2 * n + 2) + [(-RHO_LIMIT, RHO_LIMIT)] + [(None, None)] * nc
+    bounds = [(None, None)] * (2 * n + 2) + [(-RHO_LIMIT, RHO_LIMIT)] + [(None, None)] * (nc + ng)
     res = minimize(objective, p0, jac=True, method="L-BFGS-B", bounds=bounds)
     # L-BFGS-B sometimes stops with ABNORMAL_TERMINATION_IN_LNSRCH already at the optimum: accepted if the gradient is small
-    near_optimum = np.all(np.isfinite(res.x)) and np.max(np.abs(res.jac)) <= GRADIENT_TOLERANCE
+    # (projected gradient: if rho sits on its bound, the push beyond it doesn't count)
+    jac = np.array(res.jac, dtype=float)
+    r = 2 * n + 2
+    if (res.x[r] >= RHO_LIMIT and jac[r] < 0) or (res.x[r] <= -RHO_LIMIT and jac[r] > 0):
+        jac[r] = 0.0
+    near_optimum = np.all(np.isfinite(res.x)) and np.max(np.abs(jac)) <= GRADIENT_TOLERANCE
     if not np.all(np.isfinite(res.x)) or (not res.success and not near_optimum):
         raise RuntimeError(f"Dixon-Coles does not converge: {res.message}")
     p = res.x
@@ -138,6 +170,7 @@ def fit(matches: pd.DataFrame, ref_date: date, xi: float = 0.0019, ridge: float 
         rho=float(p[2 * n + 2]),
         mean=float(mu),
         level={BASE_COMPETITION: 0.0, **{c: float(p[2 * n + 3 + i]) for i, c in enumerate(others)}},
+        strength={BASE_COMPETITION: 0.0, **{g: float(p[off + i]) for i, g in enumerate(groups)}},
     )
 
 
