@@ -69,9 +69,31 @@ def standings(df: pd.DataFrame) -> pd.DataFrame:
             e["pts"] += 3 if gf > ga else 1 if gf == ga else 0
     t = pd.DataFrame(rows.values())
     t["gd"] = t["gf"] - t["ga"]
-    t = t.sort_values(["pts", "gd", "gf"], ascending=False, kind="stable").reset_index(drop=True)
+    t["h2h_pts"], t["h2h_gd"] = 0, 0
+    for _, tied in t.groupby("pts"):  # LaLiga: teams level on points go by their head-to-head, once complete
+        if len(tied) > 1 and _h2h_complete(df, list(tied["team"])):
+            mini = standings_basic(df[df["home"].isin(tied["team"]) & df["away"].isin(tied["team"])])
+            t.loc[tied.index, "h2h_pts"] = tied["team"].map(mini.set_index("team")["pts"]).values
+            t.loc[tied.index, "h2h_gd"] = tied["team"].map(mini.set_index("team")["gd"]).values
+    t = t.sort_values(["pts", "h2h_pts", "h2h_gd", "gd", "gf"], ascending=False, kind="stable").reset_index(drop=True)
     t["pos"] = t.index + 1
     return t
+
+
+def _h2h_complete(df: pd.DataFrame, teams: list[str]) -> bool:
+    """Every tied team has played every other one home and away."""
+    played = set(zip(df["home"], df["away"]))
+    return all((a, b) in played for a in teams for b in teams if a != b)
+
+
+def standings_basic(df: pd.DataFrame) -> pd.DataFrame:
+    rows = {}
+    for f in df.itertuples():
+        for team, gf, ga in ((f.home, f.home_goals, f.away_goals), (f.away, f.away_goals, f.home_goals)):
+            e = rows.setdefault(team, {"team": team, "pts": 0, "gd": 0})
+            e["gd"] += gf - ga
+            e["pts"] += 3 if gf > ga else 1 if gf == ga else 0
+    return pd.DataFrame(rows.values(), columns=["team", "pts", "gd"])
 
 
 def h2h(df: pd.DataFrame, a: str, b: str, n: int = 5) -> list[dict]:
@@ -145,7 +167,16 @@ def key_stats(df: pd.DataFrame, team: str, where: str, maximum: int = 2) -> list
                                f"{team} concede {_num(rivals.mean())} shots on target per match {place} "
                                f"({opponents}' average: {_num(league)})."))
     candidates.sort(key=lambda c: c[0] * sample_weight, reverse=True)
-    return [sentence for _, sentence in candidates[:maximum]]
+    out, volume = [], 0  # at most one shots/corners stat per team: they used to crowd out the goal ones
+    for _, sentence in candidates:
+        is_volume = "shots on target" in sentence or "corners" in sentence
+        if is_volume and volume:
+            continue
+        volume += is_volume
+        out.append(sentence)
+        if len(out) == maximum:
+            break
+    return out
 
 
 # ------------------------------------------------------------------------------------------------ texts
@@ -165,13 +196,15 @@ def _form_text(df: pd.DataFrame, team: str, where: str, table: pd.DataFrame, lea
         parts.append(f"{'In' if parts else team + ': in'} {last} they have {_plural(w, 'win')}, {_plural(d, 'draw')} and "
                      f"{_plural(l, 'defeat')} ({f}).")
     place = "at home" if where == "home" else "away"
-    for kind, template in (("wins", "They have won {n} in a row{l}."),
-                           ("winless", "They are {n} matches without a win{l}."),
-                           ("unbeaten", "They are unbeaten in {n} matches{l}.")):
+    said = None  # "good" or "bad": a good run away and a bad one overall read as a contradiction, so only one
+    for kind, template, tone in (("wins", "They have won {n} in a row{l}.", "good"),
+                                 ("winless", "They are {n} matches without a win{l}.", "bad"),
+                                 ("unbeaten", "They are unbeaten in {n} matches{l}.", "good")):
         for d, l in ((None, ""), (where, f" {place}")):
             n = streak(df, team, kind, d)
-            if n >= 3 and not (kind == "unbeaten" and streak(df, team, "wins", d) == n):
+            if n >= 3 and said in (None, tone) and not (kind == "unbeaten" and streak(df, team, "wins", d) == n):
                 parts.append(template.format(n=n, l=l))
+                said = tone
                 break
     return " ".join(parts)
 
