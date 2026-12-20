@@ -1,224 +1,7 @@
 {
- "updated": "2026-12-20T16:31:24Z",
+ "updated": "2026-12-20T16:41:13Z",
  "competition": "LaLiga",
  "matches": [
-  {
-   "id": 564794,
-   "start_utc": "2026-12-20T15:15:00Z",
-   "home": "Celta",
-   "away": "Atlético de Madrid",
-   "matchday": 17,
-   "prob": {
-    "1": 0.1202,
-    "X": 0.2608,
-    "2": 0.619
-   },
-   "model_prob": {
-    "1": 0.2057,
-    "X": 0.2638,
-    "2": 0.5305
-   },
-   "top3": [
-    {
-     "score": "1-1",
-     "p": 0.1255
-    },
-    {
-     "score": "0-1",
-     "p": 0.1131
-    },
-    {
-     "score": "1-2",
-     "p": 0.1098
-    }
-   ],
-   "best": {
-    "score": "0-1",
-    "expected_points": 1.66,
-    "most_likely": "1-1"
-   },
-   "partner": {
-    "score": "1-2",
-    "expected_points": 1.65
-   },
-   "split": [],
-   "lambda": {
-    "home": 1.192,
-    "away": 1.521
-   },
-   "rho": -0.0558,
-   "model_weight": 0.5,
-   "odds": {
-    "1": 8.55,
-    "X": 3.94,
-    "2": 1.66
-   },
-   "profile": {
-    "home": {
-     "gf_home": 1.3,
-     "ga_home": 1.1,
-     "last5": "DLLLD"
-    },
-    "away": {
-     "gf_away": 1.9,
-     "ga_away": 1.4,
-     "last5": "WWLLD"
-    }
-   },
-   "knockout": null,
-   "scored_after": "90",
-   "draw": {
-    "prob": 0.2638,
-    "level": "medium",
-    "points_1_1": 1.17,
-    "gap_1_1": 0.49
-   },
-   "trial": {
-    "model": "1X2 odds + over/under 2.5",
-    "score": "0-1",
-    "expected_points": 2.02
-   },
-   "preview": {
-    "headline": "Celta (16th) host Atlético de Madrid (3rd); Atlético de Madrid start as favourites.",
-    "form": [
-     "Celta are 16th with 14 points from 16 matches (14 goals scored and 19 conceded). In their last 5 matches they have 0 wins, 2 draws and 3 defeats (DLLLD). They are 7 matches without a win.",
-     "Atlético de Madrid are 3rd with 35 points from 17 matches (37 goals scored and 22 conceded). In their last 5 matches they have 2 wins, 1 draw and 2 defeats (WWLLD). They are 3 matches without a win."
-    ],
-    "h2h": "In their last 5 meetings, Celta won 1, Atlético de Madrid 2 and there were 2 draws. The most recent: Atlético de Madrid 0-1 Celta.",
-    "stats": [
-     "Celta average 3.1 corners per match at home (home sides' average: 5.6).",
-     "Celta's matches at home average 2.2 goals (league: 3.1).",
-     "Atlético de Madrid average 5.8 shots on target per match away from home (away sides' average: 4.2).",
-     "Atlético de Madrid: 7 of their 9 matches away from home had over 2.5 goals."
-    ],
-    "probability": "Celta win 12%, draw 26%, Atlético de Madrid win 62%.",
-    "news": [
-     "Celta: out: A. Febas (suspended), A. Núñez (appendicitis), B. Iglesias (muscle injury), I. Aspas (hamstring injury), S. Cáceres (thigh injury); usual starters not in the XI: J. Galán, F. Jutglà, M. Alonso.",
-     "Atlético de Madrid: out: A. Lookman (knee injury), A. Sørloth (muscle injury), A. Baena (groin injury), M. Hjulmand (thigh injury); usual starters not in the XI: J. Álvarez, R. Le Normand, M.Pubill."
-    ]
-   },
-   "lineup": {
-    "status": "confirmed",
-    "home": {
-     "formation": "3-4-3",
-     "starters": [
-      "I. Radu",
-      "J. Rodríguez",
-      "C. Starfelt",
-      "Y. Lago",
-      "J. Rueda",
-      "H. Burcio",
-      "I. Moriba",
-      "S. Carreira",
-      "H. Álvarez",
-      "P. Durán",
-      "Á. Arcos"
-     ],
-     "numbers": [
-      13,
-      20,
-      2,
-      18,
-      17,
-      30,
-      6,
-      5,
-      23,
-      11,
-      31
-     ],
-     "missing": {
-      "attack": [
-       "J. Galán",
-       "F. Jutglà"
-      ],
-      "defence": [
-       "M. Alonso"
-      ]
-     },
-     "absences": [
-      {
-       "name": "A. Febas",
-       "reason": "suspension (yellow_or_red_card_suspension)"
-      },
-      {
-       "name": "A. Núñez",
-       "reason": "injury (Appendicitis)"
-      },
-      {
-       "name": "B. Iglesias",
-       "reason": "injury (Muscle Injury)"
-      },
-      {
-       "name": "I. Aspas",
-       "reason": "injury (Hamstring Injury)"
-      },
-      {
-       "name": "S. Cáceres",
-       "reason": "injury (Thigh Injury)"
-      }
-     ]
-    },
-    "away": {
-     "formation": "4-4-2",
-     "starters": [
-      "J. Oblak",
-      "M. Llorente",
-      "C. Romero",
-      "D. Hancko",
-      "A. Grimaldo",
-      "G. Simeone",
-      "J. Cardoso",
-      "Koke",
-      "P. Barrios",
-      "A. Ortiz",
-      "K. Lee"
-     ],
-     "numbers": [
-      13,
-      14,
-      21,
-      17,
-      22,
-      20,
-      5,
-      6,
-      8,
-      16,
-      7
-     ],
-     "missing": {
-      "attack": [
-       "A. Baena",
-       "J. Álvarez"
-      ],
-      "defence": [
-       "R. Le Normand",
-       "M.Pubill"
-      ]
-     },
-     "absences": [
-      {
-       "name": "A. Lookman",
-       "reason": "injury (Knee Injury)"
-      },
-      {
-       "name": "A. Sørloth",
-       "reason": "injury (Muscle Injury)"
-      },
-      {
-       "name": "A. Baena",
-       "reason": "injury (Groin Injury)"
-      },
-      {
-       "name": "M. Hjulmand",
-       "reason": "injury (Thigh Injury)"
-      }
-     ]
-    }
-   },
-   "odds_source": "bsd"
-  },
   {
    "id": 564789,
    "start_utc": "2026-12-20T17:30:00Z",
@@ -659,14 +442,14 @@
    "away": "Real Madrid",
    "matchday": 17,
    "prob": {
-    "1": 0.079,
-    "X": 0.1339,
-    "2": 0.7871
+    "1": 0.0794,
+    "X": 0.1337,
+    "2": 0.7869
    },
    "model_prob": {
-    "1": 0.1142,
-    "X": 0.1747,
-    "2": 0.7111
+    "1": 0.1144,
+    "X": 0.1746,
+    "2": 0.711
    },
    "top3": [
     {
@@ -699,8 +482,8 @@
    "rho": -0.0558,
    "model_weight": 0.5,
    "odds": {
-    "1": 12.06,
-    "X": 7.11,
+    "1": 11.99,
+    "X": 7.12,
     "2": 1.21
    },
    "profile": {
@@ -718,7 +501,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.1747,
+    "prob": 0.1746,
     "level": "low",
     "points_1_1": 0.77,
     "gap_1_1": 1.26
@@ -867,19 +650,19 @@
    "away": "Betis",
    "matchday": 17,
    "prob": {
-    "1": 0.489,
-    "X": 0.2531,
-    "2": 0.2579
+    "1": 0.4893,
+    "X": 0.2532,
+    "2": 0.2575
    },
    "model_prob": {
-    "1": 0.4595,
-    "X": 0.2613,
-    "2": 0.2792
+    "1": 0.4597,
+    "X": 0.2614,
+    "2": 0.2789
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1244
+     "p": 0.1245
     },
     {
      "score": "1-0",
@@ -909,7 +692,7 @@
    "odds": {
     "1": 1.92,
     "X": 3.71,
-    "2": 3.64
+    "2": 3.65
    },
    "profile": {
     "home": {
@@ -926,7 +709,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2613,
+    "prob": 0.2614,
     "level": "medium",
     "points_1_1": 1.16,
     "gap_1_1": 0.29
