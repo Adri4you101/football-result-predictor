@@ -19,11 +19,3 @@ Training target = α·goals + (1−α)·xG (α = 1 is production). Weekly walk-f
 
 **Chosen on 2025/26: α = 1.0.** Out of sample (2026/27, 162 matches): 1.728 vs 1.728 pts/match with goals, difference +0.000 [95% CI +0.000; +0.000].
 
-## Decision (2026-12-20)
-**Not adopted.** Every goals/xG mix gives fewer Kicktipp points than training on goals, in both seasons (2026/27:
-1.556–1.630 against 1.728 pts/match) and with a worse log-loss, also for the model alone (without the odds) and with
-the xG rescaled to the goals. BSD's xG is fine (real, not estimated; same average as the goals; correlation 0.59), so
-it isn't a data problem: the odds (half of the blend) already carry that information and the model's time decay and
-penalty were tuned on goals. Re-run at the end of the season by pushing the `experiment/xg` branch (the
-`xg-experiment` workflow downloads the xG into the private Actions cache and rewrites this report).
-
