@@ -122,3 +122,12 @@ def test_match_xg_is_trimmed_and_cached(tmp_path):
     s = c.match_xg(5, cache=tmp_path)
     assert s == {"xg": [1.8, 0.6], "estimated": False, "shots": [15, 7], "on_target": [6, 2]}
     assert c.match_xg(5, cache=tmp_path) == s and calls == ["/api/v2/events/5/stats/"]  # second time from cache
+
+
+def test_xg_actual_or_estimated():
+    from frp.sources.bsd import _normalise_xg
+    s = _normalise_xg({"xg": [{"actual": 1.7, "estimated": 1.5}, {"actual": 0.4, "estimated": 0.6}], "estimated": None})
+    assert s["xg"] == [1.7, 0.4] and s["estimated"] is False
+    s = _normalise_xg({"xg": [{"actual": None, "estimated": 1.5}, {"actual": None, "estimated": 0.6}]})
+    assert s["xg"] == [1.5, 0.6] and s["estimated"] is True
+    assert _normalise_xg({"xg": [None, None], "estimated": None})["xg"] == [None, None]

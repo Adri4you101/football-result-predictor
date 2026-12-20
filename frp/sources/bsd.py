@@ -100,7 +100,7 @@ class BsdClient:
         Cached (only for internal use: the licence doesn't allow publishing it)."""
         path = Path(cache) / f"{event_id}.json" if cache else None
         if path and path.exists():
-            return json.loads(path.read_text())
+            return _normalise_xg(json.loads(path.read_text()))
         d = self._get(f"events/{event_id}/stats/")
         st = d.get("stats") or {}
         side = lambda k: [(st.get(s) or {}).get(k) for s in ("home", "away")]  # noqa: E731
@@ -111,7 +111,7 @@ class BsdClient:
             tmp = path.with_suffix(".tmp")
             tmp.write_text(json.dumps(out))
             os.replace(tmp, path)
-        return out
+        return _normalise_xg(out)
 
     def lineup(self, event_id: int, cache: Path | None = None) -> dict:
         """Lineup (predicted or confirmed) and absences. Confirmed ones of finished matches are cached."""
@@ -125,6 +125,24 @@ class BsdClient:
             tmp.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")))
             os.replace(tmp, path)
         return d
+
+
+def _xg_number(v):
+    """BSD's xG per side: {"actual": …, "estimated": …} (real xG, or BSD's estimate when there's none) or a number.
+    Returns (value, estimated?)."""
+    if isinstance(v, dict):
+        if isinstance(v.get("actual"), (int, float)):
+            return float(v["actual"]), False
+        if isinstance(v.get("estimated"), (int, float)):
+            return float(v["estimated"]), True
+        return None, None
+    return (float(v), None) if isinstance(v, (int, float)) else (None, None)
+
+
+def _normalise_xg(s: dict) -> dict:
+    (h, eh), (a, ea) = (_xg_number(v) for v in (s.get("xg") or [None, None]))
+    estimated = s.get("estimated") if eh is None and ea is None else bool(eh or ea)
+    return dict(s, xg=[h, a], estimated=estimated)
 
 
 def _event_odds(client, event_id: int):
