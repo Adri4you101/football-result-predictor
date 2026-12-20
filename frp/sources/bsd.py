@@ -95,6 +95,24 @@ class BsdClient:
     def odds(self, event_id: int) -> dict:
         return self._get(f"events/{event_id}/odds/").get("odds") or {}
 
+    def match_xg(self, event_id: int, cache: Path | None = None) -> dict:
+        """Trimmed per-match stats of a finished match: xG, whether BSD estimated it, shots and shots on target.
+        Cached (only for internal use: the licence doesn't allow publishing it)."""
+        path = Path(cache) / f"{event_id}.json" if cache else None
+        if path and path.exists():
+            return json.loads(path.read_text())
+        d = self._get(f"events/{event_id}/stats/")
+        st = d.get("stats") or {}
+        side = lambda k: [(st.get(s) or {}).get(k) for s in ("home", "away")]  # noqa: E731
+        out = {"xg": side("xg"), "estimated": d.get("xg_estimated"), "shots": side("total_shots"),
+               "on_target": side("shots_on_target")}
+        if path:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = path.with_suffix(".tmp")
+            tmp.write_text(json.dumps(out))
+            os.replace(tmp, path)
+        return out
+
     def lineup(self, event_id: int, cache: Path | None = None) -> dict:
         """Lineup (predicted or confirmed) and absences. Confirmed ones of finished matches are cached."""
         path = Path(cache) / f"{event_id}.json" if cache else None
