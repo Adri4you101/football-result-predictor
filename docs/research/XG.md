@@ -1,0 +1,17 @@
+# xG in the LaLiga model (experiment)
+
+Generated with `experiments/xg/compare.py`. BSD per-match xG paired with 0 of 1302 LaLiga matches since 2023/24 (0%); 0 of them with xG estimated by BSD.
+
+Training target = α·goals + (1−α)·xG (α = 1 is production). Weekly walk-forward; pick = expected-points maximum of the 50/50 model/market blend; results are always the real goals.
+
+| Variant | 2025/26 pts/match | 2026/27 pts/match | 2026/27 log-loss (blend) | 2026/27 pts, model only |
+|---|---|---|---|---|
+| α = 1.0 | 1.842 | 1.728 | 0.9476 | 1.568 |
+| α = 0.7 | 1.842 | 1.728 | 0.9476 | 1.568 |
+| α = 0.5 | 1.842 | 1.728 | 0.9476 | 1.568 |
+| α = 0.3 | 1.842 | 1.728 | 0.9476 | 1.568 |
+| α = 0.0 | 1.842 | 1.728 | 0.9476 | 1.568 |
+| α = 0.5, only BSD's real (not estimated) xG | 1.842 | 1.728 | 0.9476 | 1.568 |
+
+**Chosen on 2025/26: α = 1.0.** Out of sample (2026/27, 162 matches): 1.728 vs 1.728 pts/match with goals, difference +0.000 [95% CI +0.000; +0.000].
+
