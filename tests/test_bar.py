@@ -103,3 +103,19 @@ def test_bar_without_rfef_data_keeps_madrid_and_barca():
     d = build_bar(laliga, m, {}, 0.5, [], None, _utc(2026, 12, 8, 6))
     assert d["bets"][0]["pick"] is not None
     assert "no primera rfef data" in d["bets"][2]["warning"].lower()
+
+
+def test_cacereno_rule_home_unless_clear_away_favourite():
+    from frp.bar import bet_rfef
+    assert bet_rfef((0.40, 0.30, 0.30)) == ("1", pytest.approx(0.40))
+    assert bet_rfef((0.25, 0.40, 0.35)) == ("1", pytest.approx(0.25))  # never a draw
+    assert bet_rfef((0.32, 0.28, 0.40)) == ("1", pytest.approx(0.32))  # away ahead, but not clearly
+    assert bet_rfef((0.25, 0.25, 0.50)) == ("2", pytest.approx(0.50))
+
+
+def test_cacereno_renamed_at_the_source():
+    from frp.bar import _cacereno_bet
+    from frp.sources.rfef import RfefMatch
+    rfef = [RfefMatch("9", _utc(2026, 12, 13, 11), "B", "CP Cacereno SAD", None, None, 16)]
+    cac = _cacereno_bet(rfef, object(), (date(2026, 12, 12), date(2026, 12, 13)), None)
+    assert "doesn't appear" in cac["warning"] and cac["pick"] is None

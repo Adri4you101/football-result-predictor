@@ -144,6 +144,8 @@ def cmd_update() -> int:
         except Exception as e:
             bsd_failures = 1
             print(f"BSD (lineups): ERROR {type(e).__name__}: {e}")
+        finally:
+            bsd.close()
     failed = download_europe(EUROPE)  # not essential: the model carries on with whatever is cached
     europe_failures = 1 if failed else 0
     print("European leagues: up to date" if not failed else f"European leagues: failed {', '.join(failed)}")
@@ -201,11 +203,19 @@ def rfef_accuracy(xi: float) -> dict | None:
     preds = predictions(df, since=since, xi=xi)
     if len(preds) < 30:
         return None
+    from frp.bar import bet_rfef
     sign = lambda m: 0 if m[0] > m[1] else 1 if m[0] == m[1] else 2  # noqa: E731
     actuals = [sign(p.actual) for p in preds]
-    return {"since": since.isoformat(), "n": len(preds),
-            "model": round(float(np.mean([int(np.argmax(prob_1x2(p.matrix))) == r for p, r in zip(preds, actuals)])), 4),
-            "always_home": round(float(np.mean([r == 0 for r in actuals])), 4)}
+    probs = [prob_1x2(p.matrix) for p in preds]
+    rule = ["1X2".index(bet_rfef(pr)[0]) for pr in probs]
+    counts, frequent = [0, 0, 0], []  # the most frequent outcome to date in the season (walk-forward)
+    for r in actuals:
+        frequent.append(int(np.argmax(counts)))
+        counts[r] += 1
+    rate = lambda picks: round(float(np.mean([a == b for a, b in zip(picks, actuals)])), 4)  # noqa: E731
+    return {"since": since.isoformat(), "n": len(preds), "model": rate(rule),
+            "model_argmax": rate([int(np.argmax(pr)) for pr in probs]),
+            "always_home": rate([0] * len(actuals)), "most_frequent": rate(frequent)}
 
 
 def _rfef_section(xi: float) -> list[str]:
@@ -218,12 +228,15 @@ def _rfef_section(xi: float) -> list[str]:
         "## Bar pool: Primera RFEF group 1 1X2",
         "",
         f"Temporal validation since {since.isoformat()} ({n} matches). Dixon-Coles model with that league only "
-        "(no odds). The most likely result is picked.",
+        "(no odds). Rule used: home side unless the model makes the away side a clear favourite (P(2) − P(1) > "
+        "0.10); never a draw. With this sample ±4 points are noise.",
         "",
         "| Strategy | 1X2 accuracy |",
         "|---|---|",
-        f"| Model | {model:.1%} |",
+        f"| **Rule used** (model, home unless clear away favourite) | {model:.1%} |",
+        f"| Model, most likely outcome | {a['model_argmax']:.1%} |",
         f"| Home side always wins | {home:.1%} |",
+        f"| Most frequent outcome to date | {a['most_frequent']:.1%} |",
         "",
     ]
 
@@ -321,9 +334,20 @@ def _bsd_context(comp: str, matches: list) -> dict:
     except Exception as e:
         print(f"{comp}: no BSD data ({type(e).__name__}: {e})")
         return {}
+    finally:
+        bsd.close()
 
 
 _LALIGA_ODDS: dict = {}  # the ones LaLiga uses in this run; the bar pool uses the same
+_LALIGA_FITS: dict = {}  # LaLiga-only model of this run (LaLiga and the bar pool share it)
+
+
+def _laliga_fit(hist, ref_date, xi):
+    from frp.model.dixon_coles import fit
+    key = (ref_date, xi, len(hist))
+    if key not in _LALIGA_FITS:
+        _LALIGA_FITS[key] = fit(hist, ref_date=ref_date, xi=xi)
+    return _LALIGA_FITS[key]
 
 
 def _set_lineups(data: dict, ctx: dict, base_source: str) -> None:
@@ -338,14 +362,13 @@ def _predict_laliga(now, hist, cfg) -> int:
     from datetime import timedelta
 
     from frp.config import secret
-    from frp.model.dixon_coles import fit
     from frp.prediction import predict, write_json_atomic
     from frp.sources.fdorg import matches_from_fixtures, upcoming_goal_odds, upcoming_matches, upcoming_odds
 
     token = secret("FOOTBALL_DATA_ORG_TOKEN")
     matches = upcoming_matches(token) if token else matches_from_fixtures(RAW / "fixtures.csv")
     matches = [p for p in matches if p.start_utc > now - timedelta(hours=2)]
-    model = fit(hist, ref_date=now.date(), xi=cfg["xi"])  # LaLiga only: it's the model measured in the backtest
+    model = _laliga_fit(hist, now.date(), cfg["xi"])  # LaLiga only: it's the model measured in the backtest
     odds, goal_odds = upcoming_odds(RAW / "fixtures.csv"), upcoming_goal_odds(RAW / "fixtures.csv")
     ctx = _bsd_context("LaLiga", matches)
     for key, c in ctx.items():  # BSD odds: fresher (they reflect lineups and absences)
@@ -448,7 +471,7 @@ def _predict_bar(now, hist, cfg) -> int:
     except Exception as e:
         print(f"Bar: no Primera RFEF data ({type(e).__name__}: {e})")
         rfef, rfef_model, accuracy = [], None, None
-    data = build_bar(matches, fit(hist, ref_date=now.date(), xi=cfg["xi"]),
+    data = build_bar(matches, _laliga_fit(hist, now.date(), cfg["xi"]),
                      dict(_LALIGA_ODDS) or upcoming_odds(RAW / "fixtures.csv"), cfg["model_weight"],
                      rfef, rfef_model, now, rfef_accuracy=accuracy)
     write_json_atomic(data, OUTPUT.with_name("bar.json"))

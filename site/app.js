@@ -1,5 +1,5 @@
 import { matrix, finalMatrix, blend, bestPrediction, splitOptions, partnerScore, prob1x2, expectedPoints, top3 } from "./calc.js";
-import { formatDayTime, formatDate, scoreText, pct } from "./format.js";
+import { formatDayTime, formatDate, scoreText, pct, esc, previewBlock } from "./format.js";
 
 // Provisional factors on λ (to be calibrated in phase 4). own = the team's λ, rival = the opponent's λ.
 const ADJUSTMENTS = {
@@ -67,7 +67,6 @@ const probBar = (prob, large = false) => `
   <div class="bar${large ? " large" : ""}"><div class="b1" data-w="${prob[0] * 100}"></div><div class="bx" data-w="${prob[1] * 100}"></div><div class="b2" data-w="${prob[2] * 100}"></div></div>
   <div class="pct"><span>1 · ${pct(prob[0])}</span><span>X · ${pct(prob[1])}</span><span>2 · ${pct(prob[2])}</span></div>`;
 
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 const LABEL = { league: "", first_leg: "First leg", second_leg: "Second leg", single: "Knockout", final: "Final" };
 
@@ -90,7 +89,8 @@ function barView() {
       : `<div class="row"><span class="teams">${esc(p.home)} – ${esc(p.away)}</span><span class="pick">${esc(a.pick)}</span></div>
          <div class="meta">${formatDayTime(p.start_utc)} · ${what} · ${pct(a.prob)} chance of getting it right</div>
          ${a.prob_1x2 ? probBar([a.prob_1x2["1"], a.prob_1x2["X"], a.prob_1x2["2"]]) : ""}
-         ${a.historical_accuracy && a.historical_accuracy.model <= a.historical_accuracy.always_home ? `<div class="small">Careful: this season the model has got ${pct(a.historical_accuracy.model)} of the 1X2 right in this league; always picking the home side, ${pct(a.historical_accuracy.always_home)}. Here your gut is worth as much as the model.</div>` : ""}`;
+         ${a.type === "1X2" ? '<div class="small">Rule: home side unless the away side is a clear favourite; never a draw.</div>' : ""}
+         ${a.historical_accuracy ? `<div class="small">This season (${a.historical_accuracy.n} matches): this rule gets ${pct(a.historical_accuracy.model)} of the 1X2 right; always picking the home side, ${pct(a.historical_accuracy.always_home)}. With so few matches that gap is noise: your gut is worth as much.</div>` : ""}`;
     return `<section class="sec"><div class="h">${esc(a.team)}</div>${body}</section>`;
   }).join("");
   const joint = d.joint_prob === null ? "—"
@@ -98,7 +98,7 @@ function barView() {
   app.innerHTML = `${cards}
     <section class="sec"><div class="h">Getting all three</div>
       <div class="row"><b>${joint}</b><span class="small">All three must be right at once</span></div>
-      <div class="small">Each pick is the most likely outcome of its match (there are no partial points here).</div></section>`;
+      <div class="small">Madrid and Barça: the most likely exact score; Cacereño: the rule above (there are no partial points here).</div></section>`;
 }
 
 function listView() {
@@ -161,18 +161,6 @@ function lineupBlock(p) {
   return `<section class="sec"><div class="h">Lineups ${tag}</div>
     <div class="lineups">${side(p.home, a.home)}${side(p.away, a.away)}</div>
     <div class="small mt">Absences are already priced into the bookmakers' odds, which weigh ${pct(1 - p.model_weight)} in the prediction. If you think an absence matters more, use the adjustments.</div></section>`;
-}
-
-function previewBlock(p) {
-  const v = p.preview;
-  if (!v) return "";
-  const paragraphs = [...v.form, v.h2h].filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join("");
-  const stats = v.stats.length ? `<div class="h mt">Key stats</div><ul>${v.stats.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : "";
-  const news = v.news?.length ? `<div class="h mt">Team news</div><ul>${v.news.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : "";
-  return `<section class="sec"><details class="preview" open>
-    <summary class="h">Match preview</summary>
-    <p><b>${esc(v.headline)}</b></p>${paragraphs}${stats}${news}
-    ${v.probability ? `<p class="small">${esc(v.probability)}</p>` : ""}</details></section>`;
 }
 
 function trialBlock(p) {
@@ -313,6 +301,10 @@ async function route() {
   const id = parts[0] === "p" ? parts[1] : parts[1] === "p" ? parts[2] : null;
   state.comp = comp;
   document.querySelectorAll(".tab[data-comp]").forEach((t) => t.classList.toggle("on", t.dataset.comp === comp));
+  if (!state.comps[comp]) { // not loaded yet: don't leave the previous tab's matches on screen meanwhile
+    app.innerHTML = '<div class="empty">Loading…</div>';
+    document.getElementById("footer").textContent = "";
+  }
   let data;
   try {
     data = await load(comp);
