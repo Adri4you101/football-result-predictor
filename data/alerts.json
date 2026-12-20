@@ -6,6 +6,37 @@
  "laliga:564791": "2026-12-19T15:15:00Z",
  "laliga:564792": "2026-12-19T17:30:00Z",
  "laliga:564793": "2026-12-19T20:00:00Z",
+ "laliga:564794": {
+  "start": "2026-12-20T15:15:00Z",
+  "xi": {
+   "home": [
+    "I. Radu",
+    "J. Rodr\u00edguez",
+    "C. Starfelt",
+    "Y. Lago",
+    "J. Rueda",
+    "H. Burcio",
+    "I. Moriba",
+    "S. Carreira",
+    "H. \u00c1lvarez",
+    "P. Dur\u00e1n",
+    "\u00c1. Arcos"
+   ],
+   "away": [
+    "J. Oblak",
+    "M. Llorente",
+    "C. Romero",
+    "D. Hancko",
+    "A. Grimaldo",
+    "G. Simeone",
+    "J. Cardoso",
+    "Koke",
+    "P. Barrios",
+    "A. Ortiz",
+    "K. Lee"
+   ]
+  }
+ },
  "laliga:564795": {
   "start": "2026-12-20T13:00:00Z",
   "xi": {
