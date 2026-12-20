@@ -1,7 +1,5 @@
 {
- "copa:401938068": "2026-12-17T18:00:00Z",
  "copa:401938070": "2026-12-17T20:00:00Z",
- "copa:401938073": "2026-12-17T18:00:00Z",
  "copa:401938083": "2026-12-17T20:00:00Z",
  "laliga:564789": {
   "start": "2026-12-20T17:30:00Z",
@@ -127,6 +125,37 @@
     "J. Mu\u00f1oz",
     "A. Ni\u00f1o",
     "Chupete"
+   ]
+  }
+ },
+ "laliga:564796": {
+  "start": "2026-12-20T20:00:00Z",
+  "xi": {
+   "home": [
+    "L. Rom\u00e1n",
+    "A. Altimira",
+    "L. Noubi",
+    "M. Loureiro",
+    "G. Quagliata",
+    "D. Mella",
+    "L. Amatucci",
+    "D. Villares",
+    "M. Soriano",
+    "P. Aubameyang",
+    "B. Nsongo"
+   ],
+   "away": [
+    "T. Courtois",
+    "F. Valverde",
+    "I. Konat\u00e9",
+    "A. R\u00fcdiger",
+    "M. Cucurella",
+    "A. Tchouam\u00e9ni",
+    "E. Camavinga",
+    "A. G\u00fcler",
+    "J. Bellingham",
+    "Y. Diomande",
+    "K. Mbapp\u00e9"
    ]
   }
  },
