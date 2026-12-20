@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T15:11:09Z",
+ "updated": "2026-12-20T16:31:24Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -9,37 +9,37 @@
    "away": "Atlético de Madrid",
    "matchday": 17,
    "prob": {
-    "1": 0.2432,
-    "X": 0.2825,
-    "2": 0.4743
+    "1": 0.1202,
+    "X": 0.2608,
+    "2": 0.619
    },
    "model_prob": {
-    "1": 0.2672,
-    "X": 0.2747,
-    "2": 0.4581
+    "1": 0.2057,
+    "X": 0.2638,
+    "2": 0.5305
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1307
+     "p": 0.1255
     },
     {
      "score": "0-1",
-     "p": 0.0976
+     "p": 0.1131
     },
     {
      "score": "1-2",
-     "p": 0.0948
+     "p": 0.1098
     }
    ],
    "best": {
     "score": "0-1",
-    "expected_points": 1.43,
+    "expected_points": 1.66,
     "most_likely": "1-1"
    },
    "partner": {
     "score": "1-2",
-    "expected_points": 1.43
+    "expected_points": 1.65
    },
    "split": [],
    "lambda": {
@@ -49,9 +49,9 @@
    "rho": -0.0558,
    "model_weight": 0.5,
    "odds": {
-    "1": 3.88,
-    "X": 3.34,
-    "2": 1.99
+    "1": 8.55,
+    "X": 3.94,
+    "2": 1.66
    },
    "profile": {
     "home": {
@@ -68,15 +68,15 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2747,
+    "prob": 0.2638,
     "level": "medium",
-    "points_1_1": 1.22,
-    "gap_1_1": 0.22
+    "points_1_1": 1.17,
+    "gap_1_1": 0.49
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
     "score": "0-1",
-    "expected_points": 1.51
+    "expected_points": 2.02
    },
    "preview": {
     "headline": "Celta (16th) host Atlético de Madrid (3rd); Atlético de Madrid start as favourites.",
@@ -91,7 +91,7 @@
      "Atlético de Madrid average 5.8 shots on target per match away from home (away sides' average: 4.2).",
      "Atlético de Madrid: 7 of their 9 matches away from home had over 2.5 goals."
     ],
-    "probability": "Celta win 24%, draw 28%, Atlético de Madrid win 47%.",
+    "probability": "Celta win 12%, draw 26%, Atlético de Madrid win 62%.",
     "news": [
      "Celta: out: A. Febas (suspended), A. Núñez (appendicitis), B. Iglesias (muscle injury), I. Aspas (hamstring injury), S. Cáceres (thigh injury); usual starters not in the XI: J. Galán, F. Jutglà, M. Alonso.",
      "Atlético de Madrid: out: A. Lookman (knee injury), A. Sørloth (muscle injury), A. Baena (groin injury), M. Hjulmand (thigh injury); usual starters not in the XI: J. Álvarez, R. Le Normand, M.Pubill."
@@ -226,27 +226,27 @@
    "away": "Levante",
    "matchday": 17,
    "prob": {
-    "1": 0.3999,
-    "X": 0.2996,
-    "2": 0.3005
+    "1": 0.4034,
+    "X": 0.3006,
+    "2": 0.296
    },
    "model_prob": {
-    "1": 0.3828,
-    "X": 0.3069,
-    "2": 0.3103
+    "1": 0.3846,
+    "X": 0.3074,
+    "2": 0.308
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.139
+     "p": 0.1392
     },
     {
      "score": "1-0",
-     "p": 0.1324
+     "p": 0.133
     },
     {
      "score": "0-0",
-     "p": 0.1269
+     "p": 0.1271
     }
    ],
    "best": {
@@ -256,7 +256,7 @@
    },
    "partner": {
     "score": "2-1",
-    "expected_points": 1.22
+    "expected_points": 1.23
    },
    "split": [],
    "lambda": {
@@ -266,9 +266,9 @@
    "rho": -0.0558,
    "model_weight": 0.5,
    "odds": {
-    "1": 2.36,
-    "X": 3.15,
-    "2": 3.14
+    "1": 2.34,
+    "X": 3.14,
+    "2": 3.19
    },
    "profile": {
     "home": {
@@ -285,7 +285,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.3069,
+    "prob": 0.3074,
     "level": "high",
     "points_1_1": 1.34,
     "gap_1_1": 0.05
@@ -310,52 +310,51 @@
     ],
     "probability": "Getafe win 40%, draw 30%, Levante win 30%.",
     "news": [
-     "Getafe: out: C. Uche (cruciate ligament injury), D. Carvajal (muscle injury), Davinchi (suspended), J. I. Valou (knee injury), K. Femenía (muscle injury), O. Mangala (muscle injury).",
-     "Levante: out: D. Requena (suspended), H. Sotelo (suspended), J. Toljan (hamstring injury), M. Sánchez (cruciate ligament injury), O. Rey (muscle injury); usual starters not in the predicted XI: I. Romero."
+     "Getafe: out: C. Uche (cruciate ligament injury), Davinchi (suspended), J. I. Valou (knee injury), K. Femenía (muscle injury), O. Mangala (muscle injury); usual starters not in the XI: R. Terrats, E. Ünal.",
+     "Levante: out: D. Requena (suspended), J. Toljan (hamstring injury), M. Sánchez (cruciate ligament injury), O. Rey (muscle injury); usual starters not in the XI: T. Fernández."
     ]
    },
    "lineup": {
-    "status": "predicted",
+    "status": "confirmed",
     "home": {
-     "formation": "4-4-2",
+     "formation": "5-4-1",
      "starters": [
       "D. Soria",
-      "J. Mojica",
-      "N. Gudelj",
+      "D. Carvajal",
+      "S. Boselli",
+      "Djené",
       "Z. Romero",
+      "J. Mojica",
       "A. García",
-      "A. Risco",
+      "N. Gudelj",
       "M. Martín",
-      "F. Serrano",
-      "R. Terrats",
-      "E. Ünal",
-      "M. Satriano"
+      "M. Satriano",
+      "I. A. Monzón"
      ],
      "numbers": [
       13,
-      22,
-      8,
+      14,
+      15,
+      2,
       24,
+      22,
       21,
-      28,
+      8,
       6,
-      16,
-      11,
-      19,
-      10
+      10,
+      20
      ],
      "missing": {
-      "attack": [],
+      "attack": [
+       "R. Terrats",
+       "E. Ünal"
+      ],
       "defence": []
      },
      "absences": [
       {
        "name": "C. Uche",
        "reason": "injury (Cruciate Ligament Injury)"
-      },
-      {
-       "name": "D. Carvajal",
-       "reason": "injury (Muscle Injury)"
       },
       {
        "name": "Davinchi",
@@ -379,44 +378,40 @@
      "formation": "4-4-2",
      "starters": [
       "M. Ryan",
-      "M. Santos",
-      "A. Mandi",
-      "Adri",
       "N. Pérez",
-      "T. Fernández",
-      "J. A. Olasagasti",
+      "Adri",
+      "A. Mandi",
+      "M. Santos",
       "E. Bardeli",
-      "V. García",
+      "H. Sotelo",
+      "J. A. Olasagasti",
       "R. Brugué",
-      "P. Ratkov"
+      "P. Ratkov",
+      "I. Romero"
      ],
      "numbers": [
       13,
-      33,
-      2,
-      4,
       29,
-      24,
-      8,
+      4,
+      2,
+      33,
       18,
-      17,
+      5,
+      8,
       7,
-      10
+      10,
+      9
      ],
      "missing": {
       "attack": [
        "D. Requena",
-       "I. Romero"
+       "T. Fernández"
       ],
       "defence": []
      },
      "absences": [
       {
        "name": "D. Requena",
-       "reason": "suspension (yellow_card_accumulation_suspension)"
-      },
-      {
-       "name": "H. Sotelo",
        "reason": "suspension (yellow_card_accumulation_suspension)"
       },
       {
@@ -443,14 +438,14 @@
    "away": "Elche",
    "matchday": 17,
    "prob": {
-    "1": 0.5242,
-    "X": 0.2614,
-    "2": 0.2144
+    "1": 0.5244,
+    "X": 0.2615,
+    "2": 0.2141
    },
    "model_prob": {
-    "1": 0.4943,
-    "X": 0.2659,
-    "2": 0.2398
+    "1": 0.4944,
+    "X": 0.266,
+    "2": 0.2396
    },
    "top3": [
     {
@@ -485,7 +480,7 @@
    "odds": {
     "1": 1.8,
     "X": 3.61,
-    "2": 4.4
+    "2": 4.41
    },
    "profile": {
     "home": {
@@ -502,7 +497,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2659,
+    "prob": 0.266,
     "level": "medium",
     "points_1_1": 1.18,
     "gap_1_1": 0.39
@@ -527,47 +522,44 @@
     ],
     "probability": "Alavés win 52%, draw 26%, Elche win 21%.",
     "news": [
-     "Alavés: out: A. Guevara (head injury), A. Sivera (suspended), F. Garcés (cruciate ligament injury), H. N. Ramos (cruciate ligament injury), M. Rodriguez (cruciate ligament injury); usual starters not in the predicted XI: D. Suárez, J. Otto.",
-     "Elche: out: A. Boayar (physical discomfort), F. Buonanotte (suspended), F. Redondo (suspended), R. Sánchez (groin injury), T. Lemar (hamstring injury), Y. Santiago (knee injury); usual starters not in the predicted XI: G. Villar, B. Sangaré."
+     "Alavés: out: A. Guevara (head injury), A. Sivera (suspended), F. Garcés (cruciate ligament injury), H. N. Ramos (cruciate ligament injury), M. Rodriguez (cruciate ligament injury).",
+     "Elche: out: A. Boayar (physical discomfort), F. Buonanotte (suspended), F. Redondo (suspended), R. Sánchez (groin injury), T. Lemar (hamstring injury), Y. Santiago (knee injury); usual starters not in the XI: L. Cepeda, G. Villar."
     ]
    },
    "lineup": {
-    "status": "predicted",
+    "status": "confirmed",
     "home": {
      "formation": "4-4-2",
      "starters": [
       "A. Rodríguez",
-      "Y. Enriquez",
-      "V. Koski",
-      "N. Valentini",
+      "J. Otto",
       "N. Tenaglia",
+      "V. Koski",
       "A. Rebbach",
-      "A. Blanco",
-      "P. Ibáñez",
       "Á. Pérez",
+      "P. Ibáñez",
+      "A. Blanco",
+      "D. Suárez",
       "T. Martínez",
-      "M. Díaz"
+      "L. Boyé"
      ],
      "numbers": [
       13,
-      3,
-      16,
-      2,
+      17,
       14,
+      16,
       21,
-      8,
-      19,
       7,
+      19,
+      8,
+      4,
       11,
-      9
+      15
      ],
      "missing": {
-      "attack": [
-       "D. Suárez"
-      ],
+      "attack": [],
       "defence": [
-       "A. Sivera",
-       "J. Otto"
+       "A. Sivera"
       ]
      },
      "absences": [
@@ -597,36 +589,36 @@
      "formation": "4-3-3",
      "starters": [
       "M. Dituro",
-      "R. Revivo",
+      "B. Sangaré",
       "V. Chust",
-      "Kevin Lomónaco",
-      "Josan",
-      "G. Valera",
+      "P. Bigas",
+      "R. Revivo",
       "J. Morcillo",
+      "M. Aguado",
       "M. Neto",
-      "L. Cepeda",
+      "T. Morente",
       "F. Niño",
-      "G. Diangana"
+      "G. Valera"
      ],
      "numbers": [
       1,
-      3,
+      2,
       23,
-      15,
-      17,
-      11,
+      6,
+      3,
       47,
+      8,
       16,
-      21,
+      20,
       14,
-      19
+      11
      ],
      "missing": {
       "attack": [
+       "L. Cepeda",
        "G. Villar"
       ],
       "defence": [
-       "B. Sangaré",
        "F. Redondo"
       ]
      },
@@ -667,27 +659,27 @@
    "away": "Real Madrid",
    "matchday": 17,
    "prob": {
-    "1": 0.0799,
-    "X": 0.1346,
-    "2": 0.7855
+    "1": 0.079,
+    "X": 0.1339,
+    "2": 0.7871
    },
    "model_prob": {
-    "1": 0.1147,
-    "X": 0.175,
-    "2": 0.7103
+    "1": 0.1142,
+    "X": 0.1747,
+    "2": 0.7111
    },
    "top3": [
     {
      "score": "0-2",
-     "p": 0.1247
+     "p": 0.1249
     },
     {
      "score": "0-1",
-     "p": 0.1165
+     "p": 0.1166
     },
     {
      "score": "1-2",
-     "p": 0.1106
+     "p": 0.1107
     }
    ],
    "best": {
@@ -707,8 +699,8 @@
    "rho": -0.0558,
    "model_weight": 0.5,
    "odds": {
-    "1": 11.9,
-    "X": 7.06,
+    "1": 12.06,
+    "X": 7.11,
     "2": 1.21
    },
    "profile": {
@@ -726,9 +718,9 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.175,
+    "prob": 0.1747,
     "level": "low",
-    "points_1_1": 0.78,
+    "points_1_1": 0.77,
     "gap_1_1": 1.26
    },
    "trial": {
@@ -875,19 +867,19 @@
    "away": "Betis",
    "matchday": 17,
    "prob": {
-    "1": 0.4893,
-    "X": 0.2532,
-    "2": 0.2575
+    "1": 0.489,
+    "X": 0.2531,
+    "2": 0.2579
    },
    "model_prob": {
-    "1": 0.4597,
-    "X": 0.2614,
-    "2": 0.2789
+    "1": 0.4595,
+    "X": 0.2613,
+    "2": 0.2792
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1245
+     "p": 0.1244
     },
     {
      "score": "1-0",
@@ -917,7 +909,7 @@
    "odds": {
     "1": 1.92,
     "X": 3.71,
-    "2": 3.65
+    "2": 3.64
    },
    "profile": {
     "home": {
@@ -934,7 +926,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2614,
+    "prob": 0.2613,
     "level": "medium",
     "points_1_1": 1.16,
     "gap_1_1": 0.29

@@ -3,6 +3,68 @@
  "copa:401938070": "2026-12-17T20:00:00Z",
  "copa:401938073": "2026-12-17T18:00:00Z",
  "copa:401938083": "2026-12-17T20:00:00Z",
+ "laliga:564789": {
+  "start": "2026-12-20T17:30:00Z",
+  "xi": {
+   "home": [
+    "D. Soria",
+    "D. Carvajal",
+    "S. Boselli",
+    "Djen\u00e9",
+    "Z. Romero",
+    "J. Mojica",
+    "A. Garc\u00eda",
+    "N. Gudelj",
+    "M. Mart\u00edn",
+    "M. Satriano",
+    "I. A. Monz\u00f3n"
+   ],
+   "away": [
+    "M. Ryan",
+    "N. P\u00e9rez",
+    "Adri",
+    "A. Mandi",
+    "M. Santos",
+    "E. Bardeli",
+    "H. Sotelo",
+    "J. A. Olasagasti",
+    "R. Brugu\u00e9",
+    "P. Ratkov",
+    "I. Romero"
+   ]
+  }
+ },
+ "laliga:564790": {
+  "start": "2026-12-20T17:30:00Z",
+  "xi": {
+   "home": [
+    "A. Rodr\u00edguez",
+    "J. Otto",
+    "N. Tenaglia",
+    "V. Koski",
+    "A. Rebbach",
+    "\u00c1. P\u00e9rez",
+    "P. Ib\u00e1\u00f1ez",
+    "A. Blanco",
+    "D. Su\u00e1rez",
+    "T. Mart\u00ednez",
+    "L. Boy\u00e9"
+   ],
+   "away": [
+    "M. Dituro",
+    "B. Sangar\u00e9",
+    "V. Chust",
+    "P. Bigas",
+    "R. Revivo",
+    "J. Morcillo",
+    "M. Aguado",
+    "M. Neto",
+    "T. Morente",
+    "F. Ni\u00f1o",
+    "G. Valera"
+   ]
+  }
+ },
  "laliga:564791": "2026-12-19T15:15:00Z",
  "laliga:564792": "2026-12-19T17:30:00Z",
  "laliga:564793": "2026-12-19T20:00:00Z",
