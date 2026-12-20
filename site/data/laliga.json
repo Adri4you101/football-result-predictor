@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T12:21:09Z",
+ "updated": "2026-12-20T12:31:41Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -9,14 +9,14 @@
    "away": "Málaga",
    "matchday": 17,
    "prob": {
-    "1": 0.6204,
-    "X": 0.2168,
-    "2": 0.1628
+    "1": 0.6202,
+    "X": 0.2167,
+    "2": 0.1631
    },
    "model_prob": {
-    "1": 0.637,
+    "1": 0.6369,
     "X": 0.216,
-    "2": 0.147
+    "2": 0.1471
    },
    "top3": [
     {
@@ -51,7 +51,7 @@
    "odds": {
     "1": 1.52,
     "X": 4.35,
-    "2": 5.79
+    "2": 5.78
    },
    "profile": {
     "home": {
@@ -447,27 +447,27 @@
    "away": "Levante",
    "matchday": 17,
    "prob": {
-    "1": 0.3949,
-    "X": 0.3006,
-    "2": 0.3045
+    "1": 0.3953,
+    "X": 0.2999,
+    "2": 0.3048
    },
    "model_prob": {
-    "1": 0.3804,
-    "X": 0.3074,
-    "2": 0.3122
+    "1": 0.3805,
+    "X": 0.3071,
+    "2": 0.3124
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1392
+     "p": 0.1391
     },
     {
      "score": "1-0",
-     "p": 0.1315
+     "p": 0.1316
     },
     {
      "score": "0-0",
-     "p": 0.1271
+     "p": 0.127
     }
    ],
    "best": {
@@ -477,7 +477,7 @@
    },
    "partner": {
     "score": "2-1",
-    "expected_points": 1.21
+    "expected_points": 1.22
    },
    "split": [
     {
@@ -493,7 +493,7 @@
    "model_weight": 0.5,
    "odds": {
     "1": 2.39,
-    "X": 3.14,
+    "X": 3.15,
     "2": 3.1
    },
    "profile": {
@@ -511,7 +511,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.3074,
+    "prob": 0.3071,
     "level": "high",
     "points_1_1": 1.34,
     "gap_1_1": 0.04
@@ -534,7 +534,7 @@
      "Levante average 1.9 shots on target per match away from home (away sides' average: 4.2).",
      "Levante's matches away from home average 1.9 goals (league: 3.1)."
     ],
-    "probability": "Getafe win 39%, draw 30%, Levante win 30%.",
+    "probability": "Getafe win 40%, draw 30%, Levante win 30%.",
     "news": [
      "Getafe: out: C. Uche (cruciate ligament injury), D. Carvajal (muscle injury), Davinchi (suspended), J. I. Valou (knee injury), K. Femenía (muscle injury), O. Mangala (muscle injury).",
      "Levante: out: D. Requena (suspended), H. Sotelo (suspended), J. Toljan (hamstring injury), M. Sánchez (cruciate ligament injury), O. Rey (muscle injury); usual starters not in the predicted XI: I. Romero."
@@ -893,32 +893,32 @@
    "away": "Real Madrid",
    "matchday": 17,
    "prob": {
-    "1": 0.0804,
-    "X": 0.135,
-    "2": 0.7846
+    "1": 0.0798,
+    "X": 0.1345,
+    "2": 0.7857
    },
    "model_prob": {
-    "1": 0.1149,
-    "X": 0.1752,
-    "2": 0.7099
+    "1": 0.1146,
+    "X": 0.175,
+    "2": 0.7104
    },
    "top3": [
     {
      "score": "0-2",
-     "p": 0.1247
+     "p": 0.1248
     },
     {
      "score": "0-1",
-     "p": 0.1164
+     "p": 0.1165
     },
     {
      "score": "1-2",
-     "p": 0.1105
+     "p": 0.1106
     }
    ],
    "best": {
     "score": "0-1",
-    "expected_points": 2.03,
+    "expected_points": 2.04,
     "most_likely": "0-2"
    },
    "partner": {
@@ -933,8 +933,8 @@
    "rho": -0.0558,
    "model_weight": 0.5,
    "odds": {
-    "1": 11.81,
-    "X": 7.03,
+    "1": 11.92,
+    "X": 7.07,
     "2": 1.21
    },
    "profile": {
@@ -952,15 +952,15 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.1752,
+    "prob": 0.175,
     "level": "low",
-    "points_1_1": 0.78,
+    "points_1_1": 0.77,
     "gap_1_1": 1.26
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
     "score": "0-2",
-    "expected_points": 2.09
+    "expected_points": 2.1
    },
    "preview": {
     "headline": "Deportivo de La Coruña (11th) host Real Madrid (2nd); Real Madrid start as favourites.",
@@ -975,7 +975,7 @@
      "Real Madrid average 6.4 shots on target per match away from home (away sides' average: 4.2).",
      "Real Madrid: 7 of their 9 matches away from home had over 2.5 goals."
     ],
-    "probability": "Deportivo de La Coruña win 8%, draw 14%, Real Madrid win 78%.",
+    "probability": "Deportivo de La Coruña win 8%, draw 13%, Real Madrid win 79%.",
     "news": [
      "Deportivo de La Coruña: out: J. M. Giménez (suspended), N. Carrillo (muscle injury); usual starters not in the predicted XI: Y. Hernández, D. Mella.",
      "Real Madrid: out: D. Huijsen (ligament injury), F. Valverde (achilles tendon injury), I. Konaté (muscle injury), R. Asencio (leg injury), Rodrygo (cruciate ligament injury); usual starters not in the predicted XI: A. Tchouaméni."
