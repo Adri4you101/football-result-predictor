@@ -48,7 +48,8 @@ def main() -> None:
         if isinstance(v, str):
             return "str:" + re.sub(r"[0-9]", "9", v)[:20]
         return type(v).__name__
-    print("xG field formats:", Counter(shape(r["xg_home"]) for r in rows).most_common(5))
+    print("xG field formats:", Counter(shape(r["xg_home"]) for r in rows).most_common(5),
+          "| estimated by BSD:", Counter(r["estimated"] for r in rows))
     with_xg = sum(r["xg_home"] is not None for r in rows)
     print(f"{len(events)} finished matches since {start}, {with_xg} with xG, {failed} failed")
 
