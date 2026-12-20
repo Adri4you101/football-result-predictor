@@ -28,6 +28,8 @@ def with_xg(hist: pd.DataFrame) -> pd.DataFrame:
     """co.uk matches with BSD's xG (same day ±1 and most similar names, as the lineups pairing)."""
     bsd = pd.read_csv(XG)
     bsd["date"] = pd.to_datetime(bsd["date"]).dt.date
+    for c in ("xg_home", "xg_away"):  # BSD can send xG as text
+        bsd[c] = pd.to_numeric(bsd[c], errors="coerce")
     bsd = bsd.dropna(subset=["xg_home", "xg_away"])
     by_day: dict = {}
     for r in bsd.itertuples():
@@ -40,7 +42,8 @@ def with_xg(hist: pd.DataFrame) -> pd.DataFrame:
         xh.append(best.xg_home if ok else np.nan)
         xa.append(best.xg_away if ok else np.nan)
         est.append(bool(best.estimated) if ok and best.estimated == best.estimated else None)
-    return hist.assign(xg_home=xh, xg_away=xa, xg_estimated=est)
+    return hist.assign(xg_home=pd.Series(xh, index=hist.index, dtype=float),
+                       xg_away=pd.Series(xa, index=hist.index, dtype=float), xg_estimated=est)
 
 
 def training(df: pd.DataFrame, alpha: float, real_only: bool = False) -> pd.DataFrame:
