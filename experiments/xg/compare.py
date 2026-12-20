@@ -46,10 +46,16 @@ def with_xg(hist: pd.DataFrame) -> pd.DataFrame:
                        xg_away=pd.Series(xa, index=hist.index, dtype=float), xg_estimated=est)
 
 
-def training(df: pd.DataFrame, alpha: float, real_only: bool = False) -> pd.DataFrame:
+def training(df: pd.DataFrame, alpha: float, real_only: bool = False, rescale: bool = False) -> pd.DataFrame:
     has = df["xg_home"].notna() & df["xg_away"].notna()
     if real_only:
         has &= df["xg_estimated"] != True  # noqa: E712
+    if rescale:  # xG scaled so that, over each season, it adds up to the goals actually scored
+        df = df.copy()
+        season = df["date"].map(lambda d: d.year if d.month >= 7 else d.year - 1)
+        for side in ("home", "away"):
+            ratio = df[has].groupby(season[has])[f"{side}_goals"].sum() / df[has].groupby(season[has])[f"xg_{side}"].sum()
+            df.loc[has, f"xg_{side}"] = df.loc[has, f"xg_{side}"] * season[has].map(ratio)
     out = df.astype({"home_goals": float, "away_goals": float})
     out.loc[has, "home_goals"] = alpha * df.loc[has, "home_goals"] + (1 - alpha) * df.loc[has, "xg_home"]
     out.loc[has, "away_goals"] = alpha * df.loc[has, "away_goals"] + (1 - alpha) * df.loc[has, "xg_away"]
@@ -97,15 +103,23 @@ def main() -> None:
              "| Variant | 2025/26 pts/match | 2026/27 pts/match | 2026/27 log-loss (blend) | 2026/27 pts, model only |",
              "|---|---|---|---|---|"]
     results = {}
-    variants = [(f"α = {a}", a, False) for a in ALPHAS] + [("α = 0.5, only BSD's real (not estimated) xG", 0.5, True)]
-    for name, a, real in variants:
-        preds = walk_forward(df, training(df, a, real))
+    both = cov[covered]
+    corr = np.corrcoef(np.r_[both["xg_home"], both["xg_away"]], np.r_[both["home_goals"], both["away_goals"]])[0, 1]
+    lines[3:3] = [f"Calibration of BSD's xG: {both['xg_home'].mean():.2f} home and {both['xg_away'].mean():.2f} away per "
+                  f"match, against {both['home_goals'].mean():.2f} and {both['away_goals'].mean():.2f} real goals; "
+                  f"correlation xG–goals per team and match {corr:.2f}.", ""]
+    variants = [(f"α = {a}", a, False, False) for a in ALPHAS] + [
+        ("α = 0.5, only BSD's real (not estimated) xG", 0.5, True, False),
+        ("α = 0.5, xG rescaled to the season's goals", 0.5, False, True),
+        ("α = 0.0, xG rescaled to the season's goals", 0.0, False, True)]
+    for name, a, real, rescale in variants:
+        preds = walk_forward(df, training(df, a, real, rescale))
         sel, test = split(preds, CUTOFF)
         results[name] = (sel, test)
         lines.append(f"| {name} | {pts(sel).mean():.3f} | {pts(test).mean():.3f} | {logloss(test, 0.5):.4f} | "
                      f"{pts(test, 1.0).mean():.3f} |")
         print(lines[-1])
-    chosen = max((n for n, a, r in variants if not r), key=lambda n: pts(results[n][0]).mean())
+    chosen = max((n for n, *_ in variants), key=lambda n: pts(results[n][0]).mean())
     base = pts(results["α = 1.0"][1])
     new = pts(results[chosen][1])
     d = new - base
