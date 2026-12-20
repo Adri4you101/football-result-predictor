@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T16:41:13Z",
+ "updated": "2026-12-20T17:01:34Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -9,32 +9,32 @@
    "away": "Levante",
    "matchday": 17,
    "prob": {
-    "1": 0.4034,
-    "X": 0.3006,
-    "2": 0.296
+    "1": 0.4038,
+    "X": 0.3009,
+    "2": 0.2953
    },
    "model_prob": {
-    "1": 0.3846,
-    "X": 0.3074,
-    "2": 0.308
+    "1": 0.3848,
+    "X": 0.3076,
+    "2": 0.3076
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1392
+     "p": 0.1393
     },
     {
      "score": "1-0",
-     "p": 0.133
+     "p": 0.1331
     },
     {
      "score": "0-0",
-     "p": 0.1271
+     "p": 0.1272
     }
    ],
    "best": {
     "score": "1-0",
-    "expected_points": 1.39,
+    "expected_points": 1.4,
     "most_likely": "1-1"
    },
    "partner": {
@@ -51,7 +51,7 @@
    "odds": {
     "1": 2.34,
     "X": 3.14,
-    "2": 3.19
+    "2": 3.2
    },
    "profile": {
     "home": {
@@ -68,7 +68,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.3074,
+    "prob": 0.3076,
     "level": "high",
     "points_1_1": 1.34,
     "gap_1_1": 0.05
@@ -221,27 +221,27 @@
    "away": "Elche",
    "matchday": 17,
    "prob": {
-    "1": 0.5244,
-    "X": 0.2615,
-    "2": 0.2141
+    "1": 0.5251,
+    "X": 0.2611,
+    "2": 0.2138
    },
    "model_prob": {
-    "1": 0.4944,
-    "X": 0.266,
-    "2": 0.2396
+    "1": 0.4947,
+    "X": 0.2658,
+    "2": 0.2395
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1268
+     "p": 0.1267
     },
     {
      "score": "1-0",
-     "p": 0.1126
+     "p": 0.1127
     },
     {
      "score": "2-1",
-     "p": 0.0984
+     "p": 0.0985
     }
    ],
    "best": {
@@ -262,8 +262,8 @@
    "model_weight": 0.5,
    "odds": {
     "1": 1.8,
-    "X": 3.61,
-    "2": 4.41
+    "X": 3.62,
+    "2": 4.42
    },
    "profile": {
     "home": {
@@ -280,7 +280,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.266,
+    "prob": 0.2658,
     "level": "medium",
     "points_1_1": 1.18,
     "gap_1_1": 0.39
@@ -303,7 +303,7 @@
      "Elche: 3 of their 8 matches away from home had over 2.5 goals.",
      "Elche concede 4.2 shots on target per match away from home (home sides' average: 5.2)."
     ],
-    "probability": "Alavés win 52%, draw 26%, Elche win 21%.",
+    "probability": "Alavés win 53%, draw 26%, Elche win 21%.",
     "news": [
      "Alavés: out: A. Guevara (head injury), A. Sivera (suspended), F. Garcés (cruciate ligament injury), H. N. Ramos (cruciate ligament injury), M. Rodriguez (cruciate ligament injury).",
      "Elche: out: A. Boayar (physical discomfort), F. Buonanotte (suspended), F. Redondo (suspended), R. Sánchez (groin injury), T. Lemar (hamstring injury), Y. Santiago (knee injury); usual starters not in the XI: L. Cepeda, G. Villar."
