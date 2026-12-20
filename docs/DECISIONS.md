@@ -60,3 +60,5 @@ In a private GitHub repo (CSV), checked out by the workflow with a read-only fin
 ## 2026-12-19 — No strength per league in the joint model
 Tried (`docs/research/LEAGUE_STRENGTH.md`): no gain in the Champions League, fewer points in the Copa. Option kept off.
 
+## 2026-12-20 — No xG in the LaLiga model
+Tried with BSD's real xG (`docs/research/XG.md`): every goals/xG mix gives fewer points and a worse log-loss, also without the odds. The model keeps training on goals.

@@ -31,6 +31,7 @@ Chosen source: **BSD / Bzzoiro** (details in `docs/SOURCES.md`), with ESPN as fa
 - [x] The Actions cron failed on the first day (1 of ~70 runs, the daily one 12 h late): external trigger with cron-job.org + `workflow_dispatch` (`modo=avisos|completo`), see `docs/ALERTS.md`.
 - [x] Adrián: create the fine-grained token (Actions: read/write, this repo only) and the two tasks on cron-job.org (done 2026-12-10; test dispatch OK).
 - [ ] Measure BSD's own predictions as another "on trial" model.
+- [x] xG in the model (2026-12-20): BSD's xG tried, fewer points with every mix; not adopted (`docs/research/XG.md`).
 
 ## Phase 4 — Knockouts and Champions League fine-tuned (deadline: January)
 - [x] JS mirror of `final_matrix` so the adjustment buttons work in knockouts with extra time.
