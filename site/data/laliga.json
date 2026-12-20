@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T19:01:38Z",
+ "updated": "2026-12-20T19:11:13Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -9,27 +9,27 @@
    "away": "Real Madrid",
    "matchday": 17,
    "prob": {
-    "1": 0.0807,
-    "X": 0.1332,
-    "2": 0.7861
+    "1": 0.0797,
+    "X": 0.1323,
+    "2": 0.788
    },
    "model_prob": {
-    "1": 0.1151,
-    "X": 0.1743,
-    "2": 0.7106
+    "1": 0.1146,
+    "X": 0.1739,
+    "2": 0.7115
    },
    "top3": [
     {
      "score": "0-2",
-     "p": 0.1248
+     "p": 0.125
     },
     {
      "score": "0-1",
-     "p": 0.1165
+     "p": 0.1167
     },
     {
      "score": "1-2",
-     "p": 0.1106
+     "p": 0.1108
     }
    ],
    "best": {
@@ -49,9 +49,9 @@
    "rho": -0.0558,
    "model_weight": 0.5,
    "odds": {
-    "1": 11.78,
-    "X": 7.14,
-    "2": 1.21
+    "1": 11.87,
+    "X": 7.15,
+    "2": 1.2
    },
    "profile": {
     "home": {
@@ -68,15 +68,15 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.1743,
+    "prob": 0.1739,
     "level": "low",
     "points_1_1": 0.77,
-    "gap_1_1": 1.26
+    "gap_1_1": 1.27
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
     "score": "0-2",
-    "expected_points": 2.09
+    "expected_points": 2.1
    },
    "preview": {
     "headline": "Deportivo de La Coruña (11th) host Real Madrid (2nd); Real Madrid start as favourites.",
