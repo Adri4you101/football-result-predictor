@@ -39,6 +39,16 @@ def main() -> None:
         w = csv.DictWriter(f, fieldnames=list(rows[0]) if rows else ["date"])
         w.writeheader()
         w.writerows(rows)
+    from collections import Counter
+    import re
+
+    def shape(v):  # the format of the field, never its values (BSD's licence)
+        if isinstance(v, dict):
+            return f"dict{sorted(v)}"
+        if isinstance(v, str):
+            return "str:" + re.sub(r"[0-9]", "9", v)[:20]
+        return type(v).__name__
+    print("xG field formats:", Counter(shape(r["xg_home"]) for r in rows).most_common(5))
     with_xg = sum(r["xg_home"] is not None for r in rows)
     print(f"{len(events)} finished matches since {start}, {with_xg} with xG, {failed} failed")
 
