@@ -48,3 +48,62 @@ def test_joint_model_is_fitted_once(monkeypatch, tmp_path):
     assert cli.cmd_predict() == 0
     # one fit per training set: Champions without the Segunda, Copa with it
     assert len(calls) == 2 and sorted(sets) == [False, True]
+
+
+def _laliga_setup(monkeypatch, ctx):
+    from datetime import datetime, timedelta, timezone
+
+    import frp.prediction as pred
+    import frp.sources.fdorg as fdorg
+    from frp.sources.fdorg import Match
+    from synthetic import simulate
+    now = datetime(2026, 12, 19, 8, tzinfo=timezone.utc)
+    matches = [Match(1, now + timedelta(hours=10), "Strong", "Weak", 17),
+               Match(2, now + timedelta(hours=12), "B", "C", 17)]
+    monkeypatch.setattr("frp.config.secret", lambda name: None)
+    monkeypatch.setattr(fdorg, "matches_from_fixtures", lambda path: matches)
+    monkeypatch.setattr(fdorg, "upcoming_odds", lambda path: {("Strong", "Weak"): (2.0, 3.5, 4.0),
+                                                              ("B", "C"): (2.5, 3.2, 3.0)})
+    monkeypatch.setattr(fdorg, "upcoming_goal_odds", lambda path: {("Strong", "Weak"): (1.8, 2.0),
+                                                                   ("B", "C"): (2.1, 1.7)})
+    monkeypatch.setattr(cli, "_bsd_context", lambda comp, m: ctx)
+    monkeypatch.setattr(cli, "_add_previews", lambda data: None)
+    out = {}
+    monkeypatch.setattr(pred, "write_json_atomic", lambda data, path: out.update(data=data))
+    df = simulate().assign(competition="LaLiga", neutral=False)
+    cli._predict_laliga(now, df, {"xi": 0.0019, "model_weight": 0.5})
+    return {p["home"]: p for p in out["data"]["matches"]}
+
+
+def test_predict_laliga_uses_bsd_odds_and_lineup(monkeypatch):
+    lineup = {"status": "predicted", "home": {"starters": [], "missing": {"attack": [], "defence": []},
+                                              "absences": []}, "away": None}
+    ctx = {("Strong", "Weak"): {"lineup": lineup, "odds": (1.3, 5.5, 9.0), "goal_odds": None}}
+    by = _laliga_setup(monkeypatch, ctx)
+    s, b = by["Strong"], by["B"]
+    assert s["odds"] == {"1": 1.3, "X": 5.5, "2": 9.0} and s["odds_source"] == "bsd" and s["lineup"] == lineup
+    assert s["trial"] is None  # BSD 1X2 without BSD over/under: not mixed with co.uk's goal odds
+    assert b["odds"] == {"1": 2.5, "X": 3.2, "2": 3.0} and b["odds_source"] == "co.uk" and b["lineup"] is None
+    assert b["trial"] is not None
+
+
+def test_predict_espn_uses_bsd_odds(monkeypatch):
+    from datetime import datetime, timedelta, timezone
+
+    import frp.prediction as pred
+    import frp.sources.espn as espn
+    from frp.sources.espn import EspnMatch
+    from synthetic import simulate
+    now = datetime(2026, 12, 19, 8, tzinfo=timezone.utc)
+    m = EspnMatch("7", "Champions", now + timedelta(days=2), "Strong", "Weak", "league-phase", None, False,
+                  "SCHEDULED", None, None, None, None, (2.0, 3.4, 3.6))
+    monkeypatch.setattr(espn, "load", lambda folder: [m])
+    monkeypatch.setattr(cli, "_bsd_context", lambda comp, ms: {("Strong", "Weak"): {
+        "lineup": None, "odds": (1.5, 4.0, 6.0), "goal_odds": None}})
+    out = {}
+    monkeypatch.setattr(pred, "write_json_atomic", lambda data, path: out.update(data=data))
+    df = simulate().assign(competition="Champions", neutral=False)
+    cli._predict_espn("Champions", now, df, {"xi": 0.0019, "model_weight": 0.5})
+    p = out["data"]["matches"][0]
+    assert p["odds"] == {"1": 1.5, "X": 4.0, "2": 6.0} and p["odds_source"] == "bsd"
+    assert p["preview"]["headline"].startswith("Strong host Weak")
