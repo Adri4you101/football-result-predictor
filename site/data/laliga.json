@@ -1,232 +1,7 @@
 {
- "updated": "2026-12-20T14:21:31Z",
+ "updated": "2026-12-20T14:31:39Z",
  "competition": "LaLiga",
  "matches": [
-  {
-   "id": 564795,
-   "start_utc": "2026-12-20T13:00:00Z",
-   "home": "Rayo Vallecano",
-   "away": "Málaga",
-   "matchday": 17,
-   "prob": {
-    "1": 0.5803,
-    "X": 0.2531,
-    "2": 0.1666
-   },
-   "model_prob": {
-    "1": 0.6169,
-    "X": 0.2341,
-    "2": 0.149
-   },
-   "top3": [
-    {
-     "score": "2-0",
-     "p": 0.1176
-    },
-    {
-     "score": "1-0",
-     "p": 0.1129
-    },
-    {
-     "score": "1-1",
-     "p": 0.1114
-    }
-   ],
-   "best": {
-    "score": "1-0",
-    "expected_points": 1.8,
-    "most_likely": "2-0"
-   },
-   "partner": {
-    "score": "2-0",
-    "expected_points": 1.78
-   },
-   "split": [],
-   "lambda": {
-    "home": 1.993,
-    "away": 0.776
-   },
-   "rho": -0.0558,
-   "model_weight": 0.5,
-   "odds": {
-    "1": 1.64,
-    "X": 3.76,
-    "2": 5.71
-   },
-   "profile": {
-    "home": {
-     "gf_home": 1.4,
-     "ga_home": 1.5,
-     "last5": "LLWWL"
-    },
-    "away": {
-     "gf_away": 0.5,
-     "ga_away": 2.25,
-     "last5": "LLLLL"
-    }
-   },
-   "knockout": null,
-   "scored_after": "90",
-   "draw": {
-    "prob": 0.2341,
-    "level": "medium",
-    "points_1_1": 1.04,
-    "gap_1_1": 0.77
-   },
-   "trial": {
-    "model": "1X2 odds + over/under 2.5",
-    "score": "2-1",
-    "expected_points": 1.66
-   },
-   "preview": {
-    "headline": "Rayo Vallecano (14th) host Málaga (20th); Rayo Vallecano start as favourites.",
-    "form": [
-     "Rayo Vallecano are 14th with 18 points from 16 matches (18 goals scored and 30 conceded). In their last 5 matches they have 2 wins, 0 draws and 3 defeats (LLWWL).",
-     "Málaga are 20th with 5 points from 16 matches (13 goals scored and 40 conceded). In their last 5 matches they have 0 wins, 0 draws and 5 defeats (LLLLL). They are 16 matches without a win."
-    ],
-    "h2h": null,
-    "stats": [
-     "Rayo Vallecano: 6 of their 8 matches at home had over 2.5 goals.",
-     "In Rayo Vallecano's matches at home, 48% of the goals come in the second half (league: 57%).",
-     "Málaga average 2.1 shots on target per match away from home (away sides' average: 4.2).",
-     "Málaga: 3 of their 8 matches away from home had over 2.5 goals."
-    ],
-    "probability": "Rayo Vallecano win 58%, draw 25%, Málaga win 17%.",
-    "news": [
-     "Rayo Vallecano: out: Alemão (muscle injury), A. Batalla (broken leg), F. Lejeune (muscle injury), L. Felipe (cruciate ligament injury), P. Díaz (suspended).",
-     "Málaga: out: A. Ochoa (meniscus injury), C. Dotor (muscle injury), C. Puga (suspended), D. Lorenzo (calf injury), J. Salinas (broken nose), J. Lobete (cruciate ligament injury), R. Garrido (hamstring injury)."
-    ]
-   },
-   "lineup": {
-    "status": "confirmed",
-    "home": {
-     "formation": "4-3-3",
-     "starters": [
-      "E. Audero",
-      "A. Rațiu",
-      "P. I. Ciss",
-      "M. Sadick",
-      "A. Pedrosa",
-      "I. Palazón",
-      "Ó. Valentín",
-      "U. López",
-      "J. de Frutos",
-      "S. Camello",
-      "Á. García"
-     ],
-     "numbers": [
-      25,
-      2,
-      6,
-      15,
-      17,
-      7,
-      23,
-      8,
-      19,
-      10,
-      18
-     ],
-     "missing": {
-      "attack": [
-       "P. Díaz"
-      ],
-      "defence": [
-       "F. Lejeune"
-      ]
-     },
-     "absences": [
-      {
-       "name": "Alemão",
-       "reason": "injury (Muscle Injury)"
-      },
-      {
-       "name": "A. Batalla",
-       "reason": "injury (Broken Leg)"
-      },
-      {
-       "name": "F. Lejeune",
-       "reason": "injury (Muscle Injury)"
-      },
-      {
-       "name": "L. Felipe",
-       "reason": "injury (Cruciate Ligament Injury)"
-      },
-      {
-       "name": "P. Díaz",
-       "reason": "suspension (yellow_or_red_card_suspension)"
-      }
-     ]
-    },
-    "away": {
-     "formation": "4-4-2",
-     "starters": [
-      "A. Herrero",
-      "D. Murillo",
-      "F. Calero",
-      "Á. Recio",
-      "O. Gonzalez",
-      "D. Larrubia",
-      "R. Rodríguez",
-      "P. Martínez",
-      "J. Muñoz",
-      "A. Niño",
-      "Chupete"
-     ],
-     "numbers": [
-      1,
-      16,
-      20,
-      15,
-      26,
-      10,
-      14,
-      18,
-      11,
-      21,
-      9
-     ],
-     "missing": {
-      "attack": [
-       "D. Lorenzo",
-       "C. Dotor"
-      ],
-      "defence": []
-     },
-     "absences": [
-      {
-       "name": "A. Ochoa",
-       "reason": "injury (Meniscus Injury)"
-      },
-      {
-       "name": "C. Dotor",
-       "reason": "injury (Muscle Injury)"
-      },
-      {
-       "name": "C. Puga",
-       "reason": "suspension (yellow_card_accumulation_suspension)"
-      },
-      {
-       "name": "D. Lorenzo",
-       "reason": "injury (Calf Injury)"
-      },
-      {
-       "name": "J. Salinas",
-       "reason": "injury (Broken Nose)"
-      },
-      {
-       "name": "J. Lobete",
-       "reason": "injury (Cruciate Ligament Injury)"
-      },
-      {
-       "name": "R. Garrido",
-       "reason": "injury (Hamstring Injury)"
-      }
-     ]
-    }
-   },
-   "odds_source": "bsd"
-  },
   {
    "id": 564794,
    "start_utc": "2026-12-20T15:15:00Z",
@@ -234,19 +9,19 @@
    "away": "Atlético de Madrid",
    "matchday": 17,
    "prob": {
-    "1": 0.2517,
-    "X": 0.2834,
-    "2": 0.4649
+    "1": 0.2515,
+    "X": 0.284,
+    "2": 0.4645
    },
    "model_prob": {
-    "1": 0.2714,
-    "X": 0.2751,
-    "2": 0.4535
+    "1": 0.2713,
+    "X": 0.2754,
+    "2": 0.4533
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1309
+     "p": 0.1311
     },
     {
      "score": "0-1",
@@ -275,7 +50,7 @@
    "model_weight": 0.5,
    "odds": {
     "1": 3.75,
-    "X": 3.33,
+    "X": 3.32,
     "2": 2.03
    },
    "profile": {
@@ -293,7 +68,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2751,
+    "prob": 0.2754,
     "level": "medium",
     "points_1_1": 1.22,
     "gap_1_1": 0.2
@@ -451,27 +226,27 @@
    "away": "Levante",
    "matchday": 17,
    "prob": {
-    "1": 0.3957,
-    "X": 0.3002,
-    "2": 0.3041
+    "1": 0.3967,
+    "X": 0.2997,
+    "2": 0.3036
    },
    "model_prob": {
-    "1": 0.3807,
-    "X": 0.3072,
-    "2": 0.3121
+    "1": 0.3812,
+    "X": 0.307,
+    "2": 0.3118
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1391
+     "p": 0.139
     },
     {
      "score": "1-0",
-     "p": 0.1317
+     "p": 0.1318
     },
     {
      "score": "0-0",
-     "p": 0.1271
+     "p": 0.127
     }
    ],
    "best": {
@@ -496,7 +271,7 @@
    "rho": -0.0558,
    "model_weight": 0.5,
    "odds": {
-    "1": 2.39,
+    "1": 2.38,
     "X": 3.15,
     "2": 3.11
    },
@@ -515,7 +290,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.3072,
+    "prob": 0.307,
     "level": "high",
     "points_1_1": 1.34,
     "gap_1_1": 0.04
