@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T14:41:12Z",
+ "updated": "2026-12-20T14:51:21Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -9,37 +9,37 @@
    "away": "Atlético de Madrid",
    "matchday": 17,
    "prob": {
-    "1": 0.2515,
-    "X": 0.284,
-    "2": 0.4645
+    "1": 0.2439,
+    "X": 0.2818,
+    "2": 0.4743
    },
    "model_prob": {
-    "1": 0.2713,
-    "X": 0.2754,
-    "2": 0.4533
+    "1": 0.2675,
+    "X": 0.2743,
+    "2": 0.4582
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1311
+     "p": 0.1305
     },
     {
      "score": "0-1",
-     "p": 0.0966
+     "p": 0.0976
     },
     {
      "score": "1-2",
-     "p": 0.0938
+     "p": 0.0948
     }
    ],
    "best": {
     "score": "0-1",
-    "expected_points": 1.42,
+    "expected_points": 1.44,
     "most_likely": "1-1"
    },
    "partner": {
     "score": "1-2",
-    "expected_points": 1.41
+    "expected_points": 1.43
    },
    "split": [],
    "lambda": {
@@ -49,9 +49,9 @@
    "rho": -0.0558,
    "model_weight": 0.5,
    "odds": {
-    "1": 3.75,
-    "X": 3.32,
-    "2": 2.03
+    "1": 3.87,
+    "X": 3.35,
+    "2": 1.99
    },
    "profile": {
     "home": {
@@ -68,15 +68,15 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2754,
+    "prob": 0.2743,
     "level": "medium",
-    "points_1_1": 1.22,
-    "gap_1_1": 0.2
+    "points_1_1": 1.21,
+    "gap_1_1": 0.22
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
     "score": "0-1",
-    "expected_points": 1.49
+    "expected_points": 1.51
    },
    "preview": {
     "headline": "Celta (16th) host Atlético de Madrid (3rd); Atlético de Madrid start as favourites.",
@@ -91,7 +91,7 @@
      "Atlético de Madrid average 5.8 shots on target per match away from home (away sides' average: 4.2).",
      "Atlético de Madrid: 7 of their 9 matches away from home had over 2.5 goals."
     ],
-    "probability": "Celta win 25%, draw 28%, Atlético de Madrid win 46%.",
+    "probability": "Celta win 24%, draw 28%, Atlético de Madrid win 47%.",
     "news": [
      "Celta: out: A. Febas (suspended), A. Núñez (appendicitis), B. Iglesias (muscle injury), I. Aspas (hamstring injury), S. Cáceres (thigh injury); usual starters not in the XI: J. Galán, F. Jutglà, M. Alonso.",
      "Atlético de Madrid: out: A. Lookman (knee injury), A. Sørloth (muscle injury), A. Baena (groin injury), M. Hjulmand (thigh injury); usual starters not in the XI: J. Álvarez, R. Le Normand, M.Pubill."
@@ -448,14 +448,14 @@
    "away": "Elche",
    "matchday": 17,
    "prob": {
-    "1": 0.5251,
-    "X": 0.2611,
-    "2": 0.2138
+    "1": 0.5248,
+    "X": 0.261,
+    "2": 0.2142
    },
    "model_prob": {
-    "1": 0.4947,
-    "X": 0.2658,
-    "2": 0.2395
+    "1": 0.4946,
+    "X": 0.2657,
+    "2": 0.2397
    },
    "top3": [
     {
@@ -468,7 +468,7 @@
     },
     {
      "score": "2-1",
-     "p": 0.0985
+     "p": 0.0984
     }
    ],
    "best": {
@@ -490,7 +490,7 @@
    "odds": {
     "1": 1.8,
     "X": 3.62,
-    "2": 4.42
+    "2": 4.41
    },
    "profile": {
     "home": {
@@ -507,7 +507,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2658,
+    "prob": 0.2657,
     "level": "medium",
     "points_1_1": 1.18,
     "gap_1_1": 0.39
@@ -530,7 +530,7 @@
      "Elche: 3 of their 8 matches away from home had over 2.5 goals.",
      "Elche concede 4.2 shots on target per match away from home (home sides' average: 5.2)."
     ],
-    "probability": "Alavés win 53%, draw 26%, Elche win 21%.",
+    "probability": "Alavés win 52%, draw 26%, Elche win 21%.",
     "news": [
      "Alavés: out: A. Guevara (head injury), A. Sivera (suspended), F. Garcés (cruciate ligament injury), H. N. Ramos (cruciate ligament injury), M. Rodriguez (cruciate ligament injury); usual starters not in the predicted XI: D. Suárez, J. Otto.",
      "Elche: out: A. Boayar (physical discomfort), F. Buonanotte (suspended), F. Redondo (suspended), R. Sánchez (groin injury), T. Lemar (hamstring injury), Y. Santiago (knee injury); usual starters not in the predicted XI: G. Villar, B. Sangaré."
@@ -672,32 +672,32 @@
    "away": "Real Madrid",
    "matchday": 17,
    "prob": {
-    "1": 0.0797,
-    "X": 0.1345,
-    "2": 0.7858
+    "1": 0.0803,
+    "X": 0.135,
+    "2": 0.7847
    },
    "model_prob": {
-    "1": 0.1146,
-    "X": 0.175,
-    "2": 0.7104
+    "1": 0.1149,
+    "X": 0.1752,
+    "2": 0.7099
    },
    "top3": [
     {
      "score": "0-2",
-     "p": 0.1248
+     "p": 0.1247
     },
     {
      "score": "0-1",
-     "p": 0.1165
+     "p": 0.1164
     },
     {
      "score": "1-2",
-     "p": 0.1106
+     "p": 0.1105
     }
    ],
    "best": {
     "score": "0-1",
-    "expected_points": 2.04,
+    "expected_points": 2.03,
     "most_likely": "0-2"
    },
    "partner": {
@@ -712,8 +712,8 @@
    "rho": -0.0558,
    "model_weight": 0.5,
    "odds": {
-    "1": 11.93,
-    "X": 7.07,
+    "1": 11.82,
+    "X": 7.03,
     "2": 1.21
    },
    "profile": {
@@ -731,15 +731,15 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.175,
+    "prob": 0.1752,
     "level": "low",
-    "points_1_1": 0.77,
+    "points_1_1": 0.78,
     "gap_1_1": 1.26
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
     "score": "0-2",
-    "expected_points": 2.1
+    "expected_points": 2.09
    },
    "preview": {
     "headline": "Deportivo de La Coruña (11th) host Real Madrid (2nd); Real Madrid start as favourites.",
@@ -754,7 +754,7 @@
      "Real Madrid average 6.4 shots on target per match away from home (away sides' average: 4.2).",
      "Real Madrid: 7 of their 9 matches away from home had over 2.5 goals."
     ],
-    "probability": "Deportivo de La Coruña win 8%, draw 13%, Real Madrid win 79%.",
+    "probability": "Deportivo de La Coruña win 8%, draw 14%, Real Madrid win 78%.",
     "news": [
      "Deportivo de La Coruña: out: J. M. Giménez (suspended), N. Carrillo (muscle injury); usual starters not in the predicted XI: Y. Hernández, D. Mella.",
      "Real Madrid: out: D. Huijsen (ligament injury), F. Valverde (achilles tendon injury), I. Konaté (muscle injury), R. Asencio (leg injury), Rodrygo (cruciate ligament injury); usual starters not in the predicted XI: A. Tchouaméni."
