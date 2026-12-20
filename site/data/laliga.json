@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T14:51:21Z",
+ "updated": "2026-12-20T15:00:58Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -672,14 +672,14 @@
    "away": "Real Madrid",
    "matchday": 17,
    "prob": {
-    "1": 0.0803,
-    "X": 0.135,
-    "2": 0.7847
+    "1": 0.0799,
+    "X": 0.1346,
+    "2": 0.7855
    },
    "model_prob": {
-    "1": 0.1149,
-    "X": 0.1752,
-    "2": 0.7099
+    "1": 0.1147,
+    "X": 0.175,
+    "2": 0.7103
    },
    "top3": [
     {
@@ -688,16 +688,16 @@
     },
     {
      "score": "0-1",
-     "p": 0.1164
+     "p": 0.1165
     },
     {
      "score": "1-2",
-     "p": 0.1105
+     "p": 0.1106
     }
    ],
    "best": {
     "score": "0-1",
-    "expected_points": 2.03,
+    "expected_points": 2.04,
     "most_likely": "0-2"
    },
    "partner": {
@@ -712,8 +712,8 @@
    "rho": -0.0558,
    "model_weight": 0.5,
    "odds": {
-    "1": 11.82,
-    "X": 7.03,
+    "1": 11.9,
+    "X": 7.06,
     "2": 1.21
    },
    "profile": {
@@ -731,7 +731,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.1752,
+    "prob": 0.175,
     "level": "low",
     "points_1_1": 0.78,
     "gap_1_1": 1.26
@@ -739,7 +739,7 @@
    "trial": {
     "model": "1X2 odds + over/under 2.5",
     "score": "0-2",
-    "expected_points": 2.09
+    "expected_points": 2.1
    },
    "preview": {
     "headline": "Deportivo de La Coruña (11th) host Real Madrid (2nd); Real Madrid start as favourites.",
@@ -754,7 +754,7 @@
      "Real Madrid average 6.4 shots on target per match away from home (away sides' average: 4.2).",
      "Real Madrid: 7 of their 9 matches away from home had over 2.5 goals."
     ],
-    "probability": "Deportivo de La Coruña win 8%, draw 14%, Real Madrid win 78%.",
+    "probability": "Deportivo de La Coruña win 8%, draw 13%, Real Madrid win 79%.",
     "news": [
      "Deportivo de La Coruña: out: J. M. Giménez (suspended), N. Carrillo (muscle injury); usual starters not in the predicted XI: Y. Hernández, D. Mella.",
      "Real Madrid: out: D. Huijsen (ligament injury), F. Valverde (achilles tendon injury), I. Konaté (muscle injury), R. Asencio (leg injury), Rodrygo (cruciate ligament injury); usual starters not in the predicted XI: A. Tchouaméni."
