@@ -105,3 +105,20 @@ def test_update_bsd_fills_the_season_the_first_time(tmp_path, monkeypatch):
     starts.clear()
     cli._update_bsd(F(), date(2026, 12, 8))
     assert starts[0] == date(2026, 11, 24)
+
+
+def test_match_xg_is_trimmed_and_cached(tmp_path):
+    import httpx
+
+    from frp.sources.bsd import BsdClient
+    calls = []
+
+    def respond(req):
+        calls.append(req.url.path)
+        return httpx.Response(200, json={"event_id": 5, "xg_estimated": False, "shotmap": [{"x": 1}], "stats": {
+            "home": {"xg": 1.8, "total_shots": 15, "shots_on_target": 6, "passes": 500},
+            "away": {"xg": 0.6, "total_shots": 7, "shots_on_target": 2}}})
+    c = BsdClient("k", client=httpx.Client(transport=httpx.MockTransport(respond)))
+    s = c.match_xg(5, cache=tmp_path)
+    assert s == {"xg": [1.8, 0.6], "estimated": False, "shots": [15, 7], "on_target": [6, 2]}
+    assert c.match_xg(5, cache=tmp_path) == s and calls == ["/api/v2/events/5/stats/"]  # second time from cache
