@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T12:11:23Z",
+ "updated": "2026-12-20T12:19:04Z",
  "weekend": {
   "saturday": "2026-12-19",
   "sunday": "2026-12-20"
@@ -32,21 +32,9 @@
     "start_utc": "2026-12-19T17:45:00Z"
    },
    "type": "1X2",
-   "pick": "1",
-   "prob": 0.3805,
-   "prob_1x2": {
-    "1": 0.3805,
-    "X": 0.2711,
-    "2": 0.3485
-   },
-   "historical_accuracy": {
-    "since": "2026-07-01",
-    "n": 161,
-    "model": 0.4596,
-    "model_argmax": 0.4099,
-    "always_home": 0.4286,
-    "most_frequent": 0.4099
-   }
+   "pick": null,
+   "prob": null,
+   "warning": "Already played: Cacereño 0-1 CD Coria"
   }
  ],
  "joint_prob": null
