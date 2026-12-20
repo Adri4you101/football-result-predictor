@@ -19,12 +19,9 @@ def _names(players: list[dict]) -> list[str]:
 
 
 def _number(j: dict) -> int | None:
-    """Shirt number, if BSD sends it (field name not confirmed yet: the usual ones are tried)."""
-    for k in ("jersey_number", "shirt_number", "number", "jersey"):
-        v = j.get(k)
-        if isinstance(v, (int, str)) and str(v).strip().isdigit():
-            return int(v)
-    return None
+    """Shirt number: `jersey_number` in BSD's lineup players (integer, null when unknown; checked in its schema)."""
+    v = j.get("jersey_number")
+    return int(v) if isinstance(v, (int, str)) and str(v).strip().isdigit() else None
 
 
 def _date(e: dict) -> datetime:
