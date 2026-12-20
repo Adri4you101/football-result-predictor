@@ -1,14 +1,41 @@
 {
- "copa:401938067": "2026-12-16T20:00:00Z",
  "copa:401938068": "2026-12-17T18:00:00Z",
- "copa:401938069": "2026-12-16T20:00:00Z",
  "copa:401938070": "2026-12-17T20:00:00Z",
  "copa:401938073": "2026-12-17T18:00:00Z",
- "copa:401938081": "2026-12-16T20:00:00Z",
  "copa:401938083": "2026-12-17T20:00:00Z",
- "copa:401938084": "2026-12-16T20:00:00Z",
  "laliga:564791": "2026-12-19T15:15:00Z",
  "laliga:564792": "2026-12-19T17:30:00Z",
  "laliga:564793": "2026-12-19T20:00:00Z",
+ "laliga:564795": {
+  "start": "2026-12-20T13:00:00Z",
+  "xi": {
+   "home": [
+    "E. Audero",
+    "A. Ra\u021biu",
+    "M. Sadick",
+    "P. I. Ciss",
+    "A. Pedrosa",
+    "G. B. Samake",
+    "I. Palaz\u00f3n",
+    "U. L\u00f3pez",
+    "J. de Frutos",
+    "S. Camello",
+    "\u00c1. Garc\u00eda"
+   ],
+   "away": [
+    "A. Herrero",
+    "\u00c1. Pastor",
+    "\u00c1. Recio",
+    "J. Berrocal",
+    "O. Gonzalez",
+    "D. Larrubia",
+    "R. Rodr\u00edguez",
+    "P. Mart\u00ednez",
+    "J. Cruz",
+    "A. Ni\u00f1o",
+    "Chupete"
+   ]
+  }
+ },
  "laliga:564797": "2026-12-19T13:00:00Z"
 }

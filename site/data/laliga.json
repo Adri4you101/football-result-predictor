@@ -1,192 +1,7 @@
 {
- "updated": "2026-12-19T19:01:40Z",
+ "updated": "2026-12-20T12:01:44Z",
  "competition": "LaLiga",
  "matches": [
-  {
-   "id": 564793,
-   "start_utc": "2026-12-19T20:00:00Z",
-   "home": "Barcelona",
-   "away": "Real Sociedad",
-   "matchday": 17,
-   "prob": {
-    "1": 0.833,
-    "X": 0.1006,
-    "2": 0.0664
-   },
-   "model_prob": {
-    "1": 0.8418,
-    "X": 0.0972,
-    "2": 0.061
-   },
-   "top3": [
-    {
-     "score": "3-0",
-     "p": 0.0769
-    },
-    {
-     "score": "3-1",
-     "p": 0.0762
-    },
-    {
-     "score": "4-0",
-     "p": 0.071
-    }
-   ],
-   "best": {
-    "score": "3-1",
-    "expected_points": 2.1,
-    "most_likely": "3-0"
-   },
-   "partner": {
-    "score": "3-0",
-    "expected_points": 2.09
-   },
-   "split": [],
-   "lambda": {
-    "home": 3.696,
-    "away": 0.991
-   },
-   "rho": -0.0558,
-   "model_weight": 0.5,
-   "odds": {
-    "1": 1.14,
-    "X": 9.44,
-    "2": 14.3
-   },
-   "profile": {
-    "home": {
-     "gf_home": 3.6,
-     "ga_home": 1.2,
-     "last5": "WWWWW"
-    },
-    "away": {
-     "gf_away": 1.8,
-     "ga_away": 2.1,
-     "last5": "LLLLW"
-    }
-   },
-   "knockout": null,
-   "scored_after": "90",
-   "draw": {
-    "prob": 0.0972,
-    "level": "low",
-    "points_1_1": 0.4,
-    "gap_1_1": 1.69
-   },
-   "trial": {
-    "model": "1X2 odds + over/under 2.5",
-    "score": "3-1",
-    "expected_points": 2.1
-   },
-   "preview": {
-    "headline": "Barcelona (1st) host Real Sociedad (6th); Barcelona start as favourites.",
-    "form": [
-     "Barcelona are top with 48 points from 17 matches (68 goals scored and 18 conceded). In their last 5 matches they have 5 wins, 0 draws and 0 defeats (WWWWW). They have won 7 in a row.",
-     "Real Sociedad are 6th with 25 points from 17 matches (28 goals scored and 34 conceded). In their last 5 matches they have 1 win, 0 draws and 4 defeats (LLLLW). They are 3 matches without a win away."
-    ],
-    "h2h": "In their last 5 meetings, Barcelona won 3, Real Sociedad 2 and there were 0 draws. The most recent: Real Sociedad 2-1 Barcelona. Barcelona won the last 3 played at their ground.",
-    "stats": [
-     "Barcelona average 7.9 shots on target per match at home (home sides' average: 5.2).",
-     "Barcelona average 8.2 corners per match at home (home sides' average: 5.6).",
-     "Real Sociedad average 7.1 corners per match away from home (away sides' average: 4.4).",
-     "Real Sociedad concede 7.1 shots on target per match away from home (home sides' average: 5.2)."
-    ],
-    "probability": "Barcelona win 83%, draw 10%, Real Sociedad win 7%."
-   },
-   "lineup": {
-    "status": "confirmed",
-    "home": {
-     "formation": "4-3-3",
-     "starters": [
-      "J. García",
-      "J. Koundé",
-      "P. Cubarsí",
-      "E. García",
-      "G. Martín",
-      "F. López",
-      "Rodri",
-      "D. Olmo",
-      "K. Adeyemi",
-      "Raphinha",
-      "A. Gordon"
-     ],
-     "missing": {
-      "attack": [
-       "Pedri"
-      ],
-      "defence": [
-       "J. Cancelo"
-      ]
-     },
-     "absences": [
-      {
-       "name": "A. Christensen",
-       "reason": "injury (Physical Discomfort)"
-      },
-      {
-       "name": "F. de Jong",
-       "reason": "injury (Calf Injury)"
-      },
-      {
-       "name": "H. Abdelkarim",
-       "reason": "injury (Thigh Injury)"
-      },
-      {
-       "name": "L. Yamal",
-       "reason": "injury (Muscle Injury)"
-      },
-      {
-       "name": "Pedri",
-       "reason": "injury (Muscle Injury)"
-      },
-      {
-       "name": "R. Bardghji",
-       "reason": "injury (Cruciate Ligament Injury)"
-      }
-     ]
-    },
-    "away": {
-     "formation": "4-4-2",
-     "starters": [
-      "Á. Remiro",
-      "H. Fort",
-      "J. Martin",
-      "M. Sarr",
-      "S. Gómez",
-      "L. Sučić",
-      "B. Turrientes",
-      "J. Gorrotxategi",
-      "G. Guedes",
-      "T. Kubo",
-      "M. Oyarzabal"
-     ],
-     "missing": {
-      "attack": [
-       "O. S. Óskarsson",
-       "C. Soler"
-      ],
-      "defence": [
-       "J. Aramburu"
-      ]
-     },
-     "absences": [
-      {
-       "name": "Á. Odriozola",
-       "reason": "injury (Cruciate Ligament Injury)"
-      },
-      {
-       "name": "A. Barrenetxea",
-       "reason": "injury (Hamstring Injury)"
-      },
-      {
-       "name": "J. Ochieng",
-       "reason": "injury (Ankle Injury)"
-      }
-     ]
-    }
-   },
-   "odds_source": "bsd"
-  },
   {
    "id": 564795,
    "start_utc": "2026-12-20T13:00:00Z",
@@ -194,37 +9,37 @@
    "away": "Málaga",
    "matchday": 17,
    "prob": {
-    "1": 0.5965,
-    "X": 0.2249,
-    "2": 0.1786
+    "1": 0.6204,
+    "X": 0.2168,
+    "2": 0.1628
    },
    "model_prob": {
-    "1": 0.6251,
-    "X": 0.2201,
-    "2": 0.1548
+    "1": 0.637,
+    "X": 0.216,
+    "2": 0.147
    },
    "top3": [
     {
      "score": "2-0",
-     "p": 0.1192
+     "p": 0.1214
     },
     {
      "score": "1-0",
-     "p": 0.1144
+     "p": 0.1166
     },
     {
      "score": "1-1",
-     "p": 0.1047
+     "p": 0.1028
     }
    ],
    "best": {
     "score": "1-0",
-    "expected_points": 1.83,
+    "expected_points": 1.86,
     "most_likely": "2-0"
    },
    "partner": {
     "score": "2-0",
-    "expected_points": 1.8
+    "expected_points": 1.84
    },
    "split": [],
    "lambda": {
@@ -234,9 +49,9 @@
    "rho": -0.0558,
    "model_weight": 0.5,
    "odds": {
-    "1": 1.58,
-    "X": 4.19,
-    "2": 5.28
+    "1": 1.52,
+    "X": 4.35,
+    "2": 5.79
    },
    "profile": {
     "home": {
@@ -253,15 +68,15 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2201,
+    "prob": 0.216,
     "level": "low",
-    "points_1_1": 0.97,
-    "gap_1_1": 0.85
+    "points_1_1": 0.96,
+    "gap_1_1": 0.91
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
     "score": "2-1",
-    "expected_points": 1.73
+    "expected_points": 1.77
    },
    "preview": {
     "headline": "Rayo Vallecano (14th) host Málaga (20th); Rayo Vallecano start as favourites.",
@@ -276,24 +91,41 @@
      "Málaga average 2.1 shots on target per match away from home (away sides' average: 4.2).",
      "Málaga: 3 of their 8 matches away from home had over 2.5 goals."
     ],
-    "probability": "Rayo Vallecano win 60%, draw 22%, Málaga win 18%."
+    "probability": "Rayo Vallecano win 62%, draw 22%, Málaga win 16%.",
+    "news": [
+     "Rayo Vallecano: out: Alemão (muscle injury), A. Batalla (broken leg), F. Lejeune (muscle injury), L. Felipe (cruciate ligament injury), P. Díaz (suspended).",
+     "Málaga: out: A. Ochoa (meniscus injury), C. Dotor (muscle injury), C. Puga (suspended), D. Lorenzo (calf injury), D. Murillo (muscle injury), J. Salinas (broken nose), J. Lobete (cruciate ligament injury), R. Garrido (hamstring injury)."
+    ]
    },
    "lineup": {
-    "status": "predicted",
+    "status": "confirmed",
     "home": {
-     "formation": "4-2-3-1",
+     "formation": "4-3-3",
      "starters": [
       "E. Audero",
-      "A. Pedrosa",
-      "M. Sadick",
-      "P. Fernández",
       "A. Rațiu",
+      "M. Sadick",
       "P. I. Ciss",
-      "U. López",
-      "Á. García",
+      "A. Pedrosa",
+      "G. B. Samake",
       "I. Palazón",
+      "U. López",
       "J. de Frutos",
-      "S. Camello"
+      "S. Camello",
+      "Á. García"
+     ],
+     "numbers": [
+      25,
+      2,
+      15,
+      6,
+      17,
+      36,
+      7,
+      8,
+      19,
+      10,
+      18
      ],
      "missing": {
       "attack": [
@@ -327,19 +159,32 @@
      ]
     },
     "away": {
-     "formation": "5-4-1",
+     "formation": "4-4-2",
      "starters": [
       "A. Herrero",
-      "E. Galilea",
-      "F. Calero",
-      "Á. Recio",
-      "A. Aznou",
       "Á. Pastor",
-      "J. Muñoz",
-      "I. Merino",
-      "J. Cajuste",
+      "Á. Recio",
+      "J. Berrocal",
+      "O. Gonzalez",
       "D. Larrubia",
-      "A. Niño"
+      "R. Rodríguez",
+      "P. Martínez",
+      "J. Cruz",
+      "A. Niño",
+      "Chupete"
+     ],
+     "numbers": [
+      1,
+      5,
+      15,
+      25,
+      26,
+      10,
+      14,
+      18,
+      19,
+      21,
+      9
      ],
      "missing": {
       "attack": [
@@ -349,6 +194,10 @@
       "defence": []
      },
      "absences": [
+      {
+       "name": "A. Ochoa",
+       "reason": "injury (Meniscus Injury)"
+      },
       {
        "name": "C. Dotor",
        "reason": "injury (Muscle Injury)"
@@ -364,6 +213,10 @@
       {
        "name": "D. Murillo",
        "reason": "injury (Muscle Injury)"
+      },
+      {
+       "name": "J. Salinas",
+       "reason": "injury (Broken Nose)"
       },
       {
        "name": "J. Lobete",
@@ -385,37 +238,37 @@
    "away": "Atlético de Madrid",
    "matchday": 17,
    "prob": {
-    "1": 0.2534,
-    "X": 0.2741,
-    "2": 0.4725
+    "1": 0.2523,
+    "X": 0.2851,
+    "2": 0.4626
    },
    "model_prob": {
-    "1": 0.2723,
-    "X": 0.2705,
-    "2": 0.4572
+    "1": 0.2717,
+    "X": 0.276,
+    "2": 0.4523
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1287
+     "p": 0.1313
     },
     {
      "score": "0-1",
-     "p": 0.0974
+     "p": 0.0964
     },
     {
      "score": "1-2",
-     "p": 0.0946
+     "p": 0.0936
     }
    ],
    "best": {
     "score": "0-1",
-    "expected_points": 1.43,
+    "expected_points": 1.42,
     "most_likely": "1-1"
    },
    "partner": {
     "score": "1-2",
-    "expected_points": 1.42
+    "expected_points": 1.41
    },
    "split": [],
    "lambda": {
@@ -425,9 +278,9 @@
    "rho": -0.0558,
    "model_weight": 0.5,
    "odds": {
-    "1": 3.71,
-    "X": 3.43,
-    "2": 1.99
+    "1": 3.74,
+    "X": 3.31,
+    "2": 2.04
    },
    "profile": {
     "home": {
@@ -444,10 +297,10 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2705,
+    "prob": 0.276,
     "level": "medium",
-    "points_1_1": 1.2,
-    "gap_1_1": 0.23
+    "points_1_1": 1.22,
+    "gap_1_1": 0.19
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
@@ -465,9 +318,13 @@
      "Celta average 3.1 corners per match at home (home sides' average: 5.6).",
      "Celta's matches at home average 2.2 goals (league: 3.1).",
      "Atlético de Madrid average 5.8 shots on target per match away from home (away sides' average: 4.2).",
-     "Atlético de Madrid average 5.9 corners per match away from home (away sides' average: 4.4)."
+     "Atlético de Madrid: 7 of their 9 matches away from home had over 2.5 goals."
     ],
-    "probability": "Celta win 25%, draw 27%, Atlético de Madrid win 47%."
+    "probability": "Celta win 25%, draw 29%, Atlético de Madrid win 46%.",
+    "news": [
+     "Celta: out: A. Febas (suspended), A. Núñez (appendicitis), B. Iglesias (muscle injury), I. Aspas (hamstring injury), S. Cáceres (thigh injury); usual starters not in the predicted XI: H. Álvarez, F. Jutglà, J. Rueda.",
+     "Atlético de Madrid: out: A. Lookman (knee injury), A. Sørloth (muscle injury), A. Baena (groin injury), M. Hjulmand (thigh injury); usual starters not in the predicted XI: K. Lee."
+    ]
    },
    "lineup": {
     "status": "predicted",
@@ -486,6 +343,19 @@
       "P. Durán",
       "H. González"
      ],
+     "numbers": [
+      13,
+      3,
+      18,
+      4,
+      22,
+      20,
+      30,
+      6,
+      19,
+      11,
+      16
+     ],
      "missing": {
       "attack": [
        "H. Álvarez",
@@ -502,6 +372,10 @@
       {
        "name": "A. Núñez",
        "reason": "injury (Appendicitis)"
+      },
+      {
+       "name": "B. Iglesias",
+       "reason": "injury (Muscle Injury)"
       },
       {
        "name": "I. Aspas",
@@ -527,6 +401,19 @@
       "G. Simeone",
       "J. David",
       "J. Álvarez"
+     ],
+     "numbers": [
+      13,
+      18,
+      17,
+      24,
+      14,
+      22,
+      6,
+      8,
+      20,
+      15,
+      19
      ],
      "missing": {
       "attack": [
@@ -564,32 +451,32 @@
    "away": "Levante",
    "matchday": 17,
    "prob": {
-    "1": 0.392,
-    "X": 0.3015,
-    "2": 0.3065
+    "1": 0.3949,
+    "X": 0.3006,
+    "2": 0.3045
    },
    "model_prob": {
-    "1": 0.3789,
-    "X": 0.3079,
-    "2": 0.3132
+    "1": 0.3804,
+    "X": 0.3074,
+    "2": 0.3122
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1394
+     "p": 0.1392
     },
     {
      "score": "1-0",
-     "p": 0.131
+     "p": 0.1315
     },
     {
      "score": "0-0",
-     "p": 0.1274
+     "p": 0.1271
     }
    ],
    "best": {
     "score": "1-0",
-    "expected_points": 1.37,
+    "expected_points": 1.38,
     "most_likely": "1-1"
    },
    "partner": {
@@ -603,15 +490,15 @@
     }
    ],
    "lambda": {
-    "home": 1.094,
+    "home": 1.095,
     "away": 1.006
    },
    "rho": -0.0558,
    "model_weight": 0.5,
    "odds": {
-    "1": 2.4,
-    "X": 3.12,
-    "2": 3.07
+    "1": 2.39,
+    "X": 3.14,
+    "2": 3.1
    },
    "profile": {
     "home": {
@@ -628,10 +515,10 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.3079,
+    "prob": 0.3074,
     "level": "high",
     "points_1_1": 1.34,
-    "gap_1_1": 0.03
+    "gap_1_1": 0.04
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
@@ -649,9 +536,13 @@
      "Getafe average 3.5 shots on target per match at home (home sides' average: 5.2).",
      "Getafe: 3 of their 8 matches at home had over 2.5 goals.",
      "Levante average 1.9 shots on target per match away from home (away sides' average: 4.2).",
-     "Levante average 3.1 corners per match away from home (away sides' average: 4.4)."
+     "Levante's matches away from home average 1.9 goals (league: 3.1)."
     ],
-    "probability": "Getafe win 39%, draw 30%, Levante win 31%."
+    "probability": "Getafe win 39%, draw 30%, Levante win 30%.",
+    "news": [
+     "Getafe: out: C. Uche (cruciate ligament injury), D. Carvajal (muscle injury), Davinchi (suspended), J. I. Valou (knee injury), K. Femenía (muscle injury), O. Mangala (muscle injury).",
+     "Levante: out: D. Requena (suspended), H. Sotelo (suspended), J. Toljan (hamstring injury), M. Sánchez (cruciate ligament injury), O. Rey (muscle injury); usual starters not in the predicted XI: I. Romero."
+    ]
    },
    "lineup": {
     "status": "predicted",
@@ -659,22 +550,33 @@
      "formation": "4-4-2",
      "starters": [
       "D. Soria",
-      "A. García",
-      "S. Sazonov",
-      "Djené",
+      "J. Mojica",
       "N. Gudelj",
+      "Z. Romero",
+      "A. García",
+      "A. Risco",
       "M. Martín",
       "F. Serrano",
       "R. Terrats",
-      "A. Risco",
       "E. Ünal",
       "M. Satriano"
      ],
+     "numbers": [
+      13,
+      22,
+      8,
+      24,
+      21,
+      28,
+      6,
+      16,
+      11,
+      19,
+      10
+     ],
      "missing": {
       "attack": [],
-      "defence": [
-       "J. Mojica"
-      ]
+      "defence": []
      },
      "absences": [
       {
@@ -718,6 +620,19 @@
       "R. Brugué",
       "P. Ratkov"
      ],
+     "numbers": [
+      13,
+      33,
+      2,
+      4,
+      29,
+      24,
+      8,
+      18,
+      17,
+      7,
+      10
+     ],
      "missing": {
       "attack": [
        "D. Requena",
@@ -758,27 +673,27 @@
    "away": "Elche",
    "matchday": 17,
    "prob": {
-    "1": 0.5254,
-    "X": 0.2598,
-    "2": 0.2148
+    "1": 0.5246,
+    "X": 0.2608,
+    "2": 0.2146
    },
    "model_prob": {
-    "1": 0.4949,
-    "X": 0.2652,
-    "2": 0.2399
+    "1": 0.4945,
+    "X": 0.2657,
+    "2": 0.2398
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1264
+     "p": 0.1267
     },
     {
      "score": "1-0",
-     "p": 0.1128
+     "p": 0.1126
     },
     {
      "score": "2-1",
-     "p": 0.0985
+     "p": 0.0984
     }
    ],
    "best": {
@@ -798,9 +713,9 @@
    "rho": -0.0558,
    "model_weight": 0.5,
    "odds": {
-    "1": 1.79,
+    "1": 1.8,
     "X": 3.62,
-    "2": 4.38
+    "2": 4.4
    },
    "profile": {
     "home": {
@@ -817,10 +732,10 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2652,
+    "prob": 0.2657,
     "level": "medium",
-    "points_1_1": 1.17,
-    "gap_1_1": 0.4
+    "points_1_1": 1.18,
+    "gap_1_1": 0.39
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
@@ -840,7 +755,11 @@
      "Elche: 3 of their 8 matches away from home had over 2.5 goals.",
      "Elche concede 4.2 shots on target per match away from home (home sides' average: 5.2)."
     ],
-    "probability": "Alavés win 53%, draw 26%, Elche win 21%."
+    "probability": "Alavés win 52%, draw 26%, Elche win 21%.",
+    "news": [
+     "Alavés: out: A. Guevara (head injury), A. Sivera (suspended), F. Garcés (cruciate ligament injury), H. N. Ramos (cruciate ligament injury), M. Rodriguez (cruciate ligament injury); usual starters not in the predicted XI: D. Suárez, J. Otto.",
+     "Elche: out: A. Boayar (physical discomfort), F. Buonanotte (suspended), F. Redondo (suspended), R. Sánchez (groin injury), T. Lemar (hamstring injury), Y. Santiago (knee injury); usual starters not in the predicted XI: G. Villar, B. Sangaré."
+    ]
    },
    "lineup": {
     "status": "predicted",
@@ -858,6 +777,19 @@
       "Á. Pérez",
       "T. Martínez",
       "M. Díaz"
+     ],
+     "numbers": [
+      13,
+      3,
+      16,
+      2,
+      14,
+      21,
+      8,
+      19,
+      7,
+      11,
+      9
      ],
      "missing": {
       "attack": [
@@ -906,6 +838,19 @@
       "F. Niño",
       "G. Diangana"
      ],
+     "numbers": [
+      1,
+      3,
+      23,
+      15,
+      17,
+      11,
+      47,
+      16,
+      21,
+      14,
+      19
+     ],
      "missing": {
       "attack": [
        "G. Villar"
@@ -916,6 +861,10 @@
       ]
      },
      "absences": [
+      {
+       "name": "A. Boayar",
+       "reason": "injury (Physical Discomfort)"
+      },
       {
        "name": "F. Buonanotte",
        "reason": "red card suspension"
@@ -931,6 +880,10 @@
       {
        "name": "T. Lemar",
        "reason": "injury (Hamstring Injury)"
+      },
+      {
+       "name": "Y. Santiago",
+       "reason": "injury (Knee Injury)"
       }
      ]
     }
@@ -944,37 +897,37 @@
    "away": "Real Madrid",
    "matchday": 17,
    "prob": {
-    "1": 0.0905,
-    "X": 0.1431,
-    "2": 0.7664
+    "1": 0.0797,
+    "X": 0.1346,
+    "2": 0.7857
    },
    "model_prob": {
-    "1": 0.1199,
-    "X": 0.1792,
-    "2": 0.7009
+    "1": 0.1146,
+    "X": 0.175,
+    "2": 0.7104
    },
    "top3": [
     {
      "score": "0-2",
-     "p": 0.1231
+     "p": 0.1248
     },
     {
      "score": "0-1",
-     "p": 0.1149
+     "p": 0.1165
     },
     {
      "score": "1-2",
-     "p": 0.1091
+     "p": 0.1106
     }
    ],
    "best": {
     "score": "0-1",
-    "expected_points": 2.01,
+    "expected_points": 2.04,
     "most_likely": "0-2"
    },
    "partner": {
     "score": "1-2",
-    "expected_points": 1.99
+    "expected_points": 2.02
    },
    "split": [],
    "lambda": {
@@ -984,9 +937,9 @@
    "rho": -0.0558,
    "model_weight": 0.5,
    "odds": {
-    "1": 10.42,
-    "X": 6.59,
-    "2": 1.23
+    "1": 11.92,
+    "X": 7.06,
+    "2": 1.21
    },
    "profile": {
     "home": {
@@ -1003,15 +956,15 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.1792,
+    "prob": 0.175,
     "level": "low",
-    "points_1_1": 0.79,
-    "gap_1_1": 1.22
+    "points_1_1": 0.78,
+    "gap_1_1": 1.26
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
     "score": "0-2",
-    "expected_points": 2.05
+    "expected_points": 2.1
    },
    "preview": {
     "headline": "Deportivo de La Coruña (11th) host Real Madrid (2nd); Real Madrid start as favourites.",
@@ -1024,9 +977,13 @@
      "Both teams scored in 7 of Deportivo de La Coruña's 8 matches at home.",
      "Deportivo de La Coruña concede 5.2 shots on target per match at home (away sides' average: 4.2).",
      "Real Madrid average 6.4 shots on target per match away from home (away sides' average: 4.2).",
-     "Real Madrid average 6.3 corners per match away from home (away sides' average: 4.4)."
+     "Real Madrid: 7 of their 9 matches away from home had over 2.5 goals."
     ],
-    "probability": "Deportivo de La Coruña win 9%, draw 14%, Real Madrid win 77%."
+    "probability": "Deportivo de La Coruña win 8%, draw 13%, Real Madrid win 79%.",
+    "news": [
+     "Deportivo de La Coruña: out: J. M. Giménez (suspended), N. Carrillo (muscle injury); usual starters not in the predicted XI: Y. Hernández, D. Mella.",
+     "Real Madrid: out: D. Huijsen (ligament injury), F. Valverde (achilles tendon injury), I. Konaté (muscle injury), R. Asencio (leg injury), Rodrygo (cruciate ligament injury); usual starters not in the predicted XI: A. Tchouaméni."
+    ]
    },
    "lineup": {
     "status": "predicted",
@@ -1034,16 +991,29 @@
      "formation": "4-4-2",
      "starters": [
       "L. Román",
-      "A. Altimira",
-      "M. Loureiro",
       "G. Quagliata",
+      "M. Loureiro",
       "A. Comas",
+      "A. Altimira",
+      "Angeliño",
       "M. Soriano",
-      "Yayo",
-      "R. López",
       "L. Amatucci",
+      "L. Cruz",
       "B. Nsongo",
       "P. Aubameyang"
+     ],
+     "numbers": [
+      13,
+      12,
+      15,
+      3,
+      2,
+      17,
+      21,
+      16,
+      19,
+      32,
+      7
      ],
      "missing": {
       "attack": [
@@ -1079,6 +1049,19 @@
       "A. Güler",
       "Y. Diomande",
       "K. Mbappé"
+     ],
+     "numbers": [
+      1,
+      17,
+      22,
+      3,
+      12,
+      5,
+      6,
+      7,
+      15,
+      25,
+      10
      ],
      "missing": {
       "attack": [
@@ -1122,37 +1105,37 @@
    "away": "Betis",
    "matchday": 17,
    "prob": {
-    "1": 0.4836,
-    "X": 0.2543,
-    "2": 0.2621
+    "1": 0.489,
+    "X": 0.2531,
+    "2": 0.2579
    },
    "model_prob": {
-    "1": 0.4568,
-    "X": 0.2619,
-    "2": 0.2813
+    "1": 0.4595,
+    "X": 0.2613,
+    "2": 0.2792
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1247
+     "p": 0.1244
     },
     {
      "score": "1-0",
-     "p": 0.1001
+     "p": 0.1007
     },
     {
      "score": "2-1",
-     "p": 0.0958
+     "p": 0.0964
     }
    ],
    "best": {
     "score": "1-0",
-    "expected_points": 1.44,
+    "expected_points": 1.45,
     "most_likely": "1-1"
    },
    "partner": {
     "score": "2-1",
-    "expected_points": 1.43
+    "expected_points": 1.44
    },
    "split": [],
    "lambda": {
@@ -1162,9 +1145,9 @@
    "rho": -0.0558,
    "model_weight": 0.5,
    "odds": {
-    "1": 1.94,
-    "X": 3.69,
-    "2": 3.58
+    "1": 1.92,
+    "X": 3.71,
+    "2": 3.64
    },
    "profile": {
     "home": {
@@ -1181,15 +1164,15 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2619,
+    "prob": 0.2613,
     "level": "medium",
     "points_1_1": 1.16,
-    "gap_1_1": 0.28
+    "gap_1_1": 0.29
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
     "score": "2-1",
-    "expected_points": 1.47
+    "expected_points": 1.49
    },
    "preview": {
     "headline": "Athletic Club (7th) host Betis (4th); Athletic Club start as favourites.",
@@ -1204,7 +1187,11 @@
      "Betis average 6.0 shots on target per match away from home (away sides' average: 4.2).",
      "Betis: 3 of their 8 matches away from home had over 2.5 goals."
     ],
-    "probability": "Athletic Club win 48%, draw 25%, Betis win 26%."
+    "probability": "Athletic Club win 49%, draw 25%, Betis win 26%.",
+    "news": [
+     "Athletic Club: out: G. Guruzeta (cruciate ligament injury), U. Eguíluz (cruciate ligament injury), Y. Álvarez (calf injury); usual starters not in the predicted XI: Á. Berenguer.",
+     "Betis: out: Antony (hamstring injury), D. Ceballos (muscle injury), G. Lo Celso (ligament injury), Natan (muscle injury), V. Gómez (back injury)."
+    ]
    },
    "lineup": {
     "status": "predicted",
@@ -1222,6 +1209,19 @@
       "P. Canales",
       "I. Williams",
       "J. V. Hurtado"
+     ],
+     "numbers": [
+      1,
+      17,
+      14,
+      4,
+      15,
+      24,
+      6,
+      10,
+      28,
+      9,
+      20
      ],
      "missing": {
       "attack": [
@@ -1258,6 +1258,19 @@
       "Isco",
       "J. Morante",
       "T. Parrott"
+     ],
+     "numbers": [
+      1,
+      11,
+      3,
+      5,
+      2,
+      18,
+      21,
+      10,
+      22,
+      27,
+      19
      ],
      "missing": {
       "attack": [

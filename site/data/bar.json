@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T19:01:40Z",
+ "updated": "2026-12-20T12:01:44Z",
  "weekend": {
   "saturday": "2026-12-19",
   "sunday": "2026-12-20"
@@ -14,18 +14,15 @@
    },
    "type": "exact",
    "pick": "0-2",
-   "prob": 0.1231
+   "prob": 0.1248
   },
   {
    "team": "Barcelona",
-   "match": {
-    "home": "Barcelona",
-    "away": "Real Sociedad",
-    "start_utc": "2026-12-19T20:00:00Z"
-   },
+   "match": null,
    "type": "exact",
-   "pick": "3-0",
-   "prob": 0.0769
+   "pick": null,
+   "prob": null,
+   "warning": "No pending LaLiga match this Saturday or Sunday (or it has already been played)"
   },
   {
    "team": "Cacereño",
@@ -36,19 +33,21 @@
    },
    "type": "1X2",
    "pick": "1",
-   "prob": 0.3807,
+   "prob": 0.3805,
    "prob_1x2": {
-    "1": 0.3807,
-    "X": 0.2708,
-    "2": 0.3484
+    "1": 0.3805,
+    "X": 0.2711,
+    "2": 0.3485
    },
    "historical_accuracy": {
     "since": "2026-07-01",
     "n": 161,
-    "model": 0.4099,
-    "always_home": 0.4286
+    "model": 0.4596,
+    "model_argmax": 0.4099,
+    "always_home": 0.4286,
+    "most_frequent": 0.4099
    }
   }
  ],
- "joint_prob": 0.0036
+ "joint_prob": null
 }
