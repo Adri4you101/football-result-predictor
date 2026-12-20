@@ -18,6 +18,15 @@ def _names(players: list[dict]) -> list[str]:
     return [(j.get("name") or s) if short.count(s) > 1 else s for j, s in zip(players, short)]
 
 
+def _number(j: dict) -> int | None:
+    """Shirt number, if BSD sends it (field name not confirmed yet: the usual ones are tried)."""
+    for k in ("jersey_number", "shirt_number", "number", "jersey"):
+        v = j.get(k)
+        if isinstance(v, (int, str)) and str(v).strip().isdigit():
+            return int(v)
+    return None
+
+
 def _date(e: dict) -> datetime:
     return datetime.fromisoformat(e["event_date"].replace("Z", "+00:00"))
 
@@ -95,6 +104,7 @@ def lineup_summary(lineup: dict, regs: list[dict], before: datetime) -> dict:
         out[side] = {
             "formation": b.get("formation"),
             "starters": _names(players),
+            "numbers": [_number(j) for j in players],
             "missing": missing(usual, {j["id"] for j in players}) if usual else {"attack": [], "defence": []},
             "absences": [_absence(j) for j in absent],
         }

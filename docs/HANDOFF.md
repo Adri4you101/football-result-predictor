@@ -5,7 +5,7 @@ Read this first when resuming in a new session. Talk to Adrián in Spanish; code
 ## State
 - Everything is on `main` and deployed: https://adri4you101.github.io/football-result-predictor/
 - Last feature commits: `5de9574` Copa scored at 90', `60dd20a` "split it" tag, `71c9fa7` "For your partner" block. CI green.
-- Tests: `.venv/bin/pytest` (213) and `node --test 'site/test/*.test.mjs'` (17).
+- Tests: `.venv/bin/pytest` (214) and `node --test 'site/test/*.test.mjs'` (18).
 
 ## Scoring rules in force
 - Win: 2 tendency / 3 goal difference / 6 exact. Draw: 3 tendency / 6 exact.

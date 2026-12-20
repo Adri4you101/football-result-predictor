@@ -99,3 +99,12 @@ def test_same_short_name_shows_full_name():
     assert len(set(starters)) == 11
     regs = records([{"id": 99, "event_date": T0.isoformat()}], {99: a})
     assert {n for n, _ in regs[0]["starters"].values()} >= {"Rubén García", "Raúl García"}
+
+
+def test_shirt_numbers_when_bsd_sends_them():
+    from frp.lineups import lineup_summary
+    a = _lineup(99, set(range(1, 12)))
+    for k, j in enumerate(a["lineups"]["home"]["players"]):
+        j["jersey_number"] = k + 1
+    r = lineup_summary(a, [], before=T0)
+    assert r["home"]["numbers"] == list(range(1, 12)) and r["away"]["numbers"] == [None] * 11
