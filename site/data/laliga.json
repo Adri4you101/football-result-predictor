@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T19:31:29Z",
+ "updated": "2026-12-21T19:41:34Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -9,37 +9,37 @@
    "away": "Betis",
    "matchday": 17,
    "prob": {
-    "1": 0.491,
-    "X": 0.2507,
-    "2": 0.2583
+    "1": 0.4947,
+    "X": 0.25,
+    "2": 0.2553
    },
    "model_prob": {
-    "1": 0.4605,
-    "X": 0.2601,
-    "2": 0.2794
+    "1": 0.4623,
+    "X": 0.2597,
+    "2": 0.278
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1239
+     "p": 0.1237
     },
     {
      "score": "1-0",
-     "p": 0.1009
+     "p": 0.1013
     },
     {
      "score": "2-1",
-     "p": 0.0966
+     "p": 0.097
     }
    ],
    "best": {
     "score": "1-0",
-    "expected_points": 1.45,
+    "expected_points": 1.46,
     "most_likely": "1-1"
    },
    "partner": {
     "score": "2-1",
-    "expected_points": 1.44
+    "expected_points": 1.45
    },
    "split": [],
    "lambda": {
@@ -49,9 +49,9 @@
    "rho": -0.0558,
    "model_weight": 0.5,
    "odds": {
-    "1": 1.92,
-    "X": 3.76,
-    "2": 3.65
+    "1": 1.91,
+    "X": 3.78,
+    "2": 3.7
    },
    "profile": {
     "home": {
@@ -68,15 +68,15 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2601,
+    "prob": 0.2597,
     "level": "medium",
     "points_1_1": 1.15,
-    "gap_1_1": 0.3
+    "gap_1_1": 0.31
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
     "score": "2-1",
-    "expected_points": 1.48
+    "expected_points": 1.49
    },
    "preview": {
     "headline": "Athletic Club (7th) host Betis (4th); Athletic Club start as favourites.",
