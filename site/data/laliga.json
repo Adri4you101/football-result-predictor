@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T19:41:34Z",
+ "updated": "2026-12-21T19:51:13Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -9,14 +9,14 @@
    "away": "Betis",
    "matchday": 17,
    "prob": {
-    "1": 0.4947,
+    "1": 0.496,
     "X": 0.25,
-    "2": 0.2553
+    "2": 0.254
    },
    "model_prob": {
-    "1": 0.4623,
+    "1": 0.463,
     "X": 0.2597,
-    "2": 0.278
+    "2": 0.2773
    },
    "top3": [
     {
@@ -25,11 +25,11 @@
     },
     {
      "score": "1-0",
-     "p": 0.1013
+     "p": 0.1015
     },
     {
      "score": "2-1",
-     "p": 0.097
+     "p": 0.0971
     }
    ],
    "best": {
@@ -49,9 +49,9 @@
    "rho": -0.0558,
    "model_weight": 0.5,
    "odds": {
-    "1": 1.91,
-    "X": 3.78,
-    "2": 3.7
+    "1": 1.9,
+    "X": 3.77,
+    "2": 3.71
    },
    "profile": {
     "home": {
@@ -91,7 +91,7 @@
      "Betis average 6.0 shots on target per match away from home (away sides' average: 4.2).",
      "Betis: 3 of their 8 matches away from home had over 2.5 goals."
     ],
-    "probability": "Athletic Club win 49%, draw 25%, Betis win 26%.",
+    "probability": "Athletic Club win 50%, draw 25%, Betis win 25%.",
     "news": [
      "Athletic Club: out: G. Guruzeta (cruciate ligament injury), U. Eguíluz (cruciate ligament injury), Y. Álvarez (calf injury); usual starters not in the XI: P. Canales, Á. Berenguer.",
      "Betis: out: Antony (hamstring injury), D. Ceballos (muscle injury), G. Lo Celso (ligament injury), P. Fornals (muscle injury), V. Gómez (back injury); usual starters not in the XI: F. Garcia, D. Llorente."
