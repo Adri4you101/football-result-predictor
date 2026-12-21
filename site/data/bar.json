@@ -1,20 +1,17 @@
 {
- "updated": "2026-12-20T19:51:11Z",
+ "updated": "2026-12-21T15:24:51Z",
  "weekend": {
-  "saturday": "2026-12-19",
-  "sunday": "2026-12-20"
+  "saturday": "2026-12-26",
+  "sunday": "2026-12-27"
  },
  "bets": [
   {
    "team": "Real Madrid",
-   "match": {
-    "home": "Deportivo de La Coruña",
-    "away": "Real Madrid",
-    "start_utc": "2026-12-20T20:00:00Z"
-   },
+   "match": null,
    "type": "exact",
-   "pick": "0-2",
-   "prob": 0.1251
+   "pick": null,
+   "prob": null,
+   "warning": "No pending LaLiga match this Saturday or Sunday (or it has already been played)"
   },
   {
    "team": "Barcelona",
@@ -26,15 +23,11 @@
   },
   {
    "team": "Cacereño",
-   "match": {
-    "home": "Cacereño",
-    "away": "CD Coria",
-    "start_utc": "2026-12-19T17:45:00Z"
-   },
+   "match": null,
    "type": "1X2",
    "pick": null,
    "prob": null,
-   "warning": "Already played: Cacereño 0-1 CD Coria"
+   "warning": "No match this Saturday or Sunday"
   }
  ],
  "joint_prob": null
