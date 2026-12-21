@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T15:24:51Z",
+ "updated": "2026-12-21T19:02:01Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -9,37 +9,37 @@
    "away": "Betis",
    "matchday": 17,
    "prob": {
-    "1": 0.4943,
-    "X": 0.2491,
-    "2": 0.2566
+    "1": 0.4903,
+    "X": 0.251,
+    "2": 0.2587
    },
    "model_prob": {
-    "1": 0.4621,
-    "X": 0.2593,
-    "2": 0.2786
+    "1": 0.4601,
+    "X": 0.2603,
+    "2": 0.2796
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1235
+     "p": 0.1239
     },
     {
      "score": "1-0",
-     "p": 0.1013
+     "p": 0.1009
     },
     {
      "score": "2-1",
-     "p": 0.0969
+     "p": 0.0965
     }
    ],
    "best": {
     "score": "1-0",
-    "expected_points": 1.46,
+    "expected_points": 1.45,
     "most_likely": "1-1"
    },
    "partner": {
     "score": "2-1",
-    "expected_points": 1.45
+    "expected_points": 1.44
    },
    "split": [],
    "lambda": {
@@ -49,9 +49,9 @@
    "rho": -0.0558,
    "model_weight": 0.5,
    "odds": {
-    "1": 1.91,
-    "X": 3.79,
-    "2": 3.68
+    "1": 1.92,
+    "X": 3.75,
+    "2": 3.64
    },
    "profile": {
     "home": {
@@ -68,15 +68,15 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2593,
+    "prob": 0.2603,
     "level": "medium",
     "points_1_1": 1.15,
-    "gap_1_1": 0.31
+    "gap_1_1": 0.3
    },
    "trial": {
     "model": "1X2 odds + over/under 2.5",
     "score": "2-1",
-    "expected_points": 1.49
+    "expected_points": 1.48
    },
    "preview": {
     "headline": "Athletic Club (7th) host Betis (4th); Athletic Club start as favourites.",
@@ -93,42 +93,43 @@
     ],
     "probability": "Athletic Club win 49%, draw 25%, Betis win 26%.",
     "news": [
-     "Athletic Club: out: G. Guruzeta (cruciate ligament injury), U. Eguíluz (cruciate ligament injury), Y. Álvarez (calf injury); usual starters not in the predicted XI: Á. Berenguer.",
-     "Betis: out: Antony (hamstring injury), D. Ceballos (muscle injury), G. Lo Celso (ligament injury), Natan (muscle injury), P. Fornals (muscle injury), V. Gómez (back injury)."
+     "Athletic Club: out: G. Guruzeta (cruciate ligament injury), U. Eguíluz (cruciate ligament injury), Y. Álvarez (calf injury); usual starters not in the XI: P. Canales, Á. Berenguer.",
+     "Betis: out: Antony (hamstring injury), D. Ceballos (muscle injury), G. Lo Celso (ligament injury), P. Fornals (muscle injury), V. Gómez (back injury); usual starters not in the XI: F. Garcia, D. Llorente."
     ]
    },
    "lineup": {
-    "status": "predicted",
+    "status": "confirmed",
     "home": {
      "formation": "4-2-3-1",
      "starters": [
       "U. Simón",
-      "Y. Berchiche",
-      "A. Laporte",
-      "A. Paredes",
       "H. Rincón",
+      "D. Vivian",
+      "A. Laporte",
+      "Y. Berchiche",
+      "I. R. d. Galarreta",
       "B. Gerenabarrena",
-      "B. Prados",
+      "R. Navarro",
+      "O. Sancet",
       "N. Williams",
-      "P. Canales",
-      "I. Williams",
-      "J. V. Hurtado"
+      "I. Williams"
      ],
      "numbers": [
       1,
-      17,
-      14,
-      4,
       15,
+      3,
+      14,
+      17,
+      16,
       24,
-      6,
+      23,
+      8,
       10,
-      28,
-      9,
-      20
+      9
      ],
      "missing": {
       "attack": [
+       "P. Canales",
        "Á. Berenguer"
       ],
       "defence": []
@@ -149,38 +150,41 @@
      ]
     },
     "away": {
-     "formation": "4-2-3-1",
+     "formation": "4-3-3",
      "starters": [
       "Á. Valles",
-      "F. Garcia",
-      "D. Llorente",
-      "M. Bartra",
       "H. Bellerín",
+      "M. Bartra",
+      "Natan",
+      "J. Firpo",
       "N. Deossa",
-      "M. Roca",
-      "A. Ezzalzouli",
       "Isco",
-      "J. Morante",
-      "T. Parrott"
+      "M. Roca",
+      "A. Ruibal",
+      "C. Hernández",
+      "A. Ezzalzouli"
      ],
      "numbers": [
       1,
-      11,
-      3,
-      5,
       2,
+      5,
+      4,
+      23,
       18,
-      21,
-      10,
       22,
-      27,
-      19
+      21,
+      24,
+      9,
+      10
      ],
      "missing": {
       "attack": [
        "Antony"
       ],
-      "defence": []
+      "defence": [
+       "F. Garcia",
+       "D. Llorente"
+      ]
      },
      "absences": [
       {
@@ -194,10 +198,6 @@
       {
        "name": "G. Lo Celso",
        "reason": "injury (Ligament Injury)"
-      },
-      {
-       "name": "Natan",
-       "reason": "injury (Muscle Injury)"
       },
       {
        "name": "P. Fornals",

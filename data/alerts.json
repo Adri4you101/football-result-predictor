@@ -1,6 +1,35 @@
 {
- "copa:401938070": "2026-12-17T20:00:00Z",
- "copa:401938083": "2026-12-17T20:00:00Z",
+ "laliga:564788": {
+  "start": "2026-12-21T20:00:00Z",
+  "xi": {
+   "home": [
+    "U. Sim\u00f3n",
+    "H. Rinc\u00f3n",
+    "D. Vivian",
+    "A. Laporte",
+    "Y. Berchiche",
+    "I. R. d. Galarreta",
+    "B. Gerenabarrena",
+    "R. Navarro",
+    "O. Sancet",
+    "N. Williams",
+    "I. Williams"
+   ],
+   "away": [
+    "\u00c1. Valles",
+    "H. Beller\u00edn",
+    "M. Bartra",
+    "Natan",
+    "J. Firpo",
+    "N. Deossa",
+    "Isco",
+    "M. Roca",
+    "A. Ruibal",
+    "C. Hern\u00e1ndez",
+    "A. Ezzalzouli"
+   ]
+  }
+ },
  "laliga:564789": {
   "start": "2026-12-20T17:30:00Z",
   "xi": {
