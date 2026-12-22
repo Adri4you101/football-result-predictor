@@ -188,3 +188,15 @@ def test_streaks_carry_goal_averages():
     assert [x["label"] for x in s] == ["Last 5 home", "Last 5", "Last 10"]
     assert s[0] == {"label": "Last 5 home", "form": "WL", "gf": 1.0, "ga": 0.5}
     assert s[1] == {"label": "Last 5", "form": "WDLL", "gf": 0.75, "ga": 1.25}
+
+
+def test_copa_uses_goal_odds_champions_does_not(context):
+    from frp.prediction import predict_espn
+    df, model, _, _ = context
+    goals = {("B", "C"): (1.8, 2.0)}
+    copa = _em("u", 20, "B", "C", "round-of-32", competition="Copa", odds=(2.0, 3.4, 3.6))
+    p = predict_espn(model, [copa], [copa], 0.5, df, "Copa", now=NOW, goal_odds=goals)["matches"][0]
+    assert p["goals_source"] == "market" and p["trial"] is not None
+    league = _em("c", 16, "B", "C", "league-phase", odds=(2.0, 3.4, 3.6))
+    p = predict_espn(model, [league], [league], 0.5, df, "Champions", now=NOW, goal_odds=goals)["matches"][0]
+    assert p["goals_source"] == "model" and p["trial"] is None

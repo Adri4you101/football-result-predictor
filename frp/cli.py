@@ -415,8 +415,9 @@ def _predict_espn(comp, now, train, cfg, model=None) -> int:
     ctx = _bsd_context(comp, upcoming)
     upcoming = [replace(p, odds=ctx[(p.home, p.away)]["odds"])
                 if ctx.get((p.home, p.away), {}).get("odds") else p for p in upcoming]
+    goal_odds = {k: c["goal_odds"] for k, c in ctx.items() if c.get("odds") and c.get("goal_odds")}
     data = predict_espn(model, upcoming, all_matches, cfg["model_weight"], train[train["competition"] == comp],
-                        comp, now=now)
+                        comp, now=now, goal_odds=goal_odds)
     _set_lineups(data, ctx, "espn")
     _add_cup_previews(data, comp, train, now.date())
     _add_news(data)

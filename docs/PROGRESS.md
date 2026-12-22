@@ -4,6 +4,7 @@
 **Phase:** phase 1 (LaLiga) in production since 2026-12-07: https://adri4you101.github.io/football-result-predictor/ (daily `predictions` workflow at 06:17 UTC, with the football-data.org token).
 
 ## Done
+- 2026-12-22 — Market goals model measured on Champions League and Copa (`experiments/knockouts/market_goals.py`, `docs/research/CUP_MARKET_GOALS.md`): adopted in the Copa (log-likelihood +0.133, points level), not in the Champions League (−0.127 pts/match, borderline).
 - 2026-12-22 — Website deploy retries once after 90 s if `deploy-pages` fails (GitHub's "No artifacts named github-pages" error left today's routing fix undeployed).
 - 2026-12-22 — Bar pool: Madrid and Barça exact scores from the same matrix as the LaLiga website (1X2 + over/under 2.5 when there are goal odds). Backtest report (`EVALUATION.md`) now measures real production (`evaluate_production`): 2026/27 1.97 pts/match vs 1.73 for the old blend (162 matches); 2025/26 1.79 vs 1.84 (380). Noise at that size, both directions.
 - 2026-12-22 — Website stays on your tab: the title/"‹" link goes back to the current tab's list (it pointed to `#/`, i.e. LaLiga), and opening the website without a tab in the URL lands on the last tab visited (`localStorage`). `parseRoute` in `site/format.js`, tests in `site/test/route.test.mjs`.

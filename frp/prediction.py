@@ -151,10 +151,16 @@ def _type(p) -> str:
     return {1: "first_leg", 2: "second_leg"}.get(p.leg, "single")
 
 
+# Competitions (besides LaLiga) whose goals come from the 1X2 + over/under 2.5 odds when there are goal odds:
+# Copa yes (exact-score likelihood +0.13, points level); Champions League no (−0.13 pts/match, borderline).
+# docs/research/CUP_MARKET_GOALS.md
+MARKET_GOALS_CUPS = {"Copa"}
+
+
 def predict_espn(model: DCModel, upcoming: list, all_matches: list, model_weight: float, history: pd.DataFrame,
-                 competition: str, now: datetime | None = None) -> dict:
+                 competition: str, now: datetime | None = None, goal_odds: dict | None = None) -> dict:
     """Champions League: Kicktipp scores after extra time and penalties (shootout goals are added).
-    Copa: scored at 90' (`SCORED_AT_90`)."""
+    Copa: scored at 90' (`SCORED_AT_90`). `goal_odds` (over, under 2.5) are only used in `MARKET_GOALS_CUPS`."""
     from frp.evaluation import match_matrix
     from frp.model.knockout import SCORED_AT_90
     scored_after = "90" if competition in SCORED_AT_90 else "penalties"
@@ -166,8 +172,9 @@ def predict_espn(model: DCModel, upcoming: list, all_matches: list, model_weight
         lh, la = (extra_time[0], extra_time[1]) if extra_time else lambdas(model, p.home, p.away, p.competition, p.neutral)
         knockout = {"type": _type(p), "first_leg": f"{first_leg[0]}-{first_leg[1]}" if first_leg else None,
                     "warning": warning, "extra_time": extra_time[2] if extra_time else None}
+        goals = (goal_odds or {}).get((p.home, p.away)) if competition in MARKET_GOALS_CUPS else None
         out.append(_entry(p.id, p.start_utc, p.home, p.away, None, m90, lh, la, model.rho, p.odds,
-                          model_weight, hist, extra_time, knockout, scored_after, with_draw=False))
+                          model_weight, hist, extra_time, knockout, scored_after, goal_odds=goals, with_draw=False))
     return {"updated": _iso(now), "competition": competition, "matches": out}
 
 
