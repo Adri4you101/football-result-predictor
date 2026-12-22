@@ -66,11 +66,12 @@ def bar_prediction(bets: list[dict], wknd: tuple[date, date], now: datetime) -> 
 
 
 def build_bar(laliga_matches, laliga_model, odds: dict, model_weight: float, rfef_matches, rfef_model,
-              now: datetime, rfef_accuracy: dict | None = None) -> dict:
-    """The three bets of the weekend. Madrid and Barça: LaLiga matrix blended with the odds (like the website);
+              now: datetime, rfef_accuracy: dict | None = None, goal_odds: dict | None = None) -> dict:
+    """The three bets of the weekend. Madrid and Barça: the same matrix as the LaLiga website (from the 1X2 and
+    over/under 2.5 odds when there are goal odds, else Dixon-Coles blended with the 1X2 odds);
     Cacereño: Dixon-Coles of Primera RFEF group 1 (no odds)."""
     from frp.model.dixon_coles import lambdas, matrix
-    from frp.model.market import blend, implied_probs
+    from frp.model.market import blend, implied_probs, market_goals_matrix, prob_over25
 
     wknd = weekend(now)
     bets = []
@@ -80,9 +81,11 @@ def build_bar(laliga_matches, laliga_model, odds: dict, model_weight: float, rfe
             bets.append({"team": team, "match": None, "type": "exact", "pick": None, "prob": None,
                          "warning": "No pending LaLiga match this Saturday or Sunday (or it has already been played)"})
             continue
-        c = odds.get((p.home, p.away))
-        m = blend(matrix(*lambdas(laliga_model, p.home, p.away), laliga_model.rho),
-                  implied_probs(*c) if c else None, model_weight)
+        c, g = odds.get((p.home, p.away)), (goal_odds or {}).get((p.home, p.away))
+        p_market = implied_probs(*c) if c else None
+        m = market_goals_matrix(p_market, prob_over25(*g) if g else None)
+        if m is None:
+            m = blend(matrix(*lambdas(laliga_model, p.home, p.away), laliga_model.rho), p_market, model_weight)
         pick, prob = exact_bet(m)
         bets.append({"team": team, "match": match_info(p), "type": "exact", "pick": pick,
                      "prob": round(prob, 4)})

@@ -343,6 +343,7 @@ def _bsd_context(comp: str, matches: list) -> dict:
 
 
 _LALIGA_ODDS: dict = {}  # the ones LaLiga uses in this run; the bar pool uses the same
+_LALIGA_GOAL_ODDS: dict = {}  # over/under 2.5 odds LaLiga uses in this run (same pairing as the 1X2)
 _LALIGA_FITS: dict = {}  # LaLiga-only model of this run (LaLiga and the bar pool share it)
 
 
@@ -384,6 +385,8 @@ def _predict_laliga(now, hist, cfg) -> int:
                 goal_odds.pop(key, None)
     _LALIGA_ODDS.clear()
     _LALIGA_ODDS.update(odds)
+    _LALIGA_GOAL_ODDS.clear()
+    _LALIGA_GOAL_ODDS.update(goal_odds)
     data = predict(model, matches, odds, cfg["model_weight"], hist, now=now, goal_odds=goal_odds)
     _add_previews(data)
     _set_lineups(data, ctx, "co.uk")
@@ -463,7 +466,7 @@ def _predict_bar(now, hist, cfg) -> int:
     from frp.config import secret
     from frp.model.dixon_coles import fit
     from frp.prediction import write_json_atomic
-    from frp.sources.fdorg import matches_from_fixtures, upcoming_matches, upcoming_odds
+    from frp.sources.fdorg import matches_from_fixtures, upcoming_goal_odds, upcoming_matches, upcoming_odds
 
     from datetime import timedelta
     token = secret("FOOTBALL_DATA_ORG_TOKEN")
@@ -475,9 +478,12 @@ def _predict_bar(now, hist, cfg) -> int:
     except Exception as e:
         print(f"Bar: no Primera RFEF data ({type(e).__name__}: {e})")
         rfef, rfef_model, accuracy = [], None, None
-    data = build_bar(matches, _laliga_fit(hist, now.date(), cfg["xi"]),
-                     dict(_LALIGA_ODDS) or upcoming_odds(RAW / "fixtures.csv"), cfg["model_weight"],
-                     rfef, rfef_model, now, rfef_accuracy=accuracy)
+    if _LALIGA_ODDS:
+        odds, goal_odds = dict(_LALIGA_ODDS), dict(_LALIGA_GOAL_ODDS)
+    else:
+        odds, goal_odds = upcoming_odds(RAW / "fixtures.csv"), upcoming_goal_odds(RAW / "fixtures.csv")
+    data = build_bar(matches, _laliga_fit(hist, now.date(), cfg["xi"]), odds, cfg["model_weight"],
+                     rfef, rfef_model, now, rfef_accuracy=accuracy, goal_odds=goal_odds)
     write_json_atomic(data, OUTPUT.with_name("bar.json"))
     return sum(a["pick"] is not None for a in data["bets"])
 

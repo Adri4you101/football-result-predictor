@@ -119,3 +119,21 @@ def test_cacereno_renamed_at_the_source():
     rfef = [RfefMatch("9", _utc(2026, 12, 13, 11), "B", "CP Cacereno SAD", None, None, 16)]
     cac = _cacereno_bet(rfef, object(), (date(2026, 12, 12), date(2026, 12, 13)), None)
     assert "doesn't appear" in cac["warning"] and cac["pick"] is None
+
+
+def test_build_bar_uses_goal_odds_like_the_website():
+    from datetime import timedelta
+
+    from synthetic import simulate
+
+    from frp.bar import build_bar, exact_bet
+    from frp.model.dixon_coles import fit
+    from frp.model.market import implied_probs, market_goals_matrix, prob_over25
+    df = simulate()
+    m = fit(df, ref_date=df.date.max() + timedelta(days=1))
+    laliga = [Match(2, _utc(2026, 12, 13, 15), "Barcelona", "Weak", 16)]
+    odds, goals = {("Barcelona", "Weak"): (1.3, 5.5, 9.0)}, {("Barcelona", "Weak"): (1.4, 2.9)}
+    d = build_bar(laliga, m, odds, 0.5, [], None, _utc(2026, 12, 8, 6), goal_odds=goals)
+    pick, prob = exact_bet(market_goals_matrix(implied_probs(1.3, 5.5, 9.0), prob_over25(1.4, 2.9)))
+    barca = d["bets"][1]
+    assert barca["pick"] == pick and barca["prob"] == pytest.approx(prob, abs=1e-4)
