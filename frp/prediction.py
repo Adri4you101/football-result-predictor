@@ -9,7 +9,7 @@ import pandas as pd
 
 from frp.kicktipp import best_prediction, partner_score, split_options
 from frp.model.dixon_coles import DCModel, lambdas, matrix
-from frp.model.market import blend, draw_level, implied_probs, market_goals_matrix, prob_1x2, prob_over25
+from frp.model.market import blend, draw_level, implied_probs, market_goals_params, prob_1x2, prob_over25
 from frp.sources.fdorg import Match
 
 PROFILE_LAST_MATCHES = 10
@@ -60,19 +60,25 @@ def _draw(m90: np.ndarray, best_ep: float) -> dict:
             "gap_1_1": round(max(best_ep - ep_11, 0.0), 2)}
 
 
-def _trial(p_market, goal_odds) -> dict | None:
-    """Candidate model "1X2 odds + over/under 2.5" (being tracked; see docs/research/MODELS.md)."""
-    m = market_goals_matrix(p_market, prob_over25(*goal_odds) if goal_odds else None)
-    if m is None:
-        return None
+def _previous(m: np.ndarray) -> dict:
+    """The model used before 2026-12-22 (Dixon-Coles blended with the 1X2 odds), kept for comparison."""
     (i, j), ep = best_prediction(m)
-    return {"model": "1X2 odds + over/under 2.5", "score": _score(i, j), "expected_points": round(ep, 2)}
+    return {"model": "Dixon-Coles + 1X2 odds (previous model)", "score": _score(i, j), "expected_points": round(ep, 2)}
 
 
 def _entry(id_, start_utc, home, away, matchday, m90, lh, la, rho, odds, model_weight, hist,
            extra_time=None, knockout=None, scored_after="90", goal_odds=None, with_draw=True) -> dict:
     from frp.model.knockout import final_matrix
     p_market = implied_probs(*odds) if odds else None
+    # With over/under 2.5 odds the goals come from the market ("1X2 + over/under 2.5": better exact-score
+    # likelihood than the Dixon-Coles blend in every season, docs/research/ASIAN_HANDICAP.md). The website rebuilds
+    # the matrix from lambda and rho, and the blend leaves this matrix unchanged (its 1X2 already is the market's).
+    market = None if extra_time else market_goals_params(p_market, prob_over25(*goal_odds) if goal_odds else None)
+    previous = None
+    if market:
+        previous = _previous(blend(m90, p_market, model_weight))
+        lh, la, rho = market
+        m90 = matrix(lh, la, rho)
     m = blend(m90, p_market, model_weight)  # odds = 1X2 at 90'
     m_90 = m
     if extra_time:
@@ -106,7 +112,8 @@ def _entry(id_, start_utc, home, away, matchday, m90, lh, la, rho, odds, model_w
         "knockout": knockout,
         "scored_after": scored_after,
         "draw": _draw(m_90, ep) if (with_draw and not extra_time) else None,
-        "trial": None if extra_time else _trial(p_market, goal_odds),
+        "goals_source": "market" if market else "model",
+        "trial": previous,
     }
 
 

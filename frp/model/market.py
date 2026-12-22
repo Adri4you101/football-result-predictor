@@ -55,9 +55,9 @@ def prob_over25(c_over, c_under) -> float | None:
     return a / (a + b)
 
 
-def market_goals_matrix(p_1x2: Prob1X2 | None, p_over25: float | None) -> np.ndarray | None:
-    """Dixon-Coles whose P(1), P(2) and P(over 2.5) match the market's ("trial" model,
-    see docs/research/MODELS.md). None if odds are missing."""
+def market_goals_params(p_1x2: Prob1X2 | None, p_over25: float | None) -> tuple[float, float, float] | None:
+    """(λ home, λ away, ρ) of the Dixon-Coles whose P(1), P(2) and P(over 2.5) match the market's.
+    Production for LaLiga when there are goal odds (docs/research/ASIAN_HANDICAP.md). None if odds are missing."""
     from scipy.optimize import least_squares
 
     from frp.model.dixon_coles import matrix
@@ -73,4 +73,12 @@ def market_goals_matrix(p_1x2: Prob1X2 | None, p_over25: float | None) -> np.nda
 
     r = least_squares(residual, x0=[math.log(1.5), math.log(1.1), 0.0],
                       bounds=([-3, -3, -0.25], [2, 2, 0.25]), xtol=1e-10, ftol=1e-10)
-    return matrix(math.exp(r.x[0]), math.exp(r.x[1]), r.x[2])
+    return math.exp(r.x[0]), math.exp(r.x[1]), float(r.x[2])
+
+
+def market_goals_matrix(p_1x2: Prob1X2 | None, p_over25: float | None) -> np.ndarray | None:
+    """Score matrix of `market_goals_params` (the "1X2 + over/under 2.5" model). None if odds are missing."""
+    from frp.model.dixon_coles import matrix
+
+    params = market_goals_params(p_1x2, p_over25)
+    return None if params is None else matrix(*params)

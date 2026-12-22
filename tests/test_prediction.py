@@ -31,7 +31,7 @@ def test_schema_and_probabilities(context):
     p = d["matches"][0]
     assert set(p) == {"id", "start_utc", "home", "away", "matchday", "prob", "top3", "best",
                       "partner", "split", "lambda", "rho", "model_weight", "odds", "profile", "knockout", "scored_after",
-                      "model_prob", "draw", "trial"}
+                      "model_prob", "draw", "trial", "goals_source"}
     assert p["knockout"] is None and p["scored_after"] == "90"
     # the 1X2 shown is the odds' one (better calibrated); the blend's goes in model_prob
     from frp.model.market import implied_probs
@@ -118,12 +118,25 @@ def test_copa_is_scored_at_90_minutes(context):
     assert p["prob"]["X"] > 0.15
 
 
-def test_trial_with_goal_odds(context):
+def test_goal_odds_give_the_market_goals_model(context):
+    # Since 2026-12-22 the goals come from the 1X2 + over/under 2.5 odds when there are goal odds
+    from frp.model.dixon_coles import matrix
+    from frp.model.market import blend, implied_probs, market_goals_matrix, prob_1x2, prob_over25
     df, model, matches, odds = context
     d = predict(model, matches, odds, 0.5, df, now=NOW, goal_odds={("Strong", "Weak"): (1.6, 2.3)})
-    e = d["matches"][0]["trial"]
-    assert set(e) == {"model", "score", "expected_points"}
-    assert e["model"] == "1X2 odds + over/under 2.5"
+    e = next(p for p in d["matches"] if p["home"] == "Strong")
+    p_market = implied_probs(*odds[("Strong", "Weak")])
+    expected = market_goals_matrix(p_market, prob_over25(1.6, 2.3))
+    assert e["goals_source"] == "market"
+    assert e["model_prob"]["1"] == pytest.approx(p_market[0], abs=1e-4)
+    # the website rebuilds the matrix from lambda and rho and blends it: it must be the same matrix
+    rebuilt = blend(matrix(e["lambda"]["home"], e["lambda"]["away"], e["rho"]), p_market, e["model_weight"])
+    assert abs(rebuilt - expected).max() < 1e-3
+    assert prob_1x2(rebuilt)[0] == pytest.approx(p_market[0], abs=1e-3)
+    assert set(e["trial"]) == {"model", "score", "expected_points"}
+    assert e["trial"]["model"] == "Dixon-Coles + 1X2 odds (previous model)"
+    others = [p for p in d["matches"] if p["home"] != "Strong"]
+    assert all(p["goals_source"] == "model" and p["trial"] is None for p in others)
 
 
 def test_espn_without_draw_indicator(context):

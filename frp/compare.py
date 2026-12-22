@@ -140,7 +140,7 @@ def report(rows: list[Row], unmatched: int, week: date | None = None) -> str:
     if total.matches:
         lines.append(f"Per match: you {total.you / total.matches:.2f} · model {total.model / total.matches:.2f}")
     if total.trial_matches:
-        lines.append(f"On trial (1X2 odds + o/u 2.5): {total.trial} vs model {total.trial_model} "
+        lines.append(f"Other model (on trial until 22 Dec: 1X2 odds + o/u 2.5; since: the previous Dixon-Coles blend): {total.trial} vs model {total.trial_model} "
                      f"on {total.trial_matches} matches")
     missing = sum(r.you is None for r in rows)
     if missing:

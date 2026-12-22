@@ -161,15 +161,15 @@ function lineupBlock(p) {
   const tag = a.status === "confirmed" ? '<span class="tag ok">confirmed</span>' : '<span class="tag">predicted</span>';
   return `<section class="sec"><div class="h">Lineups ${tag}</div>${pitch}
     <div class="lineups">${side(p.home, a.home)}${side(p.away, a.away)}</div>
-    <div class="small mt">Absences are already priced into the bookmakers' odds, which weigh ${pct(1 - p.model_weight)} in the prediction. If you think an absence matters more, use the adjustments.</div></section>`;
+    <div class="small mt">Absences are already priced into the bookmakers' odds, which weigh ${p.goals_source === "market" ? "100%" : pct(1 - p.model_weight)} in the prediction. If you think an absence matters more, use the adjustments.</div></section>`;
 }
 
 function trialBlock(p) {
   const e = p.trial;
   if (!e) return "";
-  return `<section class="sec"><div class="h">Model on trial</div>
+  return `<section class="sec"><div class="h">Previous model</div>
     <div class="row"><span>${esc(e.model)}</span><b>${e.score}</b></div>
-    <div class="small">≈ ${num(e.expected_points.toFixed(2))} pts on average. Being tracked until the end of the season; not reliable yet.</div></section>`;
+    <div class="small">≈ ${num(e.expected_points.toFixed(2))} pts on average by its own numbers. For reference: the pick above comes from the bookmakers' 1X2 and over/under 2.5 odds, which predicted exact scores better.</div></section>`;
 }
 
 // Pairs pool: a different score for the partner. Same tendency (e.g. 0-4 next to 0-3) always; another tendency
