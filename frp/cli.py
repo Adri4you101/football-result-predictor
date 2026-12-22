@@ -172,15 +172,16 @@ def _row(name: str, r) -> str:
 
 
 def _trial_section(selection, test, weight: float) -> list[str]:
-    """Tracking of the candidate model "1X2 odds + over/under 2.5" (docs/research/MODELS.md)."""
+    """Production since 2026-12-22 ("1X2 odds + over/under 2.5") against the previous model, matches with goal odds."""
     from frp.evaluation import evaluate_trial
     lines = [
-        "## On trial: 1X2 odds + over/under 2.5 goals",
+        "## Current model (1X2 + over/under 2.5) against the previous one (Dixon-Coles blend)",
         "",
-        "Candidate from the model comparison. Tracked on the same matches as production (those with goal odds) "
-        "until the end of the season; it only replaces production if the edge holds with ~380 matches.",
+        "Same matches (those with goal odds). Since 2026-12-22 production uses the 1X2 + over/under 2.5 model "
+        "whenever there are goal odds: better exact-score likelihood in every season over 9,387 matches of 12 "
+        "leagues (`docs/research/ASIAN_HANDICAP.md`). With ~150 matches, ±0.1 pts/match is noise.",
         "",
-        "| Season | Matches | Trial (pts/match) | Production (pts/match) | Difference |",
+        "| Season | Matches | Current (pts/match) | Previous (pts/match) | Difference |",
         "|---|---|---|---|---|",
     ]
     for name, preds in (("2025/26", selection), ("2026/27", test)):
@@ -280,7 +281,7 @@ def _espn_sections(xi: float) -> list[str]:
 
 
 def cmd_backtest() -> None:
-    from frp.evaluation import choose_weight, evaluate, evaluate_naive, predictions, split
+    from frp.evaluation import choose_weight, evaluate, evaluate_naive, evaluate_production, predictions, split
     xi = read_config().get("xi", 0.0019)
     preds = predictions(history(), since=BACKTEST_START, xi=xi)
     selection, test = split(preds, EVALUATION_CUTOFF)
@@ -295,7 +296,8 @@ def cmd_backtest() -> None:
         "with earlier matches. Prediction = score with maximum expected points (win 2/3/6, draw 3/6). "
         "Odds: pre-match average (`Avg`), the same ones available in production.",
         "",
-        f"- **Weight selection** model/market: 2025/26 season ({len(selection)} matches) → model weight **{weight}**.",
+        f"- **Weight selection** model/market: 2025/26 season ({len(selection)} matches) → model weight **{weight}** "
+        "(used when a match has no goal odds).",
         f"- **Measurement** (out of sample): 2026/27 season to date ({len(test)} matches), not used to choose anything.",
         "",
         "## Out-of-sample measurement (2026/27)",
@@ -304,7 +306,9 @@ def cmd_backtest() -> None:
         "|---|---|---|---|---|",
         _row("Model only (weight 1)", evaluate(test, 1.0)),
         _row("Market only (weight 0)", evaluate(test, 0.0)),
-        _row(f"**Blend (model weight {weight:.1f})**", evaluate(test, weight)),
+        _row(f"Blend (model weight {weight:.1f}): previous production", evaluate(test, weight)),
+        _row("**Production: 1X2 + over/under 2.5 when there are goal odds, else the blend**",
+             evaluate_production(test, weight)),
         _row("Naive: 2-1 to the favourite, 1-1 if no odds", evaluate_naive(test)),
         "| Adrián on Kicktipp (this season, LaLiga + Champions) | 60.0% | 11.7% | ≈1.8 (estimated) | – |",
         "",
@@ -323,8 +327,8 @@ def cmd_backtest() -> None:
     lines += _espn_sections(xi)
     lines += _rfef_section(xi)
     EVALUATION.write_text("\n".join(lines))
-    print(f"Weight chosen in 2025/26: {weight:.1f}. Out of sample (2026/27): "
-          f"{evaluate(test, weight).mean_points:.2f} pts/match. See {EVALUATION}")
+    print(f"Weight chosen in 2025/26: {weight:.1f}. Out of sample (2026/27), production: "
+          f"{evaluate_production(test, weight).mean_points:.2f} pts/match. See {EVALUATION}")
 
 
 def _bsd_context(comp: str, matches: list) -> dict:

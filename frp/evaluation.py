@@ -91,9 +91,28 @@ def evaluate(preds: list[Prediction], model_weight: float) -> Summary:
     return summarise(picks, probs, [p.actual for p in preds])
 
 
+def production_matrix(p: Prediction, model_weight: float) -> np.ndarray:
+    """What the website recommends since 2026-12-22: the "1X2 + over/under 2.5" matrix when there are goal odds
+    (and no extra time), else the Dixon-Coles blend."""
+    if not p.extra_time:
+        m = market_goals_matrix(p.p_market, p.p_over25)
+        if m is not None:
+            return m
+    return evaluated_matrix(p, model_weight)
+
+
+def evaluate_production(preds: list[Prediction], model_weight: float) -> Summary:
+    picks, probs = [], []
+    for p in preds:
+        m = production_matrix(p, model_weight)
+        picks.append(best_prediction(m)[0])
+        probs.append(prob_1x2(m))
+    return summarise(picks, probs, [p.actual for p in preds])
+
+
 def evaluate_trial(preds: list[Prediction], model_weight: float) -> tuple[Summary, Summary]:
-    """Trial model "1X2 odds + over/under 2.5" against production, on the same matches
-    (only those with goal odds)."""
+    """Model "1X2 odds + over/under 2.5" (production since 2026-12-22) against the Dixon-Coles blend (the previous
+    production), on the same matches (only those with goal odds)."""
     with_odds = [(p, market_goals_matrix(p.p_market, p.p_over25)) for p in preds]
     with_odds = [(p, m) for p, m in with_odds if m is not None]
     trial = summarise([best_prediction(m)[0] for _, m in with_odds], [prob_1x2(m) for _, m in with_odds],

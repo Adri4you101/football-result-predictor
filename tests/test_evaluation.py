@@ -140,3 +140,16 @@ def test_champions_league_phase_has_fewer_draws():
     m_first, _, _, _ = match_matrix(model, first, [])
     from frp.model.knockout import CHAMPIONS_LEAGUE_PHASE_DRAW_FACTOR as f
     assert np.trace(m_league) == pytest.approx(f * np.trace(m_first) / (1 - (1 - f) * np.trace(m_first)))
+
+
+def test_evaluate_production_uses_goal_odds_when_there_are():
+    import numpy as np
+
+    from frp.evaluation import Prediction, evaluate, evaluate_production, production_matrix
+    from frp.model.dixon_coles import matrix
+    from frp.model.market import market_goals_matrix
+    p_market = (0.5, 0.27, 0.23)
+    with_goals = Prediction(None, "A", "B", matrix(1.2, 1.0, 0.0), p_market, (2, 1), p_over25=0.6)
+    without = Prediction(None, "C", "D", matrix(1.2, 1.0, 0.0), p_market, (1, 1))
+    assert np.allclose(production_matrix(with_goals, 0.5), market_goals_matrix(p_market, 0.6))
+    assert evaluate_production([without], 0.5) == evaluate([without], 0.5)
