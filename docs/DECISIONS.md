@@ -62,3 +62,6 @@ Tried (`docs/research/LEAGUE_STRENGTH.md`): no gain in the Champions League, few
 
 ## 2026-12-20 — No xG in the LaLiga model
 Tried with BSD's real xG (`docs/research/XG.md`): every goals/xG mix gives fewer points and a worse log-loss, also without the odds. The model keeps training on goals.
+
+## 2026-12-22 — No recent-streak adjustment
+Adrián's idea (a team on a good run does better). Tried (`docs/research/STREAKS.md`): 3 wins / 3 defeats in a row, 5 wins / 3 defeats and over-performance against the odds, as a goal tilt on the production prediction, 11 leagues, walk-forward. On the selection seasons the best tilt is zero; nothing gains on the test season. The odds already price form.
