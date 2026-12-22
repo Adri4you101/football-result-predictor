@@ -208,10 +208,13 @@ function form(s) {
   return `<span class="form">${[...s].map((c) => `<span class="${c}">${c}</span>`).join("")}</span>`;
 }
 
-// Form, oldest first: last 5 at this venue, last 5 and last 10 overall. Older JSONs only have last5.
+// Form (oldest first) with goals scored and conceded per match: last 5 at this venue, last 5 and last 10 overall.
+// Older JSONs have no "streaks": the old line (last 10 at this venue) and the last 5.
 function streaks(pr, venue) {
-  const rows = [[`Last 5 ${venue}`, pr[`last5_${venue}`]], ["Last 5", pr.last5], ["Last 10", pr.last10]];
-  return rows.filter(([, s]) => s).map(([label, s]) => `<div class="streak"><span class="small">${label}</span>${form(s)}</div>`).join("");
+  if (!pr.streaks) {
+    return `<div class="small">Last 10 ${venue}: Scores ${num(pr[`gf_${venue}`])} · Concedes ${num(pr[`ga_${venue}`])}</div>${form(pr.last5)}`;
+  }
+  return pr.streaks.map((s) => `<div class="streak"><span class="small">${esc(s.label)} · Scores ${num(s.gf)} · Concedes ${num(s.ga)}</span>${form(s.form)}</div>`).join("");
 }
 
 function detailView(id) {
@@ -240,8 +243,8 @@ function detailView(id) {
       ${r.top3.map((t) => `<div class="score"><span>${scoreText(t.score)}</span><span>${pct(t.p)}</span></div>`).join("")}</section>
     <section class="sec"><div class="h">Profile</div>
       <div class="profile">
-        <div><b>${esc(p.home)}</b> at home (last 10)<br>Scores ${num(ph.gf_home)} · Concedes ${num(ph.ga_home)}${streaks(ph, "home")}</div>
-        <div><b>${esc(p.away)}</b> away (last 10)<br>Scores ${num(pa.gf_away)} · Concedes ${num(pa.ga_away)}${streaks(pa, "away")}</div>
+        <div><b>${esc(p.home)}</b> at home${streaks(ph, "home")}</div>
+        <div><b>${esc(p.away)}</b> away${streaks(pa, "away")}</div>
       </div></section>
     ${trialBlock(p)}
     <section class="sec"><div class="h">Your adjustments</div>${withExtraTime(p) ? '<div class="small">In knockouts the adjustments change the 90\' goals and extra time and penalties are recomputed.</div>' : ""}

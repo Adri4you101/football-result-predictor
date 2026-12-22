@@ -46,8 +46,8 @@ def test_schema_and_probabilities(context):
     assert len(ps) == 3 and ps == sorted(ps, reverse=True)
     assert set(p["best"]) == {"score", "expected_points", "most_likely"}
     assert p["odds"] == {"1": 1.3, "X": 5.5, "2": 9.0}
-    assert set(p["profile"]["home"]) == {"gf_home", "ga_home", "last5_home", "last5", "last10"}
-    assert set(p["profile"]["away"]) == {"gf_away", "ga_away", "last5_away", "last5", "last10"}
+    assert set(p["profile"]["home"]) == {"gf_home", "ga_home", "last5_home", "last5", "last10", "streaks"}
+    assert set(p["profile"]["away"]) == {"gf_away", "ga_away", "last5_away", "last5", "last10", "streaks"}
     for k, n in (("last5_home", 5), ("last5", 5), ("last10", 10)):
         assert len(p["profile"]["home"][k]) == n and set(p["profile"]["home"][k]) <= set("WDL")
     assert p["profile"]["home"]["last10"].endswith(p["profile"]["home"]["last5"])
@@ -176,3 +176,15 @@ def test_form_by_venue():
     assert _form(h, "A", 5, "home") == "WL"
     assert _form(h, "A", 5, "away") == "DL"
     assert _form(h, "A", 2) == "LL"
+
+
+def test_streaks_carry_goal_averages():
+    import pandas as pd
+
+    from frp.prediction import _profile
+    h = pd.DataFrame({"date": range(4), "home": ["A", "B", "A", "C"], "away": ["B", "A", "C", "A"],
+                      "home_goals": [2, 1, 0, 3], "away_goals": [0, 1, 1, 0]})
+    s = _profile(h, "A", True)["streaks"]
+    assert [x["label"] for x in s] == ["Last 5 home", "Last 5", "Last 10"]
+    assert s[0] == {"label": "Last 5 home", "form": "WL", "gf": 1.0, "ga": 0.5}
+    assert s[1] == {"label": "Last 5", "form": "WDLL", "gf": 0.75, "ga": 1.25}

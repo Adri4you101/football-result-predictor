@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T12:43:25Z",
+ "updated": "2026-12-22T12:46:54Z",
  "competition": "Premier",
  "matches": [
   {
@@ -59,14 +59,54 @@
      "ga_home": 1.38,
      "last5_home": "WDDWD",
      "last5": "DWDWW",
-     "last10": "WWDDDDWDWW"
+     "last10": "WWDDDDWDWW",
+     "streaks": [
+      {
+       "label": "Last 5 home",
+       "form": "WDDWD",
+       "gf": 1.6,
+       "ga": 1.2
+      },
+      {
+       "label": "Last 5",
+       "form": "DWDWW",
+       "gf": 3.0,
+       "ga": 1.2
+      },
+      {
+       "label": "Last 10",
+       "form": "WWDDDDWDWW",
+       "gf": 2.3,
+       "ga": 1.2
+      }
+     ]
     },
     "away": {
      "gf_away": 0.88,
      "ga_away": 1.0,
      "last5_away": "DLWLD",
      "last5": "WLWDW",
-     "last10": "DDLWWWLWDW"
+     "last10": "DDLWWWLWDW",
+     "streaks": [
+      {
+       "label": "Last 5 away",
+       "form": "DLWLD",
+       "gf": 0.8,
+       "ga": 1.0
+      },
+      {
+       "label": "Last 5",
+       "form": "WLWDW",
+       "gf": 1.6,
+       "ga": 0.6
+      },
+      {
+       "label": "Last 10",
+       "form": "DDLWWWLWDW",
+       "gf": 1.4,
+       "ga": 0.7
+      }
+     ]
     }
    },
    "knockout": null,
@@ -138,14 +178,54 @@
      "ga_home": 1.0,
      "last5_home": "WWWDD",
      "last5": "WDDLL",
-     "last10": "WWWLWWDDLL"
+     "last10": "WWWLWWDDLL",
+     "streaks": [
+      {
+       "label": "Last 5 home",
+       "form": "WWWDD",
+       "gf": 1.8,
+       "ga": 0.6
+      },
+      {
+       "label": "Last 5",
+       "form": "WDDLL",
+       "gf": 1.0,
+       "ga": 1.2
+      },
+      {
+       "label": "Last 10",
+       "form": "WWWLWWDDLL",
+       "gf": 1.4,
+       "ga": 0.8
+      }
+     ]
     },
     "away": {
      "gf_away": 1.71,
      "ga_away": 2.14,
      "last5_away": "LWWWL",
      "last5": "WDLLD",
-     "last10": "WWWWWWDLLD"
+     "last10": "WWWWWWDLLD",
+     "streaks": [
+      {
+       "label": "Last 5 away",
+       "form": "LWWWL",
+       "gf": 1.8,
+       "ga": 2.2
+      },
+      {
+       "label": "Last 5",
+       "form": "WDLLD",
+       "gf": 0.8,
+       "ga": 1.6
+      },
+      {
+       "label": "Last 10",
+       "form": "WWWWWWDLLD",
+       "gf": 1.5,
+       "ga": 0.9
+      }
+     ]
     }
    },
    "knockout": null,
@@ -217,14 +297,54 @@
      "ga_home": 1.71,
      "last5_home": "WDLDL",
      "last5": "DLLLL",
-     "last10": "LDDLLDLLLL"
+     "last10": "LDDLLDLLLL",
+     "streaks": [
+      {
+       "label": "Last 5 home",
+       "form": "WDLDL",
+       "gf": 1.2,
+       "ga": 1.8
+      },
+      {
+       "label": "Last 5",
+       "form": "DLLLL",
+       "gf": 0.6,
+       "ga": 2.6
+      },
+      {
+       "label": "Last 10",
+       "form": "LDDLLDLLLL",
+       "gf": 0.9,
+       "ga": 2.3
+      }
+     ]
     },
     "away": {
      "gf_away": 1.71,
      "ga_away": 1.14,
      "last5_away": "DDLWW",
      "last5": "WDDWL",
-     "last10": "LDWLWWDDWL"
+     "last10": "LDWLWWDDWL",
+     "streaks": [
+      {
+       "label": "Last 5 away",
+       "form": "DDLWW",
+       "gf": 1.8,
+       "ga": 1.0
+      },
+      {
+       "label": "Last 5",
+       "form": "WDDWL",
+       "gf": 1.8,
+       "ga": 1.2
+      },
+      {
+       "label": "Last 10",
+       "form": "LDWLWWDDWL",
+       "gf": 1.7,
+       "ga": 1.1
+      }
+     ]
     }
    },
    "knockout": null,
@@ -296,14 +416,54 @@
      "ga_home": 1.71,
      "last5_home": "DWDLL",
      "last5": "LDDLL",
-     "last10": "WWDDDLDDLL"
+     "last10": "WWDDDLDDLL",
+     "streaks": [
+      {
+       "label": "Last 5 home",
+       "form": "DWDLL",
+       "gf": 0.8,
+       "ga": 1.2
+      },
+      {
+       "label": "Last 5",
+       "form": "LDDLL",
+       "gf": 0.8,
+       "ga": 2.0
+      },
+      {
+       "label": "Last 10",
+       "form": "WWDDDLDDLL",
+       "gf": 0.9,
+       "ga": 1.3
+      }
+     ]
     },
     "away": {
      "gf_away": 1.38,
      "ga_away": 1.0,
      "last5_away": "LWLDD",
      "last5": "LDDWW",
-     "last10": "WLWWLLDDWW"
+     "last10": "WLWWLLDDWW",
+     "streaks": [
+      {
+       "label": "Last 5 away",
+       "form": "LWLDD",
+       "gf": 0.2,
+       "ga": 0.8
+      },
+      {
+       "label": "Last 5",
+       "form": "LDDWW",
+       "gf": 1.2,
+       "ga": 0.4
+      },
+      {
+       "label": "Last 10",
+       "form": "WLWWLLDDWW",
+       "gf": 1.4,
+       "ga": 0.6
+      }
+     ]
     }
    },
    "knockout": null,
@@ -375,14 +535,54 @@
      "ga_home": 1.14,
      "last5_home": "WLWDD",
      "last5": "DLDLL",
-     "last10": "LLWWLDLDLL"
+     "last10": "LLWWLDLDLL",
+     "streaks": [
+      {
+       "label": "Last 5 home",
+       "form": "WLWDD",
+       "gf": 1.4,
+       "ga": 1.2
+      },
+      {
+       "label": "Last 5",
+       "form": "DLDLL",
+       "gf": 1.2,
+       "ga": 1.8
+      },
+      {
+       "label": "Last 10",
+       "form": "LLWWLDLDLL",
+       "gf": 1.0,
+       "ga": 1.8
+      }
+     ]
     },
     "away": {
      "gf_away": 1.0,
      "ga_away": 1.88,
      "last5_away": "LLDLW",
      "last5": "LLWDD",
-     "last10": "LDLWDLLWDD"
+     "last10": "LDLWDLLWDD",
+     "streaks": [
+      {
+       "label": "Last 5 away",
+       "form": "LLDLW",
+       "gf": 0.6,
+       "ga": 1.4
+      },
+      {
+       "label": "Last 5",
+       "form": "LLWDD",
+       "gf": 1.2,
+       "ga": 1.6
+      },
+      {
+       "label": "Last 10",
+       "form": "LDLWDLLWDD",
+       "gf": 0.8,
+       "ga": 1.3
+      }
+     ]
     }
    },
    "knockout": null,
@@ -454,14 +654,54 @@
      "ga_home": 0.75,
      "last5_home": "DDWDW",
      "last5": "WDWWL",
-     "last10": "LDDLWWDWWL"
+     "last10": "LDDLWWDWWL",
+     "streaks": [
+      {
+       "label": "Last 5 home",
+       "form": "DDWDW",
+       "gf": 1.6,
+       "ga": 0.8
+      },
+      {
+       "label": "Last 5",
+       "form": "WDWWL",
+       "gf": 1.8,
+       "ga": 1.0
+      },
+      {
+       "label": "Last 10",
+       "form": "LDDLWWDWWL",
+       "gf": 1.4,
+       "ga": 1.0
+      }
+     ]
     },
     "away": {
      "gf_away": 1.57,
      "ga_away": 1.14,
      "last5_away": "WWWDL",
      "last5": "DWLDW",
-     "last10": "WWLWWDWLDW"
+     "last10": "WWLWWDWLDW",
+     "streaks": [
+      {
+       "label": "Last 5 away",
+       "form": "WWWDL",
+       "gf": 1.4,
+       "ga": 1.2
+      },
+      {
+       "label": "Last 5",
+       "form": "DWLDW",
+       "gf": 1.0,
+       "ga": 1.2
+      },
+      {
+       "label": "Last 10",
+       "form": "WWLWWDWLDW",
+       "gf": 1.6,
+       "ga": 0.9
+      }
+     ]
     }
    },
    "knockout": null,
@@ -533,14 +773,54 @@
      "ga_home": 1.38,
      "last5_home": "LLDWL",
      "last5": "WWLWW",
-     "last10": "LWLDDWWLWW"
+     "last10": "LWLDDWWLWW",
+     "streaks": [
+      {
+       "label": "Last 5 home",
+       "form": "LLDWL",
+       "gf": 0.8,
+       "ga": 1.2
+      },
+      {
+       "label": "Last 5",
+       "form": "WWLWW",
+       "gf": 2.0,
+       "ga": 0.6
+      },
+      {
+       "label": "Last 10",
+       "form": "LWLDDWWLWW",
+       "gf": 1.5,
+       "ga": 0.8
+      }
+     ]
     },
     "away": {
      "gf_away": 1.86,
      "ga_away": 1.29,
      "last5_away": "WLLDD",
      "last5": "DWDDW",
-     "last10": "WLLLDDWDDW"
+     "last10": "WLLLDDWDDW",
+     "streaks": [
+      {
+       "label": "Last 5 away",
+       "form": "WLLDD",
+       "gf": 1.6,
+       "ga": 1.6
+      },
+      {
+       "label": "Last 5",
+       "form": "DWDDW",
+       "gf": 2.0,
+       "ga": 1.4
+      },
+      {
+       "label": "Last 10",
+       "form": "WLLLDDWDDW",
+       "gf": 1.6,
+       "ga": 1.6
+      }
+     ]
     }
    },
    "knockout": null,
@@ -612,14 +892,54 @@
      "ga_home": 2.12,
      "last5_home": "LWWWL",
      "last5": "LWLLD",
-     "last10": "LLWLWLWLLD"
+     "last10": "LLWLWLWLLD",
+     "streaks": [
+      {
+       "label": "Last 5 home",
+       "form": "LWWWL",
+       "gf": 1.6,
+       "ga": 2.0
+      },
+      {
+       "label": "Last 5",
+       "form": "LWLLD",
+       "gf": 0.8,
+       "ga": 2.6
+      },
+      {
+       "label": "Last 10",
+       "form": "LLWLWLWLLD",
+       "gf": 1.2,
+       "ga": 2.3
+      }
+     ]
     },
     "away": {
      "gf_away": 1.57,
      "ga_away": 2.0,
      "last5_away": "LWLLD",
      "last5": "LWWDL",
-     "last10": "WLWLLLWWDL"
+     "last10": "WLWLLLWWDL",
+     "streaks": [
+      {
+       "label": "Last 5 away",
+       "form": "LWLLD",
+       "gf": 1.4,
+       "ga": 2.0
+      },
+      {
+       "label": "Last 5",
+       "form": "LWWDL",
+       "gf": 2.0,
+       "ga": 1.8
+      },
+      {
+       "label": "Last 10",
+       "form": "WLWLLLWWDL",
+       "gf": 1.5,
+       "ga": 1.6
+      }
+     ]
     }
    },
    "knockout": null,
@@ -691,14 +1011,54 @@
      "ga_home": 2.29,
      "last5_home": "DLDLW",
      "last5": "LLWLL",
-     "last10": "DLLDLLLWLL"
+     "last10": "DLLDLLLWLL",
+     "streaks": [
+      {
+       "label": "Last 5 home",
+       "form": "DLDLW",
+       "gf": 1.6,
+       "ga": 2.6
+      },
+      {
+       "label": "Last 5",
+       "form": "LLWLL",
+       "gf": 1.4,
+       "ga": 2.4
+      },
+      {
+       "label": "Last 10",
+       "form": "DLLDLLLWLL",
+       "gf": 1.2,
+       "ga": 2.6
+      }
+     ]
     },
     "away": {
      "gf_away": 1.12,
      "ga_away": 1.75,
      "last5_away": "DLLDD",
      "last5": "WDDDW",
-     "last10": "LDLWLWDDDW"
+     "last10": "LDLWLWDDDW",
+     "streaks": [
+      {
+       "label": "Last 5 away",
+       "form": "DLLDD",
+       "gf": 0.8,
+       "ga": 1.6
+      },
+      {
+       "label": "Last 5",
+       "form": "WDDDW",
+       "gf": 1.6,
+       "ga": 1.2
+      },
+      {
+       "label": "Last 10",
+       "form": "LDLWLWDDDW",
+       "gf": 1.2,
+       "ga": 1.3
+      }
+     ]
     }
    },
    "knockout": null,
@@ -770,14 +1130,54 @@
      "ga_home": 2.43,
      "last5_home": "WLLLW",
      "last5": "LLDWD",
-     "last10": "LLLLLLLDWD"
+     "last10": "LLLLLLLDWD",
+     "streaks": [
+      {
+       "label": "Last 5 home",
+       "form": "WLLLW",
+       "gf": 1.6,
+       "ga": 2.0
+      },
+      {
+       "label": "Last 5",
+       "form": "LLDWD",
+       "gf": 2.0,
+       "ga": 2.2
+      },
+      {
+       "label": "Last 10",
+       "form": "LLLLLLLDWD",
+       "gf": 1.3,
+       "ga": 2.6
+      }
+     ]
     },
     "away": {
      "gf_away": 1.12,
      "ga_away": 0.88,
      "last5_away": "WWDDD",
      "last5": "DDDWW",
-     "last10": "WWWWDDDDWW"
+     "last10": "WWWWDDDDWW",
+     "streaks": [
+      {
+       "label": "Last 5 away",
+       "form": "WWDDD",
+       "gf": 1.2,
+       "ga": 0.8
+      },
+      {
+       "label": "Last 5",
+       "form": "DDDWW",
+       "gf": 2.2,
+       "ga": 1.4
+      },
+      {
+       "label": "Last 10",
+       "form": "WWWWDDDDWW",
+       "gf": 1.8,
+       "ga": 0.9
+      }
+     ]
     }
    },
    "knockout": null,
