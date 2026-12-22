@@ -1,18 +1,18 @@
 # Model evaluation (LaLiga)
 
-Generated on 2026-12-21 with `python -m frp backtest`. Temporal validation: each week the model is fitted only with earlier matches. Prediction = score with maximum expected points (win 2/3/6, draw 3/6). Odds: pre-match average (`Avg`), the same ones available in production.
+Generated on 2026-12-22 with `python -m frp backtest`. Temporal validation: each week the model is fitted only with earlier matches. Prediction = score with maximum expected points (win 2/3/6, draw 3/6). Odds: pre-match average (`Avg`), the same ones available in production.
 
 - **Weight selection** model/market: 2025/26 season (380 matches) → model weight **0.5**.
-- **Measurement** (out of sample): 2026/27 season to date (162 matches), not used to choose anything.
+- **Measurement** (out of sample): 2026/27 season to date (172 matches), not used to choose anything.
 
 ## Out-of-sample measurement (2026/27)
 
 | Strategy | 1X2 accuracy | Exact | Points/match | 1X2 log-loss |
 |---|---|---|---|---|
-| Model only (weight 1) | 51.9% | 10.5% | 1.57 | 0.964 |
-| Market only (weight 0) | 57.4% | 13.0% | 1.80 | 0.936 |
-| **Blend (model weight 0.5)** | 55.6% | 12.3% | 1.73 | 0.948 |
-| Naive: 2-1 to the favourite, 1-1 if no odds | 54.3% | 11.1% | 1.66 | 0.936 |
+| Model only (weight 1) | 53.5% | 9.9% | 1.58 | 0.949 |
+| Market only (weight 0) | 59.3% | 12.8% | 1.84 | 0.920 |
+| **Blend (model weight 0.5)** | 57.6% | 12.2% | 1.77 | 0.932 |
+| Naive: 2-1 to the favourite, 1-1 if no odds | 56.4% | 11.0% | 1.70 | 0.920 |
 | Adrián on Kicktipp (this season, LaLiga + Champions) | 60.0% | 11.7% | ≈1.8 (estimated) | – |
 
 Adrián's row is not computed on the same matches: it comes from his Kicktipp stats and includes the Champions League. His points per match are estimated from his percentages: 6×11.7% + 3×12.9% + ~2.05×35.4% ≈ 1.8. It's a reference, not an exact comparison. With ~150 matches, differences of ±0.1 pts/match are noise.
@@ -40,7 +40,7 @@ Candidate from the model comparison. Tracked on the same matches as production (
 | Season | Matches | Trial (pts/match) | Production (pts/match) | Difference |
 |---|---|---|---|---|
 | 2025/26 | 380 | 1.79 | 1.84 | -0.05 |
-| 2026/27 | 162 | 1.97 | 1.73 | +0.24 |
+| 2026/27 | 172 | 1.98 | 1.77 | +0.21 |
 
 ## Champions (result after extra time and penalties, as Kicktipp scores it)
 
