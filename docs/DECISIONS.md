@@ -77,3 +77,6 @@ Measured on 8,290 matches of 11 leagues (`docs/research/OVER_UNDER.md`): +0.009 
 
 ## 2026-12-22 — More goal markets (over/under 1.5/3.5, both score) add nothing
 Tried with BSD's odds of 932 matches of 6 competitions this season (`docs/research/FULL_MARKET.md`): over/under 1.5 and 3.5 and BTTS add +0.001 exact-score log-likelihood over 1X2 + over/under 2.5, which is level with production. Production unchanged.
+
+## 2026-12-22 — No waiting for closing odds
+Measured on 9,397 matches of 12 co.uk leagues since 2024/25 (`docs/research/CLOSING_ODDS.md`): blending the model with closing odds instead of the Friday ones is a bit more accurate (log-likelihood) but gives the same Kicktipp points (−0.011 pts/match [−0.025; +0.005]). Production unchanged; picks can be filled in as soon as the app has them.
