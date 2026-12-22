@@ -23,7 +23,7 @@ Read this first when resuming in a new session. Talk to Adrián in Spanish; code
 ## Pair play (pool is played in pairs)
 - `partner` in the JSON / "For your partner" block: next best score with the same tendency and its cost. Advice given: split same-tendency scores only when the cost is small (≤0.04); at ≥0.10 both should pick the model's score.
 - `split` / "split it" tag: another tendency within `SPLIT_TOLERANCE = 0.05` expected points.
-- Strategy agreed: follow the model's EP-max picks now; contrarian play only late in the season. Don't suggest "cheap" deviations from the model (a suggested 1-1 cost Adrián 6 points).
+- Strategy (updated 2026-12-22): follow the model's EP-max picks, plus **cheap deviations** from the rivals' usual picks when they cost little (see `docs/DECISIONS.md`); costly contrarian play only late in the season. Don't suggest "cheap" deviations from the model (a suggested 1-1 cost Adrián 6 points).
 - Pool-specific notes (rivals, standings) live only in `data/private/POOL_NOTES.md` (gitignored).
 
 ## Security rules (always)

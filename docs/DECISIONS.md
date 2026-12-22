@@ -65,3 +65,6 @@ Tried with BSD's real xG (`docs/research/XG.md`): every goals/xG mix gives fewer
 
 ## 2026-12-22 — No recent-streak adjustment
 Adrián's idea (a team on a good run does better). Tried (`docs/research/STREAKS.md`): 3 wins / 3 defeats in a row, 5 wins / 3 defeats and over-performance against the odds, as a goal tilt on the production prediction, 11 leagues, walk-forward. On the selection seasons the best tilt is zero; nothing gains on the test season. The odds already price form.
+
+## 2026-12-22 — Play cheap deviations from the rivals now
+Adrián's call: the key is cheap deviations. From now on, when the rivals' habits are known (their past picks, kept only in `data/private/`), suggest a score that differs from theirs when it costs little expected points (same tendency first, a cheap draw when there is one). Costly deviations stay for late in the season if he is still behind. Replaces "contrarian play only late in the season" for the cheap ones.
