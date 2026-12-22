@@ -68,3 +68,6 @@ Adrián's idea (a team on a good run does better). Tried (`docs/research/STREAKS
 
 ## 2026-12-22 — Play cheap deviations from the rivals now
 Adrián's call: the key is cheap deviations. From now on, when the rivals' habits are known (their past picks, kept only in `data/private/`), suggest a score that differs from theirs when it costs little expected points (same tendency first, a cheap draw when there is one). Costly deviations stay for late in the season if he is still behind. Replaces "contrarian play only late in the season" for the cheap ones. Refined the same day after analysing the rivals' past picks (private): deviating never gains expected points against rivals, it only adds variance, and their usual 2-1 was a good pick. So the deviation is a tie-break: when two scores are within ~0.03 expected points, suggest the one the rivals are less likely to pick.
+
+## 2026-12-22 — Over/under 2.5 model does not replace production
+Measured on 8,290 matches of 11 leagues (`docs/research/OVER_UNDER.md`): +0.009 pts/match [−0.017; +0.037]. Level with production; the LaLiga-only gain was noise. Production unchanged.
