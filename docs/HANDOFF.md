@@ -30,5 +30,8 @@ Read this first when resuming in a new session. Talk to Adrián in Spanish; code
 - Keys only in `.env` (gitignored) and GitHub secrets; never print them; don't ask Adrián to paste keys in chat.
 - BSD raw data never versioned. The pool's name never in the repo. The GitHub fine-grained token lives only in cron-job.org.
 
+## Pool win probability
+- `python -m frp pool [--matches FILE] [--within-hours N] [--telegram]` reads `data/private/pool_picks.csv` (every player's pick per match, from Kicktipp screenshots; append each new round) and `data/private/pool_pairs.json`. Run it locally or, with the private repo in Actions, it goes to Telegram daily.
+
 ## Open items
 See "Next" in `docs/PROGRESS.md` and the roadmap in `docs/PHASES.md`.

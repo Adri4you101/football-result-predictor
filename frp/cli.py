@@ -24,6 +24,10 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("alert", help="If the confirmed XI of a match in the next hour is out, recomputes and alerts")
     c = sub.add_parser("compare", help="Your logged picks vs the model's (phase 5)")
     c.add_argument("--telegram", action="store_true", help="send the summary to Telegram instead of printing it")
+    q = sub.add_parser("pool", help="Probability of winning the pairs pool and the pair's picks (private data)")
+    q.add_argument("--matches", help="JSON like site/data/*.json with the round to play (default: the website's)")
+    q.add_argument("--within-hours", type=float, default=48, help="only matches starting within this many hours")
+    q.add_argument("--telegram", action="store_true", help="send it to Telegram instead of printing it")
     return p
 
 
@@ -571,6 +575,48 @@ def cmd_compare(telegram: bool = False) -> int:
     return 0
 
 
+def cmd_pool(matches_file: str | None, within_hours: float, telegram: bool) -> int:
+    """Private: reads data/private/pool_picks.csv and pool_pairs.json. Only Telegram in Actions (public logs)."""
+    import json
+    from datetime import timedelta
+
+    from frp import pool
+    if not (pool.PICKS.exists() and pool.PAIRS.exists()):
+        print("Pool: no private pool data (data/private/pool_picks.csv, pool_pairs.json); skipped")
+        return 0
+    now = datetime.now(timezone.utc)
+    files = [Path(matches_file)] if matches_file else [OUTPUT.parent / f"{c}.json" for c in ("laliga", "champions", "copa")]
+    matches = []
+    for f in files:
+        if not f.exists():
+            continue
+        data = json.loads(f.read_text())
+        comp = data.get("competition") or f.stem
+        soon = {**data, "matches": [m for m in data.get("matches", [])
+                                    if now <= datetime.fromisoformat(m["start_utc"].replace("Z", "+00:00"))
+                                    <= now + timedelta(hours=within_hours)]}
+        matches += pool.matches_from_site(soon, comp)
+    if not matches:
+        print("Pool: no matches in the window; nothing to plan")
+        return 0
+    picks, pairs = pool.load_picks(), pool.load_pairs()
+    rivals = [p for v in pairs["rivals"].values() for p in v]
+    plan = pool.plan(matches, picks, pairs, pool.rival_model(picks, history(), rivals))
+    text = pool.report(plan, pairs)
+    if not telegram:
+        print(text)
+        return 0
+    from frp.alerts import send_telegram
+    from frp.config import secret
+    token, chat = secret("TELEGRAM_BOT_TOKEN"), secret("TELEGRAM_CHAT_ID")
+    if not (token and chat):
+        print("Pool: TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID missing; not sent")
+        return 1
+    send_telegram(token, chat, text)
+    print("Pool: plan sent to Telegram")
+    return 0
+
+
 def cmd_alert() -> int:
     from frp import alerts
     from frp.config import secret
@@ -590,4 +636,6 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_alert()
     elif args.command == "compare":
         return cmd_compare(args.telegram)
+    elif args.command == "pool":
+        return cmd_pool(args.matches, args.within_hours, args.telegram)
     return 0

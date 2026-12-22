@@ -71,3 +71,6 @@ Adrián's call: the key is cheap deviations. From now on, when the rivals' habit
 
 ## 2026-12-22 — Over/under 2.5 model does not replace production
 Measured on 8,290 matches of 11 leagues (`docs/research/OVER_UNDER.md`): +0.009 pts/match [−0.017; +0.037]. Level with production; the LaLiga-only gain was noise. Production unchanged.
+
+## 2026-12-22 — Pool win probability (pairs) and the pair's picks
+`python -m frp pool` (`frp/pool.py`): Monte Carlo of the rest of the season to get P(each pair finishes first) and, for the round to play, the two picks of Adrián's pair that maximise P(our pair first). Rest of the season: past matches drawn at random with every player's points (habits and agreement kept), with **equal skill** from now on (the per-match averages so far, 1.71–1.82, are within noise). Rivals' picks for the round: what they picked in the 20 past LaLiga matches with the closest odds (leave-one-out: the two main rivals' exact pick is guessed 51–52% of the time, the 1X2 87–89%). A pick only replaces the expected-points one when the gain in P(win) is beyond 2 standard errors of the simulation. Private inputs only (`data/private/pool_picks.csv`, `pool_pairs.json`); output to the terminal or Telegram, never the website. — Requested by Adrián: pairs, Telegram; the website stays public so it doesn't get the rivals' data.

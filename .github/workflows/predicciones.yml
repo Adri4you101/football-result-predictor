@@ -103,6 +103,14 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           if [ "$(date -u +%u)" = "1" ]; then python -m frp compare --telegram; fi  # only aggregates, never in the log
+      - name: Pool win probability and the pair's picks (Telegram, private)
+        if: steps.private.outputs.ready == 'true' && !(github.event.schedule == '*/10 9-20 * * *' || inputs.modo == 'avisos')
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        # needs pool_picks.csv and pool_pairs.json in the private repo; the plan only goes to Telegram
+        run: python -m frp pool --telegram --within-hours 30
       - name: Save private BSD cache
         if: always() && github.event_name != 'push'
         uses: actions/cache/save@v4
