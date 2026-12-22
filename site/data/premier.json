@@ -1,0 +1,756 @@
+{
+ "updated": "2026-12-22T12:38:27Z",
+ "competition": "Premier",
+ "matches": [
+  {
+   "id": "pl-Aston Villa-Leeds",
+   "start_utc": "2026-12-26T12:30:00Z",
+   "home": "Aston Villa",
+   "away": "Leeds",
+   "matchday": 17,
+   "prob": {
+    "1": 0.4279,
+    "X": 0.2761,
+    "2": 0.296
+   },
+   "model_prob": {
+    "1": 0.4279,
+    "X": 0.2761,
+    "2": 0.296
+   },
+   "top3": [
+    {
+     "score": "1-1",
+     "p": 0.1316
+    },
+    {
+     "score": "2-1",
+     "p": 0.0904
+    },
+    {
+     "score": "1-0",
+     "p": 0.0903
+    }
+   ],
+   "best": {
+    "score": "2-1",
+    "expected_points": 1.34,
+    "most_likely": "1-1"
+   },
+   "partner": {
+    "score": "1-0",
+    "expected_points": 1.34
+   },
+   "split": [],
+   "lambda": {
+    "home": 1.491,
+    "away": 1.204
+   },
+   "rho": -0.0855,
+   "model_weight": 0.5,
+   "odds": {
+    "1": 2.2,
+    "X": 3.41,
+    "2": 3.18
+   },
+   "profile": {
+    "home": {
+     "gf_home": 1.38,
+     "ga_home": 1.38,
+     "last5": "DWDWW"
+    },
+    "away": {
+     "gf_away": 0.88,
+     "ga_away": 1.0,
+     "last5": "WLWDW"
+    }
+   },
+   "knockout": null,
+   "scored_after": "90",
+   "draw": null,
+   "goals_source": "market",
+   "trial": {
+    "model": "Dixon-Coles + 1X2 odds (previous model)",
+    "score": "1-0",
+    "expected_points": 1.33
+   },
+   "odds_source": "bsd",
+   "lineup": null
+  },
+  {
+   "id": "pl-Tottenham-Bournemouth",
+   "start_utc": "2026-12-26T15:00:00Z",
+   "home": "Tottenham",
+   "away": "Bournemouth",
+   "matchday": 17,
+   "prob": {
+    "1": 0.4334,
+    "X": 0.2672,
+    "2": 0.2994
+   },
+   "model_prob": {
+    "1": 0.4334,
+    "X": 0.2672,
+    "2": 0.2994
+   },
+   "top3": [
+    {
+     "score": "1-1",
+     "p": 0.1263
+    },
+    {
+     "score": "2-1",
+     "p": 0.0914
+    },
+    {
+     "score": "1-0",
+     "p": 0.082
+    }
+   ],
+   "best": {
+    "score": "2-1",
+    "expected_points": 1.35,
+    "most_likely": "1-1"
+   },
+   "partner": {
+    "score": "1-0",
+    "expected_points": 1.32
+   },
+   "split": [],
+   "lambda": {
+    "home": 1.569,
+    "away": 1.271
+   },
+   "rho": -0.0836,
+   "model_weight": 0.5,
+   "odds": {
+    "1": 2.17,
+    "X": 3.52,
+    "2": 3.14
+   },
+   "profile": {
+    "home": {
+     "gf_home": 1.38,
+     "ga_home": 1.0,
+     "last5": "WDDLL"
+    },
+    "away": {
+     "gf_away": 1.71,
+     "ga_away": 2.14,
+     "last5": "WDLLD"
+    }
+   },
+   "knockout": null,
+   "scored_after": "90",
+   "draw": null,
+   "goals_source": "market",
+   "trial": {
+    "model": "Dixon-Coles + 1X2 odds (previous model)",
+    "score": "2-1",
+    "expected_points": 1.29
+   },
+   "odds_source": "bsd",
+   "lineup": null
+  },
+  {
+   "id": "pl-Ipswich-Brentford",
+   "start_utc": "2026-12-26T15:00:00Z",
+   "home": "Ipswich",
+   "away": "Brentford",
+   "matchday": 17,
+   "prob": {
+    "1": 0.2116,
+    "X": 0.2325,
+    "2": 0.5559
+   },
+   "model_prob": {
+    "1": 0.2116,
+    "X": 0.2325,
+    "2": 0.5559
+   },
+   "top3": [
+    {
+     "score": "1-1",
+     "p": 0.1085
+    },
+    {
+     "score": "1-2",
+     "p": 0.0988
+    },
+    {
+     "score": "0-2",
+     "p": 0.0883
+    }
+   ],
+   "best": {
+    "score": "1-2",
+    "expected_points": 1.64,
+    "most_likely": "1-1"
+   },
+   "partner": {
+    "score": "0-1",
+    "expected_points": 1.6
+   },
+   "split": [],
+   "lambda": {
+    "home": 1.119,
+    "away": 1.927
+   },
+   "rho": -0.0585,
+   "model_weight": 0.5,
+   "odds": {
+    "1": 4.44,
+    "X": 4.04,
+    "2": 1.69
+   },
+   "profile": {
+    "home": {
+     "gf_home": 1.14,
+     "ga_home": 1.71,
+     "last5": "DLLLL"
+    },
+    "away": {
+     "gf_away": 1.71,
+     "ga_away": 1.14,
+     "last5": "WDDWL"
+    }
+   },
+   "knockout": null,
+   "scored_after": "90",
+   "draw": null,
+   "goals_source": "market",
+   "trial": {
+    "model": "Dixon-Coles + 1X2 odds (previous model)",
+    "score": "1-2",
+    "expected_points": 1.66
+   },
+   "odds_source": "bsd",
+   "lineup": null
+  },
+  {
+   "id": "pl-Fulham-Brighton",
+   "start_utc": "2026-12-26T15:00:00Z",
+   "home": "Fulham",
+   "away": "Brighton",
+   "matchday": 17,
+   "prob": {
+    "1": 0.2417,
+    "X": 0.2583,
+    "2": 0.5
+   },
+   "model_prob": {
+    "1": 0.2417,
+    "X": 0.2583,
+    "2": 0.5
+   },
+   "top3": [
+    {
+     "score": "1-1",
+     "p": 0.1226
+    },
+    {
+     "score": "1-2",
+     "p": 0.0965
+    },
+    {
+     "score": "0-1",
+     "p": 0.0919
+    }
+   ],
+   "best": {
+    "score": "1-2",
+    "expected_points": 1.51,
+    "most_likely": "1-1"
+   },
+   "partner": {
+    "score": "0-1",
+    "expected_points": 1.5
+   },
+   "split": [],
+   "lambda": {
+    "home": 1.122,
+    "away": 1.701
+   },
+   "rho": -0.081,
+   "model_weight": 0.5,
+   "odds": {
+    "1": 3.89,
+    "X": 3.64,
+    "2": 1.88
+   },
+   "profile": {
+    "home": {
+     "gf_home": 1.14,
+     "ga_home": 1.71,
+     "last5": "LDDLL"
+    },
+    "away": {
+     "gf_away": 1.38,
+     "ga_away": 1.0,
+     "last5": "LDDWW"
+    }
+   },
+   "knockout": null,
+   "scored_after": "90",
+   "draw": null,
+   "goals_source": "market",
+   "trial": {
+    "model": "Dixon-Coles + 1X2 odds (previous model)",
+    "score": "0-1",
+    "expected_points": 1.51
+   },
+   "odds_source": "bsd",
+   "lineup": null
+  },
+  {
+   "id": "pl-Everton-Sunderland",
+   "start_utc": "2026-12-26T15:00:00Z",
+   "home": "Everton",
+   "away": "Sunderland",
+   "matchday": 17,
+   "prob": {
+    "1": 0.5133,
+    "X": 0.2723,
+    "2": 0.2144
+   },
+   "model_prob": {
+    "1": 0.5133,
+    "X": 0.2723,
+    "2": 0.2144
+   },
+   "top3": [
+    {
+     "score": "1-1",
+     "p": 0.1293
+    },
+    {
+     "score": "1-0",
+     "p": 0.1194
+    },
+    {
+     "score": "2-0",
+     "p": 0.101
+    }
+   ],
+   "best": {
+    "score": "1-0",
+    "expected_points": 1.62,
+    "most_likely": "1-1"
+   },
+   "partner": {
+    "score": "2-1",
+    "expected_points": 1.55
+   },
+   "split": [],
+   "lambda": {
+    "home": 1.569,
+    "away": 0.931
+   },
+   "rho": -0.078,
+   "model_weight": 0.5,
+   "odds": {
+    "1": 1.83,
+    "X": 3.45,
+    "2": 4.38
+   },
+   "profile": {
+    "home": {
+     "gf_home": 1.57,
+     "ga_home": 1.14,
+     "last5": "DLDLL"
+    },
+    "away": {
+     "gf_away": 1.0,
+     "ga_away": 1.88,
+     "last5": "LLWDD"
+    }
+   },
+   "knockout": null,
+   "scored_after": "90",
+   "draw": null,
+   "goals_source": "market",
+   "trial": {
+    "model": "Dixon-Coles + 1X2 odds (previous model)",
+    "score": "1-0",
+    "expected_points": 1.63
+   },
+   "odds_source": "bsd",
+   "lineup": null
+  },
+  {
+   "id": "pl-Hull-Liverpool",
+   "start_utc": "2026-12-26T17:30:00Z",
+   "home": "Hull",
+   "away": "Liverpool",
+   "matchday": 17,
+   "prob": {
+    "1": 0.1679,
+    "X": 0.2137,
+    "2": 0.6184
+   },
+   "model_prob": {
+    "1": 0.1679,
+    "X": 0.2137,
+    "2": 0.6184
+   },
+   "top3": [
+    {
+     "score": "1-1",
+     "p": 0.1003
+    },
+    {
+     "score": "0-2",
+     "p": 0.0996
+    },
+    {
+     "score": "1-2",
+     "p": 0.0994
+    }
+   ],
+   "best": {
+    "score": "1-2",
+    "expected_points": 1.77,
+    "most_likely": "1-1"
+   },
+   "partner": {
+    "score": "0-1",
+    "expected_points": 1.74
+   },
+   "split": [],
+   "lambda": {
+    "home": 0.998,
+    "away": 2.082
+   },
+   "rho": -0.0497,
+   "model_weight": 0.5,
+   "odds": {
+    "1": 5.6,
+    "X": 4.4,
+    "2": 1.52
+   },
+   "profile": {
+    "home": {
+     "gf_home": 1.5,
+     "ga_home": 0.75,
+     "last5": "WDWWL"
+    },
+    "away": {
+     "gf_away": 1.57,
+     "ga_away": 1.14,
+     "last5": "DWLDW"
+    }
+   },
+   "knockout": null,
+   "scored_after": "90",
+   "draw": null,
+   "goals_source": "market",
+   "trial": {
+    "model": "Dixon-Coles + 1X2 odds (previous model)",
+    "score": "0-1",
+    "expected_points": 1.6
+   },
+   "odds_source": "bsd",
+   "lineup": null
+  },
+  {
+   "id": "pl-Newcastle-Man City",
+   "start_utc": "2026-12-26T20:00:00Z",
+   "home": "Newcastle",
+   "away": "Man City",
+   "matchday": 17,
+   "prob": {
+    "1": 0.249,
+    "X": 0.2353,
+    "2": 0.5157
+   },
+   "model_prob": {
+    "1": 0.249,
+    "X": 0.2353,
+    "2": 0.5157
+   },
+   "top3": [
+    {
+     "score": "1-1",
+     "p": 0.1064
+    },
+    {
+     "score": "1-2",
+     "p": 0.096
+    },
+    {
+     "score": "0-2",
+     "p": 0.0743
+    }
+   ],
+   "best": {
+    "score": "1-2",
+    "expected_points": 1.53,
+    "most_likely": "1-1"
+   },
+   "partner": {
+    "score": "0-1",
+    "expected_points": 1.46
+   },
+   "split": [],
+   "lambda": {
+    "home": 1.291,
+    "away": 1.926
+   },
+   "rho": -0.0681,
+   "model_weight": 0.5,
+   "odds": {
+    "1": 3.77,
+    "X": 3.99,
+    "2": 1.82
+   },
+   "profile": {
+    "home": {
+     "gf_home": 1.25,
+     "ga_home": 1.38,
+     "last5": "WWLWW"
+    },
+    "away": {
+     "gf_away": 1.86,
+     "ga_away": 1.29,
+     "last5": "DWDDW"
+    }
+   },
+   "knockout": null,
+   "scored_after": "90",
+   "draw": null,
+   "goals_source": "market",
+   "trial": {
+    "model": "Dixon-Coles + 1X2 odds (previous model)",
+    "score": "1-2",
+    "expected_points": 1.49
+   },
+   "odds_source": "bsd",
+   "lineup": null
+  },
+  {
+   "id": "pl-Coventry-Chelsea",
+   "start_utc": "2026-12-27T14:00:00Z",
+   "home": "Coventry",
+   "away": "Chelsea",
+   "matchday": 17,
+   "prob": {
+    "1": 0.2034,
+    "X": 0.2201,
+    "2": 0.5765
+   },
+   "model_prob": {
+    "1": 0.2034,
+    "X": 0.2201,
+    "2": 0.5765
+   },
+   "top3": [
+    {
+     "score": "1-1",
+     "p": 0.1008
+    },
+    {
+     "score": "1-2",
+     "p": 0.0985
+    },
+    {
+     "score": "0-2",
+     "p": 0.0857
+    }
+   ],
+   "best": {
+    "score": "1-2",
+    "expected_points": 1.67,
+    "most_likely": "1-1"
+   },
+   "partner": {
+    "score": "0-1",
+    "expected_points": 1.61
+   },
+   "split": [],
+   "lambda": {
+    "home": 1.15,
+    "away": 2.049
+   },
+   "rho": -0.0484,
+   "model_weight": 0.5,
+   "odds": {
+    "1": 4.62,
+    "X": 4.27,
+    "2": 1.63
+   },
+   "profile": {
+    "home": {
+     "gf_home": 1.5,
+     "ga_home": 2.12,
+     "last5": "LWLLD"
+    },
+    "away": {
+     "gf_away": 1.57,
+     "ga_away": 2.0,
+     "last5": "LWWDL"
+    }
+   },
+   "knockout": null,
+   "scored_after": "90",
+   "draw": null,
+   "goals_source": "market",
+   "trial": {
+    "model": "Dixon-Coles + 1X2 odds (previous model)",
+    "score": "1-2",
+    "expected_points": 1.65
+   },
+   "odds_source": "bsd",
+   "lineup": null
+  },
+  {
+   "id": "pl-Man United-Nott'm Forest",
+   "start_utc": "2026-12-27T16:30:00Z",
+   "home": "Man United",
+   "away": "Nott'm Forest",
+   "matchday": 17,
+   "prob": {
+    "1": 0.4492,
+    "X": 0.2565,
+    "2": 0.2943
+   },
+   "model_prob": {
+    "1": 0.4492,
+    "X": 0.2565,
+    "2": 0.2943
+   },
+   "top3": [
+    {
+     "score": "1-1",
+     "p": 0.1202
+    },
+    {
+     "score": "2-1",
+     "p": 0.0926
+    },
+    {
+     "score": "1-0",
+     "p": 0.081
+    }
+   ],
+   "best": {
+    "score": "2-1",
+    "expected_points": 1.39,
+    "most_likely": "1-1"
+   },
+   "partner": {
+    "score": "1-0",
+    "expected_points": 1.35
+   },
+   "split": [],
+   "lambda": {
+    "home": 1.636,
+    "away": 1.287
+   },
+   "rho": -0.0618,
+   "model_weight": 0.5,
+   "odds": {
+    "1": 2.09,
+    "X": 3.66,
+    "2": 3.19
+   },
+   "profile": {
+    "home": {
+     "gf_home": 1.86,
+     "ga_home": 2.29,
+     "last5": "LLWLL"
+    },
+    "away": {
+     "gf_away": 1.12,
+     "ga_away": 1.75,
+     "last5": "WDDDW"
+    }
+   },
+   "knockout": null,
+   "scored_after": "90",
+   "draw": null,
+   "goals_source": "market",
+   "trial": {
+    "model": "Dixon-Coles + 1X2 odds (previous model)",
+    "score": "2-1",
+    "expected_points": 1.36
+   },
+   "odds_source": "bsd",
+   "lineup": null
+  },
+  {
+   "id": "pl-Crystal Palace-Arsenal",
+   "start_utc": "2026-12-27T19:00:00Z",
+   "home": "Crystal Palace",
+   "away": "Arsenal",
+   "matchday": 17,
+   "prob": {
+    "1": 0.1434,
+    "X": 0.2008,
+    "2": 0.6558
+   },
+   "model_prob": {
+    "1": 0.1434,
+    "X": 0.2008,
+    "2": 0.6558
+   },
+   "top3": [
+    {
+     "score": "0-2",
+     "p": 0.1062
+    },
+    {
+     "score": "1-2",
+     "p": 0.0985
+    },
+    {
+     "score": "1-1",
+     "p": 0.0945
+    }
+   ],
+   "best": {
+    "score": "1-2",
+    "expected_points": 1.84,
+    "most_likely": "0-2"
+   },
+   "partner": {
+    "score": "0-2",
+    "expected_points": 1.83
+   },
+   "split": [],
+   "lambda": {
+    "home": 0.928,
+    "away": 2.185
+   },
+   "rho": -0.0485,
+   "model_weight": 0.5,
+   "odds": {
+    "1": 6.54,
+    "X": 4.67,
+    "2": 1.43
+   },
+   "profile": {
+    "home": {
+     "gf_home": 1.57,
+     "ga_home": 2.43,
+     "last5": "LLDWD"
+    },
+    "away": {
+     "gf_away": 1.12,
+     "ga_away": 0.88,
+     "last5": "DDDWW"
+    }
+   },
+   "knockout": null,
+   "scored_after": "90",
+   "draw": null,
+   "goals_source": "market",
+   "trial": {
+    "model": "Dixon-Coles + 1X2 odds (previous model)",
+    "score": "0-1",
+    "expected_points": 1.86
+   },
+   "odds_source": "bsd",
+   "lineup": null
+  }
+ ]
+}

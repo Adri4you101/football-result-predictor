@@ -4,6 +4,7 @@
 **Phase:** phase 1 (LaLiga) in production since 2026-12-07: https://adri4you101.github.io/football-result-predictor/ (daily `predictions` workflow at 06:17 UTC, with the football-data.org token).
 
 ## Done
+- 2026-12-22 — One-off **Premier tab** for the pool's Boxing Day round (`site/data/premier.json`, built once with BSD's odds and the market goals model; not refreshed by the daily run). The tab hides itself from 28 Dec (`until` in `COMPS`). To do after 27 Dec: delete the `premier` entry in `site/app.js`, its tab in `site/index.html` and `site/data/premier.json`.
 - 2026-12-22 — **Production change (LaLiga)**: with over/under 2.5 odds, the goals come from the market (`market_goals_params` in `frp/model/market.py`, used in `frp/prediction.py`); `goals_source` in the JSON; the website's "Model on trial" block became "Previous model" (the old Dixon-Coles blend, also logged as `trial_pick`). Champions League, Copa and the bar pool unchanged. The backtest report (`EVALUATION.md`) still evaluates the old blend.
 - 2026-12-22 — Asian handicap experiment (`docs/research/ASIAN_HANDICAP.md`, `experiments/asian/compare.py`, ~5 min): AH odds give the same as 1X2 odds, not adopted. Found that the "1X2 + O/U" model has a better exact-score log-likelihood than production in every season (+0.028 [+0.023; +0.033], 9,387 matches; points +0.020 [−0.007; +0.046]); Adrián approved switching production (next entry).
 - 2026-12-22 — Betfair checked as a source (`docs/SOURCES.md`): its historical data can't be downloaded with a Spanish account, so the correct score market can only be measured by recording it from now on.
@@ -79,6 +80,7 @@ are in `docs/PHASES.md`.
 - 2026-12-14 — Two incidents fixed. (1) The website stayed on "Loading…" in Spain: GitHub Pages' Madrid CDN nodes served an empty `laliga.json` for hours; the site now requests the JSON with a query that changes every 5 minutes and retries once if it isn't valid. (2) The daily backtest failed since 12 Dec: one week of the joint model stopped far from the optimum after an overflowing trial step (triggered by making finals neutral); `log λ` is now capped inside the objective (parameters identical in the other 100 weeks).
 
 ## Next (updated 2026-12-18)
+- **After 27 Dec 2026:** remove the one-off Premier tab (`premier` in `COMPS` in `site/app.js`, its tab in `site/index.html`, `site/data/premier.json`).
 Start a new session by reading `docs/HANDOFF.md` (state, how things run, open items).
 1. **Live check of knockouts**: Copa round of 16 (January) and Champions League knockouts (February), with `docs/KNOCKOUT_CHECKLIST.md`.
 2. **Phase 5**: Adrián creates the private repo, token, secret and variable (`docs/PREDICTIONS.md`); then calibrate the adjustment buttons with the log.

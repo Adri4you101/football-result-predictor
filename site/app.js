@@ -14,7 +14,14 @@ const COMPS = {
   champions: { name: "Champions", file: "data/champions.json", empty: "No Champions League matches in the next 10 days." },
   copa: { name: "Copa", file: "data/copa.json", empty: "Kicktipp counts the Copa from the round of 32. No matches yet." },
   bar: { name: "Bar pool", file: "data/bar.json", empty: "No predictions for the weekend yet." },
+  // One-off: Premier League Boxing Day matchday (pool round). The tab disappears by itself after the last match.
+  premier: { name: "Premier", file: "data/premier.json", empty: "No Premier League matches.", until: "2026-12-28T00:00:00Z" },
 };
+const expired = (c) => c.until && Date.now() >= Date.parse(c.until);
+for (const [key, c] of Object.entries(COMPS)) {
+  if (expired(c)) delete COMPS[key];
+  else document.querySelector(`.tab[data-comp="${key}"]`)?.removeAttribute("hidden");
+}
 
 const app = document.getElementById("app");
 // adjustments[comp:id] = { home: Set, away: Set }
@@ -216,7 +223,7 @@ function detailView(id) {
   const ph = p.profile.home, pa = p.profile.away;
   app.innerHTML = `${knockoutBlock(p)}
     <section class="sec"><div class="h">1X2${withExtraTime(p) && ["single", "final"].includes(p.knockout?.type) ? " (who goes through)" : withExtraTime(p) ? " (of the match, extra time included)" : r.m ? " · adjusted" : p.odds ? " · from the odds" : " · from the model"}</div>${probBar(r.prob, true)}
-      <div class="meta">${p.odds ? `Odds: ${num(p.odds["1"])} · ${num(p.odds["X"])} · ${num(p.odds["2"])} · model weight ${num(p.model_weight)}` : "No odds: model only"}</div></section>
+      <div class="meta">${p.odds ? `Odds: ${num(p.odds["1"])} · ${num(p.odds["X"])} · ${num(p.odds["2"])} · ${p.goals_source === "market" ? "goals from the over/under 2.5 odds" : `model weight ${num(p.model_weight)}`}` : "No odds: model only"}</div></section>
     <section class="sec"><div class="h">Best for Kicktipp</div>
       <div class="best"><div class="row"><b>${scoreText(r.best)}</b><span>≈ ${r.ep.toFixed(2)} pts on average</span></div>${gap}</div></section>
     ${partnerBlock(r)}
