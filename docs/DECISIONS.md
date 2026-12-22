@@ -80,3 +80,6 @@ Tried with BSD's odds of 932 matches of 6 competitions this season (`docs/resear
 
 ## 2026-12-22 — No waiting for closing odds
 Measured on 9,397 matches of 12 co.uk leagues since 2024/25 (`docs/research/CLOSING_ODDS.md`): blending the model with closing odds instead of the Friday ones is a bit more accurate (log-likelihood) but gives the same Kicktipp points (−0.011 pts/match [−0.025; +0.005]). Production unchanged; picks can be filled in as soon as the app has them.
+
+## 2026-12-22 — No Asian handicap odds
+Measured on 9,387 matches (`docs/research/ASIAN_HANDICAP.md`): score matrices solved from the AH line and odds are level with those from the 1X2 odds; blending with the AH-derived 1X2 changes nothing. Not used. The same run showed the "1X2 + O/U" model beats production on exact-score log-likelihood in every season (+0.028); whether it replaces production is pending Adrián's call.
