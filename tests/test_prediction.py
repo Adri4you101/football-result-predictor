@@ -46,9 +46,11 @@ def test_schema_and_probabilities(context):
     assert len(ps) == 3 and ps == sorted(ps, reverse=True)
     assert set(p["best"]) == {"score", "expected_points", "most_likely"}
     assert p["odds"] == {"1": 1.3, "X": 5.5, "2": 9.0}
-    assert set(p["profile"]["home"]) == {"gf_home", "ga_home", "last5"}
-    assert set(p["profile"]["away"]) == {"gf_away", "ga_away", "last5"}
-    assert len(p["profile"]["home"]["last5"]) == 5 and set(p["profile"]["home"]["last5"]) <= set("WDL")
+    assert set(p["profile"]["home"]) == {"gf_home", "ga_home", "last5_home", "last5", "last10"}
+    assert set(p["profile"]["away"]) == {"gf_away", "ga_away", "last5_away", "last5", "last10"}
+    for k, n in (("last5_home", 5), ("last5", 5), ("last10", 10)):
+        assert len(p["profile"]["home"][k]) == n and set(p["profile"]["home"][k]) <= set("WDL")
+    assert p["profile"]["home"]["last10"].endswith(p["profile"]["home"]["last5"])
     json.dumps(d)  # serialisable
 
 
@@ -160,3 +162,17 @@ def test_partner_score_in_json(context):
         (a, b), (c, d) = (map(int, s.split("-")) for s in (p["best"]["score"], p["partner"]["score"]))
         assert (a, b) != (c, d) and (a > b) - (a < b) == (c > d) - (c < d)
         assert p["partner"]["expected_points"] <= p["best"]["expected_points"]
+
+
+def test_form_by_venue():
+    from datetime import date
+
+    import pandas as pd
+
+    from frp.prediction import _form
+    h = pd.DataFrame({"date": [date(2026, 1, d) for d in range(1, 5)], "home": ["A", "B", "A", "C"],
+                      "away": ["B", "A", "C", "A"], "home_goals": [2, 1, 0, 3], "away_goals": [0, 1, 1, 0]})
+    assert _form(h, "A", 5) == "WDLL"
+    assert _form(h, "A", 5, "home") == "WL"
+    assert _form(h, "A", 5, "away") == "DL"
+    assert _form(h, "A", 2) == "LL"

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T12:38:27Z",
+ "updated": "2026-12-22T12:43:25Z",
  "competition": "Premier",
  "matches": [
   {
@@ -57,12 +57,16 @@
     "home": {
      "gf_home": 1.38,
      "ga_home": 1.38,
-     "last5": "DWDWW"
+     "last5_home": "WDDWD",
+     "last5": "DWDWW",
+     "last10": "WWDDDDWDWW"
     },
     "away": {
      "gf_away": 0.88,
      "ga_away": 1.0,
-     "last5": "WLWDW"
+     "last5_away": "DLWLD",
+     "last5": "WLWDW",
+     "last10": "DDLWWWLWDW"
     }
    },
    "knockout": null,
@@ -132,12 +136,16 @@
     "home": {
      "gf_home": 1.38,
      "ga_home": 1.0,
-     "last5": "WDDLL"
+     "last5_home": "WWWDD",
+     "last5": "WDDLL",
+     "last10": "WWWLWWDDLL"
     },
     "away": {
      "gf_away": 1.71,
      "ga_away": 2.14,
-     "last5": "WDLLD"
+     "last5_away": "LWWWL",
+     "last5": "WDLLD",
+     "last10": "WWWWWWDLLD"
     }
    },
    "knockout": null,
@@ -207,12 +215,16 @@
     "home": {
      "gf_home": 1.14,
      "ga_home": 1.71,
-     "last5": "DLLLL"
+     "last5_home": "WDLDL",
+     "last5": "DLLLL",
+     "last10": "LDDLLDLLLL"
     },
     "away": {
      "gf_away": 1.71,
      "ga_away": 1.14,
-     "last5": "WDDWL"
+     "last5_away": "DDLWW",
+     "last5": "WDDWL",
+     "last10": "LDWLWWDDWL"
     }
    },
    "knockout": null,
@@ -282,12 +294,16 @@
     "home": {
      "gf_home": 1.14,
      "ga_home": 1.71,
-     "last5": "LDDLL"
+     "last5_home": "DWDLL",
+     "last5": "LDDLL",
+     "last10": "WWDDDLDDLL"
     },
     "away": {
      "gf_away": 1.38,
      "ga_away": 1.0,
-     "last5": "LDDWW"
+     "last5_away": "LWLDD",
+     "last5": "LDDWW",
+     "last10": "WLWWLLDDWW"
     }
    },
    "knockout": null,
@@ -357,12 +373,16 @@
     "home": {
      "gf_home": 1.57,
      "ga_home": 1.14,
-     "last5": "DLDLL"
+     "last5_home": "WLWDD",
+     "last5": "DLDLL",
+     "last10": "LLWWLDLDLL"
     },
     "away": {
      "gf_away": 1.0,
      "ga_away": 1.88,
-     "last5": "LLWDD"
+     "last5_away": "LLDLW",
+     "last5": "LLWDD",
+     "last10": "LDLWDLLWDD"
     }
    },
    "knockout": null,
@@ -432,12 +452,16 @@
     "home": {
      "gf_home": 1.5,
      "ga_home": 0.75,
-     "last5": "WDWWL"
+     "last5_home": "DDWDW",
+     "last5": "WDWWL",
+     "last10": "LDDLWWDWWL"
     },
     "away": {
      "gf_away": 1.57,
      "ga_away": 1.14,
-     "last5": "DWLDW"
+     "last5_away": "WWWDL",
+     "last5": "DWLDW",
+     "last10": "WWLWWDWLDW"
     }
    },
    "knockout": null,
@@ -507,12 +531,16 @@
     "home": {
      "gf_home": 1.25,
      "ga_home": 1.38,
-     "last5": "WWLWW"
+     "last5_home": "LLDWL",
+     "last5": "WWLWW",
+     "last10": "LWLDDWWLWW"
     },
     "away": {
      "gf_away": 1.86,
      "ga_away": 1.29,
-     "last5": "DWDDW"
+     "last5_away": "WLLDD",
+     "last5": "DWDDW",
+     "last10": "WLLLDDWDDW"
     }
    },
    "knockout": null,
@@ -582,12 +610,16 @@
     "home": {
      "gf_home": 1.5,
      "ga_home": 2.12,
-     "last5": "LWLLD"
+     "last5_home": "LWWWL",
+     "last5": "LWLLD",
+     "last10": "LLWLWLWLLD"
     },
     "away": {
      "gf_away": 1.57,
      "ga_away": 2.0,
-     "last5": "LWWDL"
+     "last5_away": "LWLLD",
+     "last5": "LWWDL",
+     "last10": "WLWLLLWWDL"
     }
    },
    "knockout": null,
@@ -657,12 +689,16 @@
     "home": {
      "gf_home": 1.86,
      "ga_home": 2.29,
-     "last5": "LLWLL"
+     "last5_home": "DLDLW",
+     "last5": "LLWLL",
+     "last10": "DLLDLLLWLL"
     },
     "away": {
      "gf_away": 1.12,
      "ga_away": 1.75,
-     "last5": "WDDDW"
+     "last5_away": "DLLDD",
+     "last5": "WDDDW",
+     "last10": "LDLWLWDDDW"
     }
    },
    "knockout": null,
@@ -732,12 +768,16 @@
     "home": {
      "gf_home": 1.57,
      "ga_home": 2.43,
-     "last5": "LLDWD"
+     "last5_home": "WLLLW",
+     "last5": "LLDWD",
+     "last10": "LLLLLLLDWD"
     },
     "away": {
      "gf_away": 1.12,
      "ga_away": 0.88,
-     "last5": "DDDWW"
+     "last5_away": "WWDDD",
+     "last5": "DDDWW",
+     "last10": "WWWWDDDDWW"
     }
    },
    "knockout": null,

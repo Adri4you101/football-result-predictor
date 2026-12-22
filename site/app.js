@@ -208,6 +208,12 @@ function form(s) {
   return `<span class="form">${[...s].map((c) => `<span class="${c}">${c}</span>`).join("")}</span>`;
 }
 
+// Form, oldest first: last 5 at this venue, last 5 and last 10 overall. Older JSONs only have last5.
+function streaks(pr, venue) {
+  const rows = [[`Last 5 ${venue}`, pr[`last5_${venue}`]], ["Last 5", pr.last5], ["Last 10", pr.last10]];
+  return rows.filter(([, s]) => s).map(([label, s]) => `<div class="streak"><span class="small">${label}</span>${form(s)}</div>`).join("");
+}
+
 function detailView(id) {
   const p = state.data.matches.find((x) => String(x.id) === id);
   if (!p) { location.hash = `#/${state.comp}`; return; }
@@ -232,10 +238,10 @@ function detailView(id) {
     ${previewBlock(p)}
     <section class="sec"><div class="h">3 most likely scores</div>
       ${r.top3.map((t) => `<div class="score"><span>${scoreText(t.score)}</span><span>${pct(t.p)}</span></div>`).join("")}</section>
-    <section class="sec"><div class="h">Profile (last 10 at home / away)</div>
+    <section class="sec"><div class="h">Profile</div>
       <div class="profile">
-        <div><b>${esc(p.home)}</b> at home<br>Scores ${num(ph.gf_home)} · Concedes ${num(ph.ga_home)}<br>${form(ph.last5)}</div>
-        <div><b>${esc(p.away)}</b> away<br>Scores ${num(pa.gf_away)} · Concedes ${num(pa.ga_away)}<br>${form(pa.last5)}</div>
+        <div><b>${esc(p.home)}</b> at home (last 10)<br>Scores ${num(ph.gf_home)} · Concedes ${num(ph.ga_home)}${streaks(ph, "home")}</div>
+        <div><b>${esc(p.away)}</b> away (last 10)<br>Scores ${num(pa.gf_away)} · Concedes ${num(pa.ga_away)}${streaks(pa, "away")}</div>
       </div></section>
     ${trialBlock(p)}
     <section class="sec"><div class="h">Your adjustments</div>${withExtraTime(p) ? '<div class="small">In knockouts the adjustments change the 90\' goals and extra time and penalties are recomputed.</div>' : ""}

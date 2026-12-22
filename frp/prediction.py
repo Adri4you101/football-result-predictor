@@ -28,10 +28,11 @@ def _top3(m: np.ndarray) -> list[dict]:
     return [{"score": _score(*np.unravel_index(k, m.shape)), "p": round(float(m.flat[k]), 4)} for k in order]
 
 
-def _last5(history: pd.DataFrame, team: str) -> str:
-    played = history[(history["home"] == team) | (history["away"] == team)].tail(5)
+def _form(history: pd.DataFrame, team: str, n: int, venue: str | None = None) -> str:
+    """W/D/L of the team's last n matches, oldest first; venue "home"/"away" keeps only those."""
+    played = history[history[venue] == team] if venue else history[(history["home"] == team) | (history["away"] == team)]
     letters = []
-    for f in played.itertuples():
+    for f in played.tail(n).itertuples():
         own, other = ((f.home_goals, f.away_goals) if f.home == team else (f.away_goals, f.home_goals))
         letters.append("W" if own > other else "D" if own == other else "L")
     return "".join(letters)
@@ -43,7 +44,8 @@ def _profile(history: pd.DataFrame, team: str, at_home: bool) -> dict:
     recent = history[history[col] == team].tail(PROFILE_LAST_MATCHES)
     mean = lambda s: round(float(s.mean()), 2) if len(s) else None  # noqa: E731
     return {f"gf_{suffix}": mean(recent[gf]), f"ga_{suffix}": mean(recent[ga]),
-            "last5": _last5(history, team)}
+            f"last5_{suffix}": _form(history, team, 5, col),
+            "last5": _form(history, team, 5), "last10": _form(history, team, 10)}
 
 
 def _prob(p) -> dict:
