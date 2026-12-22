@@ -80,3 +80,13 @@ export function reasonText(r) {
   if (m) return m[1].toLowerCase();
   return /^suspension|^red card suspension$/.test(String(r)) ? "suspended" : String(r);
 }
+
+// Which tab a hash opens: #/<comp> or #/<comp>/p/<id> (old #/p/<id> = LaLiga). With no tab in the hash
+// (opening the website, or a "#/" link) the last tab visited, if it still exists, else LaLiga.
+export function parseRoute(hash, comps, saved) {
+  const parts = hash.replace(/^#\/?/, "").split("/");
+  const fallback = parts[0] === "p" ? "laliga" : comps[saved] ? saved : "laliga";
+  const comp = comps[parts[0]] ? parts[0] : fallback;
+  const id = parts[0] === "p" ? parts[1] : parts[1] === "p" ? parts[2] : null;
+  return { comp, id: id ?? null };
+}

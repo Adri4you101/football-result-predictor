@@ -1,5 +1,5 @@
 import { matrix, finalMatrix, blend, bestPrediction, splitOptions, partnerScore, prob1x2, expectedPoints, top3 } from "./calc.js";
-import { formatDayTime, formatDate, scoreText, pct, esc, previewBlock, pitchBlock, reasonText } from "./format.js";
+import { formatDayTime, formatDate, scoreText, pct, esc, previewBlock, pitchBlock, reasonText, parseRoute } from "./format.js";
 
 // Provisional factors on λ (to be calibrated in phase 4). own = the team's λ, rival = the opponent's λ.
 const ADJUSTMENTS = {
@@ -307,16 +307,19 @@ async function load(comp) {
   return state.comps[comp];
 }
 
+// Last tab visited, so reopening the website (or a "#/" link) lands where you were. Storage may be blocked.
+const savedComp = () => { try { return localStorage.getItem("comp"); } catch { return null; } };
+const saveComp = (c) => { try { localStorage.setItem("comp", c); } catch { /* private mode */ } };
+
 let navigation = 0; // avoids painting data from a previous tab if the user switches quickly while loading
 
 async function route() {
   const current = ++navigation;
-  // #/<comp> or #/<comp>/p/<id>; old #/p/<id> = LaLiga
-  const h = location.hash.replace(/^#\/?/, "");
-  const parts = h.split("/");
-  const comp = COMPS[parts[0]] ? parts[0] : "laliga";
-  const id = parts[0] === "p" ? parts[1] : parts[1] === "p" ? parts[2] : null;
+  const { comp, id } = parseRoute(location.hash, COMPS, savedComp());
   state.comp = comp;
+  saveComp(comp);
+  // the title (and its "‹" in a match) goes back to this tab's list, not to LaLiga
+  document.getElementById("title").setAttribute("href", `#/${comp}`);
   document.querySelectorAll(".tab[data-comp]").forEach((t) => t.classList.toggle("on", t.dataset.comp === comp));
   if (!state.comps[comp]) { // not loaded yet: don't leave the previous tab's matches on screen meanwhile
     app.innerHTML = '<div class="empty">Loading…</div>';
