@@ -121,6 +121,7 @@ def test_premier_round_refreshes_odds_and_lineups_until_27_december(monkeypatch,
     old = {"id": "pl-A-L", "start_utc": "2026-12-26T12:30:00Z", "home": "Aston Villa", "away": "Leeds", "matchday": 17,
            "lambda": {"home": 1.5, "away": 1.1}, "rho": -0.05, "model_weight": 0.5, "odds": {"1": 2.2, "X": 3.4, "2": 3.2}}
     (out.parent / "premier.json").write_text(json.dumps({"matches": [old]}))
+    monkeypatch.setattr(cli, "PREMIER_UNTIL", datetime(2026, 12, 28, tzinfo=timezone.utc))
     monkeypatch.setattr(cli, "RAW", tmp_path / "raw")
     monkeypatch.setattr(cli, "OUTPUT", out)
     lineup = {"status": "predicted"}
