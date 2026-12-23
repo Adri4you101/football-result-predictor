@@ -1,5 +1,5 @@
 import { matrix, finalMatrix, blend, bestPrediction, splitOptions, partnerScore, prob1x2, expectedPoints, top3 } from "./calc.js";
-import { formatDayTime, formatDate, scoreText, pct, esc, previewBlock, pitchBlock, reasonText, parseRoute, selectedMatch, gamesList } from "./format.js";
+import { formatDayTime, formatDate, scoreText, pct, esc, previewBlock, pitchBlock, reasonText, parseRoute, selectedMatch, gamesList, crestImg } from "./format.js";
 
 // Provisional factors on λ (to be calibrated in phase 4). own = the team's λ, rival = the opponent's λ.
 const ADJUSTMENTS = {
@@ -25,7 +25,7 @@ for (const [key, c] of Object.entries(COMPS)) {
 
 const app = document.getElementById("app");
 // adjustments[comp:id] = { home: Set, away: Set }
-const state = { comps: {}, comp: "laliga", data: null, adjustments: {} };
+const state = { comps: {}, comp: "laliga", data: null, adjustments: {}, crests: null };
 
 // There can be extra time (and penalties): Kicktipp scores the final result, the adjustments only apply at 90'.
 const withExtraTime = (p) => p.knockout?.extra_time !== null && p.knockout?.extra_time !== undefined;
@@ -211,15 +211,15 @@ function form(s) {
 }
 
 // Form (oldest first) with goals scored and conceded per match: last 5 at this venue, last 5 and last 10 overall.
-// Tapping a streak opens its matches (opponent, venue, score, date).
+// Tapping a streak opens its matches (result, crest, opponent, home/away, date, score).
 // Older JSONs have no "streaks": the old line (last 10 at this venue) and the last 5.
 function streaks(pr, venue) {
   if (!pr.streaks) {
     return `<div class="small">Last 10 ${venue}: Scores ${num(pr[`gf_${venue}`])} · Concedes ${num(pr[`ga_${venue}`])}</div>${form(pr.last5)}`;
   }
   return pr.streaks.map((s) => {
-    const line = `<span class="small">${esc(s.label)} · Scores ${num(s.gf)} · Concedes ${num(s.ga)}</span>${form(s.form)}`;
-    const games = gamesList(s.games);
+    const line = `<span class="sline"><b>${esc(s.label)}</b> <span class="small">Scores ${num(s.gf)} · Concedes ${num(s.ga)}</span></span>${form(s.form)}`;
+    const games = gamesList(s.games, state.crests);
     return games ? `<details class="streak"><summary>${line}</summary>${games}</details>` : `<div class="streak">${line}</div>`;
   }).join("");
 }
@@ -263,8 +263,8 @@ function detailView(id, target = app, wide = false) {
       ${r.top3.map((t) => `<div class="score"><span>${scoreText(t.score)}</span><span>${pct(t.p)}</span></div>`).join("")}</section>
     <section class="sec"><div class="h">Profile</div>
       <div class="profile">
-        <div><b>${esc(p.home)}</b> at home${europeLine(p.europe?.home)}${streaks(ph, "home")}</div>
-        <div><b>${esc(p.away)}</b> away${europeLine(p.europe?.away)}${streaks(pa, "away")}</div>
+        <div><div class="team">${crestImg(p.home, state.crests)}<span><b>${esc(p.home)}</b> at home</span></div>${europeLine(p.europe?.home)}${streaks(ph, "home")}</div>
+        <div><div class="team">${crestImg(p.away, state.crests)}<span><b>${esc(p.away)}</b> away</span></div>${europeLine(p.europe?.away)}${streaks(pa, "away")}</div>
       </div></section>
     ${trialBlock(p)}
     <section class="sec"><div class="h">Your adjustments</div>${withExtraTime(p) ? '<div class="small">In knockouts the adjustments change the 90\' goals and extra time and penalties are recomputed.</div>' : ""}
@@ -322,6 +322,9 @@ async function load(comp) {
       if (/^HTTP/.test(e.message)) throw e;
       state.comps[comp] = await fetchJson(file, `${Date.now()}-retry`);
     }
+  }
+  if (!state.crests) { // crests are decoration: without them the page works the same
+    try { state.crests = await fetchJson("data/crests.json", Math.floor(Date.now() / CACHE_WINDOW_MS)); } catch { state.crests = {}; }
   }
   return state.comps[comp];
 }

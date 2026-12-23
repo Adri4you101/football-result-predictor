@@ -18,6 +18,15 @@ def _no_real_europe_week(request, monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _no_real_crests(request, monkeypatch):
+    """`predict` ends by downloading the crests of the real website's teams: never in tests."""
+    if request.module.__name__.endswith("test_crests"):
+        return
+    import frp.crests as cr
+    monkeypatch.setattr(cr, "update", lambda *a, **k: (0, []))
+
+
+@pytest.fixture(autouse=True)
 def _no_real_premier(monkeypatch):
     """`predict` refreshes the real site/data/premier.json until 27 Dec: never in tests (its own test re-enables it)."""
     from datetime import datetime, timezone

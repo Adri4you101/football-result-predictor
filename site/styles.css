@@ -65,16 +65,28 @@ main { background: #fff; }
 .plabel { position: relative; z-index: 1; font-size: 11px; font-weight: 700; color: #fff; padding: 2px 6px; }
 .plabel.away { text-align: right; }
 .tab[hidden] { display: none; }
-.streak { margin-top: 5px; }
-.streak .small { display: block; }
+.team { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.team .crest { width: 28px; height: 28px; }
+.streak { margin-top: 10px; }
+.streak .sline { display: block; margin-bottom: 3px; }
+.streak .sline .small { margin: 0; }
 .streak .form { white-space: nowrap; }
-.streak .form span { width: 15px; margin-right: 1px; font-size: 10px; }
+.streak .form span { width: 20px; line-height: 20px; margin-right: 2px; font-size: 11px; }
 .streak summary { cursor: pointer; list-style: none; }
 .streak summary::-webkit-details-marker { display: none; }
-.streak summary .small::after { content: " ▸"; color: var(--grey); }
-.streak[open] summary .small::after { content: " ▾"; }
-.games { list-style: none; margin: 4px 0 6px; padding: 0; font-size: 12px; line-height: 1.6; }
-.games .when { color: var(--grey); white-space: nowrap; }
+.streak summary .sline::after { content: "›"; display: inline-block; margin-left: 6px; color: var(--grey); font-weight: 700; transition: transform .15s; }
+.streak[open] summary .sline::after { transform: rotate(90deg); }
+.games { list-style: none; margin: 8px 0 4px; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.games li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; }
+.games li + li { border-top: 1px solid var(--line); }
+.games .res { flex: none; width: 24px; height: 24px; line-height: 24px; border-radius: 6px; text-align: center; color: #fff; font-size: 12px; font-weight: 700; }
+.crest { flex: none; width: 24px; height: 24px; object-fit: contain; }
+.crest.none { display: inline-block; }
+.games .opp { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.games .name { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.games .when { font-size: 12px; color: var(--grey); }
+.games .sc { flex: none; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (max-width: 599px) { .profile { grid-template-columns: 1fr; gap: 18px; } }
 .europe { margin: 3px 0 2px; }
 
 /* From 900 px: list of the round on the left, the selected match on the right (phone layout unchanged). */

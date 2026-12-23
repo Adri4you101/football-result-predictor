@@ -99,15 +99,22 @@ export function selectedMatch(id, matches, wide) {
   return matches.length ? String(matches[0].id) : null;
 }
 
-// A streak's matches, most recent first: "W 2-1 vs Sevilla · 14 Dec" ("at" when it played away).
-export function gamesList(games) {
+// A team's crest (site/data/crests/, saved by `frp/crests.py`) or an empty slot of the same size, so rows line up.
+export function crestImg(name, crests) {
+  const src = crests?.[name];
+  return typeof src === "string" && /^data\/crests\/\d+\.png$/.test(src)
+    ? `<img class="crest" src="${src}" alt="" loading="lazy">` : '<span class="crest none"></span>';
+}
+
+// A streak's matches, most recent first: result, crest, opponent, "Home/Away · 14 Dec" and the score (team's side).
+export function gamesList(games, crests) {
   if (!games?.length) return "";
   const day = (iso) => iso ? new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`)) : "";
   const rows = [...games].reverse().map((g) => {
     const [a, b] = g.score.split("-").map(Number);
     const r = a > b ? "W" : a === b ? "D" : "L";
-    const when = day(g.date);
-    return `<li><span class="form"><span class="${r}">${r}</span></span> ${esc(g.score)} ${g.venue === "H" ? "vs" : "at"} ${esc(g.opponent)}${when ? ` <span class="when">· ${when}</span>` : ""}</li>`;
+    const when = [g.venue === "H" ? "Home" : "Away", day(g.date)].filter(Boolean).join(" · ");
+    return `<li><span class="res ${r}">${r}</span>${crestImg(g.opponent, crests)}<span class="opp"><span class="name">${esc(g.opponent)}</span><span class="when">${when}</span></span><span class="sc">${esc(g.score)}</span></li>`;
   });
   return `<ul class="games">${rows.join("")}</ul>`;
 }
