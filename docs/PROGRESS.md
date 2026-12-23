@@ -93,7 +93,7 @@ are in `docs/PHASES.md`.
 - 2026-12-14 — Two incidents fixed. (1) The website stayed on "Loading…" in Spain: GitHub Pages' Madrid CDN nodes served an empty `laliga.json` for hours; the site now requests the JSON with a query that changes every 5 minutes and retries once if it isn't valid. (2) The daily backtest failed since 12 Dec: one week of the joint model stopped far from the optimum after an overflowing trial step (triggered by making finals neutral); `log λ` is now capped inside the objective (parameters identical in the other 100 weeks).
 
 ## Next (updated 2026-12-18)
-- **After 27 Dec 2026:** remove the one-off Premier tab (`premier` in `COMPS` in `site/app.js`, its tab in `site/index.html`, `site/data/premier.json`).
+- **After 27 Dec 2026:** remove the one-off Premier tab (`premier` in `COMPS` in `site/app.js`, its tab in `site/index.html`, `site/data/premier.json`, `_predict_premier`/`PREMIER_UNTIL` and its test in `frp/cli.py`, `premier` in `frp/alerts.py` COMPETITIONS and in the `cmd_pool` / `europe_week` file lists).
 Start a new session by reading `docs/HANDOFF.md` (state, how things run, open items).
 1. **Live check of knockouts**: Copa round of 16 (January) and Champions League knockouts (February), with `docs/KNOCKOUT_CHECKLIST.md`.
 2. **Phase 5**: calibrate the adjustment buttons with the log. Check that the first full run after 23 Dec checks out the private repo (step "Check out the private picks" not skipped).
