@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T13:51:25Z",
+ "updated": "2026-12-23T18:18:07Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -61,19 +61,145 @@
        "label": "Last 5 home",
        "form": "LWLWW",
        "gf": 1.6,
-       "ga": 1.4
+       "ga": 1.4,
+       "games": [
+        {
+         "date": "2026-10-24",
+         "opponent": "Elche",
+         "venue": "H",
+         "score": "0-3"
+        },
+        {
+         "date": "2026-10-31",
+         "opponent": "Celta",
+         "venue": "H",
+         "score": "3-0"
+        },
+        {
+         "date": "2026-11-21",
+         "opponent": "Valencia",
+         "venue": "H",
+         "score": "0-1"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Levante",
+         "venue": "H",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-12-20",
+         "opponent": "Málaga",
+         "venue": "H",
+         "score": "3-2"
+        }
+       ]
       },
       {
        "label": "Last 5",
        "form": "LWWLW",
        "gf": 1.2,
-       "ga": 1.2
+       "ga": 1.2,
+       "games": [
+        {
+         "date": "2026-11-21",
+         "opponent": "Valencia",
+         "venue": "H",
+         "score": "0-1"
+        },
+        {
+         "date": "2026-11-28",
+         "opponent": "Betis",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Levante",
+         "venue": "H",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-12-12",
+         "opponent": "Villarreal",
+         "venue": "A",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-12-20",
+         "opponent": "Málaga",
+         "venue": "H",
+         "score": "3-2"
+        }
+       ]
       },
       {
        "label": "Last 10",
        "form": "LDLWLLWWLW",
        "gf": 1.0,
-       "ga": 1.6
+       "ga": 1.6,
+       "games": [
+        {
+         "date": "2026-10-10",
+         "opponent": "Athletic Club",
+         "venue": "H",
+         "score": "0-5"
+        },
+        {
+         "date": "2026-10-19",
+         "opponent": "Getafe",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-10-24",
+         "opponent": "Elche",
+         "venue": "H",
+         "score": "0-3"
+        },
+        {
+         "date": "2026-10-31",
+         "opponent": "Celta",
+         "venue": "H",
+         "score": "3-0"
+        },
+        {
+         "date": "2026-11-08",
+         "opponent": "Real Sociedad",
+         "venue": "A",
+         "score": "0-1"
+        },
+        {
+         "date": "2026-11-21",
+         "opponent": "Valencia",
+         "venue": "H",
+         "score": "0-1"
+        },
+        {
+         "date": "2026-11-28",
+         "opponent": "Betis",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Levante",
+         "venue": "H",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-12-12",
+         "opponent": "Villarreal",
+         "venue": "A",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-12-20",
+         "opponent": "Málaga",
+         "venue": "H",
+         "score": "3-2"
+        }
+       ]
       }
      ]
     },
@@ -88,19 +214,145 @@
        "label": "Last 5 away",
        "form": "WWWLW",
        "gf": 2.2,
-       "ga": 0.8
+       "ga": 0.8,
+       "games": [
+        {
+         "date": "2026-10-31",
+         "opponent": "Levante",
+         "venue": "A",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-11-22",
+         "opponent": "Getafe",
+         "venue": "A",
+         "score": "3-0"
+        },
+        {
+         "date": "2026-11-28",
+         "opponent": "Elche",
+         "venue": "A",
+         "score": "3-2"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Barcelona",
+         "venue": "A",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-12-20",
+         "opponent": "Celta",
+         "venue": "A",
+         "score": "2-0"
+        }
+       ]
       },
       {
        "label": "Last 5",
        "form": "WLLDW",
        "gf": 2.6,
-       "ga": 2.4
+       "ga": 2.4,
+       "games": [
+        {
+         "date": "2026-11-28",
+         "opponent": "Elche",
+         "venue": "A",
+         "score": "3-2"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Barcelona",
+         "venue": "A",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-12-06",
+         "opponent": "Betis",
+         "venue": "H",
+         "score": "5-6"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Valencia",
+         "venue": "H",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-12-20",
+         "opponent": "Celta",
+         "venue": "A",
+         "score": "2-0"
+        }
+       ]
       },
       {
        "label": "Last 10",
        "form": "WWWLWWLLDW",
        "gf": 2.1,
-       "ga": 1.4
+       "ga": 1.4,
+       "games": [
+        {
+         "date": "2026-10-17",
+         "opponent": "Espanyol",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-10-24",
+         "opponent": "Deportivo de La Coruña",
+         "venue": "H",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-10-31",
+         "opponent": "Levante",
+         "venue": "A",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-11-08",
+         "opponent": "Barcelona",
+         "venue": "H",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-11-22",
+         "opponent": "Getafe",
+         "venue": "A",
+         "score": "3-0"
+        },
+        {
+         "date": "2026-11-28",
+         "opponent": "Elche",
+         "venue": "A",
+         "score": "3-2"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Barcelona",
+         "venue": "A",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-12-06",
+         "opponent": "Betis",
+         "venue": "H",
+         "score": "5-6"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Valencia",
+         "venue": "H",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-12-20",
+         "opponent": "Celta",
+         "venue": "A",
+         "score": "2-0"
+        }
+       ]
       }
      ]
     }
@@ -132,7 +384,7 @@
     "probability": "Rayo Vallecano win 23%, draw 26%, Atlético de Madrid win 50%.",
     "news": [
      "Rayo Vallecano: out: Alemão (muscle injury), A. Batalla (broken leg), F. Lejeune (muscle injury), L. Felipe (cruciate ligament injury); usual starters not in the predicted XI: M. Sadick.",
-     "Atlético de Madrid: out: A. Lookman (knee injury), A. Sørloth (muscle injury), A. Baena (groin injury), M. Hjulmand (thigh injury); usual starters not in the predicted XI: K. Lee, J. Cardoso."
+     "Atlético de Madrid: out: A. Lookman (knee injury), A. Sørloth (muscle injury), A. Baena (groin injury), M. Hjulmand (thigh injury); usual starters not in the predicted XI: K. Lee."
     ]
    },
    "lineup": {
@@ -221,9 +473,8 @@
      ],
      "missing": {
       "attack": [
-       "K. Lee",
        "A. Baena",
-       "J. Cardoso"
+       "K. Lee"
       ],
       "defence": []
      },
@@ -312,19 +563,145 @@
        "label": "Last 5 home",
        "form": "WLDLD",
        "gf": 1.6,
-       "ga": 2.0
+       "ga": 2.0,
+       "games": [
+        {
+         "date": "2026-10-21",
+         "opponent": "Athletic Club",
+         "venue": "H",
+         "score": "3-1"
+        },
+        {
+         "date": "2026-10-31",
+         "opponent": "Atlético de Madrid",
+         "venue": "H",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-11-23",
+         "opponent": "Elche",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-11-27",
+         "opponent": "Racing de Santander",
+         "venue": "H",
+         "score": "1-3"
+        },
+        {
+         "date": "2026-12-12",
+         "opponent": "Alavés",
+         "venue": "H",
+         "score": "3-3"
+        }
+       ]
       },
       {
        "label": "Last 5",
        "form": "DLLDL",
        "gf": 1.2,
-       "ga": 2.0
+       "ga": 2.0,
+       "games": [
+        {
+         "date": "2026-11-23",
+         "opponent": "Elche",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-11-27",
+         "opponent": "Racing de Santander",
+         "venue": "H",
+         "score": "1-3"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Rayo Vallecano",
+         "venue": "A",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-12-12",
+         "opponent": "Alavés",
+         "venue": "H",
+         "score": "3-3"
+        },
+        {
+         "date": "2026-12-20",
+         "opponent": "Getafe",
+         "venue": "A",
+         "score": "0-1"
+        }
+       ]
       },
       {
        "label": "Last 10",
        "form": "DWLLDDLLDL",
        "gf": 1.1,
-       "ga": 1.6
+       "ga": 1.6,
+       "games": [
+        {
+         "date": "2026-10-16",
+         "opponent": "Deportivo de La Coruña",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-10-21",
+         "opponent": "Athletic Club",
+         "venue": "H",
+         "score": "3-1"
+        },
+        {
+         "date": "2026-10-25",
+         "opponent": "Real Sociedad",
+         "venue": "A",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-10-31",
+         "opponent": "Atlético de Madrid",
+         "venue": "H",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-11-08",
+         "opponent": "Celta",
+         "venue": "A",
+         "score": "0-0"
+        },
+        {
+         "date": "2026-11-23",
+         "opponent": "Elche",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-11-27",
+         "opponent": "Racing de Santander",
+         "venue": "H",
+         "score": "1-3"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Rayo Vallecano",
+         "venue": "A",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-12-12",
+         "opponent": "Alavés",
+         "venue": "H",
+         "score": "3-3"
+        },
+        {
+         "date": "2026-12-20",
+         "opponent": "Getafe",
+         "venue": "A",
+         "score": "0-1"
+        }
+       ]
       }
      ]
     },
@@ -339,19 +716,145 @@
        "label": "Last 5 away",
        "form": "DWWWD",
        "gf": 1.8,
-       "ga": 0.8
+       "ga": 0.8,
+       "games": [
+        {
+         "date": "2026-10-11",
+         "opponent": "Racing de Santander",
+         "venue": "A",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-11-01",
+         "opponent": "Elche",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-11-21",
+         "opponent": "Rayo Vallecano",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-12-06",
+         "opponent": "Getafe",
+         "venue": "A",
+         "score": "3-0"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Atlético de Madrid",
+         "venue": "A",
+         "score": "2-2"
+        }
+       ]
       },
       {
        "label": "Last 5",
        "form": "WDWDL",
        "gf": 1.4,
-       "ga": 1.0
+       "ga": 1.0,
+       "games": [
+        {
+         "date": "2026-11-21",
+         "opponent": "Rayo Vallecano",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-11-29",
+         "opponent": "Osasuna",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-06",
+         "opponent": "Getafe",
+         "venue": "A",
+         "score": "3-0"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Atlético de Madrid",
+         "venue": "A",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-12-19",
+         "opponent": "Espanyol",
+         "venue": "H",
+         "score": "0-2"
+        }
+       ]
       },
       {
        "label": "Last 10",
        "form": "DDLWLWDWDL",
        "gf": 1.1,
-       "ga": 1.2
+       "ga": 1.2,
+       "games": [
+        {
+         "date": "2026-10-11",
+         "opponent": "Racing de Santander",
+         "venue": "A",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-10-17",
+         "opponent": "Athletic Club",
+         "venue": "H",
+         "score": "0-0"
+        },
+        {
+         "date": "2026-10-24",
+         "opponent": "Villarreal",
+         "venue": "H",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-11-01",
+         "opponent": "Elche",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-11-07",
+         "opponent": "Real Madrid",
+         "venue": "H",
+         "score": "0-3"
+        },
+        {
+         "date": "2026-11-21",
+         "opponent": "Rayo Vallecano",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-11-29",
+         "opponent": "Osasuna",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-06",
+         "opponent": "Getafe",
+         "venue": "A",
+         "score": "3-0"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Atlético de Madrid",
+         "venue": "A",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-12-19",
+         "opponent": "Espanyol",
+         "venue": "H",
+         "score": "0-2"
+        }
+       ]
       }
      ]
     }
@@ -382,8 +885,8 @@
     ],
     "probability": "Levante win 41%, draw 27%, Valencia win 32%.",
     "news": [
-     "Levante: out: J. Toljan (hamstring injury), M. Sánchez (cruciate ligament injury), N. Pérez (suspended), O. Rey (muscle injury); usual starters not in the predicted XI: I. Romero, T. Fernández.",
-     "Valencia: out: A. Dieng (hamstring injury), D. López (cruciate ligament injury); usual starters not in the predicted XI: P. Maffeo, Pepelu."
+     "Levante: out: J. Toljan (hamstring injury), M. Sánchez (cruciate ligament injury), N. Pérez (suspended), O. Rey (muscle injury); usual starters not in the predicted XI: T. Fernández, I. Romero.",
+     "Valencia: out: A. Dieng (hamstring injury), D. López (cruciate ligament injury); usual starters not in the predicted XI: Pepelu, P. Maffeo, J. De Haas."
     ]
    },
    "lineup": {
@@ -418,8 +921,8 @@
      ],
      "missing": {
       "attack": [
-       "I. Romero",
-       "T. Fernández"
+       "T. Fernández",
+       "I. Romero"
       ],
       "defence": [
        "N. Pérez"
@@ -473,11 +976,11 @@
       6
      ],
      "missing": {
-      "attack": [
-       "P. Maffeo"
-      ],
+      "attack": [],
       "defence": [
-       "Pepelu"
+       "Pepelu",
+       "P. Maffeo",
+       "J. De Haas"
       ]
      },
      "absences": [
@@ -557,19 +1060,145 @@
        "label": "Last 5 home",
        "form": "WWLLW",
        "gf": 1.4,
-       "ga": 1.8
+       "ga": 1.8,
+       "games": [
+        {
+         "date": "2026-10-25",
+         "opponent": "Levante",
+         "venue": "H",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-11-08",
+         "opponent": "Rayo Vallecano",
+         "venue": "H",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-11-29",
+         "opponent": "Sevilla",
+         "venue": "H",
+         "score": "2-4"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Real Madrid",
+         "venue": "H",
+         "score": "0-4"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Getafe",
+         "venue": "H",
+         "score": "2-0"
+        }
+       ]
       },
       {
        "label": "Last 5",
        "form": "LLLWL",
        "gf": 1.0,
-       "ga": 2.8
+       "ga": 2.8,
+       "games": [
+        {
+         "date": "2026-11-29",
+         "opponent": "Sevilla",
+         "venue": "H",
+         "score": "2-4"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Real Madrid",
+         "venue": "H",
+         "score": "0-4"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Villarreal",
+         "venue": "A",
+         "score": "1-3"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Getafe",
+         "venue": "H",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-12-19",
+         "opponent": "Barcelona",
+         "venue": "A",
+         "score": "0-3"
+        }
+       ]
       },
       {
        "label": "Last 10",
        "form": "WWLWLLLLWL",
        "gf": 1.6,
-       "ga": 2.2
+       "ga": 2.2,
+       "games": [
+        {
+         "date": "2026-10-18",
+         "opponent": "Málaga",
+         "venue": "A",
+         "score": "5-2"
+        },
+        {
+         "date": "2026-10-25",
+         "opponent": "Levante",
+         "venue": "H",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-11-01",
+         "opponent": "Athletic Club",
+         "venue": "A",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-11-08",
+         "opponent": "Rayo Vallecano",
+         "venue": "H",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-11-22",
+         "opponent": "Racing de Santander",
+         "venue": "A",
+         "score": "2-3"
+        },
+        {
+         "date": "2026-11-29",
+         "opponent": "Sevilla",
+         "venue": "H",
+         "score": "2-4"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Real Madrid",
+         "venue": "H",
+         "score": "0-4"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Villarreal",
+         "venue": "A",
+         "score": "1-3"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Getafe",
+         "venue": "H",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-12-19",
+         "opponent": "Barcelona",
+         "venue": "A",
+         "score": "0-3"
+        }
+       ]
       }
      ]
     },
@@ -584,19 +1213,145 @@
        "label": "Last 5 away",
        "form": "LLLDL",
        "gf": 0.8,
-       "ga": 3.0
+       "ga": 3.0,
+       "games": [
+        {
+         "date": "2026-10-11",
+         "opponent": "Betis",
+         "venue": "A",
+         "score": "2-5"
+        },
+        {
+         "date": "2026-10-26",
+         "opponent": "Sevilla",
+         "venue": "A",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-11-02",
+         "opponent": "Deportivo de La Coruña",
+         "venue": "A",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-11-29",
+         "opponent": "Valencia",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Real Madrid",
+         "venue": "A",
+         "score": "0-5"
+        }
+       ]
       },
       {
        "label": "Last 5",
        "form": "WDWLL",
        "gf": 1.0,
-       "ga": 1.8
+       "ga": 1.8,
+       "games": [
+        {
+         "date": "2026-11-22",
+         "opponent": "Málaga",
+         "venue": "H",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-11-29",
+         "opponent": "Valencia",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-06",
+         "opponent": "Elche",
+         "venue": "H",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Real Madrid",
+         "venue": "A",
+         "score": "0-5"
+        },
+        {
+         "date": "2026-12-19",
+         "opponent": "Villarreal",
+         "venue": "H",
+         "score": "1-3"
+        }
+       ]
       },
       {
        "label": "Last 10",
        "form": "LWLLDWDWLL",
        "gf": 1.1,
-       "ga": 1.9
+       "ga": 1.9,
+       "games": [
+        {
+         "date": "2026-10-11",
+         "opponent": "Betis",
+         "venue": "A",
+         "score": "2-5"
+        },
+        {
+         "date": "2026-10-18",
+         "opponent": "Racing de Santander",
+         "venue": "H",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-10-26",
+         "opponent": "Sevilla",
+         "venue": "A",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-11-02",
+         "opponent": "Deportivo de La Coruña",
+         "venue": "A",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-11-07",
+         "opponent": "Athletic Club",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-11-22",
+         "opponent": "Málaga",
+         "venue": "H",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-11-29",
+         "opponent": "Valencia",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-06",
+         "opponent": "Elche",
+         "venue": "H",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Real Madrid",
+         "venue": "A",
+         "score": "0-5"
+        },
+        {
+         "date": "2026-12-19",
+         "opponent": "Villarreal",
+         "venue": "H",
+         "score": "1-3"
+        }
+       ]
       }
      ]
     }
@@ -627,8 +1382,8 @@
     ],
     "probability": "Real Sociedad win 51%, draw 25%, Osasuna win 25%.",
     "news": [
-     "Real Sociedad: out: Á. Odriozola (cruciate ligament injury), A. Barrenetxea (hamstring injury), J. Ochieng (ankle injury); usual starters not in the predicted XI: O. S. Óskarsson, C. Soler.",
-     "Osasuna: out: A. Bretones (calf injury), A. Fernández (calf injury), E. Boyomo (suspended), J. Moncayola (suspended)."
+     "Real Sociedad: out: Á. Odriozola (cruciate ligament injury), A. Barrenetxea (hamstring injury), J. Ochieng (ankle injury); usual starters not in the predicted XI: C. Soler.",
+     "Osasuna: out: A. Bretones (calf injury), A. Fernández (calf injury), E. Boyomo (suspended), J. Moncayola (suspended); usual starters not in the predicted XI: M. Gómez."
     ]
    },
    "lineup": {
@@ -663,7 +1418,6 @@
      ],
      "missing": {
       "attack": [
-       "O. S. Óskarsson",
        "C. Soler"
       ],
       "defence": []
@@ -713,7 +1467,8 @@
      ],
      "missing": {
       "attack": [
-       "J. Moncayola"
+       "J. Moncayola",
+       "M. Gómez"
       ],
       "defence": [
        "E. Boyomo"
@@ -804,19 +1559,145 @@
        "label": "Last 5 home",
        "form": "LLDDD",
        "gf": 0.4,
-       "ga": 1.0
+       "ga": 1.0,
+       "games": [
+        {
+         "date": "2026-09-18",
+         "opponent": "Elche",
+         "venue": "H",
+         "score": "1-3"
+        },
+        {
+         "date": "2026-10-17",
+         "opponent": "Atlético de Madrid",
+         "venue": "H",
+         "score": "0-1"
+        },
+        {
+         "date": "2026-11-07",
+         "opponent": "Deportivo de La Coruña",
+         "venue": "H",
+         "score": "0-0"
+        },
+        {
+         "date": "2026-11-30",
+         "opponent": "Getafe",
+         "venue": "H",
+         "score": "0-0"
+        },
+        {
+         "date": "2026-12-14",
+         "opponent": "Celta",
+         "venue": "H",
+         "score": "1-1"
+        }
+       ]
       },
       {
        "label": "Last 5",
        "form": "WDDDW",
        "gf": 1.2,
-       "ga": 0.6
+       "ga": 0.6,
+       "games": [
+        {
+         "date": "2026-11-20",
+         "opponent": "Athletic Club",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-11-30",
+         "opponent": "Getafe",
+         "venue": "H",
+         "score": "0-0"
+        },
+        {
+         "date": "2026-12-04",
+         "opponent": "Alavés",
+         "venue": "A",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-12-14",
+         "opponent": "Celta",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-19",
+         "opponent": "Valencia",
+         "venue": "A",
+         "score": "2-0"
+        }
+       ]
       },
       {
        "label": "Last 10",
        "form": "DLLWDWDDDW",
        "gf": 0.9,
-       "ga": 0.7
+       "ga": 0.7,
+       "games": [
+        {
+         "date": "2026-10-09",
+         "opponent": "Málaga",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-10-17",
+         "opponent": "Atlético de Madrid",
+         "venue": "H",
+         "score": "0-1"
+        },
+        {
+         "date": "2026-10-24",
+         "opponent": "Racing de Santander",
+         "venue": "A",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-10-30",
+         "opponent": "Villarreal",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-11-07",
+         "opponent": "Deportivo de La Coruña",
+         "venue": "H",
+         "score": "0-0"
+        },
+        {
+         "date": "2026-11-20",
+         "opponent": "Athletic Club",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-11-30",
+         "opponent": "Getafe",
+         "venue": "H",
+         "score": "0-0"
+        },
+        {
+         "date": "2026-12-04",
+         "opponent": "Alavés",
+         "venue": "A",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-12-14",
+         "opponent": "Celta",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-19",
+         "opponent": "Valencia",
+         "venue": "A",
+         "score": "2-0"
+        }
+       ]
       }
      ]
     },
@@ -831,19 +1712,145 @@
        "label": "Last 5 away",
        "form": "WWWWW",
        "gf": 4.2,
-       "ga": 1.0
+       "ga": 1.0,
+       "games": [
+        {
+         "date": "2026-09-19",
+         "opponent": "Sevilla",
+         "venue": "A",
+         "score": "3-1"
+        },
+        {
+         "date": "2026-10-17",
+         "opponent": "Betis",
+         "venue": "A",
+         "score": "5-2"
+        },
+        {
+         "date": "2026-11-08",
+         "opponent": "Atlético de Madrid",
+         "venue": "A",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-11-29",
+         "opponent": "Deportivo de La Coruña",
+         "venue": "A",
+         "score": "5-1"
+        },
+        {
+         "date": "2026-12-12",
+         "opponent": "Málaga",
+         "venue": "A",
+         "score": "6-0"
+        }
+       ]
       },
       {
        "label": "Last 5",
        "form": "WWWWW",
        "gf": 4.0,
-       "ga": 0.6
+       "ga": 0.6,
+       "games": [
+        {
+         "date": "2026-11-29",
+         "opponent": "Deportivo de La Coruña",
+         "venue": "A",
+         "score": "5-1"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Atlético de Madrid",
+         "venue": "H",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Celta",
+         "venue": "H",
+         "score": "4-1"
+        },
+        {
+         "date": "2026-12-12",
+         "opponent": "Málaga",
+         "venue": "A",
+         "score": "6-0"
+        },
+        {
+         "date": "2026-12-19",
+         "opponent": "Real Sociedad",
+         "venue": "H",
+         "score": "3-0"
+        }
+       ]
       },
       {
        "label": "Last 10",
        "form": "WLWWWWWWWW",
        "gf": 3.7,
-       "ga": 1.1
+       "ga": 1.1,
+       "games": [
+        {
+         "date": "2026-10-17",
+         "opponent": "Betis",
+         "venue": "A",
+         "score": "5-2"
+        },
+        {
+         "date": "2026-10-25",
+         "opponent": "Real Madrid",
+         "venue": "H",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-10-31",
+         "opponent": "Alavés",
+         "venue": "H",
+         "score": "6-1"
+        },
+        {
+         "date": "2026-11-08",
+         "opponent": "Atlético de Madrid",
+         "venue": "A",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-11-22",
+         "opponent": "Villarreal",
+         "venue": "H",
+         "score": "3-2"
+        },
+        {
+         "date": "2026-11-29",
+         "opponent": "Deportivo de La Coruña",
+         "venue": "A",
+         "score": "5-1"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Atlético de Madrid",
+         "venue": "H",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Celta",
+         "venue": "H",
+         "score": "4-1"
+        },
+        {
+         "date": "2026-12-12",
+         "opponent": "Málaga",
+         "venue": "A",
+         "score": "6-0"
+        },
+        {
+         "date": "2026-12-19",
+         "opponent": "Real Sociedad",
+         "venue": "H",
+         "score": "3-0"
+        }
+       ]
       }
      ]
     }
@@ -874,8 +1881,8 @@
     ],
     "probability": "Espanyol win 14%, draw 19%, Barcelona win 67%.",
     "news": [
-     "Espanyol: out: Á. Calatrava (cruciate ligament injury), E. Expósito (shoulder injury), G. Moscardo (cruciate ligament injury).",
-     "Barcelona: out: A. Christensen (physical discomfort), F. de Jong (calf injury), G. Martín (suspended), H. Abdelkarim (thigh injury), L. Yamal (muscle injury), R. Bardghji (cruciate ligament injury); usual starters not in the predicted XI: A. Gordon, F. López, D. Olmo."
+     "Espanyol: out: Á. Calatrava (cruciate ligament injury), E. Expósito (shoulder injury), G. Moscardo (cruciate ligament injury); usual starters not in the predicted XI: Q. Hartman.",
+     "Barcelona: out: A. Christensen (physical discomfort), F. de Jong (calf injury), G. Martín (suspended), H. Abdelkarim (thigh injury), L. Yamal (muscle injury), R. Bardghji (cruciate ligament injury); usual starters not in the predicted XI: A. Gordon, F. López, J. Cancelo."
     ]
    },
    "lineup": {
@@ -910,7 +1917,8 @@
      ],
      "missing": {
       "attack": [
-       "E. Expósito"
+       "E. Expósito",
+       "Q. Hartman"
       ],
       "defence": []
      },
@@ -959,11 +1967,12 @@
      ],
      "missing": {
       "attack": [
+       "L. Yamal",
        "A. Gordon",
-       "F. López",
-       "D. Olmo"
+       "F. López"
       ],
       "defence": [
+       "J. Cancelo",
        "G. Martín"
       ]
      },

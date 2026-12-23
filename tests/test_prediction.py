@@ -200,8 +200,23 @@ def test_streaks_carry_goal_averages():
                       "home_goals": [2, 1, 0, 3], "away_goals": [0, 1, 1, 0]})
     s = _profile(h, "A", True)["streaks"]
     assert [x["label"] for x in s] == ["Last 5 home", "Last 5", "Last 10"]
-    assert s[0] == {"label": "Last 5 home", "form": "WL", "gf": 1.0, "ga": 0.5}
-    assert s[1] == {"label": "Last 5", "form": "WDLL", "gf": 0.75, "ga": 1.25}
+    assert {k: v for k, v in s[0].items() if k != "games"} == {"label": "Last 5 home", "form": "WL", "gf": 1.0, "ga": 0.5}
+    assert {k: v for k, v in s[1].items() if k != "games"} == {"label": "Last 5", "form": "WDLL", "gf": 0.75, "ga": 1.25}
+
+
+def test_streaks_list_the_opponents():
+    import pandas as pd
+
+    from frp.prediction import _profile
+    h = pd.DataFrame({"date": pd.to_datetime(["2026-11-01", "2026-11-08", "2026-11-15"]),
+                      "home": ["A", "B", "A"], "away": ["B", "A", "C"],
+                      "home_goals": [2, 3, 0], "away_goals": [0, 1, 1]})
+    s = _profile(h, "A", True)["streaks"]
+    assert s[0]["games"] == [{"date": "2026-11-01", "opponent": "B", "venue": "H", "score": "2-0"},
+                             {"date": "2026-11-15", "opponent": "C", "venue": "H", "score": "0-1"}]
+    assert [(g["opponent"], g["venue"], g["score"]) for g in s[1]["games"]] == [("B", "H", "2-0"), ("B", "A", "1-3"),
+                                                                                ("C", "H", "0-1")]
+    assert [len(x["games"]) for x in s] == [len(x["form"]) for x in s]
 
 
 def test_copa_uses_goal_odds_champions_does_not(context):

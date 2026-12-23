@@ -1,5 +1,5 @@
 import { matrix, finalMatrix, blend, bestPrediction, splitOptions, partnerScore, prob1x2, expectedPoints, top3 } from "./calc.js";
-import { formatDayTime, formatDate, scoreText, pct, esc, previewBlock, pitchBlock, reasonText, parseRoute, selectedMatch } from "./format.js";
+import { formatDayTime, formatDate, scoreText, pct, esc, previewBlock, pitchBlock, reasonText, parseRoute, selectedMatch, gamesList } from "./format.js";
 
 // Provisional factors on λ (to be calibrated in phase 4). own = the team's λ, rival = the opponent's λ.
 const ADJUSTMENTS = {
@@ -211,12 +211,17 @@ function form(s) {
 }
 
 // Form (oldest first) with goals scored and conceded per match: last 5 at this venue, last 5 and last 10 overall.
+// Tapping a streak opens its matches (opponent, venue, score, date).
 // Older JSONs have no "streaks": the old line (last 10 at this venue) and the last 5.
 function streaks(pr, venue) {
   if (!pr.streaks) {
     return `<div class="small">Last 10 ${venue}: Scores ${num(pr[`gf_${venue}`])} · Concedes ${num(pr[`ga_${venue}`])}</div>${form(pr.last5)}`;
   }
-  return pr.streaks.map((s) => `<div class="streak"><span class="small">${esc(s.label)} · Scores ${num(s.gf)} · Concedes ${num(s.ga)}</span>${form(s.form)}</div>`).join("");
+  return pr.streaks.map((s) => {
+    const line = `<span class="small">${esc(s.label)} · Scores ${num(s.gf)} · Concedes ${num(s.ga)}</span>${form(s.form)}`;
+    const games = gamesList(s.games);
+    return games ? `<details class="streak"><summary>${line}</summary>${games}</details>` : `<div class="streak">${line}</div>`;
+  }).join("");
 }
 
 const EU_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];

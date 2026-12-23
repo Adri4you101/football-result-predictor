@@ -98,3 +98,16 @@ export function selectedMatch(id, matches, wide) {
   if (id !== null && id !== undefined && matches.some((m) => String(m.id) === String(id))) return String(id);
   return matches.length ? String(matches[0].id) : null;
 }
+
+// A streak's matches, most recent first: "W 2-1 vs Sevilla · 14 Dec" ("at" when it played away).
+export function gamesList(games) {
+  if (!games?.length) return "";
+  const day = (iso) => iso ? new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`)) : "";
+  const rows = [...games].reverse().map((g) => {
+    const [a, b] = g.score.split("-").map(Number);
+    const r = a > b ? "W" : a === b ? "D" : "L";
+    const when = day(g.date);
+    return `<li><span class="form"><span class="${r}">${r}</span></span> ${esc(g.score)} ${g.venue === "H" ? "vs" : "at"} ${esc(g.opponent)}${when ? ` <span class="when">· ${when}</span>` : ""}</li>`;
+  });
+  return `<ul class="games">${rows.join("")}</ul>`;
+}

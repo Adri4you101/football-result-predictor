@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T13:51:25Z",
+ "updated": "2026-12-23T18:18:07Z",
  "competition": "Premier",
  "matches": [
   {
@@ -9,27 +9,27 @@
    "away": "Leeds",
    "matchday": 17,
    "prob": {
-    "1": 0.4321,
-    "X": 0.2762,
-    "2": 0.2917
+    "1": 0.431,
+    "X": 0.2768,
+    "2": 0.2922
    },
    "model_prob": {
-    "1": 0.4316,
-    "X": 0.277,
-    "2": 0.2914
+    "1": 0.4305,
+    "X": 0.2775,
+    "2": 0.292
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1321
+     "p": 0.1324
     },
     {
      "score": "2-1",
-     "p": 0.0909
+     "p": 0.0908
     },
     {
      "score": "1-0",
-     "p": 0.0903
+     "p": 0.0901
     }
    ],
    "best": {
@@ -39,17 +39,17 @@
    },
    "partner": {
     "score": "1-0",
-    "expected_points": 1.35
+    "expected_points": 1.34
    },
    "split": [],
    "lambda": {
-    "home": 1.498,
-    "away": 1.194
+    "home": 1.496,
+    "away": 1.195
    },
-   "rho": -0.0933,
+   "rho": -0.0948,
    "model_weight": 0.5,
    "odds": {
-    "1": 2.18,
+    "1": 2.19,
     "X": 3.41,
     "2": 3.23
    },
@@ -65,19 +65,145 @@
        "label": "Last 5 home",
        "form": "WDDWD",
        "gf": 1.6,
-       "ga": 1.2
+       "ga": 1.2,
+       "games": [
+        {
+         "date": "2026-10-24",
+         "opponent": "Man City",
+         "venue": "H",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-10-31",
+         "opponent": "Fulham",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-11-21",
+         "opponent": "Sunderland",
+         "venue": "H",
+         "score": "0-0"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Everton",
+         "venue": "H",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Crystal Palace",
+         "venue": "H",
+         "score": "3-3"
+        }
+       ]
       },
       {
        "label": "Last 5",
        "form": "DWDWW",
        "gf": 3.0,
-       "ga": 1.2
+       "ga": 1.2,
+       "games": [
+        {
+         "date": "2026-11-28",
+         "opponent": "Ipswich",
+         "venue": "A",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Everton",
+         "venue": "H",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Crystal Palace",
+         "venue": "H",
+         "score": "3-3"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Coventry",
+         "venue": "A",
+         "score": "6-0"
+        },
+        {
+         "date": "2026-12-21",
+         "opponent": "Chelsea",
+         "venue": "A",
+         "score": "2-0"
+        }
+       ]
       },
       {
        "label": "Last 10",
        "form": "WWDDDDWDWW",
        "gf": 2.3,
-       "ga": 1.2
+       "ga": 1.2,
+       "games": [
+        {
+         "date": "2026-10-17",
+         "opponent": "Newcastle",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-10-24",
+         "opponent": "Man City",
+         "venue": "H",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-10-31",
+         "opponent": "Fulham",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-11-08",
+         "opponent": "Man United",
+         "venue": "A",
+         "score": "4-4"
+        },
+        {
+         "date": "2026-11-21",
+         "opponent": "Sunderland",
+         "venue": "H",
+         "score": "0-0"
+        },
+        {
+         "date": "2026-11-28",
+         "opponent": "Ipswich",
+         "venue": "A",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Everton",
+         "venue": "H",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Crystal Palace",
+         "venue": "H",
+         "score": "3-3"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Coventry",
+         "venue": "A",
+         "score": "6-0"
+        },
+        {
+         "date": "2026-12-21",
+         "opponent": "Chelsea",
+         "venue": "A",
+         "score": "2-0"
+        }
+       ]
       }
      ]
     },
@@ -92,19 +218,145 @@
        "label": "Last 5 away",
        "form": "DLWLD",
        "gf": 0.8,
-       "ga": 1.0
+       "ga": 1.0,
+       "games": [
+        {
+         "date": "2026-10-25",
+         "opponent": "Sunderland",
+         "venue": "A",
+         "score": "0-0"
+        },
+        {
+         "date": "2026-10-31",
+         "opponent": "Bournemouth",
+         "venue": "A",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-11-21",
+         "opponent": "Chelsea",
+         "venue": "A",
+         "score": "4-1"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Man City",
+         "venue": "A",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-12-12",
+         "opponent": "Liverpool",
+         "venue": "A",
+         "score": "0-0"
+        }
+       ]
       },
       {
        "label": "Last 5",
        "form": "WLWDW",
        "gf": 1.6,
-       "ga": 0.6
+       "ga": 0.6,
+       "games": [
+        {
+         "date": "2026-11-28",
+         "opponent": "Coventry",
+         "venue": "H",
+         "score": "3-0"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Man City",
+         "venue": "A",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Ipswich",
+         "venue": "H",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-12-12",
+         "opponent": "Liverpool",
+         "venue": "A",
+         "score": "0-0"
+        },
+        {
+         "date": "2026-12-19",
+         "opponent": "Fulham",
+         "venue": "H",
+         "score": "3-0"
+        }
+       ]
       },
       {
        "label": "Last 10",
        "form": "DDLWWWLWDW",
        "gf": 1.4,
-       "ga": 0.7
+       "ga": 0.7,
+       "games": [
+        {
+         "date": "2026-10-18",
+         "opponent": "Man United",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-10-25",
+         "opponent": "Sunderland",
+         "venue": "A",
+         "score": "0-0"
+        },
+        {
+         "date": "2026-10-31",
+         "opponent": "Bournemouth",
+         "venue": "A",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-11-07",
+         "opponent": "Tottenham",
+         "venue": "H",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-11-21",
+         "opponent": "Chelsea",
+         "venue": "A",
+         "score": "4-1"
+        },
+        {
+         "date": "2026-11-28",
+         "opponent": "Coventry",
+         "venue": "H",
+         "score": "3-0"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Man City",
+         "venue": "A",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Ipswich",
+         "venue": "H",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-12-12",
+         "opponent": "Liverpool",
+         "venue": "A",
+         "score": "0-0"
+        },
+        {
+         "date": "2026-12-19",
+         "opponent": "Fulham",
+         "venue": "H",
+         "score": "3-0"
+        }
+       ]
       }
      ]
     }
@@ -154,7 +406,8 @@
      ],
      "missing": {
       "attack": [
-       "J. Gomes"
+       "J. Gomes",
+       "E. Buendía"
       ],
       "defence": [
        "V. Lindelöf"
@@ -249,9 +502,9 @@
     "2": 0.3045
    },
    "model_prob": {
-    "1": 0.4283,
-    "X": 0.2672,
-    "2": 0.3045
+    "1": 0.4282,
+    "X": 0.2674,
+    "2": 0.3044
    },
    "top3": [
     {
@@ -264,7 +517,7 @@
     },
     {
      "score": "1-0",
-     "p": 0.0814
+     "p": 0.0811
     }
    ],
    "best": {
@@ -278,10 +531,10 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.558,
-    "away": 1.282
+    "home": 1.559,
+    "away": 1.284
    },
-   "rho": -0.082,
+   "rho": -0.0838,
    "model_weight": 0.5,
    "odds": {
     "1": 2.19,
@@ -300,19 +553,145 @@
        "label": "Last 5 home",
        "form": "WWWDD",
        "gf": 1.8,
-       "ga": 0.6
+       "ga": 0.6,
+       "games": [
+        {
+         "date": "2026-10-19",
+         "opponent": "Coventry",
+         "venue": "H",
+         "score": "3-1"
+        },
+        {
+         "date": "2026-10-31",
+         "opponent": "Crystal Palace",
+         "venue": "H",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-11-21",
+         "opponent": "Ipswich",
+         "venue": "H",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-12-03",
+         "opponent": "Fulham",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-06",
+         "opponent": "Arsenal",
+         "venue": "H",
+         "score": "1-1"
+        }
+       ]
       },
       {
        "label": "Last 5",
        "form": "WDDLL",
        "gf": 1.0,
-       "ga": 1.2
+       "ga": 1.2,
+       "games": [
+        {
+         "date": "2026-11-29",
+         "opponent": "Sunderland",
+         "venue": "A",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-12-03",
+         "opponent": "Fulham",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-06",
+         "opponent": "Arsenal",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-14",
+         "opponent": "Hull",
+         "venue": "A",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-12-19",
+         "opponent": "Liverpool",
+         "venue": "A",
+         "score": "1-2"
+        }
+       ]
       },
       {
        "label": "Last 10",
        "form": "WWWLWWDDLL",
        "gf": 1.4,
-       "ga": 0.8
+       "ga": 0.8,
+       "games": [
+        {
+         "date": "2026-10-19",
+         "opponent": "Coventry",
+         "venue": "H",
+         "score": "3-1"
+        },
+        {
+         "date": "2026-10-24",
+         "opponent": "Chelsea",
+         "venue": "A",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-10-31",
+         "opponent": "Crystal Palace",
+         "venue": "H",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-11-07",
+         "opponent": "Leeds",
+         "venue": "A",
+         "score": "0-1"
+        },
+        {
+         "date": "2026-11-21",
+         "opponent": "Ipswich",
+         "venue": "H",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-11-29",
+         "opponent": "Sunderland",
+         "venue": "A",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-12-03",
+         "opponent": "Fulham",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-06",
+         "opponent": "Arsenal",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-14",
+         "opponent": "Hull",
+         "venue": "A",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-12-19",
+         "opponent": "Liverpool",
+         "venue": "A",
+         "score": "1-2"
+        }
+       ]
       }
      ]
     },
@@ -327,19 +706,145 @@
        "label": "Last 5 away",
        "form": "LWWWL",
        "gf": 1.8,
-       "ga": 2.2
+       "ga": 2.2,
+       "games": [
+        {
+         "date": "2026-10-10",
+         "opponent": "Chelsea",
+         "venue": "A",
+         "score": "1-5"
+        },
+        {
+         "date": "2026-10-25",
+         "opponent": "Man United",
+         "venue": "A",
+         "score": "3-0"
+        },
+        {
+         "date": "2026-11-08",
+         "opponent": "Ipswich",
+         "venue": "A",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-11-29",
+         "opponent": "Fulham",
+         "venue": "A",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Arsenal",
+         "venue": "A",
+         "score": "1-4"
+        }
+       ]
       },
       {
        "label": "Last 5",
        "form": "WDLLD",
        "gf": 0.8,
-       "ga": 1.6
+       "ga": 1.6,
+       "games": [
+        {
+         "date": "2026-11-29",
+         "opponent": "Fulham",
+         "venue": "A",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Brighton",
+         "venue": "H",
+         "score": "0-0"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Hull",
+         "venue": "H",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Arsenal",
+         "venue": "A",
+         "score": "1-4"
+        },
+        {
+         "date": "2026-12-19",
+         "opponent": "Coventry",
+         "venue": "H",
+         "score": "1-1"
+        }
+       ]
       },
       {
        "label": "Last 10",
        "form": "WWWWWWDLLD",
        "gf": 1.5,
-       "ga": 0.9
+       "ga": 0.9,
+       "games": [
+        {
+         "date": "2026-10-18",
+         "opponent": "Sunderland",
+         "venue": "H",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-10-25",
+         "opponent": "Man United",
+         "venue": "A",
+         "score": "3-0"
+        },
+        {
+         "date": "2026-10-31",
+         "opponent": "Leeds",
+         "venue": "H",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-11-08",
+         "opponent": "Ipswich",
+         "venue": "A",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-11-21",
+         "opponent": "Nott'm Forest",
+         "venue": "H",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-11-29",
+         "opponent": "Fulham",
+         "venue": "A",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Brighton",
+         "venue": "H",
+         "score": "0-0"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Hull",
+         "venue": "H",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Arsenal",
+         "venue": "A",
+         "score": "1-4"
+        },
+        {
+         "date": "2026-12-19",
+         "opponent": "Coventry",
+         "venue": "H",
+         "score": "1-1"
+        }
+       ]
       }
      ]
     }
@@ -483,19 +988,19 @@
    "away": "Brentford",
    "matchday": 17,
    "prob": {
-    "1": 0.2094,
-    "X": 0.231,
+    "1": 0.2099,
+    "X": 0.2305,
     "2": 0.5596
    },
    "model_prob": {
-    "1": 0.2094,
-    "X": 0.231,
-    "2": 0.5596
+    "1": 0.2099,
+    "X": 0.2304,
+    "2": 0.5597
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1078
+     "p": 0.1075
     },
     {
      "score": "1-2",
@@ -513,18 +1018,18 @@
    },
    "partner": {
     "score": "0-1",
-    "expected_points": 1.6
+    "expected_points": 1.61
    },
    "split": [],
    "lambda": {
     "home": 1.114,
-    "away": 1.937
+    "away": 1.936
    },
-   "rho": -0.0557,
+   "rho": -0.0525,
    "model_weight": 0.5,
    "odds": {
-    "1": 4.49,
-    "X": 4.07,
+    "1": 4.48,
+    "X": 4.08,
     "2": 1.68
    },
    "profile": {
@@ -539,19 +1044,145 @@
        "label": "Last 5 home",
        "form": "WDLDL",
        "gf": 1.2,
-       "ga": 1.8
+       "ga": 1.8,
+       "games": [
+        {
+         "date": "2026-10-10",
+         "opponent": "Fulham",
+         "venue": "H",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-10-23",
+         "opponent": "Nott'm Forest",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-11-08",
+         "opponent": "Bournemouth",
+         "venue": "H",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-11-28",
+         "opponent": "Aston Villa",
+         "venue": "H",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-12-12",
+         "opponent": "Newcastle",
+         "venue": "H",
+         "score": "0-3"
+        }
+       ]
       },
       {
        "label": "Last 5",
        "form": "DLLLL",
        "gf": 0.6,
-       "ga": 2.6
+       "ga": 2.6,
+       "games": [
+        {
+         "date": "2026-11-28",
+         "opponent": "Aston Villa",
+         "venue": "H",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-12-01",
+         "opponent": "Coventry",
+         "venue": "A",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Leeds",
+         "venue": "A",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-12-12",
+         "opponent": "Newcastle",
+         "venue": "H",
+         "score": "0-3"
+        },
+        {
+         "date": "2026-12-20",
+         "opponent": "Brighton",
+         "venue": "A",
+         "score": "0-4"
+        }
+       ]
       },
       {
        "label": "Last 10",
        "form": "LDDLLDLLLL",
        "gf": 0.9,
-       "ga": 2.3
+       "ga": 2.3,
+       "games": [
+        {
+         "date": "2026-10-17",
+         "opponent": "Man City",
+         "venue": "A",
+         "score": "2-3"
+        },
+        {
+         "date": "2026-10-23",
+         "opponent": "Nott'm Forest",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-10-31",
+         "opponent": "Hull",
+         "venue": "A",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-11-08",
+         "opponent": "Bournemouth",
+         "venue": "H",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-11-21",
+         "opponent": "Tottenham",
+         "venue": "A",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-11-28",
+         "opponent": "Aston Villa",
+         "venue": "H",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-12-01",
+         "opponent": "Coventry",
+         "venue": "A",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Leeds",
+         "venue": "A",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-12-12",
+         "opponent": "Newcastle",
+         "venue": "H",
+         "score": "0-3"
+        },
+        {
+         "date": "2026-12-20",
+         "opponent": "Brighton",
+         "venue": "A",
+         "score": "0-4"
+        }
+       ]
       }
      ]
     },
@@ -566,19 +1197,145 @@
        "label": "Last 5 away",
        "form": "DDLWW",
        "gf": 1.8,
-       "ga": 1.0
+       "ga": 1.0,
+       "games": [
+        {
+         "date": "2026-10-10",
+         "opponent": "Aston Villa",
+         "venue": "A",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-10-25",
+         "opponent": "Hull",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-11-08",
+         "opponent": "Brighton",
+         "venue": "A",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-11-28",
+         "opponent": "Man United",
+         "venue": "A",
+         "score": "4-0"
+        },
+        {
+         "date": "2026-12-12",
+         "opponent": "Fulham",
+         "venue": "A",
+         "score": "2-0"
+        }
+       ]
       },
       {
        "label": "Last 5",
        "form": "WDDWL",
        "gf": 1.8,
-       "ga": 1.2
+       "ga": 1.2,
+       "games": [
+        {
+         "date": "2026-11-28",
+         "opponent": "Man United",
+         "venue": "A",
+         "score": "4-0"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Arsenal",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Man City",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-12",
+         "opponent": "Fulham",
+         "venue": "A",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-12-19",
+         "opponent": "Newcastle",
+         "venue": "H",
+         "score": "1-4"
+        }
+       ]
       },
       {
        "label": "Last 10",
        "form": "LDWLWWDDWL",
        "gf": 1.7,
-       "ga": 1.1
+       "ga": 1.1,
+       "games": [
+        {
+         "date": "2026-10-17",
+         "opponent": "Liverpool",
+         "venue": "H",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-10-25",
+         "opponent": "Hull",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-10-31",
+         "opponent": "Nott'm Forest",
+         "venue": "H",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-11-08",
+         "opponent": "Brighton",
+         "venue": "A",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-11-23",
+         "opponent": "Everton",
+         "venue": "H",
+         "score": "4-0"
+        },
+        {
+         "date": "2026-11-28",
+         "opponent": "Man United",
+         "venue": "A",
+         "score": "4-0"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Arsenal",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Man City",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-12",
+         "opponent": "Fulham",
+         "venue": "A",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-12-19",
+         "opponent": "Newcastle",
+         "venue": "H",
+         "score": "1-4"
+        }
+       ]
       }
      ]
     }
@@ -726,27 +1483,27 @@
    "away": "Brighton",
    "matchday": 17,
    "prob": {
-    "1": 0.2418,
-    "X": 0.2592,
-    "2": 0.499
+    "1": 0.241,
+    "X": 0.259,
+    "2": 0.5
    },
    "model_prob": {
-    "1": 0.2418,
-    "X": 0.2595,
-    "2": 0.4987
+    "1": 0.241,
+    "X": 0.2593,
+    "2": 0.4997
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1233
+     "p": 0.1232
     },
     {
      "score": "1-2",
-     "p": 0.0964
+     "p": 0.0965
     },
     {
      "score": "0-1",
-     "p": 0.0921
+     "p": 0.0922
     }
    ],
    "best": {
@@ -760,14 +1517,14 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.119,
-    "away": 1.694
+    "home": 1.117,
+    "away": 1.696
    },
-   "rho": -0.0846,
+   "rho": -0.0848,
    "model_weight": 0.5,
    "odds": {
-    "1": 3.88,
-    "X": 3.62,
+    "1": 3.9,
+    "X": 3.63,
     "2": 1.88
    },
    "profile": {
@@ -782,19 +1539,145 @@
        "label": "Last 5 home",
        "form": "DWDLL",
        "gf": 0.8,
-       "ga": 1.2
+       "ga": 1.2,
+       "games": [
+        {
+         "date": "2026-09-20",
+         "opponent": "Man United",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-10-17",
+         "opponent": "Hull",
+         "venue": "H",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-11-07",
+         "opponent": "Newcastle",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-11-29",
+         "opponent": "Bournemouth",
+         "venue": "H",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-12-12",
+         "opponent": "Brentford",
+         "venue": "H",
+         "score": "0-2"
+        }
+       ]
       },
       {
        "label": "Last 5",
        "form": "LDDLL",
        "gf": 0.8,
-       "ga": 2.0
+       "ga": 2.0,
+       "games": [
+        {
+         "date": "2026-11-29",
+         "opponent": "Bournemouth",
+         "venue": "H",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-12-03",
+         "opponent": "Tottenham",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-06",
+         "opponent": "Everton",
+         "venue": "A",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-12-12",
+         "opponent": "Brentford",
+         "venue": "H",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-12-19",
+         "opponent": "Leeds",
+         "venue": "A",
+         "score": "0-3"
+        }
+       ]
       },
       {
        "label": "Last 10",
        "form": "WWDDDLDDLL",
        "gf": 0.9,
-       "ga": 1.3
+       "ga": 1.3,
+       "games": [
+        {
+         "date": "2026-10-17",
+         "opponent": "Hull",
+         "venue": "H",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-10-24",
+         "opponent": "Coventry",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-10-31",
+         "opponent": "Aston Villa",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-11-07",
+         "opponent": "Newcastle",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-11-21",
+         "opponent": "Man City",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-11-29",
+         "opponent": "Bournemouth",
+         "venue": "H",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-12-03",
+         "opponent": "Tottenham",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-06",
+         "opponent": "Everton",
+         "venue": "A",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-12-12",
+         "opponent": "Brentford",
+         "venue": "H",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-12-19",
+         "opponent": "Leeds",
+         "venue": "A",
+         "score": "0-3"
+        }
+       ]
       }
      ]
     },
@@ -809,19 +1692,145 @@
        "label": "Last 5 away",
        "form": "LWLDD",
        "gf": 0.2,
-       "ga": 0.8
+       "ga": 0.8,
+       "games": [
+        {
+         "date": "2026-10-25",
+         "opponent": "Liverpool",
+         "venue": "A",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-10-31",
+         "opponent": "Man City",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-11-22",
+         "opponent": "Hull",
+         "venue": "A",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Bournemouth",
+         "venue": "A",
+         "score": "0-0"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Nott'm Forest",
+         "venue": "A",
+         "score": "0-0"
+        }
+       ]
       },
       {
        "label": "Last 5",
        "form": "LDDWW",
        "gf": 1.2,
-       "ga": 0.4
+       "ga": 0.4,
+       "games": [
+        {
+         "date": "2026-11-29",
+         "opponent": "Newcastle",
+         "venue": "H",
+         "score": "0-1"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Bournemouth",
+         "venue": "A",
+         "score": "0-0"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Nott'm Forest",
+         "venue": "A",
+         "score": "0-0"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Everton",
+         "venue": "H",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-12-20",
+         "opponent": "Ipswich",
+         "venue": "H",
+         "score": "4-0"
+        }
+       ]
       },
       {
        "label": "Last 10",
        "form": "WLWWLLDDWW",
        "gf": 1.4,
-       "ga": 0.6
+       "ga": 0.6,
+       "games": [
+        {
+         "date": "2026-10-18",
+         "opponent": "Crystal Palace",
+         "venue": "H",
+         "score": "5-0"
+        },
+        {
+         "date": "2026-10-25",
+         "opponent": "Liverpool",
+         "venue": "A",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-10-31",
+         "opponent": "Man City",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-11-08",
+         "opponent": "Brentford",
+         "venue": "H",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-11-22",
+         "opponent": "Hull",
+         "venue": "A",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-11-29",
+         "opponent": "Newcastle",
+         "venue": "H",
+         "score": "0-1"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Bournemouth",
+         "venue": "A",
+         "score": "0-0"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Nott'm Forest",
+         "venue": "A",
+         "score": "0-0"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Everton",
+         "venue": "H",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-12-20",
+         "opponent": "Ipswich",
+         "venue": "H",
+         "score": "4-0"
+        }
+       ]
       }
      ]
     }
@@ -961,32 +1970,32 @@
    "away": "Sunderland",
    "matchday": 17,
    "prob": {
-    "1": 0.5139,
-    "X": 0.2734,
-    "2": 0.2127
+    "1": 0.5134,
+    "X": 0.2731,
+    "2": 0.2135
    },
    "model_prob": {
-    "1": 0.5136,
-    "X": 0.2737,
-    "2": 0.2127
+    "1": 0.5133,
+    "X": 0.2732,
+    "2": 0.2135
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1299
+     "p": 0.1296
     },
     {
      "score": "1-0",
-     "p": 0.1191
+     "p": 0.1199
     },
     {
      "score": "2-0",
-     "p": 0.1015
+     "p": 0.1014
     }
    ],
    "best": {
     "score": "1-0",
-    "expected_points": 1.62,
+    "expected_points": 1.63,
     "most_likely": "1-1"
    },
    "partner": {
@@ -995,15 +2004,15 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.569,
-    "away": 0.927
+    "home": 1.565,
+    "away": 0.926
    },
-   "rho": -0.085,
+   "rho": -0.0804,
    "model_weight": 0.5,
    "odds": {
     "1": 1.83,
     "X": 3.44,
-    "2": 4.42
+    "2": 4.4
    },
    "profile": {
     "home": {
@@ -1017,19 +2026,145 @@
        "label": "Last 5 home",
        "form": "WLWDD",
        "gf": 1.4,
-       "ga": 1.2
+       "ga": 1.2,
+       "games": [
+        {
+         "date": "2026-09-19",
+         "opponent": "Ipswich",
+         "venue": "H",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-10-17",
+         "opponent": "Chelsea",
+         "venue": "H",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-11-06",
+         "opponent": "Coventry",
+         "venue": "H",
+         "score": "3-1"
+        },
+        {
+         "date": "2026-11-29",
+         "opponent": "Liverpool",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-06",
+         "opponent": "Fulham",
+         "venue": "H",
+         "score": "2-2"
+        }
+       ]
       },
       {
        "label": "Last 5",
        "form": "DLDLL",
        "gf": 1.2,
-       "ga": 1.8
+       "ga": 1.8,
+       "games": [
+        {
+         "date": "2026-11-29",
+         "opponent": "Liverpool",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Aston Villa",
+         "venue": "A",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-12-06",
+         "opponent": "Fulham",
+         "venue": "H",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Brighton",
+         "venue": "A",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-12-20",
+         "opponent": "Nott'm Forest",
+         "venue": "A",
+         "score": "1-2"
+        }
+       ]
       },
       {
        "label": "Last 10",
        "form": "LLWWLDLDLL",
        "gf": 1.0,
-       "ga": 1.8
+       "ga": 1.8,
+       "games": [
+        {
+         "date": "2026-10-17",
+         "opponent": "Chelsea",
+         "venue": "H",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-10-24",
+         "opponent": "Arsenal",
+         "venue": "A",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-11-02",
+         "opponent": "Newcastle",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-11-06",
+         "opponent": "Coventry",
+         "venue": "H",
+         "score": "3-1"
+        },
+        {
+         "date": "2026-11-23",
+         "opponent": "Brentford",
+         "venue": "A",
+         "score": "0-4"
+        },
+        {
+         "date": "2026-11-29",
+         "opponent": "Liverpool",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Aston Villa",
+         "venue": "A",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-12-06",
+         "opponent": "Fulham",
+         "venue": "H",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Brighton",
+         "venue": "A",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-12-20",
+         "opponent": "Nott'm Forest",
+         "venue": "A",
+         "score": "1-2"
+        }
+       ]
       }
      ]
     },
@@ -1044,19 +2179,145 @@
        "label": "Last 5 away",
        "form": "LLDLW",
        "gf": 0.6,
-       "ga": 1.4
+       "ga": 1.4,
+       "games": [
+        {
+         "date": "2026-10-18",
+         "opponent": "Bournemouth",
+         "venue": "A",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-10-31",
+         "opponent": "Coventry",
+         "venue": "A",
+         "score": "1-3"
+        },
+        {
+         "date": "2026-11-21",
+         "opponent": "Aston Villa",
+         "venue": "A",
+         "score": "0-0"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Liverpool",
+         "venue": "A",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-12-06",
+         "opponent": "Newcastle",
+         "venue": "A",
+         "score": "1-0"
+        }
+       ]
       },
       {
        "label": "Last 5",
        "form": "LLWDD",
        "gf": 1.2,
-       "ga": 1.6
+       "ga": 1.6,
+       "games": [
+        {
+         "date": "2026-11-29",
+         "opponent": "Tottenham",
+         "venue": "H",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Liverpool",
+         "venue": "A",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-12-06",
+         "opponent": "Newcastle",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Nott'm Forest",
+         "venue": "H",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-12-20",
+         "opponent": "Crystal Palace",
+         "venue": "H",
+         "score": "2-2"
+        }
+       ]
       },
       {
        "label": "Last 10",
        "form": "LDLWDLLWDD",
        "gf": 0.8,
-       "ga": 1.3
+       "ga": 1.3,
+       "games": [
+        {
+         "date": "2026-10-18",
+         "opponent": "Bournemouth",
+         "venue": "A",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-10-25",
+         "opponent": "Leeds",
+         "venue": "H",
+         "score": "0-0"
+        },
+        {
+         "date": "2026-10-31",
+         "opponent": "Coventry",
+         "venue": "A",
+         "score": "1-3"
+        },
+        {
+         "date": "2026-11-08",
+         "opponent": "Chelsea",
+         "venue": "H",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-11-21",
+         "opponent": "Aston Villa",
+         "venue": "A",
+         "score": "0-0"
+        },
+        {
+         "date": "2026-11-29",
+         "opponent": "Tottenham",
+         "venue": "H",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Liverpool",
+         "venue": "A",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-12-06",
+         "opponent": "Newcastle",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Nott'm Forest",
+         "venue": "H",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-12-20",
+         "opponent": "Crystal Palace",
+         "venue": "H",
+         "score": "2-2"
+        }
+       ]
       }
      ]
     }
@@ -1176,19 +2437,19 @@
    "away": "Liverpool",
    "matchday": 17,
    "prob": {
-    "1": 0.1663,
-    "X": 0.2127,
-    "2": 0.621
+    "1": 0.1664,
+    "X": 0.2123,
+    "2": 0.6213
    },
    "model_prob": {
-    "1": 0.1664,
-    "X": 0.2131,
-    "2": 0.6205
+    "1": 0.1665,
+    "X": 0.2127,
+    "2": 0.6208
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.0999
+     "p": 0.0998
     },
     {
      "score": "0-2",
@@ -1213,11 +2474,11 @@
     "home": 0.998,
     "away": 2.092
    },
-   "rho": -0.0539,
+   "rho": -0.0524,
    "model_weight": 0.5,
    "odds": {
     "1": 5.64,
-    "X": 4.41,
+    "X": 4.42,
     "2": 1.51
    },
    "profile": {
@@ -1232,19 +2493,145 @@
        "label": "Last 5 home",
        "form": "DDWDW",
        "gf": 1.6,
-       "ga": 0.8
+       "ga": 0.8,
+       "games": [
+        {
+         "date": "2026-10-25",
+         "opponent": "Brentford",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-10-31",
+         "opponent": "Ipswich",
+         "venue": "H",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-11-22",
+         "opponent": "Brighton",
+         "venue": "H",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Nott'm Forest",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-14",
+         "opponent": "Tottenham",
+         "venue": "H",
+         "score": "2-0"
+        }
+       ]
       },
       {
        "label": "Last 5",
        "form": "WDWWL",
        "gf": 1.8,
-       "ga": 1.0
+       "ga": 1.0,
+       "games": [
+        {
+         "date": "2026-11-29",
+         "opponent": "Crystal Palace",
+         "venue": "A",
+         "score": "3-2"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Nott'm Forest",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Bournemouth",
+         "venue": "A",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-12-14",
+         "opponent": "Tottenham",
+         "venue": "H",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-12-19",
+         "opponent": "Man City",
+         "venue": "A",
+         "score": "1-2"
+        }
+       ]
       },
       {
        "label": "Last 10",
        "form": "LDDLWWDWWL",
        "gf": 1.4,
-       "ga": 1.0
+       "ga": 1.0,
+       "games": [
+        {
+         "date": "2026-10-17",
+         "opponent": "Fulham",
+         "venue": "A",
+         "score": "0-1"
+        },
+        {
+         "date": "2026-10-25",
+         "opponent": "Brentford",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-10-31",
+         "opponent": "Ipswich",
+         "venue": "H",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-11-07",
+         "opponent": "Arsenal",
+         "venue": "A",
+         "score": "0-1"
+        },
+        {
+         "date": "2026-11-22",
+         "opponent": "Brighton",
+         "venue": "H",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-11-29",
+         "opponent": "Crystal Palace",
+         "venue": "A",
+         "score": "3-2"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Nott'm Forest",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Bournemouth",
+         "venue": "A",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-12-14",
+         "opponent": "Tottenham",
+         "venue": "H",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-12-19",
+         "opponent": "Man City",
+         "venue": "A",
+         "score": "1-2"
+        }
+       ]
       }
      ]
     },
@@ -1259,19 +2646,145 @@
        "label": "Last 5 away",
        "form": "WWWDL",
        "gf": 1.4,
-       "ga": 1.2
+       "ga": 1.2,
+       "games": [
+        {
+         "date": "2026-09-20",
+         "opponent": "Bournemouth",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-10-17",
+         "opponent": "Brentford",
+         "venue": "A",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-11-08",
+         "opponent": "Crystal Palace",
+         "venue": "A",
+         "score": "3-1"
+        },
+        {
+         "date": "2026-11-29",
+         "opponent": "Everton",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Chelsea",
+         "venue": "A",
+         "score": "0-3"
+        }
+       ]
       },
       {
        "label": "Last 5",
        "form": "DWLDW",
        "gf": 1.0,
-       "ga": 1.2
+       "ga": 1.2,
+       "games": [
+        {
+         "date": "2026-11-29",
+         "opponent": "Everton",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Sunderland",
+         "venue": "H",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Chelsea",
+         "venue": "A",
+         "score": "0-3"
+        },
+        {
+         "date": "2026-12-12",
+         "opponent": "Leeds",
+         "venue": "H",
+         "score": "0-0"
+        },
+        {
+         "date": "2026-12-19",
+         "opponent": "Tottenham",
+         "venue": "H",
+         "score": "2-1"
+        }
+       ]
       },
       {
        "label": "Last 10",
        "form": "WWLWWDWLDW",
        "gf": 1.6,
-       "ga": 0.9
+       "ga": 0.9,
+       "games": [
+        {
+         "date": "2026-10-17",
+         "opponent": "Brentford",
+         "venue": "A",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-10-25",
+         "opponent": "Brighton",
+         "venue": "H",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-11-01",
+         "opponent": "Arsenal",
+         "venue": "H",
+         "score": "0-1"
+        },
+        {
+         "date": "2026-11-08",
+         "opponent": "Crystal Palace",
+         "venue": "A",
+         "score": "3-1"
+        },
+        {
+         "date": "2026-11-22",
+         "opponent": "Man United",
+         "venue": "H",
+         "score": "4-0"
+        },
+        {
+         "date": "2026-11-29",
+         "opponent": "Everton",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Sunderland",
+         "venue": "H",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Chelsea",
+         "venue": "A",
+         "score": "0-3"
+        },
+        {
+         "date": "2026-12-12",
+         "opponent": "Leeds",
+         "venue": "H",
+         "score": "0-0"
+        },
+        {
+         "date": "2026-12-19",
+         "opponent": "Tottenham",
+         "venue": "H",
+         "score": "2-1"
+        }
+       ]
       }
      ]
     }
@@ -1380,7 +2893,8 @@
        "T. Nyoni"
       ],
       "defence": [
-       "K. Tsimikas"
+       "K. Tsimikas",
+       "V. van Dijk"
       ]
      },
      "absences": [
@@ -1416,14 +2930,14 @@
    "away": "Man City",
    "matchday": 17,
    "prob": {
-    "1": 0.2483,
-    "X": 0.2359,
-    "2": 0.5158
+    "1": 0.2479,
+    "X": 0.236,
+    "2": 0.5161
    },
    "model_prob": {
-    "1": 0.2483,
-    "X": 0.236,
-    "2": 0.5157
+    "1": 0.2478,
+    "X": 0.2361,
+    "2": 0.5161
    },
    "top3": [
     {
@@ -1441,7 +2955,7 @@
    ],
    "best": {
     "score": "1-2",
-    "expected_points": 1.53,
+    "expected_points": 1.54,
     "most_likely": "1-1"
    },
    "partner": {
@@ -1450,13 +2964,13 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.288,
-    "away": 1.924
+    "home": 1.289,
+    "away": 1.928
    },
-   "rho": -0.0714,
+   "rho": -0.0737,
    "model_weight": 0.5,
    "odds": {
-    "1": 3.78,
+    "1": 3.79,
     "X": 3.98,
     "2": 1.82
    },
@@ -1472,19 +2986,145 @@
        "label": "Last 5 home",
        "form": "LLDWL",
        "gf": 0.8,
-       "ga": 1.2
+       "ga": 1.2,
+       "games": [
+        {
+         "date": "2026-10-17",
+         "opponent": "Aston Villa",
+         "venue": "H",
+         "score": "0-1"
+        },
+        {
+         "date": "2026-11-02",
+         "opponent": "Everton",
+         "venue": "H",
+         "score": "0-1"
+        },
+        {
+         "date": "2026-11-21",
+         "opponent": "Arsenal",
+         "venue": "H",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Man United",
+         "venue": "H",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-12-06",
+         "opponent": "Sunderland",
+         "venue": "H",
+         "score": "0-1"
+        }
+       ]
       },
       {
        "label": "Last 5",
        "form": "WWLWW",
        "gf": 2.0,
-       "ga": 0.6
+       "ga": 0.6,
+       "games": [
+        {
+         "date": "2026-11-29",
+         "opponent": "Brighton",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Man United",
+         "venue": "H",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-12-06",
+         "opponent": "Sunderland",
+         "venue": "H",
+         "score": "0-1"
+        },
+        {
+         "date": "2026-12-12",
+         "opponent": "Ipswich",
+         "venue": "A",
+         "score": "3-0"
+        },
+        {
+         "date": "2026-12-19",
+         "opponent": "Brentford",
+         "venue": "A",
+         "score": "4-1"
+        }
+       ]
       },
       {
        "label": "Last 10",
        "form": "LWLDDWWLWW",
        "gf": 1.5,
-       "ga": 0.8
+       "ga": 0.8,
+       "games": [
+        {
+         "date": "2026-10-17",
+         "opponent": "Aston Villa",
+         "venue": "H",
+         "score": "0-1"
+        },
+        {
+         "date": "2026-10-25",
+         "opponent": "Crystal Palace",
+         "venue": "A",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-11-02",
+         "opponent": "Everton",
+         "venue": "H",
+         "score": "0-1"
+        },
+        {
+         "date": "2026-11-07",
+         "opponent": "Fulham",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-11-21",
+         "opponent": "Arsenal",
+         "venue": "H",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-11-29",
+         "opponent": "Brighton",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Man United",
+         "venue": "H",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-12-06",
+         "opponent": "Sunderland",
+         "venue": "H",
+         "score": "0-1"
+        },
+        {
+         "date": "2026-12-12",
+         "opponent": "Ipswich",
+         "venue": "A",
+         "score": "3-0"
+        },
+        {
+         "date": "2026-12-19",
+         "opponent": "Brentford",
+         "venue": "A",
+         "score": "4-1"
+        }
+       ]
       }
      ]
     },
@@ -1499,19 +3139,145 @@
        "label": "Last 5 away",
        "form": "WLLDD",
        "gf": 1.6,
-       "ga": 1.6
+       "ga": 1.6,
+       "games": [
+        {
+         "date": "2026-10-11",
+         "opponent": "Liverpool",
+         "venue": "A",
+         "score": "3-0"
+        },
+        {
+         "date": "2026-10-24",
+         "opponent": "Aston Villa",
+         "venue": "A",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-11-07",
+         "opponent": "Nott'm Forest",
+         "venue": "A",
+         "score": "1-3"
+        },
+        {
+         "date": "2026-11-29",
+         "opponent": "Arsenal",
+         "venue": "A",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Brentford",
+         "venue": "A",
+         "score": "1-1"
+        }
+       ]
       },
       {
        "label": "Last 5",
        "form": "DWDDW",
        "gf": 2.0,
-       "ga": 1.4
+       "ga": 1.4,
+       "games": [
+        {
+         "date": "2026-11-29",
+         "opponent": "Arsenal",
+         "venue": "A",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Leeds",
+         "venue": "H",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Brentford",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-12",
+         "opponent": "Chelsea",
+         "venue": "H",
+         "score": "3-3"
+        },
+        {
+         "date": "2026-12-19",
+         "opponent": "Hull",
+         "venue": "H",
+         "score": "2-1"
+        }
+       ]
       },
       {
        "label": "Last 10",
        "form": "WLLLDDWDDW",
        "gf": 1.6,
-       "ga": 1.6
+       "ga": 1.6,
+       "games": [
+        {
+         "date": "2026-10-17",
+         "opponent": "Ipswich",
+         "venue": "H",
+         "score": "3-2"
+        },
+        {
+         "date": "2026-10-24",
+         "opponent": "Aston Villa",
+         "venue": "A",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-10-31",
+         "opponent": "Brighton",
+         "venue": "H",
+         "score": "0-1"
+        },
+        {
+         "date": "2026-11-07",
+         "opponent": "Nott'm Forest",
+         "venue": "A",
+         "score": "1-3"
+        },
+        {
+         "date": "2026-11-21",
+         "opponent": "Fulham",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-11-29",
+         "opponent": "Arsenal",
+         "venue": "A",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Leeds",
+         "venue": "H",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Brentford",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-12",
+         "opponent": "Chelsea",
+         "venue": "H",
+         "score": "3-3"
+        },
+        {
+         "date": "2026-12-19",
+         "opponent": "Hull",
+         "venue": "H",
+         "score": "2-1"
+        }
+       ]
       }
      ]
     }
@@ -1527,7 +3293,7 @@
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
     "score": "1-2",
-    "expected_points": 1.53
+    "expected_points": 1.54
    },
    "lineup": {
     "status": "predicted",
@@ -1603,8 +3369,12 @@
       9
      ],
      "missing": {
-      "attack": [],
-      "defence": []
+      "attack": [
+       "P. Foden"
+      ],
+      "defence": [
+       "R. Dias"
+      ]
      },
      "absences": [
       {
@@ -1627,19 +3397,19 @@
    "away": "Chelsea",
    "matchday": 17,
    "prob": {
-    "1": 0.2032,
-    "X": 0.2198,
+    "1": 0.2027,
+    "X": 0.2203,
     "2": 0.577
    },
    "model_prob": {
-    "1": 0.2032,
-    "X": 0.2195,
+    "1": 0.2027,
+    "X": 0.22,
     "2": 0.5773
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1006
+     "p": 0.1008
     },
     {
      "score": "1-2",
@@ -1661,14 +3431,14 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.146,
+    "home": 1.145,
     "away": 2.049
    },
-   "rho": -0.0441,
+   "rho": -0.0468,
    "model_weight": 0.5,
    "odds": {
-    "1": 4.63,
-    "X": 4.28,
+    "1": 4.64,
+    "X": 4.27,
     "2": 1.63
    },
    "profile": {
@@ -1683,19 +3453,145 @@
        "label": "Last 5 home",
        "form": "LWWWL",
        "gf": 1.6,
-       "ga": 2.0
+       "ga": 2.0,
+       "games": [
+        {
+         "date": "2026-10-24",
+         "opponent": "Fulham",
+         "venue": "H",
+         "score": "0-1"
+        },
+        {
+         "date": "2026-10-31",
+         "opponent": "Sunderland",
+         "venue": "H",
+         "score": "3-1"
+        },
+        {
+         "date": "2026-11-21",
+         "opponent": "Crystal Palace",
+         "venue": "H",
+         "score": "3-2"
+        },
+        {
+         "date": "2026-12-01",
+         "opponent": "Ipswich",
+         "venue": "H",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Aston Villa",
+         "venue": "H",
+         "score": "0-6"
+        }
+       ]
       },
       {
        "label": "Last 5",
        "form": "LWLLD",
        "gf": 0.8,
-       "ga": 2.6
+       "ga": 2.6,
+       "games": [
+        {
+         "date": "2026-11-28",
+         "opponent": "Leeds",
+         "venue": "A",
+         "score": "0-3"
+        },
+        {
+         "date": "2026-12-01",
+         "opponent": "Ipswich",
+         "venue": "H",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Man United",
+         "venue": "A",
+         "score": "1-3"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Aston Villa",
+         "venue": "H",
+         "score": "0-6"
+        },
+        {
+         "date": "2026-12-19",
+         "opponent": "Bournemouth",
+         "venue": "A",
+         "score": "1-1"
+        }
+       ]
       },
       {
        "label": "Last 10",
        "form": "LLWLWLWLLD",
        "gf": 1.2,
-       "ga": 2.3
+       "ga": 2.3,
+       "games": [
+        {
+         "date": "2026-10-19",
+         "opponent": "Tottenham",
+         "venue": "A",
+         "score": "1-3"
+        },
+        {
+         "date": "2026-10-24",
+         "opponent": "Fulham",
+         "venue": "H",
+         "score": "0-1"
+        },
+        {
+         "date": "2026-10-31",
+         "opponent": "Sunderland",
+         "venue": "H",
+         "score": "3-1"
+        },
+        {
+         "date": "2026-11-06",
+         "opponent": "Everton",
+         "venue": "A",
+         "score": "1-3"
+        },
+        {
+         "date": "2026-11-21",
+         "opponent": "Crystal Palace",
+         "venue": "H",
+         "score": "3-2"
+        },
+        {
+         "date": "2026-11-28",
+         "opponent": "Leeds",
+         "venue": "A",
+         "score": "0-3"
+        },
+        {
+         "date": "2026-12-01",
+         "opponent": "Ipswich",
+         "venue": "H",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Man United",
+         "venue": "A",
+         "score": "1-3"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Aston Villa",
+         "venue": "H",
+         "score": "0-6"
+        },
+        {
+         "date": "2026-12-19",
+         "opponent": "Bournemouth",
+         "venue": "A",
+         "score": "1-1"
+        }
+       ]
       }
      ]
     },
@@ -1710,19 +3606,145 @@
        "label": "Last 5 away",
        "form": "LWLLD",
        "gf": 1.4,
-       "ga": 2.0
+       "ga": 2.0,
+       "games": [
+        {
+         "date": "2026-09-18",
+         "opponent": "Brentford",
+         "venue": "A",
+         "score": "0-3"
+        },
+        {
+         "date": "2026-10-17",
+         "opponent": "Everton",
+         "venue": "A",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-11-08",
+         "opponent": "Sunderland",
+         "venue": "A",
+         "score": "0-1"
+        },
+        {
+         "date": "2026-11-27",
+         "opponent": "Nott'm Forest",
+         "venue": "A",
+         "score": "2-3"
+        },
+        {
+         "date": "2026-12-12",
+         "opponent": "Man City",
+         "venue": "A",
+         "score": "3-3"
+        }
+       ]
       },
       {
        "label": "Last 5",
        "form": "LWWDL",
        "gf": 2.0,
-       "ga": 1.8
+       "ga": 1.8,
+       "games": [
+        {
+         "date": "2026-11-27",
+         "opponent": "Nott'm Forest",
+         "venue": "A",
+         "score": "2-3"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Crystal Palace",
+         "venue": "H",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Liverpool",
+         "venue": "H",
+         "score": "3-0"
+        },
+        {
+         "date": "2026-12-12",
+         "opponent": "Man City",
+         "venue": "A",
+         "score": "3-3"
+        },
+        {
+         "date": "2026-12-21",
+         "opponent": "Aston Villa",
+         "venue": "H",
+         "score": "0-2"
+        }
+       ]
       },
       {
        "label": "Last 10",
        "form": "WLWLLLWWDL",
        "gf": 1.5,
-       "ga": 1.6
+       "ga": 1.6,
+       "games": [
+        {
+         "date": "2026-10-17",
+         "opponent": "Everton",
+         "venue": "A",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-10-24",
+         "opponent": "Tottenham",
+         "venue": "H",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-10-31",
+         "opponent": "Man United",
+         "venue": "H",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-11-08",
+         "opponent": "Sunderland",
+         "venue": "A",
+         "score": "0-1"
+        },
+        {
+         "date": "2026-11-21",
+         "opponent": "Leeds",
+         "venue": "H",
+         "score": "1-4"
+        },
+        {
+         "date": "2026-11-27",
+         "opponent": "Nott'm Forest",
+         "venue": "A",
+         "score": "2-3"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Crystal Palace",
+         "venue": "H",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Liverpool",
+         "venue": "H",
+         "score": "3-0"
+        },
+        {
+         "date": "2026-12-12",
+         "opponent": "Man City",
+         "venue": "A",
+         "score": "3-3"
+        },
+        {
+         "date": "2026-12-21",
+         "opponent": "Aston Villa",
+         "venue": "H",
+         "score": "0-2"
+        }
+       ]
       }
      ]
     }
@@ -1910,19 +3932,145 @@
        "label": "Last 5 home",
        "form": "DLDLW",
        "gf": 1.6,
-       "ga": 2.6
+       "ga": 2.6,
+       "games": [
+        {
+         "date": "2026-10-10",
+         "opponent": "Tottenham",
+         "venue": "H",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-10-25",
+         "opponent": "Bournemouth",
+         "venue": "H",
+         "score": "0-3"
+        },
+        {
+         "date": "2026-11-08",
+         "opponent": "Aston Villa",
+         "venue": "H",
+         "score": "4-4"
+        },
+        {
+         "date": "2026-11-28",
+         "opponent": "Brentford",
+         "venue": "H",
+         "score": "0-4"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Coventry",
+         "venue": "H",
+         "score": "3-1"
+        }
+       ]
       },
       {
        "label": "Last 5",
        "form": "LLWLL",
        "gf": 1.4,
-       "ga": 2.4
+       "ga": 2.4,
+       "games": [
+        {
+         "date": "2026-11-28",
+         "opponent": "Brentford",
+         "venue": "H",
+         "score": "0-4"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Newcastle",
+         "venue": "A",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Coventry",
+         "venue": "H",
+         "score": "3-1"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Crystal Palace",
+         "venue": "A",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-12-20",
+         "opponent": "Arsenal",
+         "venue": "A",
+         "score": "2-3"
+        }
+       ]
       },
       {
        "label": "Last 10",
        "form": "DLLDLLLWLL",
        "gf": 1.2,
-       "ga": 2.6
+       "ga": 2.6,
+       "games": [
+        {
+         "date": "2026-10-18",
+         "opponent": "Leeds",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-10-25",
+         "opponent": "Bournemouth",
+         "venue": "H",
+         "score": "0-3"
+        },
+        {
+         "date": "2026-10-31",
+         "opponent": "Chelsea",
+         "venue": "A",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-11-08",
+         "opponent": "Aston Villa",
+         "venue": "H",
+         "score": "4-4"
+        },
+        {
+         "date": "2026-11-22",
+         "opponent": "Liverpool",
+         "venue": "A",
+         "score": "0-4"
+        },
+        {
+         "date": "2026-11-28",
+         "opponent": "Brentford",
+         "venue": "H",
+         "score": "0-4"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Newcastle",
+         "venue": "A",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Coventry",
+         "venue": "H",
+         "score": "3-1"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Crystal Palace",
+         "venue": "A",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-12-20",
+         "opponent": "Arsenal",
+         "venue": "A",
+         "score": "2-3"
+        }
+       ]
       }
      ]
     },
@@ -1937,19 +4085,145 @@
        "label": "Last 5 away",
        "form": "DLLDD",
        "gf": 0.8,
-       "ga": 1.6
+       "ga": 1.6,
+       "games": [
+        {
+         "date": "2026-10-23",
+         "opponent": "Ipswich",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-10-31",
+         "opponent": "Brentford",
+         "venue": "A",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-11-21",
+         "opponent": "Bournemouth",
+         "venue": "A",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Hull",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Sunderland",
+         "venue": "A",
+         "score": "2-2"
+        }
+       ]
       },
       {
        "label": "Last 5",
        "form": "WDDDW",
        "gf": 1.6,
-       "ga": 1.2
+       "ga": 1.2,
+       "games": [
+        {
+         "date": "2026-11-27",
+         "opponent": "Chelsea",
+         "venue": "H",
+         "score": "3-2"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Hull",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Brighton",
+         "venue": "H",
+         "score": "0-0"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Sunderland",
+         "venue": "A",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-12-20",
+         "opponent": "Everton",
+         "venue": "H",
+         "score": "2-1"
+        }
+       ]
       },
       {
        "label": "Last 10",
        "form": "LDLWLWDDDW",
        "gf": 1.2,
-       "ga": 1.3
+       "ga": 1.3,
+       "games": [
+        {
+         "date": "2026-10-18",
+         "opponent": "Arsenal",
+         "venue": "H",
+         "score": "0-1"
+        },
+        {
+         "date": "2026-10-23",
+         "opponent": "Ipswich",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-10-31",
+         "opponent": "Brentford",
+         "venue": "A",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-11-07",
+         "opponent": "Man City",
+         "venue": "H",
+         "score": "3-1"
+        },
+        {
+         "date": "2026-11-21",
+         "opponent": "Bournemouth",
+         "venue": "A",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-11-27",
+         "opponent": "Chelsea",
+         "venue": "H",
+         "score": "3-2"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Hull",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Brighton",
+         "venue": "H",
+         "score": "0-0"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Sunderland",
+         "venue": "A",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-12-20",
+         "opponent": "Everton",
+         "venue": "H",
+         "score": "2-1"
+        }
+       ]
       }
      ]
     }
@@ -2002,8 +4276,8 @@
        "M. Cunha"
       ],
       "defence": [
-       "N. Mazraoui",
-       "L. Yoro"
+       "L. Yoro",
+       "N. Mazraoui"
       ]
      },
      "absences": [
@@ -2090,27 +4364,27 @@
    "away": "Arsenal",
    "matchday": 17,
    "prob": {
-    "1": 0.1414,
-    "X": 0.1986,
-    "2": 0.66
+    "1": 0.1402,
+    "X": 0.1992,
+    "2": 0.6606
    },
    "model_prob": {
-    "1": 0.1414,
-    "X": 0.1987,
-    "2": 0.6599
+    "1": 0.1402,
+    "X": 0.1991,
+    "2": 0.6607
    },
    "top3": [
     {
      "score": "0-2",
-     "p": 0.1069
+     "p": 0.1074
     },
     {
      "score": "1-2",
-     "p": 0.0984
+     "p": 0.0983
     },
     {
      "score": "1-1",
-     "p": 0.0936
+     "p": 0.0938
     }
    ],
    "best": {
@@ -2124,14 +4398,14 @@
    },
    "split": [],
    "lambda": {
-    "home": 0.92,
+    "home": 0.915,
     "away": 2.195
    },
-   "rho": -0.0441,
+   "rho": -0.0469,
    "model_weight": 0.5,
    "odds": {
-    "1": 6.63,
-    "X": 4.72,
+    "1": 6.69,
+    "X": 4.71,
     "2": 1.42
    },
    "profile": {
@@ -2146,19 +4420,145 @@
        "label": "Last 5 home",
        "form": "WLLLW",
        "gf": 1.6,
-       "ga": 2.0
+       "ga": 2.0,
+       "games": [
+        {
+         "date": "2026-10-11",
+         "opponent": "Nott'm Forest",
+         "venue": "H",
+         "score": "3-1"
+        },
+        {
+         "date": "2026-10-25",
+         "opponent": "Newcastle",
+         "venue": "H",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-11-08",
+         "opponent": "Liverpool",
+         "venue": "H",
+         "score": "1-3"
+        },
+        {
+         "date": "2026-11-29",
+         "opponent": "Hull",
+         "venue": "H",
+         "score": "2-3"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Man United",
+         "venue": "H",
+         "score": "2-1"
+        }
+       ]
       },
       {
        "label": "Last 5",
        "form": "LLDWD",
        "gf": 2.0,
-       "ga": 2.2
+       "ga": 2.2,
+       "games": [
+        {
+         "date": "2026-11-29",
+         "opponent": "Hull",
+         "venue": "H",
+         "score": "2-3"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Chelsea",
+         "venue": "A",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Aston Villa",
+         "venue": "A",
+         "score": "3-3"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Man United",
+         "venue": "H",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-12-20",
+         "opponent": "Sunderland",
+         "venue": "A",
+         "score": "2-2"
+        }
+       ]
       },
       {
        "label": "Last 10",
        "form": "LLLLLLLDWD",
        "gf": 1.3,
-       "ga": 2.6
+       "ga": 2.6,
+       "games": [
+        {
+         "date": "2026-10-18",
+         "opponent": "Brighton",
+         "venue": "A",
+         "score": "0-5"
+        },
+        {
+         "date": "2026-10-25",
+         "opponent": "Newcastle",
+         "venue": "H",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-10-31",
+         "opponent": "Tottenham",
+         "venue": "A",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-11-08",
+         "opponent": "Liverpool",
+         "venue": "H",
+         "score": "1-3"
+        },
+        {
+         "date": "2026-11-21",
+         "opponent": "Coventry",
+         "venue": "A",
+         "score": "2-3"
+        },
+        {
+         "date": "2026-11-29",
+         "opponent": "Hull",
+         "venue": "H",
+         "score": "2-3"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Chelsea",
+         "venue": "A",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-12-05",
+         "opponent": "Aston Villa",
+         "venue": "A",
+         "score": "3-3"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Man United",
+         "venue": "H",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-12-20",
+         "opponent": "Sunderland",
+         "venue": "A",
+         "score": "2-2"
+        }
+       ]
       }
      ]
     },
@@ -2173,19 +4573,145 @@
        "label": "Last 5 away",
        "form": "WWDDD",
        "gf": 1.2,
-       "ga": 0.8
+       "ga": 0.8,
+       "games": [
+        {
+         "date": "2026-10-18",
+         "opponent": "Nott'm Forest",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-11-01",
+         "opponent": "Liverpool",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-11-21",
+         "opponent": "Newcastle",
+         "venue": "A",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Brentford",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-06",
+         "opponent": "Tottenham",
+         "venue": "A",
+         "score": "1-1"
+        }
+       ]
       },
       {
        "label": "Last 5",
        "form": "DDDWW",
        "gf": 2.2,
-       "ga": 1.4
+       "ga": 1.4,
+       "games": [
+        {
+         "date": "2026-11-29",
+         "opponent": "Man City",
+         "venue": "H",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Brentford",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-06",
+         "opponent": "Tottenham",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Bournemouth",
+         "venue": "H",
+         "score": "4-1"
+        },
+        {
+         "date": "2026-12-20",
+         "opponent": "Man United",
+         "venue": "H",
+         "score": "3-2"
+        }
+       ]
       },
       {
        "label": "Last 10",
        "form": "WWWWDDDDWW",
        "gf": 1.8,
-       "ga": 0.9
+       "ga": 0.9,
+       "games": [
+        {
+         "date": "2026-10-18",
+         "opponent": "Nott'm Forest",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-10-24",
+         "opponent": "Everton",
+         "venue": "H",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-11-01",
+         "opponent": "Liverpool",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-11-07",
+         "opponent": "Hull",
+         "venue": "H",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-11-21",
+         "opponent": "Newcastle",
+         "venue": "A",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-11-29",
+         "opponent": "Man City",
+         "venue": "H",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Brentford",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-06",
+         "opponent": "Tottenham",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2026-12-13",
+         "opponent": "Bournemouth",
+         "venue": "H",
+         "score": "4-1"
+        },
+        {
+         "date": "2026-12-20",
+         "opponent": "Man United",
+         "venue": "H",
+         "score": "3-2"
+        }
+       ]
       }
      ]
     }
@@ -2298,7 +4824,9 @@
      ],
      "missing": {
       "attack": [
-       "V. Gyökeres"
+       "V. Gyökeres",
+       "E. Eze",
+       "M. Merino"
       ],
       "defence": []
      },

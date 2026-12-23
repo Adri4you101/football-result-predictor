@@ -40,11 +40,31 @@ def _form(history: pd.DataFrame, team: str, n: int, venue: str | None = None) ->
     return "".join("W" if a > b else "D" if a == b else "L" for a, b in _played(history, team, n, venue))
 
 
+def _day(d) -> str | None:
+    try:
+        return pd.Timestamp(d).strftime("%Y-%m-%d")
+    except (TypeError, ValueError):
+        return None
+
+
+def _games(history: pd.DataFrame, team: str, n: int, venue: str | None = None) -> list[dict]:
+    """The team's last n matches, oldest first: date, opponent, venue ("H"/"A") and score from the team's side."""
+    played = history[history[venue] == team] if venue else history[(history["home"] == team) | (history["away"] == team)]
+    out = []
+    for f in played.tail(n).itertuples():
+        home = f.home == team
+        gf, ga = (int(f.home_goals), int(f.away_goals)) if home else (int(f.away_goals), int(f.home_goals))
+        out.append({"date": _day(f.date), "opponent": f.away if home else f.home, "venue": "H" if home else "A",
+                    "score": f"{gf}-{ga}"})
+    return out
+
+
 def _streak(history: pd.DataFrame, team: str, n: int, venue: str | None, label: str) -> dict:
     games = _played(history, team, n, venue)
     mean = lambda xs: round(sum(xs) / len(xs), 2) if xs else None  # noqa: E731
     return {"label": label, "form": "".join("W" if a > b else "D" if a == b else "L" for a, b in games),
-            "gf": mean([a for a, _ in games]), "ga": mean([b for _, b in games])}
+            "gf": mean([a for a, _ in games]), "ga": mean([b for _, b in games]),
+            "games": _games(history, team, n, venue)}
 
 
 def _profile(history: pd.DataFrame, team: str, at_home: bool) -> dict:
