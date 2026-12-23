@@ -107,3 +107,6 @@ Requested by Adrián: all the website's text, previews included. Python writes t
 
 ## 2026-12-23 — No Elo
 Adrián's idea (an Elo + xG recipe found online). Own Elo over every match since 2023, chosen on 2025/26 and measured on 2026/27 (`docs/research/ELO.md`): worse than Dixon-Coles alone in LaLiga, Champions League and Copa, worse than production when added to the odds in LaLiga (−0.18 pts/match, CI below 0), no gain for Cacereño. ClubElo's API timed out. Re-measure only if a long-history Elo (ClubElo) becomes reachable, for the Champions League.
+
+## 2026-12-23 — No ensemble: the best mix is the odds alone
+Adrián asked to combine everything. Odds + Dixon-Coles + recent form (×0.9/week) + xG + Elo in one weighted mix, weights chosen on 2025/26 by exact-score likelihood (`docs/research/ENSEMBLE.md`): odds 100% in LaLiga, 95% in the Premier League; no gain on 2026/27. Big favourites checked too (`SCORELINES.md`): the model already picks 2-0 for them and doesn't underestimate blowouts; always 3-1 / 3-0 loses points.
