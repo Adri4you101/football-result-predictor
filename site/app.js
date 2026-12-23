@@ -98,7 +98,9 @@ function barView() {
          ${a.prob_1x2 ? probBar([a.prob_1x2["1"], a.prob_1x2["X"], a.prob_1x2["2"]]) : ""}
          ${a.type === "1X2" ? '<div class="small">Rule: home side unless the away side is a clear favourite; never a draw.</div>' : ""}
          ${a.historical_accuracy ? `<div class="small">This season (${a.historical_accuracy.n} matches): this rule gets ${pct(a.historical_accuracy.model)} of the 1X2 right; always picking the home side, ${pct(a.historical_accuracy.always_home)}. With so few matches that gap is noise: your gut is worth as much.</div>` : ""}`;
-    return `<section class="sec"><div class="h">${esc(a.team)}</div>${body}</section>`;
+    const link = a.type === "exact" && p?.id != null
+      ? `<a class="more" href="#/laliga/p/${encodeURIComponent(p.id)}">Lineups and full detail on the LaLiga tab ›</a>` : "";
+    return `<section class="sec"><div class="h">${esc(a.team)}</div>${body}${link}</section>`;
   }).join("");
   const joint = d.joint_prob === null ? "—"
     : d.joint_prob < 0.01 ? `${(d.joint_prob * 100).toFixed(2)}%` : pct(d.joint_prob);

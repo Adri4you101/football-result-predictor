@@ -68,6 +68,7 @@ def test_build_bar_with_models():
     d = build_bar(laliga, m, {(("Barcelona", "Weak")): (1.3, 5.5, 9.0)}, 0.5, rfef, m, _utc(2026, 12, 8, 6))
     madrid, barca, cac = d["bets"]
     assert madrid["team"] == "Real Madrid" and madrid["type"] == "exact" and madrid["match"]["home"] == "Strong"
+    assert madrid["match"]["id"] == 1 and barca["match"]["id"] == 2  # links to the LaLiga tab's detail
     assert barca["prob"] > 0 and cac["type"] == "1X2" and cac["pick"] in ("1", "X", "2")
     assert set(cac["prob_1x2"]) == {"1", "X", "2"}
     assert d["joint_prob"] == pytest.approx(madrid["prob"] * barca["prob"] * cac["prob"], rel=1e-3)

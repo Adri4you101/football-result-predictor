@@ -4,6 +4,7 @@
 **Phase:** phase 1 (LaLiga) in production since 2026-12-07: https://adri4you101.github.io/football-result-predictor/ (daily `predictions` workflow at 06:17 UTC, with the football-data.org token).
 
 ## Done
+- 2026-12-23 — Bar tab: Madrid's and Barça's cards link to the match on the LaLiga tab (lineups and full detail); `match.id` added to `bar.json`.
 - 2026-12-23 — Premier tab refreshed by every run until 27 Dec (`_predict_premier` in `frp/cli.py`): fresh BSD odds (1X2, over/under, both score) and lineups, predicted then confirmed; `premier` added to `frp/alerts.py` COMPETITIONS so the confirmed-XI Telegram alerts cover it.
 - 2026-12-23 — Desktop layout (`docs/superpowers/specs/2026-12-23-desktop-layout-design.md`): from 900 px the round's list on the left (sticky) and the selected match on the right, same URLs, first match shown by default (`selectedMatch` in `site/format.js`); adjustments update both panes. Phone layout unchanged. Checked with Playwright at 1400 and 390 px.
 - 2026-12-23 — European context on the website (`frp/europe_week.py`, step at the end of `predict`): each team's Champions / Europa / Conference League match in the 7 days before (ESPN), with rival, venue, result and days before; 🇪🇺 next to the team in the list. Context only, the prediction doesn't change (`docs/research/TENDENCIES.md`).

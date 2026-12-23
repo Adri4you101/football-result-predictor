@@ -82,3 +82,4 @@ main { background: #fff; }
   .match:hover { background: #f6faf7; }
   .match.on:hover { background: #ecfdf5; }
 }
+.more { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--green); }

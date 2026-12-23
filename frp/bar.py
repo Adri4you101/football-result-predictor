@@ -55,7 +55,10 @@ def _iso(dt: datetime) -> str:
 
 
 def match_info(p) -> dict | None:
-    return None if p is None else {"home": p.home, "away": p.away, "start_utc": _iso(p.start_utc)}
+    if p is None:
+        return None
+    # id: the same match on the LaLiga tab (the website links Madrid's and Barça's card to its detail)
+    return {"id": getattr(p, "id", None), "home": p.home, "away": p.away, "start_utc": _iso(p.start_utc)}
 
 
 def bar_prediction(bets: list[dict], wknd: tuple[date, date], now: datetime) -> dict:
