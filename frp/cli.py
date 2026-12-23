@@ -367,6 +367,41 @@ def _set_lineups(data: dict, ctx: dict, base_source: str) -> None:
         p["odds_source"] = "bsd" if c and c["odds"] else (base_source if p.get("odds") else None)
 
 
+# Premier League tab: only the Boxing Day round (Adrián's pool plays it), removed after 27 Dec. Its fixtures are the
+# ones already in premier.json; every run refreshes BSD odds and lineups (predicted, then confirmed).
+PREMIER_UNTIL = datetime(2026, 12, 28, tzinfo=timezone.utc)
+
+
+def _predict_premier(now) -> int:
+    from types import SimpleNamespace
+
+    from frp.model.dixon_coles import matrix
+    from frp.prediction import _entry, _iso, write_json_atomic
+    from frp.sources.bsd import LEAGUES
+    from frp.sources.couk import load_matches
+    path = OUTPUT.with_name("premier.json")
+    if now >= PREMIER_UNTIL or not path.exists():
+        return 0
+    old = json.loads(path.read_text())["matches"]
+    hist = load_matches([RAW / "europe" / "E0_2627.csv"], normalizer=str.strip)
+    LEAGUES.setdefault("Premier", 1)
+    starts = [datetime.fromisoformat(p["start_utc"].replace("Z", "+00:00")) for p in old]
+    ctx = _bsd_context("Premier", [SimpleNamespace(home=p["home"], away=p["away"], start_utc=s)
+                                   for p, s in zip(old, starts)])
+    out = []
+    for p, start in zip(old, starts):
+        c = ctx.get((p["home"], p["away"])) or {}
+        odds = c.get("odds") or (tuple(p["odds"][k] for k in ("1", "X", "2")) if p.get("odds") else None)
+        lh, la, rho = p["lambda"]["home"], p["lambda"]["away"], p["rho"]
+        e = _entry(p["id"], start, p["home"], p["away"], p.get("matchday"), matrix(lh, la, rho), lh, la, rho,
+                   odds, p["model_weight"], hist, goal_odds=c.get("goal_odds"), with_draw=False)  # draw levels: LaLiga's
+        e["lineup"] = c.get("lineup")
+        e["odds_source"] = "bsd" if odds else None
+        out.append(e)
+    write_json_atomic({"updated": _iso(now), "competition": "Premier", "matches": out}, path)
+    return len(out)
+
+
 def _predict_laliga(now, hist, cfg) -> int:
     from datetime import timedelta
 
@@ -515,7 +550,8 @@ def cmd_predict() -> int:
         return train_cache[key]
 
     tasks = [("LaLiga", lambda: _predict_laliga(now, hist, cfg["LaLiga"])),
-             ("Bar", lambda: _predict_bar(now, hist, cfg["LaLiga"]))]
+             ("Bar", lambda: _predict_bar(now, hist, cfg["LaLiga"])),
+             ("Premier", lambda: _predict_premier(now))]
     tasks += [(c, lambda c=c: _predict_espn(c, now, train(c), cfg[c], joint_model(c, cfg[c]["xi"])))
               for c in ESPN_START]
     for comp, task in tasks:

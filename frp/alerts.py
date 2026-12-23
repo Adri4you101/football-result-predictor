@@ -18,7 +18,8 @@ from zoneinfo import ZoneInfo
 
 WEB = Path("site/data")
 ALERTS = Path("data/alerts.json")
-COMPETITIONS = {"laliga": "LaLiga", "champions": "Champions", "copa": "Copa"}
+COMPETITIONS = {"laliga": "LaLiga", "champions": "Champions", "copa": "Copa",
+                "premier": "Premier League"}  # premier: Boxing Day round only, remove after 27 Dec
 BEFORE = timedelta(minutes=60)
 MADRID = ZoneInfo("Europe/Madrid")
 WEB_URL = "https://adri4you101.github.io/football-result-predictor/"

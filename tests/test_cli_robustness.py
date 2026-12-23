@@ -107,3 +107,26 @@ def test_predict_espn_uses_bsd_odds(monkeypatch):
     p = out["data"]["matches"][0]
     assert p["odds"] == {"1": 1.5, "X": 4.0, "2": 6.0} and p["odds_source"] == "bsd"
     assert p["preview"]["headline"].startswith("Strong host Weak")
+
+
+def test_premier_round_refreshes_odds_and_lineups_until_27_december(monkeypatch, tmp_path):
+    import json
+    from datetime import datetime, timezone
+    raw = tmp_path / "raw" / "europe"
+    raw.mkdir(parents=True)
+    (raw / "E0_2627.csv").write_text("Div,Date,HomeTeam,AwayTeam,FTHG,FTAG\nE0,20/12/2026,Aston Villa,Leeds,2,0\n"
+                                     "E0,20/12/2026,Leeds,Aston Villa,1,1\n")
+    out = tmp_path / "site" / "laliga.json"
+    out.parent.mkdir()
+    old = {"id": "pl-A-L", "start_utc": "2026-12-26T12:30:00Z", "home": "Aston Villa", "away": "Leeds", "matchday": 17,
+           "lambda": {"home": 1.5, "away": 1.1}, "rho": -0.05, "model_weight": 0.5, "odds": {"1": 2.2, "X": 3.4, "2": 3.2}}
+    (out.parent / "premier.json").write_text(json.dumps({"matches": [old]}))
+    monkeypatch.setattr(cli, "RAW", tmp_path / "raw")
+    monkeypatch.setattr(cli, "OUTPUT", out)
+    lineup = {"status": "predicted"}
+    monkeypatch.setattr(cli, "_bsd_context", lambda comp, ms: {("Aston Villa", "Leeds"): {
+        "lineup": lineup, "odds": (1.9, 3.5, 4.0), "goal_odds": (1.8, 2.0, 1.7, 2.1)}})
+    assert cli._predict_premier(datetime(2026, 12, 25, 7, tzinfo=timezone.utc)) == 1
+    p = json.loads((out.parent / "premier.json").read_text())["matches"][0]
+    assert p["lineup"] == lineup and p["odds"]["1"] == 1.9 and p["goals_source"] == "market"
+    assert cli._predict_premier(datetime(2026, 12, 28, 0, tzinfo=timezone.utc)) == 0  # the tab is gone by then
