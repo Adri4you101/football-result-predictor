@@ -110,3 +110,6 @@ Adrián's idea (an Elo + xG recipe found online). Own Elo over every match since
 
 ## 2026-12-23 — No ensemble: the best mix is the odds alone
 Adrián asked to combine everything. Odds + Dixon-Coles + recent form (×0.9/week) + xG + Elo in one weighted mix, weights chosen on 2025/26 by exact-score likelihood (`docs/research/ENSEMBLE.md`): odds 100% in LaLiga, 95% in the Premier League; no gain on 2026/27. Big favourites checked too (`SCORELINES.md`): the model already picks 2-0 for them and doesn't underestimate blowouts; always 3-1 / 3-0 loses points.
+
+## 2026-12-23 — No manual adjustment buttons
+Adrián's call: the "top scorer out / key defender out / rotation / nothing at stake" buttons are gone. Their factors were provisional and never calibrated, and the odds (100% of LaLiga and Premier League picks with goal odds) already price absences, rotations and motivation, refreshed when the XI is confirmed. Matches without odds (some Champions League and Copa ones) lose the manual lever; bring it back for those only if he misses it.

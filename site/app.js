@@ -1,14 +1,6 @@
-import { matrix, finalMatrix, blend, bestPrediction, splitOptions, partnerScore, prob1x2, expectedPoints, top3 } from "./calc.js";
+import { matrix, finalMatrix, blend, expectedPoints } from "./calc.js";
 import { formatDayTime, formatDate, scoreText, pct, esc, previewBlock, pitchBlock, reasonText, parseRoute, selectedMatch, gamesList, crestImg, teamsLine } from "./format.js";
 import { t, lang, setLang, locale, dataText, decimal } from "./i18n.js";
-
-// Provisional factors on λ (to be calibrated in phase 4). own = the team's λ, rival = the opponent's λ.
-const ADJUSTMENTS = {
-  scorer: { own: 0.85, rival: 1 },
-  defender: { own: 1, rival: 1.1 },
-  rotation: { own: 0.92, rival: 1.05 },
-  nothingAtStake: { own: 0.95, rival: 1.05 },
-};
 
 const COMPS = {
   laliga: { name: "LaLiga", file: "data/laliga.json" },
@@ -25,10 +17,9 @@ for (const [key, c] of Object.entries(COMPS)) {
 }
 
 const app = document.getElementById("app");
-// adjustments[comp:id] = { home: Set, away: Set }
-const state = { comps: {}, comp: "laliga", data: null, adjustments: {}, crests: null };
+const state = { comps: {}, comp: "laliga", data: null, crests: null };
 
-// There can be extra time (and penalties): Kicktipp scores the final result, the adjustments only apply at 90'.
+// There can be extra time (and penalties): Kicktipp scores the final result.
 const withExtraTime = (p) => p.knockout?.extra_time !== null && p.knockout?.extra_time !== undefined;
 // Mirror of frp.model.knockout: in the Champions League league phase, 90' draws are multiplied by 0.6.
 const CHAMPIONS_LEAGUE_PHASE_DRAW_FACTOR = 0.6;
@@ -38,7 +29,6 @@ function adjustDraws(m, factor) {
   const s = a.flat().reduce((x, y) => x + y, 0);
   return a.map((row) => row.map((v) => v / s));
 }
-const adjustmentKey = (p) => `${state.comp}:${p.id}`;
 
 const parse = (s) => s.split("-").map(Number);
 const num = (v) => (v == null ? "–" : decimal(v));
@@ -50,25 +40,13 @@ function implied(c) {
   return inv.map((v) => v / t);
 }
 
-// Recomputes a match with the active adjustments. Without adjustments it returns what the JSON has.
+// What the website shows of a match: the JSON's numbers. (The manual adjustment buttons were removed on 2026-12-23:
+// the odds already move with absences, rotations and what's at stake, and are refreshed when the XI is confirmed.)
 function compute(p) {
-  const adj = state.adjustments[adjustmentKey(p)];
-  const active = adj && (adj.home.size || adj.away.size);
-  if (!active) {
-    return { prob: [p.prob["1"], p.prob["X"], p.prob["2"]], top3: p.top3.map((t) => ({ score: parse(t.score), p: t.p })),
-      best: parse(p.best.score), ep: p.best.expected_points, mostLikely: parse(p.best.most_likely), m: null,
-      split: (p.split ?? []).map((o) => ({ score: parse(o.score), ep: o.expected_points })),
-      partner: p.partner ? { score: parse(p.partner.score), ep: p.partner.expected_points } : null };
-  }
-  let lh = p.lambda.home, la = p.lambda.away;
-  for (const k of adj.home) { lh *= ADJUSTMENTS[k].own; la *= ADJUSTMENTS[k].rival; }
-  for (const k of adj.away) { la *= ADJUSTMENTS[k].own; lh *= ADJUSTMENTS[k].rival; }
-  const m = matchMatrix(p, lh, la);
-  const best = bestPrediction(m, withExtraTime(p) ? 9 : 5), t = top3(m);
-  const split = splitOptions(m, withExtraTime(p) ? 9 : 5).map((o) => ({ score: o.score, ep: o.expectedPoints }));
-  const ps = partnerScore(m, withExtraTime(p) ? 9 : 5);
-  return { prob: prob1x2(m), top3: t, best: best.score, ep: best.expectedPoints, mostLikely: t[0].score, m, split,
-    partner: { score: ps.score, ep: ps.expectedPoints } };
+  return { prob: [p.prob["1"], p.prob["X"], p.prob["2"]], top3: p.top3.map((t) => ({ score: parse(t.score), p: t.p })),
+    best: parse(p.best.score), ep: p.best.expected_points, mostLikely: parse(p.best.most_likely),
+    split: (p.split ?? []).map((o) => ({ score: parse(o.score), ep: o.expected_points })),
+    partner: p.partner ? { score: parse(p.partner.score), ep: p.partner.expected_points } : null };
 }
 
 const probBar = (prob, large = false) => `
@@ -131,12 +109,6 @@ function listView(target = app, selected = null) {
       <div class="meta">${formatDayTime(p.start_utc)}${type ? ` · ${type}` : ""}${p.lineup?.status === "confirmed" ? `<span class="tag ok">${t("tag_xi")}</span>` : ""}${p.odds ? "" : `<span class="tag">${t("tag_no_odds")}</span>`}${p.draw && p.draw.level === "high" ? `<span class="tag draw">${t("tag_draw")}</span>` : ""}${r.split.length ? `<span class="tag split">${t("tag_split")}</span>` : ""}</div>
     </a>`;
   }).join("");
-}
-
-function chips(p, side) {
-  const active = state.adjustments[adjustmentKey(p)]?.[side] ?? new Set();
-  return Object.keys(ADJUSTMENTS).map((k) =>
-    `<button class="chip${active.has(k) ? " on" : ""}" data-side="${side}" data-adjustment="${k}">${t(`adj_${k}`)}</button>`).join("");
 }
 
 const ACTUAL_DRAWS = { low: "11%", medium: "28%", high: "33%" };
@@ -243,13 +215,13 @@ function detailView(id, target = app, wide = false) {
   }
   let gap = "";
   if (scoreText(r.best) !== scoreText(r.mostLikely)) {
-    const m = r.m ?? matrixFromJson(p);
+    const m = matrixFromJson(p);
     const diff = r.ep - expectedPoints(r.mostLikely, m);
     if (diff >= 0.005) gap = `<div class="small">${t("beats", { score: scoreText(r.mostLikely), pts: num(diff.toFixed(2)) })}</div>`;
   }
   const ph = p.profile.home, pa = p.profile.away;
   target.innerHTML = `${wide ? `<div class="detail-title"><b class="teams">${teamsLine(p.home, p.away, state.crests)}</b><div class="small">${when}</div></div>` : ""}${knockoutBlock(p)}
-    <section class="sec"><div class="h">1X2${withExtraTime(p) && ["single", "final"].includes(p.knockout?.type) ? t("who_goes_through") : withExtraTime(p) ? t("extra_time_included") : r.m ? t("adjusted") : p.odds ? t("from_odds") : t("from_model")}</div>${probBar(r.prob, true)}
+    <section class="sec"><div class="h">1X2${withExtraTime(p) && ["single", "final"].includes(p.knockout?.type) ? t("who_goes_through") : withExtraTime(p) ? t("extra_time_included") : p.odds ? t("from_odds") : t("from_model")}</div>${probBar(r.prob, true)}
       <div class="meta">${p.odds ? `${t("odds", { odds: `${num(p.odds["1"])} · ${num(p.odds["X"])} · ${num(p.odds["2"])}` })} · ${p.goals_source === "market" ? t("goals_from", { markets: (p.goal_markets?.length ? p.goal_markets : ["over/under 2.5"]).map((g) => esc(dataText(g))).join(` ${t("and")} `) }) : t("model_weight", { w: num(p.model_weight) })}` : t("model_only")}</div></section>
     <section class="sec"><div class="h">${t("best_kicktipp")}</div>
       <div class="best"><div class="row"><b>${scoreText(r.best)}</b><span>${t("pts_avg", { pts: num(r.ep.toFixed(2)) })}</span></div>${gap}</div></section>
@@ -264,16 +236,7 @@ function detailView(id, target = app, wide = false) {
         <div><div class="team">${crestImg(p.home, state.crests)}<span>${t("team_home", { team: `<b>${esc(p.home)}</b>` })}</span></div>${europeLine(p.europe?.home)}${streaks(ph, "home")}</div>
         <div><div class="team">${crestImg(p.away, state.crests)}<span>${t("team_away", { team: `<b>${esc(p.away)}</b>` })}</span></div>${europeLine(p.europe?.away)}${streaks(pa, "away")}</div>
       </div></section>
-    ${trialBlock(p)}
-    <section class="sec"><div class="h">${t("your_adjustments")}</div>${withExtraTime(p) ? `<div class="small">${t("adjustments_ko")}</div>` : ""}
-      <div class="small">${esc(p.home)}</div><div class="chips">${chips(p, "home")}</div>
-      <div class="small">${esc(p.away)}</div><div class="chips">${chips(p, "away")}</div></section>`;
-  target.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => {
-    const adj = (state.adjustments[adjustmentKey(p)] ??= { home: new Set(), away: new Set() });
-    const set = adj[b.dataset.side];
-    set.has(b.dataset.adjustment) ? set.delete(b.dataset.adjustment) : set.add(b.dataset.adjustment);
-    render(id);  // on a wide screen the list's pick changes too
-  }));
+    ${trialBlock(p)}`;
 }
 
 // Matrix of the result Kicktipp scores, as in Python: 90' (+ draw adjustment in the Champions League league
