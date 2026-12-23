@@ -232,7 +232,7 @@ function detailView(id) {
   const ph = p.profile.home, pa = p.profile.away;
   app.innerHTML = `${knockoutBlock(p)}
     <section class="sec"><div class="h">1X2${withExtraTime(p) && ["single", "final"].includes(p.knockout?.type) ? " (who goes through)" : withExtraTime(p) ? " (of the match, extra time included)" : r.m ? " · adjusted" : p.odds ? " · from the odds" : " · from the model"}</div>${probBar(r.prob, true)}
-      <div class="meta">${p.odds ? `Odds: ${num(p.odds["1"])} · ${num(p.odds["X"])} · ${num(p.odds["2"])} · ${p.goals_source === "market" ? "goals from the over/under 2.5 odds" : `model weight ${num(p.model_weight)}`}` : "No odds: model only"}</div></section>
+      <div class="meta">${p.odds ? `Odds: ${num(p.odds["1"])} · ${num(p.odds["X"])} · ${num(p.odds["2"])} · ${p.goals_source === "market" ? `goals from the ${(p.goal_markets && p.goal_markets.length ? p.goal_markets : ["over/under 2.5"]).join(" and ")} odds` : `model weight ${num(p.model_weight)}`}` : "No odds: model only"}</div></section>
     <section class="sec"><div class="h">Best for Kicktipp</div>
       <div class="best"><div class="row"><b>${scoreText(r.best)}</b><span>≈ ${r.ep.toFixed(2)} pts on average</span></div>${gap}</div></section>
     ${partnerBlock(r)}

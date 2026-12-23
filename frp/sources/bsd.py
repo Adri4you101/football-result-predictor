@@ -149,7 +149,10 @@ def _event_odds(client, event_id: int):
     o = client.odds(event_id) or {}
     one_x_two = tuple(o.get(k) for k in ("home_win", "draw", "away_win"))
     goals = tuple(o.get(k) for k in ("over_25_goals", "under_25_goals"))
+    btts = tuple(o.get(k) for k in ("btts_yes", "btts_no"))
     valid = lambda t: all(isinstance(x, (int, float)) and x > 1.0 for x in t)  # noqa: E731
+    if valid(goals) and valid(btts):
+        goals = goals + btts  # (over, under, both score yes, no)
     return (tuple(float(x) for x in one_x_two) if valid(one_x_two) else None,
             tuple(float(x) for x in goals) if valid(goals) else None)
 

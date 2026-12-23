@@ -92,3 +92,6 @@ Measured with BSD's odds (`docs/research/CUP_MARKET_GOALS.md`): in the Copa the 
 
 ## 2026-12-23 — No more goal markets in the score matrix
 On 932 BSD matches, over/under 1.5 / 3.5 and both-teams-to-score add almost nothing to 1X2 + over/under 2.5 (best: BTTS, +0.0018 exact-score log-lik, points level). Too small to change picks; re-measure at the end of the season (`docs/research/FULL_MARKET.md`).
+
+## 2026-12-23 — Both-teams-to-score in the score matrix (Adrián's call)
+When BSD gives both-teams-to-score odds, the market goals model fits P(1), P(X), P(2), P(over 2.5) and P(both score) by least squares, then the usual blend. Measured as production applies it on 932 matches: exact-score log-lik +0.0017 [+0.0001; +0.0032], points −0.001 [−0.030; +0.024], 3.6% of picks change. Adrián values the BTTS signal; the measurement says it's harmless and slightly better calibrated. Without BTTS odds (co.uk fallback) nothing changes.

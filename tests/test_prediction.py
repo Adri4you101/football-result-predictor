@@ -31,7 +31,7 @@ def test_schema_and_probabilities(context):
     p = d["matches"][0]
     assert set(p) == {"id", "start_utc", "home", "away", "matchday", "prob", "top3", "best",
                       "partner", "split", "lambda", "rho", "model_weight", "odds", "profile", "knockout", "scored_after",
-                      "model_prob", "draw", "trial", "goals_source"}
+                      "model_prob", "draw", "trial", "goals_source", "goal_markets"}
     assert p["knockout"] is None and p["scored_after"] == "90"
     # the 1X2 shown is the odds' one (better calibrated); the blend's goes in model_prob
     from frp.model.market import implied_probs
@@ -118,6 +118,20 @@ def test_copa_is_scored_at_90_minutes(context):
     assert p["knockout"]["type"] == "single" and p["knockout"]["extra_time"] is None
     assert p["scored_after"] == "90"
     assert p["prob"]["X"] > 0.15
+
+
+def test_both_teams_to_score_odds_are_used_and_the_website_rebuild_matches(context):
+    from frp.model.dixon_coles import matrix
+    from frp.model.market import blend, implied_probs, market_goals_matrix
+    df, model, matches, odds = context
+    d = predict(model, matches, odds, 0.5, df, now=NOW, goal_odds={("Strong", "Weak"): (1.6, 2.3, 1.8, 1.9)})
+    e = next(p for p in d["matches"] if p["home"] == "Strong")
+    assert e["goal_markets"] == ["over/under 2.5", "both teams to score"]
+    p_market = implied_probs(*odds[("Strong", "Weak")])
+    expected = blend(market_goals_matrix(p_market, (1 / 1.6) / (1 / 1.6 + 1 / 2.3), (1 / 1.8) / (1 / 1.8 + 1 / 1.9)),
+                     p_market, 0.5)
+    rebuilt = blend(matrix(e["lambda"]["home"], e["lambda"]["away"], e["rho"]), p_market, e["model_weight"])
+    assert abs(rebuilt - expected).max() < 1e-3
 
 
 def test_goal_odds_give_the_market_goals_model(context):

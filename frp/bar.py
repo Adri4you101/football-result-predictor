@@ -71,7 +71,7 @@ def build_bar(laliga_matches, laliga_model, odds: dict, model_weight: float, rfe
     over/under 2.5 odds when there are goal odds, else Dixon-Coles blended with the 1X2 odds);
     Cacereño: Dixon-Coles of Primera RFEF group 1 (no odds)."""
     from frp.model.dixon_coles import lambdas, matrix
-    from frp.model.market import blend, implied_probs, market_goals_matrix, prob_over25
+    from frp.model.market import blend, goal_probs, implied_probs, market_goals_matrix
 
     wknd = weekend(now)
     bets = []
@@ -83,7 +83,7 @@ def build_bar(laliga_matches, laliga_model, odds: dict, model_weight: float, rfe
             continue
         c, g = odds.get((p.home, p.away)), (goal_odds or {}).get((p.home, p.away))
         p_market = implied_probs(*c) if c else None
-        m = market_goals_matrix(p_market, prob_over25(*g) if g else None)
+        m = market_goals_matrix(p_market, *goal_probs(g))
         if m is None:
             m = blend(matrix(*lambdas(laliga_model, p.home, p.away), laliga_model.rho), p_market, model_weight)
         pick, prob = exact_bet(m)

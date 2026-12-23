@@ -59,3 +59,23 @@ def test_draw_level():
     from frp.model.market import draw_level
     assert [draw_level(x) for x in (0.10, 0.229, 0.23, 0.279, 0.28, 0.4)] == \
         ["low", "low", "medium", "medium", "high", "high"]
+
+
+def test_goal_probs_reads_over_under_and_both_score():
+    from frp.model.market import goal_probs
+    assert goal_probs(None) == (None, None)
+    over, btts = goal_probs((2.0, 2.0))
+    assert over == pytest.approx(0.5) and btts is None
+    over, btts = goal_probs((1.6, 2.3, 1.8, 1.9))
+    assert over == pytest.approx((1 / 1.6) / (1 / 1.6 + 1 / 2.3))
+    assert btts == pytest.approx((1 / 1.8) / (1 / 1.8 + 1 / 1.9))
+
+
+def test_market_goals_follow_both_teams_to_score():
+    # same 1X2 and over 2.5: a higher P(both score) moves probability to scores where both teams score
+    from frp.model.market import market_goals_matrix
+    p = (0.45, 0.27, 0.28)
+    low = market_goals_matrix(p, 0.5, 0.40)
+    high = market_goals_matrix(p, 0.5, 0.60)
+    assert high[1:, 1:].sum() > low[1:, 1:].sum() + 0.05
+    assert prob_1x2(high)[0] == pytest.approx(0.45, abs=0.03)

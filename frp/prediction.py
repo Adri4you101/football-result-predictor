@@ -9,7 +9,7 @@ import pandas as pd
 
 from frp.kicktipp import best_prediction, partner_score, split_options
 from frp.model.dixon_coles import DCModel, lambdas, matrix
-from frp.model.market import blend, draw_level, implied_probs, market_goals_params, prob_1x2, prob_over25
+from frp.model.market import blend, draw_level, goal_probs, implied_probs, market_goals_params, prob_1x2
 from frp.sources.fdorg import Match
 
 PROFILE_LAST_MATCHES = 10
@@ -86,7 +86,8 @@ def _entry(id_, start_utc, home, away, matchday, m90, lh, la, rho, odds, model_w
     # With over/under 2.5 odds the goals come from the market ("1X2 + over/under 2.5": better exact-score
     # likelihood than the Dixon-Coles blend in every season, docs/research/ASIAN_HANDICAP.md). The website rebuilds
     # the matrix from lambda and rho, and the blend leaves this matrix unchanged (its 1X2 already is the market's).
-    market = None if extra_time else market_goals_params(p_market, prob_over25(*goal_odds) if goal_odds else None)
+    p_over, p_btts = goal_probs(goal_odds)
+    market = None if extra_time else market_goals_params(p_market, p_over, p_btts)
     previous = None
     if market:
         previous = _previous(blend(m90, p_market, model_weight))
@@ -126,6 +127,7 @@ def _entry(id_, start_utc, home, away, matchday, m90, lh, la, rho, odds, model_w
         "scored_after": scored_after,
         "draw": _draw(m_90, ep) if (with_draw and not extra_time) else None,
         "goals_source": "market" if market else "model",
+        "goal_markets": (["over/under 2.5"] + (["both teams to score"] if p_btts is not None else [])) if market else [],
         "trial": previous,
     }
 

@@ -45,7 +45,8 @@ class _Fake:
 
     def odds(self, event_id):
         self.requested.append(("odds", event_id))
-        return {"home_win": 2.1, "draw": 3.6, "away_win": 3.3, "over_25_goals": 1.6, "under_25_goals": 2.3}
+        o = {"home_win": 2.1, "draw": 3.6, "away_win": 3.3, "over_25_goals": 1.6, "under_25_goals": 2.3}
+        return o if event_id != 99 else {**o, "btts_yes": 1.8, "btts_no": 1.9}
 
 
 def test_bsd_context():
@@ -131,3 +132,9 @@ def test_xg_actual_or_estimated():
     s = _normalise_xg({"xg": [{"actual": None, "estimated": 1.5}, {"actual": None, "estimated": 0.6}]})
     assert s["xg"] == [1.5, 0.6] and s["estimated"] is True
     assert _normalise_xg({"xg": [None, None], "estimated": None})["xg"] == [None, None]
+
+
+def test_event_odds_add_both_teams_to_score_when_present():
+    from frp.sources.bsd import _event_odds
+    assert _event_odds(_Fake(), 1)[1] == (1.6, 2.3)
+    assert _event_odds(_Fake(), 99)[1] == (1.6, 2.3, 1.8, 1.9)

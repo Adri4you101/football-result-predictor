@@ -56,3 +56,5 @@ Production (1X2 + over/under 2.5) already takes almost everything the goal marke
 - a freer shape (a 4th parameter for draws, fitted to every market) is worse: it follows the margins' noise.
 Not adopted: the gain is too small to change the picks and only 932 matches carry these odds (co.uk has no BTTS, so
 it can't be checked on the long history). Measure again at the end of the season (`--download` adds new matches).
+
+Update, same day: adopted anyway at Adrián's request, since it is harmless. Measured exactly as production applies it (fit, then the 50/50 blend with the 1X2): log-lik +0.0017 [+0.0001; +0.0032], points −0.001 [−0.030; +0.024], 3.6% of picks change.
