@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T12:04:49Z",
+ "updated": "2026-12-23T13:51:25Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -114,6 +114,7 @@
     "gap_1_1": 0.41
    },
    "goals_source": "model",
+   "goal_markets": [],
    "trial": null,
    "preview": {
     "headline": "Rayo Vallecano (11th) host Atlético de Madrid (3rd); Atlético de Madrid start as favourites.",
@@ -246,7 +247,11 @@
      ]
     }
    },
-   "odds_source": null
+   "odds_source": null,
+   "europe": {
+    "home": null,
+    "away": null
+   }
   },
   {
    "id": 564800,
@@ -360,6 +365,7 @@
     "gap_1_1": 0.11
    },
    "goals_source": "model",
+   "goal_markets": [],
    "trial": null,
    "preview": {
     "headline": "Levante (18th) host Valencia (15th); a very even match.",
@@ -486,7 +492,11 @@
      ]
     }
    },
-   "odds_source": null
+   "odds_source": null,
+   "europe": {
+    "home": null,
+    "away": null
+   }
   },
   {
    "id": 564799,
@@ -600,6 +610,7 @@
     "gap_1_1": 0.44
    },
    "goals_source": "model",
+   "goal_markets": [],
    "trial": null,
    "preview": {
     "headline": "Real Sociedad (8th) host Osasuna (14th); Real Sociedad start as favourites.",
@@ -728,7 +739,11 @@
      ]
     }
    },
-   "odds_source": null
+   "odds_source": null,
+   "europe": {
+    "home": null,
+    "away": null
+   }
   },
   {
    "id": 564805,
@@ -842,6 +857,7 @@
     "gap_1_1": 1.02
    },
    "goals_source": "model",
+   "goal_markets": [],
    "trial": null,
    "preview": {
     "headline": "Espanyol (10th) host Barcelona (1st); Barcelona start as favourites.",
@@ -979,7 +995,11 @@
      ]
     }
    },
-   "odds_source": null
+   "odds_source": null,
+   "europe": {
+    "home": null,
+    "away": null
+   }
   }
  ]
 }
