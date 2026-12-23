@@ -95,7 +95,7 @@ def test_plan_deviates_when_copying_the_rivals_cannot_win():
 def test_matches_from_site_skips_extra_time():
     data = {"matches": [
         {"home": "A", "away": "B", "lambda": {"home": 1.5, "away": 1.0}, "rho": -0.05,
-         "prob": {"1": 0.5, "X": 0.25, "2": 0.25}, "scored_after": 90},
+         "prob": {"1": 0.5, "X": 0.25, "2": 0.25}, "scored_after": "90"},
         {"home": "C", "away": "D", "lambda": {"home": 1.5, "away": 1.0}, "rho": -0.05,
          "prob": {"1": 0.5, "X": 0.25, "2": 0.25}, "scored_after": "penalties"},
     ]}
@@ -103,3 +103,21 @@ def test_matches_from_site_skips_extra_time():
     assert [m.label for m in ms] == ["LaLiga: A – B"]
     i, j = np.indices((11, 11))
     assert abs(ms[0].matrix[i > j].sum() - 0.5) < 1e-9
+
+
+def test_matches_from_site_marks_the_double_points_match():
+    m = {"lambda": {"home": 1.5, "away": 1.0}, "rho": -0.05, "prob": {"1": 0.5, "X": 0.25, "2": 0.25}, "scored_after": "90"}
+    data = {"matches": [{**m, "home": "A", "away": "B"}, {**m, "home": "C", "away": "D"}]}
+    ms = pool.matches_from_site(data, "Premier", double=("C – D",))
+    assert [x.weight for x in ms] == [1, 2]
+
+
+def test_plan_doubles_points_and_costs_of_a_double_match():
+    single = _last_match(_history(lead=1, rival_pick="1-0"), _match())
+    m = _match()
+    m.weight = 2
+    double = _last_match(_history(lead=1, rival_pick="1-0"), m)
+    assert double.picks[0][0].endswith("(double points)")
+    assert double.picks[0][2:4] == single.picks[0][2:4]
+    assert abs(double.picks[0][4] - 2 * single.picks[0][4]) < 0.002
+    assert abs(double.picks[0][5] - 2 * single.picks[0][5]) < 0.002

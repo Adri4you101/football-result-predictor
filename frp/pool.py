@@ -107,6 +107,7 @@ class Match:
     label: str
     matrix: np.ndarray       # 11 × 11 score probabilities
     p1x2: tuple
+    weight: int = 1          # 2 for the round's double-points match
 
 
 @dataclass
@@ -159,11 +160,11 @@ def plan(matches: list[Match], picks: pd.DataFrame, pairs: dict, rivals_model: R
             sp, sr = np.sign(ph - pa), np.sign(rh - ra)
             pts = np.where(sp != sr, 0, np.where(sr == 0, 3, np.where((rh - ra) == (ph - pa), 3, 2)))
             pts = np.where((rh == ph) & (ra == pa), 6, pts)
-            total[:, col] += np.where(ph < 0, 0, pts)
+            total[:, col] += np.where(ph < 0, 0, pts) * m.weight
         c, ep = _candidates(m.matrix)
         cands.append(c)
         eps.append(ep)
-        ours_pts.append({s: points_vec(*s, rh, ra) for s in c})
+        ours_pts.append({s: points_vec(*s, rh, ra) * m.weight for s in c})
 
     rival_pairs = np.stack([total[:, [players.index(p) for p in pairs["rivals"][lab]]].sum(axis=1) for lab in labels], axis=1)
 
@@ -198,24 +199,27 @@ def plan(matches: list[Match], picks: pd.DataFrame, pairs: dict, rivals_model: R
         share = (allp == top) / (allp == top).sum(axis=1, keepdims=True)
         return dict(zip(["us"] + labels, share.mean(axis=0).round(4).tolist()))
 
-    rows = [(m.label, c[0], tuple(ch[0]), tuple(ch[1]), round(ep[c[0]] - ep[ch[0]], 3), round(ep[c[0]] - ep[ch[1]], 3))
+    rows = [(m.label + (" (double points)" if m.weight > 1 else ""), c[0], tuple(ch[0]), tuple(ch[1]),
+             round((ep[c[0]] - ep[ch[0]]) * m.weight, 3), round((ep[c[0]] - ep[ch[1]]) * m.weight, 3))
             for m, c, ep, ch in zip(matches, cands, eps, choice)]
     return Plan(per_pair(base_ours + sum(ours_pts[k][cands[k][0]] * 2 for k in range(len(matches)))),
                 per_pair(end), rows, n_rest)
 
 
-def matches_from_site(data: dict, competition: str) -> list[Match]:
-    """Upcoming 90' matches of a website JSON (knockouts after extra time are left out)."""
+def matches_from_site(data: dict, competition: str, double: tuple = ()) -> list[Match]:
+    """Upcoming 90' matches of a website JSON (knockouts after extra time are left out). `double`: "Home – Away"
+    names, as the website writes them, of the matches worth double points."""
     from frp.model.dixon_coles import matrix
     from frp.model.market import blend
     out = []
     for p in data.get("matches", []):
-        if p.get("scored_after") not in (None, 90) or not p.get("lambda"):
+        if str(p.get("scored_after", 90)) not in ("None", "90") or not p.get("lambda"):  # the website writes "90"
             continue
         prob = p["prob"]
         p1x2 = (prob["1"], prob["X"], prob["2"])
         m = blend(matrix(p["lambda"]["home"], p["lambda"]["away"], p["rho"]), p1x2, 0.0)
-        out.append(Match(f"{competition}: {p['home']} – {p['away']}", m, p1x2))
+        name = f"{p['home']} – {p['away']}"
+        out.append(Match(f"{competition}: {name}", m, p1x2, 2 if name in double else 1))
     return out
 
 

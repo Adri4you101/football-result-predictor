@@ -4,6 +4,7 @@
 **Phase:** phase 1 (LaLiga) in production since 2026-12-07: https://adri4you101.github.io/football-result-predictor/ (daily `predictions` workflow at 06:17 UTC, with the football-data.org token).
 
 ## Done
+- 2026-12-23 — Pool step fixed: `matches_from_site` skipped every match because the website writes `scored_after` as the string "90" (the step had never planned a match). It now also reads `premier.json` (Boxing Day) and supports a double-points match (`double_points` in the private `pool_pairs.json`, "Home – Away" as on the website; its points and costs count twice). Boxing Day: the 26 Dec morning run plans the 7 matches of that day, the 27 Dec one the last 3.
 - 2026-12-23 — Private repo configured: `PRIVATE_REPO_TOKEN` secret (read-only Contents on that repo only) and `PRIVATE_REPO` variable set by Adrián; `my_predictions.csv`, `pool_picks.csv` and `pool_pairs.json` pushed. Local `data/private/` is now a clone of it: commit and push there to update the picks the workflow reads.
 - 2026-12-22 — Market goals model measured on Champions League and Copa (`experiments/knockouts/market_goals.py`, `docs/research/CUP_MARKET_GOALS.md`): adopted in the Copa (log-likelihood +0.133, points level), not in the Champions League (−0.127 pts/match, borderline).
 - 2026-12-22 — Website deploy retries once after 90 s if `deploy-pages` fails (GitHub's "No artifacts named github-pages" error left today's routing fix undeployed).

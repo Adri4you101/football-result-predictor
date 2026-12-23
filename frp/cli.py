@@ -596,7 +596,10 @@ def cmd_pool(matches_file: str | None, within_hours: float, telegram: bool) -> i
         print("Pool: no private pool data (data/private/pool_picks.csv, pool_pairs.json); skipped")
         return 0
     now = datetime.now(timezone.utc)
-    files = [Path(matches_file)] if matches_file else [OUTPUT.parent / f"{c}.json" for c in ("laliga", "champions", "copa")]
+    comps = ("laliga", "champions", "copa", "premier")  # premier: Boxing Day only, its file goes after 27 Dec
+    files = [Path(matches_file)] if matches_file else [OUTPUT.parent / f"{c}.json" for c in comps]
+    picks, pairs = pool.load_picks(), pool.load_pairs()
+    double = tuple(pairs.get("double_points", []))  # private: "Home – Away" as on the website
     matches = []
     for f in files:
         if not f.exists():
@@ -606,11 +609,10 @@ def cmd_pool(matches_file: str | None, within_hours: float, telegram: bool) -> i
         soon = {**data, "matches": [m for m in data.get("matches", [])
                                     if now <= datetime.fromisoformat(m["start_utc"].replace("Z", "+00:00"))
                                     <= now + timedelta(hours=within_hours)]}
-        matches += pool.matches_from_site(soon, comp)
+        matches += pool.matches_from_site(soon, comp, double)
     if not matches:
         print("Pool: no matches in the window; nothing to plan")
         return 0
-    picks, pairs = pool.load_picks(), pool.load_pairs()
     rivals = [p for v in pairs["rivals"].values() for p in v]
     plan = pool.plan(matches, picks, pairs, pool.rival_model(picks, history(), rivals))
     text = pool.report(plan, pairs)
