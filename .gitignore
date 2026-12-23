@@ -10,3 +10,4 @@ data/private/
 *.tmp
 data/raw/bsd/
 experiments/knockouts/dry_run_output/
+data/raw/espn/europe_dates/
