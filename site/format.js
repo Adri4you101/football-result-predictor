@@ -118,3 +118,9 @@ export function gamesList(games, crests) {
   });
   return `<ul class="games">${rows.join("")}</ul>`;
 }
+
+// "[crest] Home – [crest] Away" for the match list, the detail title and the bar cards; 🇪🇺 = European match that week.
+export function teamsLine(home, away, crests, europe = {}) {
+  const team = (name, eu) => `<span class="tm">${crestImg(name, crests)}${esc(name)}${eu ? " 🇪🇺" : ""}</span>`;
+  return `${team(home, europe.home)}<span class="sep">–</span>${team(away, europe.away)}`;
+}

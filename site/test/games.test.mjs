@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { gamesList, crestImg } from "../format.js";
+import { gamesList, crestImg, teamsLine } from "../format.js";
 
 const CRESTS = { Sevilla: "data/crests/243.png" };
 
@@ -28,4 +28,11 @@ test("only crests saved by the site itself are used", () => {
   assert.equal(crestImg("Evil", { Evil: 'x" onerror="alert(1)' }), '<span class="crest none"></span>');
   assert.equal(crestImg("Evil", { Evil: "https://evil.example/1.png" }), '<span class="crest none"></span>');
   assert.equal(crestImg("Nobody", CRESTS), '<span class="crest none"></span>');
+});
+
+test("match line: crest before each team, European flag after it, names escaped", () => {
+  const html = teamsLine("Sevilla", "<x>", CRESTS, { home: true, away: false });
+  assert.equal(html, '<span class="tm"><img class="crest" src="data/crests/243.png" alt="" loading="lazy">Sevilla 🇪🇺</span>'
+    + '<span class="sep">–</span><span class="tm"><span class="crest none"></span>&lt;x&gt;</span>');
+  assert.equal(teamsLine("A", "B", {}), '<span class="tm"><span class="crest none"></span>A</span><span class="sep">–</span><span class="tm"><span class="crest none"></span>B</span>');
 });

@@ -1,5 +1,5 @@
 import { matrix, finalMatrix, blend, bestPrediction, splitOptions, partnerScore, prob1x2, expectedPoints, top3 } from "./calc.js";
-import { formatDayTime, formatDate, scoreText, pct, esc, previewBlock, pitchBlock, reasonText, parseRoute, selectedMatch, gamesList, crestImg } from "./format.js";
+import { formatDayTime, formatDate, scoreText, pct, esc, previewBlock, pitchBlock, reasonText, parseRoute, selectedMatch, gamesList, crestImg, teamsLine } from "./format.js";
 
 // Provisional factors on λ (to be calibrated in phase 4). own = the team's λ, rival = the opponent's λ.
 const ADJUSTMENTS = {
@@ -93,7 +93,7 @@ function barView() {
     const what = a.type === "exact" ? "Exact score" : "1X2";
     const body = a.pick === null
       ? `<div class="small">${esc(a.warning || "No match")}</div>`
-      : `<div class="row"><span class="teams">${esc(p.home)} – ${esc(p.away)}</span><span class="pick">${esc(a.pick)}</span></div>
+      : `<div class="row"><span class="teams">${teamsLine(p.home, p.away, state.crests)}</span><span class="pick">${esc(a.pick)}</span></div>
          <div class="meta">${formatDayTime(p.start_utc)} · ${what} · ${pct(a.prob)} chance of getting it right</div>
          ${a.prob_1x2 ? probBar([a.prob_1x2["1"], a.prob_1x2["X"], a.prob_1x2["2"]]) : ""}
          ${a.type === "1X2" ? '<div class="small">Rule: home side unless the away side is a clear favourite; never a draw.</div>' : ""}
@@ -124,7 +124,7 @@ function listView(target = app, selected = null) {
     const r = compute(p);
     const type = p.knockout ? LABEL[p.knockout.type] : "";
     return `<a class="match${String(p.id) === selected ? " on" : ""}" href="#/${state.comp}/p/${encodeURIComponent(p.id)}">
-      <div class="row"><span class="teams">${esc(p.home)}${p.europe?.home ? " 🇪🇺" : ""} – ${esc(p.away)}${p.europe?.away ? " 🇪🇺" : ""}</span><span class="pick">${scoreText(r.best)}</span></div>
+      <div class="row"><span class="teams">${teamsLine(p.home, p.away, state.crests, p.europe ?? {})}</span><span class="pick">${scoreText(r.best)}</span></div>
       ${probBar(r.prob)}
       <div class="meta">${formatDayTime(p.start_utc)}${type ? ` · ${type}` : ""}${p.lineup?.status === "confirmed" ? '<span class="tag ok">XI confirmed</span>' : ""}${p.odds ? "" : '<span class="tag">no odds</span>'}${p.draw && p.draw.level === "high" ? '<span class="tag draw">draw likely</span>' : ""}${r.split.length ? '<span class="tag split">split it</span>' : ""}</div>
     </a>`;
@@ -250,7 +250,7 @@ function detailView(id, target = app, wide = false) {
     if (diff >= 0.005) gap = `<div class="small">It beats ${scoreText(r.mostLikely)} by ${diff.toFixed(2)} pts, even though ${scoreText(r.mostLikely)} is more likely</div>`;
   }
   const ph = p.profile.home, pa = p.profile.away;
-  target.innerHTML = `${wide ? `<div class="detail-title"><b>${esc(p.home)} – ${esc(p.away)}</b><div class="small">${when}</div></div>` : ""}${knockoutBlock(p)}
+  target.innerHTML = `${wide ? `<div class="detail-title"><b class="teams">${teamsLine(p.home, p.away, state.crests)}</b><div class="small">${when}</div></div>` : ""}${knockoutBlock(p)}
     <section class="sec"><div class="h">1X2${withExtraTime(p) && ["single", "final"].includes(p.knockout?.type) ? " (who goes through)" : withExtraTime(p) ? " (of the match, extra time included)" : r.m ? " · adjusted" : p.odds ? " · from the odds" : " · from the model"}</div>${probBar(r.prob, true)}
       <div class="meta">${p.odds ? `Odds: ${num(p.odds["1"])} · ${num(p.odds["X"])} · ${num(p.odds["2"])} · ${p.goals_source === "market" ? `goals from the ${(p.goal_markets && p.goal_markets.length ? p.goal_markets : ["over/under 2.5"]).join(" and ")} odds` : `model weight ${num(p.model_weight)}`}` : "No odds: model only"}</div></section>
     <section class="sec"><div class="h">Best for Kicktipp</div>

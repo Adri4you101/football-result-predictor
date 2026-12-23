@@ -4,6 +4,7 @@
 **Phase:** phase 1 (LaLiga) in production since 2026-12-07: https://adri4you101.github.io/football-result-predictor/ (daily `predictions` workflow at 06:17 UTC, with the football-data.org token).
 
 ## Done
+- 2026-12-23 — Crests also in the match list of every tab, in the match title on desktop and in the bar cards (`teamsLine` in `site/format.js`; the 🇪🇺 mark stays after the team).
 - 2026-12-23 — `CLAUDE.md` tidied after a prompt audit: the bar pool is described as part of the project (it was still "later on"), and every session starts with `docs/HANDOFF.md`, then `docs/PROGRESS.md` (the two reading orders disagreed).
 - 2026-12-23 — Streaks redesigned: team crests (ESPN logos saved in `site/data/crests/` by `frp/crests.py` at the end of `predict`; 40 teams, 280 KB) in the profile header and in each opened streak; each match is a row with a result badge, crest, opponent, "Home/Away · date" and the score in large type. Bigger form badges; on phones (<600 px) the profile stacks into one column so the rows have room.
 - 2026-12-23 — Streaks list their matches: each streak (last 5 at this venue, last 5, last 10) carries `games` (date, opponent, venue H/A, score from the team's side); on the website tapping a streak opens them, most recent first ("W 2-1 vs Sevilla · 14 Dec", "at" away). Older JSONs without `games` keep the plain line.
