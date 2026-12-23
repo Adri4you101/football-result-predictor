@@ -98,3 +98,6 @@ When BSD gives both-teams-to-score odds, the market goals model fits P(1), P(X),
 
 ## 2026-12-23 — No "scores anyway" or European-fatigue adjustment
 Both measured with current-season signals on 13,563 matches (2023/24-2026/27, 13 leagues): neither predicts results beyond the market odds (`docs/research/TENDENCIES.md`).
+
+## 2026-12-23 — Picks stay the expected-points maximum (mostly 1-0 / 2-1)
+Adrián found every pick looked the same. Measured on 2,612 LaLiga and Premier League matches (`docs/research/SCORELINES.md`): most likely score, never 1-0/2-1, favourite by 2+ and one goal more all score 0.08–0.29 pts/match less. Nothing changes; differentiation from rivals stays in the pool planner.
