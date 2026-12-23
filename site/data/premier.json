@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T13:07:32Z",
+ "updated": "2026-12-23T13:36:49Z",
  "competition": "Premier",
  "matches": [
   {
@@ -9,27 +9,27 @@
    "away": "Leeds",
    "matchday": 17,
    "prob": {
-    "1": 0.4317,
-    "X": 0.276,
-    "2": 0.2923
+    "1": 0.4321,
+    "X": 0.2762,
+    "2": 0.2917
    },
    "model_prob": {
-    "1": 0.4313,
-    "X": 0.2766,
-    "2": 0.2921
+    "1": 0.4317,
+    "X": 0.2768,
+    "2": 0.2915
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1319
+     "p": 0.132
     },
     {
      "score": "1-0",
-     "p": 0.0911
+     "p": 0.091
     },
     {
      "score": "2-1",
-     "p": 0.0907
+     "p": 0.0908
     }
    ],
    "best": {
@@ -43,15 +43,15 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.494,
-    "away": 1.192
+    "home": 1.495,
+    "away": 1.191
    },
-   "rho": -0.0891,
+   "rho": -0.0903,
    "model_weight": 0.5,
    "odds": {
     "1": 2.18,
     "X": 3.41,
-    "2": 3.22
+    "2": 3.23
    },
    "profile": {
     "home": {
@@ -112,10 +112,126 @@
    "knockout": null,
    "scored_after": "90",
    "draw": null,
-   "goals_source": "model",
-   "goal_markets": [],
-   "trial": null,
-   "lineup": null,
+   "goals_source": "market",
+   "goal_markets": [
+    "over/under 2.5",
+    "both teams to score"
+   ],
+   "trial": {
+    "model": "Dixon-Coles + 1X2 odds (previous model)",
+    "score": "1-0",
+    "expected_points": 1.35
+   },
+   "lineup": {
+    "status": "predicted",
+    "home": {
+     "formation": "4-2-3-1",
+     "starters": [
+      "Z. Suzuki",
+      "I. Maatsen",
+      "T. Harwood-Bellis",
+      "P. Torres",
+      "M. Cash",
+      "J. Manzambi",
+      "B. Kamara",
+      "I. Mbaye",
+      "Alysson",
+      "J. McGinn",
+      "N. Jackson"
+     ],
+     "numbers": [
+      1,
+      22,
+      4,
+      14,
+      2,
+      44,
+      8,
+      19,
+      47,
+      7,
+      11
+     ],
+     "missing": {
+      "attack": [
+       "J. Gomes",
+       "E. Buendía"
+      ],
+      "defence": [
+       "V. Lindelöf"
+      ]
+     },
+     "absences": [
+      {
+       "name": "A. Onana",
+       "reason": "injury (Cruciate Ligament Injury)"
+      },
+      {
+       "name": "J. Gomes",
+       "reason": "suspension (yellow_or_red_card_suspension)"
+      },
+      {
+       "name": "L. Goretzka",
+       "reason": "injury (Hamstring Injury)"
+      },
+      {
+       "name": "V. Lindelöf",
+       "reason": "injury (Hamstring Injury)"
+      }
+     ]
+    },
+    "away": {
+     "formation": "3-4-2-1",
+     "starters": [
+      "J. Trafford",
+      "G. Gudmundsson",
+      "T. Muharemović",
+      "N. Elvedi",
+      "J. Justin",
+      "J. Bogle",
+      "A. Tanaka",
+      "S. Longstaff",
+      "L. Nmecha",
+      "D. Calvert-Lewin",
+      "H. Wilson"
+     ],
+     "numbers": [
+      1,
+      3,
+      5,
+      30,
+      24,
+      2,
+      22,
+      8,
+      14,
+      9,
+      10
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": [
+      {
+       "name": "B. Aaronson",
+       "reason": "injury (Foot Injury)"
+      },
+      {
+       "name": "E. Ampadu",
+       "reason": "suspension (yellow_card_accumulation_suspension)"
+      },
+      {
+       "name": "M. Joseph",
+       "reason": "injury (Knee Injury)"
+      },
+      {
+       "name": "N. Okafor",
+       "reason": "injury (Calf Injury)"
+      }
+     ]
+    }
+   },
    "odds_source": "bsd"
   },
   {
@@ -125,23 +241,23 @@
    "away": "Bournemouth",
    "matchday": 17,
    "prob": {
-    "1": 0.4283,
-    "X": 0.2672,
-    "2": 0.3045
+    "1": 0.4287,
+    "X": 0.2675,
+    "2": 0.3038
    },
    "model_prob": {
-    "1": 0.4283,
-    "X": 0.2672,
-    "2": 0.3045
+    "1": 0.4287,
+    "X": 0.2675,
+    "2": 0.3038
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1263
+     "p": 0.1264
     },
     {
      "score": "2-1",
-     "p": 0.0909
+     "p": 0.091
     },
     {
      "score": "1-0",
@@ -159,15 +275,15 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.558,
-    "away": 1.282
+    "home": 1.559,
+    "away": 1.281
    },
-   "rho": -0.082,
+   "rho": -0.0833,
    "model_weight": 0.5,
    "odds": {
     "1": 2.19,
     "X": 3.51,
-    "2": 3.08
+    "2": 3.09
    },
    "profile": {
     "home": {
@@ -228,10 +344,129 @@
    "knockout": null,
    "scored_after": "90",
    "draw": null,
-   "goals_source": "model",
-   "goal_markets": [],
-   "trial": null,
-   "lineup": null,
+   "goals_source": "market",
+   "goal_markets": [
+    "over/under 2.5",
+    "both teams to score"
+   ],
+   "trial": {
+    "model": "Dixon-Coles + 1X2 odds (previous model)",
+    "score": "2-1",
+    "expected_points": 1.34
+   },
+   "lineup": {
+    "status": "predicted",
+    "home": {
+     "formation": "4-2-3-1",
+     "starters": [
+      "A. Kinský",
+      "A. Robertson",
+      "M. van de Ven",
+      "J. P. van Hecke",
+      "P. Porro",
+      "S. Tonali",
+      "M. Fernandes",
+      "M. Tel",
+      "J. Maddison",
+      "M. Kudus",
+      "D. Solanke"
+     ],
+     "numbers": [
+      31,
+      3,
+      37,
+      6,
+      23,
+      16,
+      18,
+      11,
+      10,
+      20,
+      19
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": [
+      {
+       "name": "L. Williams-Barnett",
+       "reason": "injury (Muscle Cramps)"
+      },
+      {
+       "name": "M. Mudryk",
+       "reason": "injury (Ankle Injury)"
+      },
+      {
+       "name": "Richarlison",
+       "reason": "injury (coach_decision)"
+      },
+      {
+       "name": "Sávio",
+       "reason": "injury (Muscle Injury)"
+      },
+      {
+       "name": "T. Adarabioyo",
+       "reason": "injury (Unknown)"
+      },
+      {
+       "name": "W. Odobert",
+       "reason": "injury (Cruciate Ligament Injury)"
+      },
+      {
+       "name": "X. Simons",
+       "reason": "injury (Cruciate Ligament Injury)"
+      }
+     ]
+    },
+    "away": {
+     "formation": "4-2-3-1",
+     "starters": [
+      "Đ. Petrović",
+      "A. Truffert",
+      "A. Silva",
+      "J. Hill",
+      "A. Smith",
+      "T. Adams",
+      "R. Christie",
+      "M. Tavernier",
+      "J. Kluivert",
+      "Rayan",
+      "Evanilson"
+     ],
+     "numbers": [
+      1,
+      3,
+      14,
+      5,
+      15,
+      12,
+      10,
+      16,
+      19,
+      37,
+      9
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": [
+      {
+       "name": "A. Tóth",
+       "reason": "injury (Hamstring Injury)"
+      },
+      {
+       "name": "J. Sánchez",
+       "reason": "injury (Ankle Injury)"
+      },
+      {
+       "name": "J. Araujo",
+       "reason": "injury (Thigh Injury)"
+      }
+     ]
+    }
+   },
    "odds_source": "bsd"
   },
   {
@@ -344,10 +579,133 @@
    "knockout": null,
    "scored_after": "90",
    "draw": null,
-   "goals_source": "model",
-   "goal_markets": [],
-   "trial": null,
-   "lineup": null,
+   "goals_source": "market",
+   "goal_markets": [
+    "over/under 2.5",
+    "both teams to score"
+   ],
+   "trial": {
+    "model": "Dixon-Coles + 1X2 odds (previous model)",
+    "score": "1-2",
+    "expected_points": 1.64
+   },
+   "lineup": {
+    "status": "predicted",
+    "home": {
+     "formation": "4-2-3-1",
+     "starters": [
+      "C. Walton",
+      "J. Greaves",
+      "D. O'Shea",
+      "I. Diop",
+      "C. Kipré",
+      "A. Ouattara",
+      "S. Lukić",
+      "D. Maeda",
+      "J. Enciso",
+      "A. F. Issahaku",
+      "Emersonn"
+     ],
+     "numbers": [
+      28,
+      24,
+      26,
+      6,
+      4,
+      42,
+      23,
+      38,
+      10,
+      7,
+      19
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": [
+      {
+       "name": "D. Furlong",
+       "reason": "injury (Knee Injury)"
+      },
+      {
+       "name": "E. Palacios",
+       "reason": "injury (Hamstring Injury)"
+      },
+      {
+       "name": "L. Davis",
+       "reason": "injury (Knock Injury)"
+      }
+     ]
+    },
+    "away": {
+     "formation": "4-2-3-1",
+     "starters": [
+      "H. R. Valdimarsson",
+      "K. Lewis-Potter",
+      "S. van den Berg",
+      "K. Ajer",
+      "M. Kayode",
+      "V. Janelt",
+      "M. Sangare",
+      "J. Anthony",
+      "M. Damsgaard",
+      "D. Ouattara",
+      "I. Thiago"
+     ],
+     "numbers": [
+      12,
+      23,
+      4,
+      20,
+      33,
+      27,
+      18,
+      19,
+      24,
+      11,
+      9
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": [
+      {
+       "name": "A. Hickey",
+       "reason": "injury (Hamstring Injury)"
+      },
+      {
+       "name": "A. Milambo",
+       "reason": "injury (Cruciate Ligament Injury)"
+      },
+      {
+       "name": "C. Wilson",
+       "reason": "injury (Foot Injury)"
+      },
+      {
+       "name": "C. Kelleher",
+       "reason": "red card suspension"
+      },
+      {
+       "name": "J. Schuster",
+       "reason": "injury (Ankle Injury)"
+      },
+      {
+       "name": "K. I. Furo",
+       "reason": "injury (Lack of Fitness)"
+      },
+      {
+       "name": "N. Collins",
+       "reason": "injury (Knee Injury)"
+      },
+      {
+       "name": "R. Henry",
+       "reason": "injury (Muscle Injury)"
+      }
+     ]
+    }
+   },
    "odds_source": "bsd"
   },
   {
@@ -460,10 +818,125 @@
    "knockout": null,
    "scored_after": "90",
    "draw": null,
-   "goals_source": "model",
-   "goal_markets": [],
-   "trial": null,
-   "lineup": null,
+   "goals_source": "market",
+   "goal_markets": [
+    "over/under 2.5",
+    "both teams to score"
+   ],
+   "trial": {
+    "model": "Dixon-Coles + 1X2 odds (previous model)",
+    "score": "1-2",
+    "expected_points": 1.51
+   },
+   "lineup": {
+    "status": "predicted",
+    "home": {
+     "formation": "4-2-3-1",
+     "starters": [
+      "B. Leno",
+      "A. Iwobi",
+      "D. Affengruber",
+      "C. Bassey",
+      "K. Tete",
+      "S. Berge",
+      "T. Cairney",
+      "Kevin",
+      "C. Palacios",
+      "M. Zepa",
+      "R. Muniz"
+     ],
+     "numbers": [
+      1,
+      17,
+      22,
+      3,
+      2,
+      16,
+      10,
+      11,
+      8,
+      35,
+      9
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": [
+      {
+       "name": "A. Robinson",
+       "reason": "suspension (yellow_or_red_card_suspension)"
+      },
+      {
+       "name": "B. Lecomte",
+       "reason": "injury (Achilles Tendon Injury)"
+      },
+      {
+       "name": "J. King",
+       "reason": "injury (Ankle Injury)"
+      },
+      {
+       "name": "O. Bobb",
+       "reason": "injury (Groin Injury)"
+      },
+      {
+       "name": "R. Sessegnon",
+       "reason": "injury (Hamstring Injury)"
+      },
+      {
+       "name": "S. Charles",
+       "reason": "suspension (yellow_card_accumulation_suspension)"
+      }
+     ]
+    },
+    "away": {
+     "formation": "4-2-3-1",
+     "starters": [
+      "B. Verbruggen",
+      "M. De Cuyper",
+      "L. Vušković",
+      "M. Svoboda",
+      "F. Kadıoğlu",
+      "P. Groß",
+      "Y. Ayari",
+      "I. Osman",
+      "C. Andrés",
+      "D. Gómez",
+      "C. Kostoulas"
+     ],
+     "numbers": [
+      1,
+      29,
+      44,
+      30,
+      24,
+      13,
+      26,
+      15,
+      14,
+      25,
+      19
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": [
+      {
+       "name": "K. Mitoma",
+       "reason": "injury (Hamstring Injury)"
+      },
+      {
+       "name": "L. Dunk",
+       "reason": "injury (Knock Injury)"
+      },
+      {
+       "name": "M. Yalcouyé",
+       "reason": "injury (Appendicitis)"
+      }
+     ]
+    }
+   },
    "odds_source": "bsd"
   },
   {
@@ -478,9 +951,9 @@
     "2": 0.2127
    },
    "model_prob": {
-    "1": 0.5136,
+    "1": 0.5137,
     "X": 0.2736,
-    "2": 0.2128
+    "2": 0.2127
    },
    "top3": [
     {
@@ -493,7 +966,7 @@
     },
     {
      "score": "2-0",
-     "p": 0.1013
+     "p": 0.1014
     }
    ],
    "best": {
@@ -576,10 +1049,105 @@
    "knockout": null,
    "scored_after": "90",
    "draw": null,
-   "goals_source": "model",
-   "goal_markets": [],
-   "trial": null,
-   "lineup": null,
+   "goals_source": "market",
+   "goal_markets": [
+    "over/under 2.5",
+    "both teams to score"
+   ],
+   "trial": {
+    "model": "Dixon-Coles + 1X2 odds (previous model)",
+    "score": "1-0",
+    "expected_points": 1.62
+   },
+   "lineup": {
+    "status": "predicted",
+    "home": {
+     "formation": "4-2-3-1",
+     "starters": [
+      "J. Pickford",
+      "V. Mykolenko",
+      "J. Branthwaite",
+      "H. Armstrong",
+      "J. O'Brien",
+      "K. Dewsbury-Hall",
+      "M. Röhl",
+      "T. Barry",
+      "T. Dibling",
+      "B. Johnson",
+      "T. George"
+     ],
+     "numbers": [
+      1,
+      16,
+      4,
+      45,
+      15,
+      8,
+      34,
+      11,
+      20,
+      22,
+      19
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": [
+      {
+       "name": "J. Garner",
+       "reason": "suspension (yellow_card_accumulation_suspension)"
+      }
+     ]
+    },
+    "away": {
+     "formation": "4-2-3-1",
+     "starters": [
+      "R. Roefs",
+      "R. Mandava",
+      "L. O'Nien",
+      "K. Danso",
+      "T. Hume",
+      "J. Ahoka",
+      "N. Sadiki",
+      "N. Angulo",
+      "E. Le Fée",
+      "C. Rigg",
+      "N. Mukiele"
+     ],
+     "numbers": [
+      22,
+      17,
+      13,
+      4,
+      32,
+      29,
+      27,
+      10,
+      28,
+      11,
+      20
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": [
+      {
+       "name": "A. Browne",
+       "reason": "injury (Ankle Injury)"
+      },
+      {
+       "name": "C. Talbi",
+       "reason": "injury (Hamstring Injury)"
+      },
+      {
+       "name": "R. Mundle",
+       "reason": "injury (Knee Injury)"
+      }
+     ]
+    }
+   },
    "odds_source": "bsd"
   },
   {
@@ -589,27 +1157,27 @@
    "away": "Liverpool",
    "matchday": 17,
    "prob": {
-    "1": 0.1663,
+    "1": 0.166,
     "X": 0.2127,
-    "2": 0.621
+    "2": 0.6213
    },
    "model_prob": {
-    "1": 0.1663,
+    "1": 0.1661,
     "X": 0.2131,
-    "2": 0.6206
+    "2": 0.6208
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.0999
+     "p": 0.1
     },
     {
      "score": "0-2",
-     "p": 0.0996
+     "p": 0.0997
     },
     {
      "score": "1-2",
-     "p": 0.0994
+     "p": 0.0995
     }
    ],
    "best": {
@@ -626,10 +1194,10 @@
     "home": 0.998,
     "away": 2.092
    },
-   "rho": -0.0539,
+   "rho": -0.0547,
    "model_weight": 0.5,
    "odds": {
-    "1": 5.64,
+    "1": 5.65,
     "X": 4.41,
     "2": 1.51
    },
@@ -692,10 +1260,131 @@
    "knockout": null,
    "scored_after": "90",
    "draw": null,
-   "goals_source": "model",
-   "goal_markets": [],
-   "trial": null,
-   "lineup": null,
+   "goals_source": "market",
+   "goal_markets": [
+    "over/under 2.5",
+    "both teams to score"
+   ],
+   "trial": {
+    "model": "Dixon-Coles + 1X2 odds (previous model)",
+    "score": "1-2",
+    "expected_points": 1.77
+   },
+   "lineup": {
+    "status": "predicted",
+    "home": {
+     "formation": "5-4-1",
+     "starters": [
+      "K. Tzolakis",
+      "S. Ajayi",
+      "N. Mendy",
+      "J. Egan",
+      "S. Thomas",
+      "M. Belloumi",
+      "M. Crooks",
+      "R. Slater",
+      "L. Gourna-Douath",
+      "B. Norton-Cuffy",
+      "I. Ansah"
+     ],
+     "numbers": [
+      19,
+      6,
+      32,
+      15,
+      7,
+      10,
+      25,
+      27,
+      29,
+      18,
+      28
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": [
+      {
+       "name": "E. Matazo",
+       "reason": "injury (Cruciate Ligament Injury)"
+      },
+      {
+       "name": "E. Stroud",
+       "reason": "injury (Abdominal Injury)"
+      },
+      {
+       "name": "O. McBurnie",
+       "reason": "injury (Muscle Injury)"
+      },
+      {
+       "name": "R. Giles",
+       "reason": "injury (Calf Injury)"
+      },
+      {
+       "name": "T. Iroegbunam",
+       "reason": "injury (Hamstring Injury)"
+      }
+     ]
+    },
+    "away": {
+     "formation": "4-2-3-1",
+     "starters": [
+      "Alisson",
+      "M. Kerkez",
+      "R. Araújo",
+      "J. Jacquet",
+      "J. Gomez",
+      "D. Szoboszlai",
+      "A. Mac Allister",
+      "B. Barcola",
+      "F. Wirtz",
+      "V. Muñoz",
+      "A. Isak"
+     ],
+     "numbers": [
+      1,
+      6,
+      33,
+      5,
+      2,
+      8,
+      10,
+      29,
+      7,
+      23,
+      9
+     ],
+     "missing": {
+      "attack": [
+       "R. Ngumoha",
+       "T. Nyoni"
+      ],
+      "defence": [
+       "K. Tsimikas",
+       "V. van Dijk"
+      ]
+     },
+     "absences": [
+      {
+       "name": "C. Bradley",
+       "reason": "injury (Knee Injury)"
+      },
+      {
+       "name": "H. Ekitiké",
+       "reason": "injury (Achilles Tendon Injury)"
+      },
+      {
+       "name": "R. Gravenberch",
+       "reason": "injury (Heel Injury)"
+      },
+      {
+       "name": "W. Endo",
+       "reason": "injury (Muscle Injury)"
+      }
+     ]
+    }
+   },
    "odds_source": "bsd"
   },
   {
@@ -725,7 +1414,7 @@
     },
     {
      "score": "0-2",
-     "p": 0.0746
+     "p": 0.0745
     }
    ],
    "best": {
@@ -808,10 +1497,105 @@
    "knockout": null,
    "scored_after": "90",
    "draw": null,
-   "goals_source": "model",
-   "goal_markets": [],
-   "trial": null,
-   "lineup": null,
+   "goals_source": "market",
+   "goal_markets": [
+    "over/under 2.5",
+    "both teams to score"
+   ],
+   "trial": {
+    "model": "Dixon-Coles + 1X2 odds (previous model)",
+    "score": "1-2",
+    "expected_points": 1.53
+   },
+   "lineup": {
+    "status": "predicted",
+    "home": {
+     "formation": "4-2-3-1",
+     "starters": [
+      "L. Horníček",
+      "L. Hall",
+      "M. Thiaw",
+      "F. Schär",
+      "A. Dedić",
+      "L. Miley",
+      "N. González",
+      "H. Barnes",
+      "J. Willock",
+      "J. Murphy",
+      "W. Osula"
+     ],
+     "numbers": [
+      21,
+      3,
+      12,
+      5,
+      37,
+      67,
+      6,
+      11,
+      28,
+      23,
+      10
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": [
+      {
+       "name": "D. Burn",
+       "reason": "injury (Ankle Injury)"
+      },
+      {
+       "name": "Y. Wissa",
+       "reason": "suspension (yellow_card_accumulation_suspension)"
+      }
+     ]
+    },
+    "away": {
+     "formation": "4-2-3-1",
+     "starters": [
+      "G. Donnarumma",
+      "J. Gvardiol",
+      "M. Guéhi",
+      "A. Khusanov",
+      "M. Nunes",
+      "E. Anderson",
+      "E. Fernández",
+      "J. Doku",
+      "R. Cherki",
+      "I. Ndiaye",
+      "E. Haaland"
+     ],
+     "numbers": [
+      1,
+      24,
+      6,
+      45,
+      27,
+      5,
+      17,
+      11,
+      10,
+      7,
+      9
+     ],
+     "missing": {
+      "attack": [
+       "P. Foden"
+      ],
+      "defence": [
+       "R. Dias"
+      ]
+     },
+     "absences": [
+      {
+       "name": "M. Kovačić",
+       "reason": "injury (Muscle Injury)"
+      }
+     ]
+    }
+   },
    "odds_source": "bsd"
   },
   {
@@ -826,9 +1610,9 @@
     "2": 0.577
    },
    "model_prob": {
-    "1": 0.2031,
-    "X": 0.2194,
-    "2": 0.5775
+    "1": 0.2032,
+    "X": 0.2195,
+    "2": 0.5773
    },
    "top3": [
     {
@@ -841,7 +1625,7 @@
     },
     {
      "score": "0-2",
-     "p": 0.0862
+     "p": 0.086
     }
    ],
    "best": {
@@ -855,10 +1639,10 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.143,
-    "away": 2.046
+    "home": 1.146,
+    "away": 2.049
    },
-   "rho": -0.0416,
+   "rho": -0.0441,
    "model_weight": 0.5,
    "odds": {
     "1": 4.63,
@@ -924,10 +1708,117 @@
    "knockout": null,
    "scored_after": "90",
    "draw": null,
-   "goals_source": "model",
-   "goal_markets": [],
-   "trial": null,
-   "lineup": null,
+   "goals_source": "market",
+   "goal_markets": [
+    "over/under 2.5",
+    "both teams to score"
+   ],
+   "trial": {
+    "model": "Dixon-Coles + 1X2 odds (previous model)",
+    "score": "1-2",
+    "expected_points": 1.68
+   },
+   "lineup": {
+    "status": "predicted",
+    "home": {
+     "formation": "4-2-3-1",
+     "starters": [
+      "C. Rushworth",
+      "J. DaSilva",
+      "E. Pinnock",
+      "S. Mfuni",
+      "M. v. Ewijk",
+      "B. Thomas",
+      "V. Torp",
+      "G. Hamer",
+      "J. Rudoni",
+      "T. Sakamoto",
+      "B. Thomas-Asante"
+     ],
+     "numbers": [
+      19,
+      3,
+      2,
+      12,
+      27,
+      4,
+      29,
+      38,
+      5,
+      7,
+      23
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": [
+      {
+       "name": "T. Awoniyi",
+       "reason": "injury (Ankle Injury)"
+      }
+     ]
+    },
+    "away": {
+     "formation": "4-2-3-1",
+     "starters": [
+      "E. Martínez",
+      "P. Chavarría",
+      "M. Caicedo",
+      "W. Fofana",
+      "J. Acheampong",
+      "R. Lavia",
+      "J. Henderson",
+      "C. Palmer",
+      "M. Rogers",
+      "P. Neto",
+      "D. Welbeck"
+     ],
+     "numbers": [
+      1,
+      29,
+      25,
+      3,
+      34,
+      45,
+      14,
+      10,
+      17,
+      7,
+      18
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": [
+      {
+       "name": "A. Anselmino",
+       "reason": "injury (Knock Injury)"
+      },
+      {
+       "name": "E. Emegha",
+       "reason": "injury (Hamstring Injury)"
+      },
+      {
+       "name": "J. Hato",
+       "reason": "injury (Back Injury)"
+      },
+      {
+       "name": "L. Colwill",
+       "reason": "suspension (yellow_card_accumulation_suspension)"
+      },
+      {
+       "name": "M. Lacroix",
+       "reason": "injury (Hamstring Injury)"
+      },
+      {
+       "name": "R. James",
+       "reason": "injury (Knee Injury)"
+      }
+     ]
+    }
+   },
    "odds_source": "bsd"
   },
   {
@@ -937,19 +1828,19 @@
    "away": "Nott'm Forest",
    "matchday": 17,
    "prob": {
-    "1": 0.453,
-    "X": 0.2548,
-    "2": 0.2922
+    "1": 0.4531,
+    "X": 0.2556,
+    "2": 0.2913
    },
    "model_prob": {
-    "1": 0.4532,
-    "X": 0.2546,
-    "2": 0.2922
+    "1": 0.4533,
+    "X": 0.2554,
+    "2": 0.2913
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1191
+     "p": 0.1195
     },
     {
      "score": "2-1",
@@ -957,7 +1848,7 @@
     },
     {
      "score": "1-0",
-     "p": 0.0814
+     "p": 0.0808
     }
    ],
    "best": {
@@ -971,15 +1862,15 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.649,
-    "away": 1.285
+    "home": 1.651,
+    "away": 1.284
    },
-   "rho": -0.0561,
+   "rho": -0.0606,
    "model_weight": 0.5,
    "odds": {
     "1": 2.07,
-    "X": 3.68,
-    "2": 3.21
+    "X": 3.67,
+    "2": 3.22
    },
    "profile": {
     "home": {
@@ -1040,10 +1931,126 @@
    "knockout": null,
    "scored_after": "90",
    "draw": null,
-   "goals_source": "model",
-   "goal_markets": [],
-   "trial": null,
-   "lineup": null,
+   "goals_source": "market",
+   "goal_markets": [
+    "over/under 2.5",
+    "both teams to score"
+   ],
+   "trial": {
+    "model": "Dixon-Coles + 1X2 odds (previous model)",
+    "score": "2-1",
+    "expected_points": 1.4
+   },
+   "lineup": {
+    "status": "predicted",
+    "home": {
+     "formation": "4-2-3-1",
+     "starters": [
+      "S. Lammens",
+      "L. Shaw",
+      "H. Maguire",
+      "L. Martínez",
+      "D. Dalot",
+      "K. Mainoo",
+      "Y. Tielemans",
+      "M. Rashford",
+      "B. Fernandes",
+      "B. Mbeumo",
+      "J. Zirkzee"
+     ],
+     "numbers": [
+      1,
+      23,
+      5,
+      6,
+      2,
+      37,
+      18,
+      9,
+      8,
+      19,
+      11
+     ],
+     "missing": {
+      "attack": [
+       "M. Cunha"
+      ],
+      "defence": [
+       "L. Yoro",
+       "N. Mazraoui"
+      ]
+     },
+     "absences": [
+      {
+       "name": "B. Šeško",
+       "reason": "injury (Leg Injury)"
+      },
+      {
+       "name": "C. Baleba",
+       "reason": "injury (Hamstring Injury)"
+      },
+      {
+       "name": "L. Yoro",
+       "reason": "injury (Hamstring Injury)"
+      },
+      {
+       "name": "M. Ugarte",
+       "reason": "injury (Cruciate Ligament Injury)"
+      }
+     ]
+    },
+    "away": {
+     "formation": "3-4-2-1",
+     "starters": [
+      "M. Sels",
+      "N. Williams",
+      "Jair",
+      "Murillo",
+      "O. Aina",
+      "M. Gibbs-White",
+      "X. Schlager",
+      "I. Sangaré",
+      "D. Ndoye",
+      "L. Delap",
+      "D. Muñoz"
+     ],
+     "numbers": [
+      26,
+      3,
+      23,
+      5,
+      34,
+      10,
+      21,
+      6,
+      14,
+      19,
+      27
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": [
+      {
+       "name": "C. Wood",
+       "reason": "injury (Hamstring Injury)"
+      },
+      {
+       "name": "J. McAtee",
+       "reason": "injury (Physical Discomfort)"
+      },
+      {
+       "name": "N. Domínguez",
+       "reason": "injury (Knock Injury)"
+      },
+      {
+       "name": "N. Savona",
+       "reason": "injury (Knee Injury)"
+      }
+     ]
+    }
+   },
    "odds_source": "bsd"
   },
   {
@@ -1053,14 +2060,14 @@
    "away": "Arsenal",
    "matchday": 17,
    "prob": {
-    "1": 0.1411,
-    "X": 0.1983,
-    "2": 0.6606
+    "1": 0.1414,
+    "X": 0.1986,
+    "2": 0.66
    },
    "model_prob": {
-    "1": 0.1412,
-    "X": 0.1984,
-    "2": 0.6604
+    "1": 0.1414,
+    "X": 0.1987,
+    "2": 0.6599
    },
    "top3": [
     {
@@ -1073,7 +2080,7 @@
     },
     {
      "score": "1-1",
-     "p": 0.0935
+     "p": 0.0936
     }
    ],
    "best": {
@@ -1088,13 +2095,13 @@
    "split": [],
    "lambda": {
     "home": 0.92,
-    "away": 2.196
+    "away": 2.195
    },
-   "rho": -0.044,
+   "rho": -0.0441,
    "model_weight": 0.5,
    "odds": {
-    "1": 6.65,
-    "X": 4.73,
+    "1": 6.63,
+    "X": 4.72,
     "2": 1.42
    },
    "profile": {
@@ -1156,10 +2163,125 @@
    "knockout": null,
    "scored_after": "90",
    "draw": null,
-   "goals_source": "model",
-   "goal_markets": [],
-   "trial": null,
-   "lineup": null,
+   "goals_source": "market",
+   "goal_markets": [
+    "over/under 2.5",
+    "both teams to score"
+   ],
+   "trial": {
+    "model": "Dixon-Coles + 1X2 odds (previous model)",
+    "score": "1-2",
+    "expected_points": 1.85
+   },
+   "lineup": {
+    "status": "predicted",
+    "home": {
+     "formation": "3-4-2-1",
+     "starters": [
+      "D. Henderson",
+      "A. Disasi",
+      "C. Richards",
+      "J. Canvot",
+      "Y. Pino",
+      "A. Wharton",
+      "D. Kamada",
+      "J. Lerma",
+      "E. Guessand",
+      "J. Larsen",
+      "D. Osorio"
+     ],
+     "numbers": [
+      1,
+      5,
+      26,
+      6,
+      10,
+      20,
+      18,
+      8,
+      29,
+      22,
+      24
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": [
+      {
+       "name": "C. Riad",
+       "reason": "injury (Knee Injury)"
+      },
+      {
+       "name": "C. Doucouré",
+       "reason": "injury (Knock Injury)"
+      },
+      {
+       "name": "H. Ahanor",
+       "reason": "injury (Hamstring Injury)"
+      },
+      {
+       "name": "I. Sarr",
+       "reason": "injury (Groin Injury)"
+      },
+      {
+       "name": "J. Mateta",
+       "reason": "injury (Hamstring Injury)"
+      },
+      {
+       "name": "Q. Timber",
+       "reason": "injury (Ankle Injury)"
+      },
+      {
+       "name": "T. Mitchell",
+       "reason": "injury (Physical Discomfort)"
+      }
+     ]
+    },
+    "away": {
+     "formation": "4-2-3-1",
+     "starters": [
+      "D. Raya",
+      "P. Hincapié",
+      "G. Magalhães",
+      "E. Konsa",
+      "B. White",
+      "D. Rice",
+      "B. Guimarães",
+      "C. Tzolis",
+      "M. Ødegaard",
+      "N. Madueke",
+      "K. Havertz"
+     ],
+     "numbers": [
+      1,
+      5,
+      6,
+      15,
+      4,
+      41,
+      39,
+      17,
+      8,
+      20,
+      29
+     ],
+     "missing": {
+      "attack": [
+       "V. Gyökeres",
+       "E. Eze",
+       "M. Merino"
+      ],
+      "defence": []
+     },
+     "absences": [
+      {
+       "name": "B. Saka",
+       "reason": "injury (Muscle Injury)"
+      }
+     ]
+    }
+   },
    "odds_source": "bsd"
   }
  ]
