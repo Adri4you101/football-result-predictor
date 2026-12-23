@@ -1,10 +1,13 @@
 """Does using every goal market BSD offers predict exact scores better?
 
 BSD gives, per match, 1X2, over/under 1.5 / 2.5 / 3.5 and both-teams-to-score odds (also for finished matches).
-Three parameter-free score matrices (Dixon-Coles λ home, λ away, ρ fitted to the de-margined market):
-  1x2      — only P(1), P(2) (ρ = 0): the shape production gives to the market's 1X2.
-  1x2+ou25 — the "trial" model: P(1), P(2), P(over 2.5).
+Parameter-free score matrices (Dixon-Coles λ home, λ away, ρ fitted to the de-margined market):
+  1x2      — only P(1), P(2) (ρ = 0).
+  1x2+ou25 — production since 2026-12-22: P(1), P(2), P(over 2.5), exact fit.
+  1x2+ou   — P(1), P(X), P(2), P(over 1.5 / 2.5 / 3.5), least squares.
+  1x2+ou25+btts — P(1), P(X), P(2), P(over 2.5), P(both score), least squares.
   full     — P(1), P(X), P(2), P(over 1.5), P(over 2.5), P(over 3.5), P(both score), least squares.
+  full+draw — as full, with a 4th parameter that scales every draw (more targets allow a freer shape).
 Measured on every finished match of this season with odds (Premier League, LaLiga, Serie A, Bundesliga, Ligue 1,
 Champions League): Kicktipp points of the expected-points pick and the log-likelihood of the exact score (much less
 noisy than points). Paired bootstrap against 1x2.
@@ -31,8 +34,9 @@ from frp.model.dixon_coles import matrix
 CACHE = Path("data/raw/bsd/market")
 OUT = Path("docs/research/FULL_MARKET.md")
 LEAGUES = {"Premier League": 1, "LaLiga": 3, "Serie A": 4, "Bundesliga": 5, "Ligue 1": 6, "Champions League": 7}
-SEASON_START, TODAY = date(2026, 7, 1), date(2026, 12, 22)
+SEASON_START, TODAY = date(2026, 7, 1), date.today()
 I, J = np.indices((11, 11))
+NAMES = ["1x2", "1x2+ou25", "1x2+ou", "1x2+ou25+btts", "full", "full+draw"]
 
 
 def download():
@@ -70,12 +74,21 @@ def targets(o):
     return p1x2, ou, btts
 
 
-def fit(features, x0=(0.4, 0.1, 0.0)):
+def _shape(x):
+    m = matrix(math.exp(x[0]), math.exp(x[1]), x[2])
+    if len(x) == 4:  # draw scale
+        m = m * np.where(I == J, math.exp(x[3]), 1.0)
+        m = m / m.sum()
+    return m
+
+
+def fit(features, draw=False):
     def residual(x):
-        m = matrix(math.exp(x[0]), math.exp(x[1]), x[2])
+        m = _shape(x)
         return np.array([f(m) - t for f, t in features])
-    r = least_squares(residual, x0=list(x0), bounds=([-3, -3, -0.25], [2, 2, 0.25]), xtol=1e-10, ftol=1e-10)
-    return matrix(math.exp(r.x[0]), math.exp(r.x[1]), r.x[2])
+    lo, hi = [-3, -3, -0.25] + ([-0.7] if draw else []), [2, 2, 0.25] + ([0.7] if draw else [])
+    r = least_squares(residual, x0=[0.4, 0.1, 0.0] + ([0.0] if draw else []), bounds=(lo, hi), xtol=1e-10, ftol=1e-10)
+    return _shape(r.x)
 
 
 def models(t):
@@ -88,12 +101,13 @@ def models(t):
     out = {"1x2": fit([(win, p1x2[0]), (loss, p1x2[2]), (lambda m: 0.0, 0.0)])}
     if ou["25"] is not None:
         out["1x2+ou25"] = fit([(win, p1x2[0]), (loss, p1x2[2]), (over(2), ou["25"])])
-    feats = [(win, p1x2[0]), (draw, p1x2[1]), (loss, p1x2[2])]
-    feats += [(over(int(k[0])), v) for k, v in ou.items() if v is not None]
-    if btts is not None:
-        feats.append((both, btts))
-    if len(feats) >= 6:
-        out["full"] = fit(feats)
+    base = [(win, p1x2[0]), (draw, p1x2[1]), (loss, p1x2[2])]
+    ous = [(over(int(k[0])), v) for k, v in ou.items() if v is not None]
+    if len(ous) == 3 and btts is not None and ou["25"] is not None:
+        out["1x2+ou"] = fit(base + ous)
+        out["1x2+ou25+btts"] = fit(base + [(over(2), ou["25"]), (both, btts)])
+        out["full"] = fit(base + ous + [(both, btts)])
+        out["full+draw"] = fit(base + ous + [(both, btts)], draw=True)
     return out
 
 
@@ -107,9 +121,9 @@ def main():
             if t is None:
                 continue
             ms = models(t)
-            if len(ms) == 3:
+            if len(ms) == len(NAMES):
                 rows.append((e["league"], (e["hs"], e["as"]), ms))
-    names = ["1x2", "1x2+ou25", "full"]
+    names, ref = NAMES, "1x2+ou25"
     leagues = np.array([r[0] for r in rows])
     actual = np.array([r[1] for r in rows])
     res = {}
@@ -121,22 +135,23 @@ def main():
         exact = (picks == actual).all(axis=1).astype(float)
         res[n] = (pts, ll, exact)
     groups = {"all": np.ones(len(rows), bool), **{lg: leagues == lg for lg in LEAGUES}}
-    lines = ["| Group | Matches | Model | Pts/match | Exact % | Δ pts vs 1x2 [95% CI] | Δ exact-score log-lik vs 1x2 [95% CI] |",
+    lines = [f"| Group | Matches | Model | Pts/match | Exact % | Δ pts vs {ref} [95% CI] | Δ exact-score log-lik vs {ref} [95% CI] |",
              "|---|---|---|---|---|---|---|"]
     for g, mask in groups.items():
         for n in names:
             pts, ll, ex = res[n]
-            if n == "1x2":
+            if n == ref:
                 dp = dl = "—"
             else:
-                d1 = pts[mask] - res["1x2"][0][mask]
-                d2 = ll[mask] - res["1x2"][1][mask]
+                d1 = pts[mask] - res[ref][0][mask]
+                d2 = ll[mask] - res[ref][1][mask]
                 a, b = bootstrap_ci(d1)
                 c, e = bootstrap_ci(d2)
                 dp, dl = f"{d1.mean():+.3f} [{a:+.3f}; {b:+.3f}]", f"{d2.mean():+.4f} [{c:+.4f}; {e:+.4f}]"
             lines.append(f"| {g} | {mask.sum()} | {n} | {pts[mask].mean():.3f} | {ex[mask].mean():.1%} | {dp} | {dl} |")
     md = ["# Every goal market in the score matrix (experiment)", "",
-          "Generated with `experiments/fullmarket/compare.py`: BSD odds of every finished match of 2026/27 so far.",
+          f"Generated with `experiments/fullmarket/compare.py` on {TODAY}: BSD odds of every finished match of 2026/27",
+          "so far. The reference is production (1x2+ou25, since 2026-12-22).",
           "Positive log-likelihood difference = gives more probability to the scores that actually happened.", "", *lines, ""]
     OUT.write_text("\n".join(md))
     print("\n".join(md))

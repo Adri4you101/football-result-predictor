@@ -89,3 +89,6 @@ When a LaLiga match has over/under 2.5 odds (from the same source as its 1X2: BS
 
 ## 2026-12-22 — Copa goals from the market; Champions League unchanged
 Measured with BSD's odds (`docs/research/CUP_MARKET_GOALS.md`): in the Copa the 1X2 + over/under 2.5 model has a much better exact-score likelihood (+0.133, 99 matches) and the same points, so it's used when there are goal odds (`MARKET_GOALS_CUPS` in `frp/prediction.py`). In the Champions League it gave −0.127 pts/match (borderline, 118 matches): it keeps the Dixon-Coles blend; to repeat after the knockouts. — Requested by Adrián (measure and apply only where it wins).
+
+## 2026-12-23 — No more goal markets in the score matrix
+On 932 BSD matches, over/under 1.5 / 3.5 and both-teams-to-score add almost nothing to 1X2 + over/under 2.5 (best: BTTS, +0.0018 exact-score log-lik, points level). Too small to change picks; re-measure at the end of the season (`docs/research/FULL_MARKET.md`).
