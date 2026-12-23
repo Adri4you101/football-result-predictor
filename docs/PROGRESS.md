@@ -4,6 +4,7 @@
 **Phase:** phase 1 (LaLiga) in production since 2026-12-07: https://adri4you101.github.io/football-result-predictor/ (daily `predictions` workflow at 06:17 UTC, with the football-data.org token).
 
 ## Done
+- 2026-12-23 — Private repo configured: `PRIVATE_REPO_TOKEN` secret (read-only Contents on that repo only) and `PRIVATE_REPO` variable set by Adrián; `my_predictions.csv`, `pool_picks.csv` and `pool_pairs.json` pushed. Local `data/private/` is now a clone of it: commit and push there to update the picks the workflow reads.
 - 2026-12-22 — Market goals model measured on Champions League and Copa (`experiments/knockouts/market_goals.py`, `docs/research/CUP_MARKET_GOALS.md`): adopted in the Copa (log-likelihood +0.133, points level), not in the Champions League (−0.127 pts/match, borderline).
 - 2026-12-22 — Website deploy retries once after 90 s if `deploy-pages` fails (GitHub's "No artifacts named github-pages" error left today's routing fix undeployed).
 - 2026-12-22 — Bar pool: Madrid and Barça exact scores from the same matrix as the LaLiga website (1X2 + over/under 2.5 when there are goal odds). Backtest report (`EVALUATION.md`) now measures real production (`evaluate_production`): 2026/27 1.97 pts/match vs 1.73 for the old blend (162 matches); 2025/26 1.79 vs 1.84 (380). Noise at that size, both directions.
@@ -88,7 +89,7 @@ are in `docs/PHASES.md`.
 - **After 27 Dec 2026:** remove the one-off Premier tab (`premier` in `COMPS` in `site/app.js`, its tab in `site/index.html`, `site/data/premier.json`).
 Start a new session by reading `docs/HANDOFF.md` (state, how things run, open items).
 1. **Live check of knockouts**: Copa round of 16 (January) and Champions League knockouts (February), with `docs/KNOCKOUT_CHECKLIST.md`.
-2. **Phase 5**: Adrián creates the private repo, token, secret and variable (`docs/PREDICTIONS.md`); then calibrate the adjustment buttons with the log.
+2. **Phase 5**: calibrate the adjustment buttons with the log. Check that the first full run after 23 Dec checks out the private repo (step "Check out the private picks" not skipped).
 3. Optional, offered to Adrián: add his partner to the Telegram chat; track rivals' picks for late-season contrarian play; BTTS button.
 4. End of season: repeat the Champions League goals study, the absences measurement (phase 3) and review the "1X2 odds + over/under 2.5" trial model.
 5. Minor items per phase in `docs/PHASES.md`.
