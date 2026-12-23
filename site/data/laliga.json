@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T18:18:07Z",
+ "updated": "2026-12-23T19:06:45Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -382,6 +382,25 @@
      "Both teams scored in 4 of Atlético de Madrid's 10 matches away from home."
     ],
     "probability": "Rayo Vallecano win 23%, draw 26%, Atlético de Madrid win 50%.",
+    "es": {
+     "headline": "Rayo Vallecano (11.º) recibe a Atlético de Madrid (3.º); Atlético de Madrid parte como favorito.",
+     "form": [
+      "Rayo Vallecano es 11.º con 21 puntos en 17 partidos (21 goles a favor y 32 en contra). En sus últimos 5 partidos suma 3 victorias, 0 empates y 2 derrotas (DVVDV).",
+      "Atlético de Madrid es 3.º con 38 puntos en 18 partidos (39 goles a favor y 22 en contra). En sus últimos 5 partidos suma 2 victorias, 1 empate y 2 derrotas (VDDEV)."
+     ],
+     "h2h": "En sus últimos 5 enfrentamientos, Rayo Vallecano ganó 1, Atlético de Madrid 3 y hubo 1 empate. El más reciente: Rayo Vallecano 3-0 Atlético de Madrid.",
+     "stats": [
+      "Rayo Vallecano promedia 6,8 córners por partido en casa (media de los locales: 5,6).",
+      "Rayo Vallecano: 7 de sus 9 partidos en casa tuvieron más de 2,5 goles.",
+      "Atlético de Madrid promedia 5,8 tiros a puerta por partido fuera de casa (media de los visitantes: 4,2).",
+      "Marcaron los dos equipos en 4 de los 10 partidos de Atlético de Madrid fuera de casa."
+     ],
+     "probability": "Gana Rayo Vallecano 23%, empate 26%, gana Atlético de Madrid 50%.",
+     "news": [
+      "Rayo Vallecano: bajas: Alemão (lesión muscular), A. Batalla (pierna rota), F. Lejeune (lesión muscular), L. Felipe (lesión del ligamento cruzado); titulares habituales fuera del once previsto: M. Sadick.",
+      "Atlético de Madrid: bajas: A. Lookman (lesión de rodilla), A. Sørloth (lesión muscular), A. Baena (lesión en la ingle), M. Hjulmand (lesión en el muslo); titulares habituales fuera del once previsto: K. Lee."
+     ]
+    },
     "news": [
      "Rayo Vallecano: out: Alemão (muscle injury), A. Batalla (broken leg), F. Lejeune (muscle injury), L. Felipe (cruciate ligament injury); usual starters not in the predicted XI: M. Sadick.",
      "Atlético de Madrid: out: A. Lookman (knee injury), A. Sørloth (muscle injury), A. Baena (groin injury), M. Hjulmand (thigh injury); usual starters not in the predicted XI: K. Lee."
@@ -427,19 +446,23 @@
      "absences": [
       {
        "name": "Alemão",
-       "reason": "injury (Muscle Injury)"
+       "reason": "injury (Muscle Injury)",
+       "reason_es": "lesión muscular"
       },
       {
        "name": "A. Batalla",
-       "reason": "injury (Broken Leg)"
+       "reason": "injury (Broken Leg)",
+       "reason_es": "pierna rota"
       },
       {
        "name": "F. Lejeune",
-       "reason": "injury (Muscle Injury)"
+       "reason": "injury (Muscle Injury)",
+       "reason_es": "lesión muscular"
       },
       {
        "name": "L. Felipe",
-       "reason": "injury (Cruciate Ligament Injury)"
+       "reason": "injury (Cruciate Ligament Injury)",
+       "reason_es": "lesión del ligamento cruzado"
       }
      ]
     },
@@ -481,19 +504,23 @@
      "absences": [
       {
        "name": "A. Lookman",
-       "reason": "injury (Knee Injury)"
+       "reason": "injury (Knee Injury)",
+       "reason_es": "lesión de rodilla"
       },
       {
        "name": "A. Sørloth",
-       "reason": "injury (Muscle Injury)"
+       "reason": "injury (Muscle Injury)",
+       "reason_es": "lesión muscular"
       },
       {
        "name": "A. Baena",
-       "reason": "injury (Groin Injury)"
+       "reason": "injury (Groin Injury)",
+       "reason_es": "lesión en la ingle"
       },
       {
        "name": "M. Hjulmand",
-       "reason": "injury (Thigh Injury)"
+       "reason": "injury (Thigh Injury)",
+       "reason_es": "lesión en el muslo"
       }
      ]
     }
@@ -884,6 +911,25 @@
      "Both teams scored in 3 of Valencia's 8 matches away from home."
     ],
     "probability": "Levante win 41%, draw 27%, Valencia win 32%.",
+    "es": {
+     "headline": "Levante (18.º) recibe a Valencia (15.º); un partido muy igualado.",
+     "form": [
+      "Levante es 18.º con 13 puntos en 17 partidos (22 goles a favor y 31 en contra). En sus últimos 5 partidos suma 0 victorias, 2 empates y 3 derrotas (EDDED). Lleva 8 partidos sin ganar.",
+      "Valencia es 15.º con 17 puntos en 17 partidos (15 goles a favor y 25 en contra). En sus últimos 5 partidos suma 2 victorias, 2 empates y 1 derrota (VEVED). Lleva 6 partidos sin perder fuera."
+     ],
+     "h2h": "En sus últimos 2 enfrentamientos, Levante ganó 0, Valencia 2 y hubo 0 empates. El más reciente: Levante 0-2 Valencia.",
+     "stats": [
+      "Los partidos de Levante en casa promedian 4,6 goles (liga: 3,0).",
+      "Marcaron los dos equipos en 7 de los 8 partidos de Levante en casa.",
+      "Valencia promedia 2,5 tiros a puerta por partido fuera de casa (media de los visitantes: 4,2).",
+      "Marcaron los dos equipos en 3 de los 8 partidos de Valencia fuera de casa."
+     ],
+     "probability": "Gana Levante 41%, empate 27%, gana Valencia 32%.",
+     "news": [
+      "Levante: bajas: J. Toljan (lesión en los isquiotibiales), M. Sánchez (lesión del ligamento cruzado), N. Pérez (sancionado), O. Rey (lesión muscular); titulares habituales fuera del once previsto: T. Fernández, I. Romero.",
+      "Valencia: bajas: A. Dieng (lesión en los isquiotibiales), D. López (lesión del ligamento cruzado); titulares habituales fuera del once previsto: Pepelu, P. Maffeo, J. De Haas."
+     ]
+    },
     "news": [
      "Levante: out: J. Toljan (hamstring injury), M. Sánchez (cruciate ligament injury), N. Pérez (suspended), O. Rey (muscle injury); usual starters not in the predicted XI: T. Fernández, I. Romero.",
      "Valencia: out: A. Dieng (hamstring injury), D. López (cruciate ligament injury); usual starters not in the predicted XI: Pepelu, P. Maffeo, J. De Haas."
@@ -931,19 +977,23 @@
      "absences": [
       {
        "name": "J. Toljan",
-       "reason": "injury (Hamstring Injury)"
+       "reason": "injury (Hamstring Injury)",
+       "reason_es": "lesión en los isquiotibiales"
       },
       {
        "name": "M. Sánchez",
-       "reason": "injury (Cruciate Ligament Injury)"
+       "reason": "injury (Cruciate Ligament Injury)",
+       "reason_es": "lesión del ligamento cruzado"
       },
       {
        "name": "N. Pérez",
-       "reason": "suspension (yellow_or_red_card_suspension)"
+       "reason": "suspension (yellow_or_red_card_suspension)",
+       "reason_es": "sancionado"
       },
       {
        "name": "O. Rey",
-       "reason": "injury (Muscle Injury)"
+       "reason": "injury (Muscle Injury)",
+       "reason_es": "lesión muscular"
       }
      ]
     },
@@ -986,11 +1036,13 @@
      "absences": [
       {
        "name": "A. Dieng",
-       "reason": "injury (Hamstring Injury)"
+       "reason": "injury (Hamstring Injury)",
+       "reason_es": "lesión en los isquiotibiales"
       },
       {
        "name": "D. López",
-       "reason": "injury (Cruciate Ligament Injury)"
+       "reason": "injury (Cruciate Ligament Injury)",
+       "reason_es": "lesión del ligamento cruzado"
       }
      ]
     }
@@ -1381,6 +1433,25 @@
      "Osasuna's matches away from home average 4.1 goals (league: 3.0)."
     ],
     "probability": "Real Sociedad win 51%, draw 25%, Osasuna win 25%.",
+    "es": {
+     "headline": "Real Sociedad (8.º) recibe a Osasuna (14.º); Real Sociedad parte como favorito.",
+     "form": [
+      "Real Sociedad es 8.º con 25 puntos en 18 partidos (28 goles a favor y 37 en contra). En sus últimos 5 partidos suma 1 victoria, 0 empates y 4 derrotas (DDDVD).",
+      "Osasuna es 14.º con 19 puntos en 17 partidos (17 goles a favor y 32 en contra). En sus últimos 5 partidos suma 2 victorias, 1 empate y 2 derrotas (VEVDD). Lleva 7 partidos sin ganar fuera."
+     ],
+     "h2h": "En sus últimos 5 enfrentamientos, Real Sociedad ganó 2, Osasuna 3 y hubo 0 empates. El más reciente: Real Sociedad 3-1 Osasuna.",
+     "stats": [
+      "Real Sociedad promedia 6,6 córners por partido en casa (media de los locales: 5,6).",
+      "Marcaron los dos equipos en 4 de los 9 partidos de Real Sociedad en casa.",
+      "Osasuna promedia 2,4 córners por partido fuera de casa (media de los visitantes: 4,4).",
+      "Los partidos de Osasuna fuera de casa promedian 4,1 goles (liga: 3,0)."
+     ],
+     "probability": "Gana Real Sociedad 51%, empate 25%, gana Osasuna 25%.",
+     "news": [
+      "Real Sociedad: bajas: Á. Odriozola (lesión del ligamento cruzado), A. Barrenetxea (lesión en los isquiotibiales), J. Ochieng (lesión de tobillo); titulares habituales fuera del once previsto: C. Soler.",
+      "Osasuna: bajas: A. Bretones (lesión en el gemelo), A. Fernández (lesión en el gemelo), E. Boyomo (sancionado), J. Moncayola (sancionado); titulares habituales fuera del once previsto: M. Gómez."
+     ]
+    },
     "news": [
      "Real Sociedad: out: Á. Odriozola (cruciate ligament injury), A. Barrenetxea (hamstring injury), J. Ochieng (ankle injury); usual starters not in the predicted XI: C. Soler.",
      "Osasuna: out: A. Bretones (calf injury), A. Fernández (calf injury), E. Boyomo (suspended), J. Moncayola (suspended); usual starters not in the predicted XI: M. Gómez."
@@ -1425,15 +1496,18 @@
      "absences": [
       {
        "name": "Á. Odriozola",
-       "reason": "injury (Cruciate Ligament Injury)"
+       "reason": "injury (Cruciate Ligament Injury)",
+       "reason_es": "lesión del ligamento cruzado"
       },
       {
        "name": "A. Barrenetxea",
-       "reason": "injury (Hamstring Injury)"
+       "reason": "injury (Hamstring Injury)",
+       "reason_es": "lesión en los isquiotibiales"
       },
       {
        "name": "J. Ochieng",
-       "reason": "injury (Ankle Injury)"
+       "reason": "injury (Ankle Injury)",
+       "reason_es": "lesión de tobillo"
       }
      ]
     },
@@ -1477,19 +1551,23 @@
      "absences": [
       {
        "name": "A. Bretones",
-       "reason": "injury (Calf Injury)"
+       "reason": "injury (Calf Injury)",
+       "reason_es": "lesión en el gemelo"
       },
       {
        "name": "A. Fernández",
-       "reason": "injury (Calf Injury)"
+       "reason": "injury (Calf Injury)",
+       "reason_es": "lesión en el gemelo"
       },
       {
        "name": "E. Boyomo",
-       "reason": "red card suspension"
+       "reason": "red card suspension",
+       "reason_es": "sancionado"
       },
       {
        "name": "J. Moncayola",
-       "reason": "suspension (yellow_card_accumulation_suspension)"
+       "reason": "suspension (yellow_card_accumulation_suspension)",
+       "reason_es": "sancionado"
       }
      ]
     }
@@ -1880,6 +1958,25 @@
      "Barcelona's matches away from home average 5.2 goals (league: 3.0)."
     ],
     "probability": "Espanyol win 14%, draw 19%, Barcelona win 67%.",
+    "es": {
+     "headline": "Espanyol (10.º) recibe a Barcelona (1.º); Barcelona parte como favorito.",
+     "form": [
+      "Espanyol es 10.º con 21 puntos en 17 partidos (19 goles a favor y 17 en contra). En sus últimos 5 partidos suma 2 victorias, 3 empates y 0 derrotas (VEEEV). Lleva 7 partidos sin ganar en casa.",
+      "Barcelona es líder con 51 puntos en 18 partidos (71 goles a favor y 18 en contra). En sus últimos 5 partidos suma 5 victorias, 0 empates y 0 derrotas (VVVVV). Ha ganado 8 partidos seguidos."
+     ],
+     "h2h": "En sus últimos 4 enfrentamientos, Espanyol ganó 0, Barcelona 4 y hubo 0 empates. El más reciente: Barcelona 4-1 Espanyol.",
+     "stats": [
+      "Espanyol promedia 3,9 córners por partido en casa (media de los locales: 5,6).",
+      "Los partidos de Espanyol en casa promedian 1,9 goles (liga: 3,0).",
+      "Barcelona promedia 8,5 tiros a puerta por partido fuera de casa (media de los visitantes: 4,2).",
+      "Los partidos de Barcelona fuera de casa promedian 5,2 goles (liga: 3,0)."
+     ],
+     "probability": "Gana Espanyol 14%, empate 19%, gana Barcelona 67%.",
+     "news": [
+      "Espanyol: bajas: Á. Calatrava (lesión del ligamento cruzado), E. Expósito (lesión de hombro), G. Moscardo (lesión del ligamento cruzado); titulares habituales fuera del once previsto: Q. Hartman.",
+      "Barcelona: bajas: A. Christensen (molestias físicas), F. de Jong (lesión en el gemelo), G. Martín (sancionado), H. Abdelkarim (lesión en el muslo), L. Yamal (lesión muscular), R. Bardghji (lesión del ligamento cruzado); titulares habituales fuera del once previsto: A. Gordon, F. López, J. Cancelo."
+     ]
+    },
     "news": [
      "Espanyol: out: Á. Calatrava (cruciate ligament injury), E. Expósito (shoulder injury), G. Moscardo (cruciate ligament injury); usual starters not in the predicted XI: Q. Hartman.",
      "Barcelona: out: A. Christensen (physical discomfort), F. de Jong (calf injury), G. Martín (suspended), H. Abdelkarim (thigh injury), L. Yamal (muscle injury), R. Bardghji (cruciate ligament injury); usual starters not in the predicted XI: A. Gordon, F. López, J. Cancelo."
@@ -1925,15 +2022,18 @@
      "absences": [
       {
        "name": "Á. Calatrava",
-       "reason": "injury (Cruciate Ligament Injury)"
+       "reason": "injury (Cruciate Ligament Injury)",
+       "reason_es": "lesión del ligamento cruzado"
       },
       {
        "name": "E. Expósito",
-       "reason": "injury (Shoulder Injury)"
+       "reason": "injury (Shoulder Injury)",
+       "reason_es": "lesión de hombro"
       },
       {
        "name": "G. Moscardo",
-       "reason": "injury (Cruciate Ligament Injury)"
+       "reason": "injury (Cruciate Ligament Injury)",
+       "reason_es": "lesión del ligamento cruzado"
       }
      ]
     },
@@ -1979,27 +2079,33 @@
      "absences": [
       {
        "name": "A. Christensen",
-       "reason": "injury (Physical Discomfort)"
+       "reason": "injury (Physical Discomfort)",
+       "reason_es": "molestias físicas"
       },
       {
        "name": "F. de Jong",
-       "reason": "injury (Calf Injury)"
+       "reason": "injury (Calf Injury)",
+       "reason_es": "lesión en el gemelo"
       },
       {
        "name": "G. Martín",
-       "reason": "red card suspension"
+       "reason": "red card suspension",
+       "reason_es": "sancionado"
       },
       {
        "name": "H. Abdelkarim",
-       "reason": "injury (Thigh Injury)"
+       "reason": "injury (Thigh Injury)",
+       "reason_es": "lesión en el muslo"
       },
       {
        "name": "L. Yamal",
-       "reason": "injury (Muscle Injury)"
+       "reason": "injury (Muscle Injury)",
+       "reason_es": "lesión muscular"
       },
       {
        "name": "R. Bardghji",
-       "reason": "injury (Cruciate Ligament Injury)"
+       "reason": "injury (Cruciate Ligament Injury)",
+       "reason_es": "lesión del ligamento cruzado"
       }
      ]
     }

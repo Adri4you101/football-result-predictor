@@ -128,3 +128,5 @@ main { background: var(--card); }
   .match.on:hover { background: var(--best); }
 }
 .more { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--accent); }
+/* dark theme: many crests are dark (Tottenham, Newcastle, Real Sociedad…): a light disc behind every crest */
+:root[data-theme="dark"] img.crest { background: #e9eeea; border-radius: 50%; padding: 2px; }
