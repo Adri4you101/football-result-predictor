@@ -4,6 +4,7 @@
 **Phase:** phase 1 (LaLiga) in production since 2026-12-07: https://adri4you101.github.io/football-result-predictor/ (daily `predictions` workflow at 06:17 UTC, with the football-data.org token).
 
 ## Done
+- 2026-12-23 — Elo measured (`experiments/elo/compare.py`, `docs/research/ELO.md`) in LaLiga, Champions League, Copa and Primera RFEF, against and inside the current model: not adopted (no gain anywhere; added to the LaLiga odds −0.18 pts/match).
 - 2026-12-23 — Why so many 1-0 / 2-1 picks (`experiments/scorelines/`, `docs/research/SCORELINES.md`): on 2,612 LaLiga + Premier matches the production pick beats every bolder rule (most likely score −0.21, favourite by 2+ −0.20, never 1-0/2-1 −0.15 pts/match). No change.
 - 2026-12-23 — Phase 5 marked as done in `docs/PHASES.md` (private repo configured) and removed from the blockers.
 - 2026-12-23 — README: phases 3 to 7 and X ticked as done, with what is still open next to each one.

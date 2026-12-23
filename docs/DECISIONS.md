@@ -101,3 +101,6 @@ Both measured with current-season signals on 13,563 matches (2023/24-2026/27, 13
 
 ## 2026-12-23 — Picks stay the expected-points maximum (mostly 1-0 / 2-1)
 Adrián found every pick looked the same. Measured on 2,612 LaLiga and Premier League matches (`docs/research/SCORELINES.md`): most likely score, never 1-0/2-1, favourite by 2+ and one goal more all score 0.08–0.29 pts/match less. Nothing changes; differentiation from rivals stays in the pool planner.
+
+## 2026-12-23 — No Elo
+Adrián's idea (an Elo + xG recipe found online). Own Elo over every match since 2023, chosen on 2025/26 and measured on 2026/27 (`docs/research/ELO.md`): worse than Dixon-Coles alone in LaLiga, Champions League and Copa, worse than production when added to the odds in LaLiga (−0.18 pts/match, CI below 0), no gain for Cacereño. ClubElo's API timed out. Re-measure only if a long-history Elo (ClubElo) becomes reachable, for the Champions League.
