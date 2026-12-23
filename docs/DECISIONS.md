@@ -104,3 +104,6 @@ Adrián found every pick looked the same. Measured on 2,612 LaLiga and Premier L
 
 ## 2026-12-23 — The website is bilingual (English by default, Spanish with a button)
 Requested by Adrián: all the website's text, previews included. Python writes the previews in both languages and the website picks one, so switching is instant and works with no translation service. Code, docs and Telegram messages stay in English (this extends the 2026-12-10 decision). A new text on the website needs both languages: the tests fail if one is missing.
+
+## 2026-12-23 — No Elo
+Adrián's idea (an Elo + xG recipe found online). Own Elo over every match since 2023, chosen on 2025/26 and measured on 2026/27 (`docs/research/ELO.md`): worse than Dixon-Coles alone in LaLiga, Champions League and Copa, worse than production when added to the odds in LaLiga (−0.18 pts/match, CI below 0), no gain for Cacereño. ClubElo's API timed out. Re-measure only if a long-history Elo (ClubElo) becomes reachable, for the Champions League.
