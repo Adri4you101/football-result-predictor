@@ -22,3 +22,14 @@ test("unknown or missing saved tab: LaLiga", () => {
 test("old #/p/<id> links are LaLiga matches", () => {
   assert.deepEqual(parseRoute("#/p/7", COMPS, "copa"), { comp: "laliga", id: "7" });
 });
+
+test("selected match: wide screens always show one, phones only the one in the URL", async () => {
+  const { selectedMatch } = await import("../format.js");
+  const ms = [{ id: 1 }, { id: 2 }];
+  assert.equal(selectedMatch(null, ms, true), "1");
+  assert.equal(selectedMatch("2", ms, true), "2");
+  assert.equal(selectedMatch("9", ms, true), "1");  // stale link: first match, not an empty pane
+  assert.equal(selectedMatch(null, ms, false), null);
+  assert.equal(selectedMatch("2", ms, false), "2");
+  assert.equal(selectedMatch(null, [], true), null);
+});

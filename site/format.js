@@ -90,3 +90,11 @@ export function parseRoute(hash, comps, saved) {
   const id = parts[0] === "p" ? parts[1] : parts[1] === "p" ? parts[2] : null;
   return { comp, id: id ?? null };
 }
+
+// Match shown in the detail: on a wide screen (list and match side by side) there's always one, the URL's if it
+// exists, else the first; on a phone only the URL's.
+export function selectedMatch(id, matches, wide) {
+  if (!wide) return id ?? null;
+  if (id !== null && id !== undefined && matches.some((m) => String(m.id) === String(id))) return String(id);
+  return matches.length ? String(matches[0].id) : null;
+}

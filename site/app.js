@@ -1,5 +1,5 @@
 import { matrix, finalMatrix, blend, bestPrediction, splitOptions, partnerScore, prob1x2, expectedPoints, top3 } from "./calc.js";
-import { formatDayTime, formatDate, scoreText, pct, esc, previewBlock, pitchBlock, reasonText, parseRoute } from "./format.js";
+import { formatDayTime, formatDate, scoreText, pct, esc, previewBlock, pitchBlock, reasonText, parseRoute, selectedMatch } from "./format.js";
 
 // Provisional factors on λ (to be calibrated in phase 4). own = the team's λ, rival = the opponent's λ.
 const ADJUSTMENTS = {
@@ -108,20 +108,20 @@ function barView() {
       <div class="small">Madrid and Barça: the most likely exact score; Cacereño: the rule above (there are no partial points here).</div></section>`;
 }
 
-function listView() {
+function listView(target = app, selected = null) {
   if (state.comp === "bar") return barView();  // the bar tab has no detail view
   const comp = COMPS[state.comp];
   document.getElementById("title").textContent = `Matchday · ${comp.name}`;
   const ps = state.data.matches;
   document.getElementById("subtitle").textContent = ps.length ? `${ps.length} matches` : "No upcoming matches";
   if (!ps.length) {
-    app.innerHTML = `<div class="empty">${comp.empty}<br>Updated daily.</div>`;
+    target.innerHTML = `<div class="empty">${comp.empty}<br>Updated daily.</div>`;
     return;
   }
-  app.innerHTML = ps.map((p) => {
+  target.innerHTML = ps.map((p) => {
     const r = compute(p);
     const type = p.knockout ? LABEL[p.knockout.type] : "";
-    return `<a class="match" href="#/${state.comp}/p/${encodeURIComponent(p.id)}">
+    return `<a class="match${String(p.id) === selected ? " on" : ""}" href="#/${state.comp}/p/${encodeURIComponent(p.id)}">
       <div class="row"><span class="teams">${esc(p.home)}${p.europe?.home ? " 🇪🇺" : ""} – ${esc(p.away)}${p.europe?.away ? " 🇪🇺" : ""}</span><span class="pick">${scoreText(r.best)}</span></div>
       ${probBar(r.prob)}
       <div class="meta">${formatDayTime(p.start_utc)}${type ? ` · ${type}` : ""}${p.lineup?.status === "confirmed" ? '<span class="tag ok">XI confirmed</span>' : ""}${p.odds ? "" : '<span class="tag">no odds</span>'}${p.draw && p.draw.level === "high" ? '<span class="tag draw">draw likely</span>' : ""}${r.split.length ? '<span class="tag split">split it</span>' : ""}</div>
@@ -226,12 +226,16 @@ function europeLine(e) {
   return `<div class="europe small">🇪🇺 ${esc(e.competition)} (${day}, ${when}): ${e.venue === "home" ? "vs" : "at"} ${esc(e.opponent)}${res}</div>`;
 }
 
-function detailView(id) {
+// `wide`: drawn in the right pane, next to the list (the header keeps the round's title)
+function detailView(id, target = app, wide = false) {
   const p = state.data.matches.find((x) => String(x.id) === id);
   if (!p) { location.hash = `#/${state.comp}`; return; }
   const r = compute(p);
-  document.getElementById("title").innerHTML = `<span class="back">‹</span> ${esc(p.home)} – ${esc(p.away)}`;
-  document.getElementById("subtitle").textContent = `${COMPS[state.comp].name} · ${formatDayTime(p.start_utc)}${p.matchday ? ` · Matchday ${p.matchday}` : ""}`;
+  const when = `${COMPS[state.comp].name} · ${formatDayTime(p.start_utc)}${p.matchday ? ` · Matchday ${p.matchday}` : ""}`;
+  if (!wide) {
+    document.getElementById("title").innerHTML = `<span class="back">‹</span> ${esc(p.home)} – ${esc(p.away)}`;
+    document.getElementById("subtitle").textContent = when;
+  }
   let gap = "";
   if (scoreText(r.best) !== scoreText(r.mostLikely)) {
     const m = r.m ?? matrixFromJson(p);
@@ -239,7 +243,7 @@ function detailView(id) {
     if (diff >= 0.005) gap = `<div class="small">It beats ${scoreText(r.mostLikely)} by ${diff.toFixed(2)} pts, even though ${scoreText(r.mostLikely)} is more likely</div>`;
   }
   const ph = p.profile.home, pa = p.profile.away;
-  app.innerHTML = `${knockoutBlock(p)}
+  target.innerHTML = `${wide ? `<div class="detail-title"><b>${esc(p.home)} – ${esc(p.away)}</b><div class="small">${when}</div></div>` : ""}${knockoutBlock(p)}
     <section class="sec"><div class="h">1X2${withExtraTime(p) && ["single", "final"].includes(p.knockout?.type) ? " (who goes through)" : withExtraTime(p) ? " (of the match, extra time included)" : r.m ? " · adjusted" : p.odds ? " · from the odds" : " · from the model"}</div>${probBar(r.prob, true)}
       <div class="meta">${p.odds ? `Odds: ${num(p.odds["1"])} · ${num(p.odds["X"])} · ${num(p.odds["2"])} · ${p.goals_source === "market" ? `goals from the ${(p.goal_markets && p.goal_markets.length ? p.goal_markets : ["over/under 2.5"]).join(" and ")} odds` : `model weight ${num(p.model_weight)}`}` : "No odds: model only"}</div></section>
     <section class="sec"><div class="h">Best for Kicktipp</div>
@@ -259,12 +263,11 @@ function detailView(id) {
     <section class="sec"><div class="h">Your adjustments</div>${withExtraTime(p) ? '<div class="small">In knockouts the adjustments change the 90\' goals and extra time and penalties are recomputed.</div>' : ""}
       <div class="small">${esc(p.home)}</div><div class="chips">${chips(p, "home")}</div>
       <div class="small">${esc(p.away)}</div><div class="chips">${chips(p, "away")}</div></section>`;
-  app.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => {
+  target.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => {
     const adj = (state.adjustments[adjustmentKey(p)] ??= { home: new Set(), away: new Set() });
     const set = adj[b.dataset.side];
     set.has(b.dataset.adjustment) ? set.delete(b.dataset.adjustment) : set.add(b.dataset.adjustment);
-    detailView(id);
-    applyWidths();
+    render(id);  // on a wide screen the list's pick changes too
   }));
 }
 
@@ -320,6 +323,29 @@ async function load(comp) {
 const savedComp = () => { try { return localStorage.getItem("comp"); } catch { return null; } };
 const saveComp = (c) => { try { localStorage.setItem("comp", c); } catch { /* private mode */ } };
 
+// From 900 px: the round's list on the left and the selected match on the right (docs/superpowers/specs/
+// 2026-12-23-desktop-layout-design.md). Below, one column as on the phone.
+const WIDE = window.matchMedia("(min-width: 900px)");
+
+function render(id) {
+  const matches = state.data.matches ?? [];
+  const wide = WIDE.matches && state.comp !== "bar" && matches.length > 0;
+  const selected = selectedMatch(id ?? null, matches, wide);
+  app.classList.toggle("split", wide);
+  if (wide) {
+    const keep = app.querySelector(".list-pane")?.scrollTop ?? 0;  // a click in a long list stays where it was
+    app.innerHTML = '<div class="list-pane"></div><div class="detail-pane"></div>';
+    listView(app.querySelector(".list-pane"), selected);
+    detailView(selected, app.querySelector(".detail-pane"), true);
+    app.querySelector(".list-pane").scrollTop = keep;
+  } else if (selected && state.comp !== "bar") {
+    detailView(selected);
+  } else {
+    listView();
+  }
+  applyWidths();
+}
+
 let navigation = 0; // avoids painting data from a previous tab if the user switches quickly while loading
 
 async function route() {
@@ -331,6 +357,7 @@ async function route() {
   document.getElementById("title").setAttribute("href", `#/${comp}`);
   document.querySelectorAll(".tab[data-comp]").forEach((t) => t.classList.toggle("on", t.dataset.comp === comp));
   if (!state.comps[comp]) { // not loaded yet: don't leave the previous tab's matches on screen meanwhile
+    app.classList.remove("split");
     app.innerHTML = '<div class="empty">Loading…</div>';
     document.getElementById("footer").textContent = "";
   }
@@ -340,6 +367,7 @@ async function route() {
   } catch (e) {
     if (current !== navigation) return;
     document.getElementById("subtitle").textContent = "";
+    app.classList.remove("split");
     app.innerHTML = `<div class="empty">Could not load the predictions (${esc(e.message)}). Try again in a few minutes.</div>`;
     return;
   }
@@ -347,10 +375,10 @@ async function route() {
   state.data = data;
   document.getElementById("footer").textContent = state.data.updated
     ? `Updated: ${formatDate(state.data.updated)} · Probabilities, not certainties` : "";
-  id && comp !== "bar" ? detailView(decodeURIComponent(id)) : listView();
-  applyWidths();
+  render(id ? decodeURIComponent(id) : null);
   window.scrollTo(0, 0);
 }
 
 window.addEventListener("hashchange", route);
+WIDE.addEventListener("change", route);
 route();

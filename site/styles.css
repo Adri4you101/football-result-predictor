@@ -70,3 +70,15 @@ main { background: #fff; }
 .streak .form { white-space: nowrap; }
 .streak .form span { width: 15px; margin-right: 1px; font-size: 10px; }
 .europe { margin: 3px 0 2px; }
+
+/* From 900 px: list of the round on the left, the selected match on the right (phone layout unchanged). */
+.detail-title { padding: 14px 16px 10px; border-bottom: 1px solid var(--line); }
+.detail-title b { font-size: 20px; }
+@media (min-width: 900px) {
+  body { max-width: 1200px; }
+  #app.split { display: grid; grid-template-columns: 380px 1fr; align-items: start; }
+  .list-pane { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; border-right: 1px solid var(--line); }
+  .match.on { background: #ecfdf5; box-shadow: inset 4px 0 0 var(--v1); }
+  .match:hover { background: #f6faf7; }
+  .match.on:hover { background: #ecfdf5; }
+}
