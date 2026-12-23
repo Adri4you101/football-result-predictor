@@ -7,14 +7,19 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:">
   <title>Pool · Predictions</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E⚽%3C/text%3E%3C/svg%3E">
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="top">
-    <a href="#/" class="title" id="title">Matchday · LaLiga</a>
-    <div class="sub" id="subtitle">Loading…</div>
+    <div class="heading">
+      <a href="#/" class="title" id="title">Matchday · LaLiga</a>
+      <div class="sub" id="subtitle">Loading…</div>
+    </div>
+    <button class="switch" id="lang" type="button">ES</button>
+    <button class="switch" id="theme" type="button">🌙</button>
   </header>
-  <nav class="tabs" aria-label="Competitions">
+  <nav class="tabs" id="tabs" aria-label="Competitions">
     <a class="tab" href="#/laliga" data-comp="laliga">LaLiga</a>
     <a class="tab" href="#/champions" data-comp="champions">Champions</a>
     <a class="tab" href="#/copa" data-comp="copa">Copa</a>

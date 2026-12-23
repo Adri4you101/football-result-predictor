@@ -55,7 +55,8 @@ def test_key_stats_pick_the_unusual(season):
 
 def test_generate_preview(season):
     p = generate_preview("A", "D", season, season, (0.5, 0.3, 0.2))
-    assert set(p) == {"headline", "form", "h2h", "stats", "probability"}
+    assert set(p) == {"headline", "form", "h2h", "stats", "probability", "es"}
+    assert set(p["es"]) == set(p) - {"es"}
     assert "A" in p["headline"] and "D" in p["headline"]
     assert len(p["form"]) == 2 and "50%" in p["probability"]
     assert "A are top" in p["form"][0]
@@ -190,3 +191,63 @@ def test_streaks_do_not_contradict_each_other():
     df = pd.DataFrame(rows, columns=["date", "home", "away", "home_goals", "away_goals"])
     text = _form_text(df, "X", "away", standings(df))
     assert "without a win" in text and "unbeaten" not in text
+
+
+# ------------------------------------------------------------------------------------------- Spanish
+def test_every_text_exists_in_both_languages_with_the_same_values():
+    from string import Formatter
+    from frp.preview import _TEXT, _UNITS, LEAGUE_NAMES, LEAGUE_NAMES_ES
+    holes = lambda s: {name for _, name, _, _ in Formatter().parse(s) if name}  # noqa: E731
+    assert _TEXT["es"].keys() == _TEXT["en"].keys() and _UNITS["es"].keys() == _UNITS["en"].keys()
+    assert LEAGUE_NAMES.keys() == LEAGUE_NAMES_ES.keys()
+    for key, text in _TEXT["en"].items():
+        assert holes(text) == holes(_TEXT["es"][key]), key
+
+
+def test_spanish_league_preview(season):
+    es = generate_preview("B", "D", season, season, (0.4, 0.3, 0.3))["es"]
+    assert es["headline"] == "B (3.º) recibe a D (4.º); un partido muy igualado."
+    assert "suma 1 victoria, 1 empate y 2 derrotas (DDEV)" in es["form"][0]
+    assert es["probability"] == "Gana B 40%, empate 30%, gana D 30%."
+    assert "Lleva 4 partidos sin ganar." in es["form"][1]
+
+
+def test_spanish_picks_the_same_stats_with_a_decimal_comma(season):
+    en, es = key_stats(season, "D", "home", maximum=9), key_stats(season, "D", "home", maximum=9, lang="es")
+    assert len(en) == len(es)
+    assert any("average 3.5 goals" in s for s in en) and any("promedian 3,5 goles" in s for s in es)
+
+
+def test_spanish_cup_preview():
+    import datetime as dt
+    from frp.preview import cup_preview
+    m = {"home": "Sporting Gijón", "away": "Real Madrid", "prob": {"1": 0.1, "X": 0.2, "2": 0.7},
+         "knockout": {"type": "single"}, "scored_after": "90"}
+    es = cup_preview(m, "Copa", _cup_df(), dt.date(2026, 12, 9))["es"]
+    assert es["headline"] == ("Sporting Gijón recibe a Real Madrid en la Copa del Rey: Sporting Gijón (Segunda División), "
+                              "Real Madrid (LaLiga); Real Madrid parte como favorito.")
+    assert es["probability"].endswith("(a los 90').") and "en Segunda División" in es["form"][0]
+
+
+def test_add_news_in_both_languages_with_and_without_a_preview():
+    from frp.preview import add_news
+    side = {"absences": [{"name": "Pedri", "reason": "injury (Muscle Injury)"}], "missing": {"attack": ["Gavi"], "defence": []}}
+    m = {"home": "Barcelona", "away": "Getafe", "lineup": {"status": "predicted", "home": side, "away": None}}
+    add_news(m)
+    assert m["preview"]["headline"] == m["preview"]["es"]["headline"] == "Barcelona – Getafe"
+    assert m["preview"]["es"]["news"] == ["Barcelona: bajas: Pedri (lesión muscular); "
+                                          "titulares habituales fuera del once previsto: Gavi."]
+    assert "muscle injury" in m["preview"]["news"][0]
+    m = {"home": "A", "away": "B", "lineup": {"status": "no data"}}
+    add_news(m)
+    assert "preview" not in m
+
+
+def test_reason_text():
+    from frp.reasons import reason_text
+    assert reason_text("injury (Knee Injury)") == "knee injury"
+    assert reason_text("injury (Knee Injury)", "es") == "lesión de rodilla"
+    assert reason_text("suspension (yellow_card_accumulation_suspension)", "es") == "sancionado"
+    assert reason_text("red card suspension", "es") == "sancionado"
+    assert reason_text("doubtful (Knee Injury)", "es") == "duda (lesión de rodilla)"
+    assert reason_text("injury (Something New)", "es") == "something new"  # unknown: English, better than nothing

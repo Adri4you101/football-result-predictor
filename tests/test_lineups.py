@@ -58,7 +58,8 @@ def test_lineup_summary_for_the_website():
     home = r["home"]
     assert home["formation"] == "4-3-3" and len(home["starters"]) == 9
     assert sorted(home["missing"]["attack"]) == ["Striker", "Winger"] and home["missing"]["defence"] == ["Full-back 2"]
-    assert home["absences"] == [{"name": "Winger", "reason": "injury (Muscle Injury)"}]
+    assert home["absences"] == [{"name": "Winger", "reason": "injury (Muscle Injury)",
+                                 "reason_es": "lesión muscular"}]
     assert r["away"]["missing"] == {"attack": [], "defence": []}  # no rival history: nothing to compare
 
 

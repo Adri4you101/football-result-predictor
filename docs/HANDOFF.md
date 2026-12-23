@@ -1,6 +1,6 @@
 # Handoff (2026-12-18)
 
-Read this first when resuming in a new session. Talk to Adrián in Spanish; code, docs and website in English.
+Read this first when resuming in a new session. Talk to Adrián in Spanish; code and docs in English, website in English and Spanish.
 
 ## State
 - Everything is on `main` and deployed: https://adri4you101.github.io/football-result-predictor/

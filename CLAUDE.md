@@ -17,4 +17,4 @@ Adrián's personal co-pilot for his Kicktipp pool (LaLiga, Champions League, Cop
 - Never commit keys: they go in GitHub Actions secrets or in `.env` (ignored).
 - Don't promise accuracy figures that haven't been measured; always evaluate with temporal validation.
 - Keep it simple. Look: simple, green.
-- The code, docs and website are in English; talk to Adrián in Spanish.
+- The code and docs are in English; the website is in English and Spanish (every text in both); talk to Adrián in Spanish.

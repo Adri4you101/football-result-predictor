@@ -5,6 +5,8 @@ Teams and players are identified by their BSD id (not by name). "Usual" = starte
 """
 from datetime import datetime
 
+from frp.reasons import reason_text
+
 N_MATCHES = 10
 MIN_MATCHES = 5  # with fewer, "usual" means nothing
 USUAL_THRESHOLD = 0.6
@@ -76,10 +78,12 @@ def _absence(j: dict) -> dict:
     status = _REASONS.get((j.get("status") or "").lower(), j.get("status") or "unavailable")
     reason = j.get("reason")
     if reason == "national_team":
-        return {"name": j.get("short_name") or j.get("name"), "reason": "with national team"}
-    return {"name": j.get("short_name") or j.get("name"),
-            "reason": f"{status} ({reason})" if reason and reason != "red_card_suspension" else
-            ("red card suspension" if reason == "red_card_suspension" else status)}
+        text = "with national team"
+    elif reason == "red_card_suspension":
+        text = "red card suspension"
+    else:
+        text = f"{status} ({reason})" if reason else status
+    return {"name": j.get("short_name") or j.get("name"), "reason": text, "reason_es": reason_text(text, "es")}
 
 
 def lineup_summary(lineup: dict, regs: list[dict], before: datetime) -> dict:

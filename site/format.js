@@ -1,15 +1,16 @@
+import { t, lang, locale } from "./i18n.js";
+
 const ZONE = "Europe/Madrid";
-const LOCALE = "en-GB";
 
 export function formatTime(isoUtc) {
   const d = new Date(isoUtc);
-  const day = new Intl.DateTimeFormat(LOCALE, { weekday: "short", timeZone: ZONE }).format(d);
-  const time = new Intl.DateTimeFormat(LOCALE, { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: ZONE }).format(d);
+  const day = new Intl.DateTimeFormat(locale(), { weekday: "short", timeZone: ZONE }).format(d);
+  const time = new Intl.DateTimeFormat(locale(), { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: ZONE }).format(d);
   return `${day} ${time}`;
 }
 
 export function formatDate(isoUtc) {
-  return new Intl.DateTimeFormat(LOCALE, { dateStyle: "medium", timeStyle: "short", timeZone: ZONE }).format(new Date(isoUtc));
+  return new Intl.DateTimeFormat(locale(), { dateStyle: "medium", timeStyle: "short", timeZone: ZONE }).format(new Date(isoUtc));
 }
 
 export const pct = (p) => `${Math.round(p * 100)}%`;
@@ -17,7 +18,7 @@ export const scoreText = ([a, b]) => `${a}-${b}`;
 
 export function formatDayTime(isoUtc) {
   const d = new Date(isoUtc);
-  const date = new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "short", timeZone: ZONE }).format(d);
+  const date = new Intl.DateTimeFormat(locale(), { day: "numeric", month: "short", timeZone: ZONE }).format(d);
   const [day, time] = formatTime(isoUtc).split(" ");
   return `${day} ${date} ${time}`;
 }
@@ -25,15 +26,16 @@ export function formatDayTime(isoUtc) {
 // HTML escaping for every text that comes from the data
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-// Match preview (phase X): headline, form, head-to-head, key stats, team news, probability
+// Match preview (phase X): headline, form, head-to-head, key stats, team news, probability.
+// Python writes it in both languages; one saved before the Spanish texts existed is shown in English.
 export function previewBlock(p) {
-  const v = p.preview;
-  if (!v) return "";
+  if (!p.preview) return "";
+  const v = lang() === "es" ? { ...p.preview, ...p.preview.es } : p.preview;
   const paragraphs = [...v.form, v.h2h].filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join("");
-  const stats = v.stats.length ? `<div class="h mt">Key stats</div><ul>${v.stats.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : "";
-  const news = v.news?.length ? `<div class="h mt">Team news</div><ul>${v.news.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : "";
+  const stats = v.stats.length ? `<div class="h mt">${t("key_stats")}</div><ul>${v.stats.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : "";
+  const news = v.news?.length ? `<div class="h mt">${t("team_news")}</div><ul>${v.news.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : "";
   return `<section class="sec"><details class="preview" open>
-    <summary class="h">Match preview</summary>
+    <summary class="h">${t("preview")}</summary>
     <p><b>${esc(v.headline)}</b></p>${paragraphs}${stats}${news}
     ${v.probability ? `<p class="small">${esc(v.probability)}</p>` : ""}</details></section>`;
 }
@@ -74,8 +76,10 @@ export function pitchBlock(lineup, home, away) {
   </div>`;
 }
 
-// "injury (Muscle Injury)" → "muscle injury"; "suspension (…)" → "suspended"; the rest as it is (same as Python)
-export function reasonText(r) {
+// "injury (Muscle Injury)" → "muscle injury"; "suspension (…)" → "suspended"; the rest as it is (same as Python,
+// which also sends the Spanish text)
+export function reasonText(r, es) {
+  if (lang() === "es" && es) return es;
   const m = /^injury \((.*)\)$/.exec(String(r));
   if (m) return m[1].toLowerCase();
   return /^suspension|^red card suspension$/.test(String(r)) ? "suspended" : String(r);
@@ -109,12 +113,12 @@ export function crestImg(name, crests) {
 // A streak's matches, most recent first: result, crest, opponent, "Home/Away · 14 Dec" and the score (team's side).
 export function gamesList(games, crests) {
   if (!games?.length) return "";
-  const day = (iso) => iso ? new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`)) : "";
+  const day = (iso) => iso ? new Intl.DateTimeFormat(locale(), { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`)) : "";
   const rows = [...games].reverse().map((g) => {
     const [a, b] = g.score.split("-").map(Number);
     const r = a > b ? "W" : a === b ? "D" : "L";
-    const when = [g.venue === "H" ? "Home" : "Away", day(g.date)].filter(Boolean).join(" · ");
-    return `<li><span class="res ${r}">${r}</span>${crestImg(g.opponent, crests)}<span class="opp"><span class="name">${esc(g.opponent)}</span><span class="when">${when}</span></span><span class="sc">${esc(g.score)}</span></li>`;
+    const when = [g.venue === "H" ? t("home") : t("away"), day(g.date)].filter(Boolean).join(" · ");
+    return `<li><span class="res ${r}">${t(`result_${r}`)}</span>${crestImg(g.opponent, crests)}<span class="opp"><span class="name">${esc(g.opponent)}</span><span class="when">${when}</span></span><span class="sc">${esc(g.score)}</span></li>`;
   });
   return `<ul class="games">${rows.join("")}</ul>`;
 }

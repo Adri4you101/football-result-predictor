@@ -101,3 +101,6 @@ Both measured with current-season signals on 13,563 matches (2023/24-2026/27, 13
 
 ## 2026-12-23 — Picks stay the expected-points maximum (mostly 1-0 / 2-1)
 Adrián found every pick looked the same. Measured on 2,612 LaLiga and Premier League matches (`docs/research/SCORELINES.md`): most likely score, never 1-0/2-1, favourite by 2+ and one goal more all score 0.08–0.29 pts/match less. Nothing changes; differentiation from rivals stays in the pool planner.
+
+## 2026-12-23 — The website is bilingual (English by default, Spanish with a button)
+Requested by Adrián: all the website's text, previews included. Python writes the previews in both languages and the website picks one, so switching is instant and works with no translation service. Code, docs and Telegram messages stay in English (this extends the 2026-12-10 decision). A new text on the website needs both languages: the tests fail if one is missing.

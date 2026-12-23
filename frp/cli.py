@@ -490,15 +490,9 @@ def _add_cup_previews(data: dict, comp: str, train, today) -> None:
 
 def _add_news(data: dict) -> None:
     """Team news (absences, usual starters out) inside the preview, from the BSD lineup."""
-    from frp.preview import team_news
+    from frp.preview import add_news
     for p in data["matches"]:
-        news = team_news(p)
-        if news:
-            p.setdefault("preview", None)
-            if p["preview"] is None:
-                p["preview"] = {"headline": f"{p['home']} – {p['away']}", "form": [], "h2h": None, "stats": [],
-                                "probability": ""}
-            p["preview"]["news"] = news
+        add_news(p)
 
 
 def _predict_bar(now, hist, cfg) -> int:
