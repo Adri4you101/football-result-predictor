@@ -32,7 +32,14 @@ test("only crests saved by the site itself are used", () => {
 
 test("match line: crest before each team, European flag after it, names escaped", () => {
   const html = teamsLine("Sevilla", "<x>", CRESTS, { home: true, away: false });
-  assert.equal(html, '<span class="tm"><img class="crest" src="data/crests/243.png" alt="" loading="lazy">Sevilla 🇪🇺</span>'
-    + '<span class="sep">–</span><span class="tm"><span class="crest none"></span>&lt;x&gt;</span>');
-  assert.equal(teamsLine("A", "B", {}), '<span class="tm"><span class="crest none"></span>A</span><span class="sep">–</span><span class="tm"><span class="crest none"></span>B</span>');
+  assert.equal(html, '<span class="tm"><img class="crest" src="data/crests/243.png" alt="" loading="lazy"><span class="nm">Sevilla 🇪🇺</span></span>'
+    + '<span class="sep">–</span><span class="tm"><span class="crest none"></span><span class="nm">&lt;x&gt;</span></span>');
+});
+
+test("match list: long names shortened, the full one kept as a tooltip; the detail keeps them whole", () => {
+  const list = teamsLine("Rayo Vallecano", "Atlético de Madrid", {}, {}, true);
+  assert.match(list, /<span class="tm" title="Rayo Vallecano"><span class="crest none"><\/span><span class="nm">Rayo<\/span>/);
+  assert.match(list, /title="Atlético de Madrid"><span class="crest none"><\/span><span class="nm">Atlético<\/span>/);
+  assert.doesNotMatch(teamsLine("Rayo Vallecano", "Getafe", {}), /title=|>Rayo</);
+  assert.doesNotMatch(teamsLine("Getafe", "Sevilla", {}, {}, true), /title=/);
 });

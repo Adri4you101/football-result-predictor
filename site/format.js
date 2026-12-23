@@ -119,8 +119,17 @@ export function gamesList(games, crests) {
   return `<ul class="games">${rows.join("")}</ul>`;
 }
 
-// "[crest] Home – [crest] Away" for the match list, the detail title and the bar cards; 🇪🇺 = European match that week.
-export function teamsLine(home, away, crests, europe = {}) {
-  const team = (name, eu) => `<span class="tm">${crestImg(name, crests)}${esc(name)}${eu ? " 🇪🇺" : ""}</span>`;
+// Usual short names for the narrow match list (the detail keeps the full ones).
+const SHORT = { "Atlético de Madrid": "Atlético", "Rayo Vallecano": "Rayo", "Deportivo de La Coruña": "Deportivo",
+  "Racing de Santander": "Racing", "Nott'm Forest": "Forest", "Crystal Palace": "Palace" };
+
+// "[crest] Home – [crest] Away" on one line for the match list, the detail title and the bar cards; 🇪🇺 = European
+// match that week. A name that still doesn't fit ends in "…".
+export function teamsLine(home, away, crests, europe = {}, short = false) {
+  const team = (name, eu) => {
+    const shown = short && SHORT[name] ? SHORT[name] : name;
+    const title = shown !== name ? ` title="${esc(name)}"` : "";
+    return `<span class="tm"${title}>${crestImg(name, crests)}<span class="nm">${esc(shown)}${eu ? " 🇪🇺" : ""}</span></span>`;
+  };
   return `${team(home, europe.home)}<span class="sep">–</span>${team(away, europe.away)}`;
 }

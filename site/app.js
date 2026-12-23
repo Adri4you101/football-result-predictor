@@ -124,7 +124,7 @@ function listView(target = app, selected = null) {
     const r = compute(p);
     const type = p.knockout ? LABEL[p.knockout.type] : "";
     return `<a class="match${String(p.id) === selected ? " on" : ""}" href="#/${state.comp}/p/${encodeURIComponent(p.id)}">
-      <div class="row"><span class="teams">${teamsLine(p.home, p.away, state.crests, p.europe ?? {})}</span><span class="pick">${scoreText(r.best)}</span></div>
+      <div class="row"><span class="teams">${teamsLine(p.home, p.away, state.crests, p.europe ?? {}, true)}</span><span class="pick">${scoreText(r.best)}</span></div>
       ${probBar(r.prob)}
       <div class="meta">${formatDayTime(p.start_utc)}${type ? ` · ${type}` : ""}${p.lineup?.status === "confirmed" ? '<span class="tag ok">XI confirmed</span>' : ""}${p.odds ? "" : '<span class="tag">no odds</span>'}${p.draw && p.draw.level === "high" ? '<span class="tag draw">draw likely</span>' : ""}${r.split.length ? '<span class="tag split">split it</span>' : ""}</div>
     </a>`;
