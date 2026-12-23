@@ -95,3 +95,6 @@ On 932 BSD matches, over/under 1.5 / 3.5 and both-teams-to-score add almost noth
 
 ## 2026-12-23 — Both-teams-to-score in the score matrix (Adrián's call)
 When BSD gives both-teams-to-score odds, the market goals model fits P(1), P(X), P(2), P(over 2.5) and P(both score) by least squares, then the usual blend. Measured as production applies it on 932 matches: exact-score log-lik +0.0017 [+0.0001; +0.0032], points −0.001 [−0.030; +0.024], 3.6% of picks change. Adrián values the BTTS signal; the measurement says it's harmless and slightly better calibrated. Without BTTS odds (co.uk fallback) nothing changes.
+
+## 2026-12-23 — No "scores anyway" or European-fatigue adjustment
+Both measured with current-season signals on 13,563 matches (2023/24-2026/27, 13 leagues): neither predicts results beyond the market odds (`docs/research/TENDENCIES.md`).
