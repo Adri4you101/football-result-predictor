@@ -122,7 +122,7 @@ function listView() {
     const r = compute(p);
     const type = p.knockout ? LABEL[p.knockout.type] : "";
     return `<a class="match" href="#/${state.comp}/p/${encodeURIComponent(p.id)}">
-      <div class="row"><span class="teams">${esc(p.home)} – ${esc(p.away)}</span><span class="pick">${scoreText(r.best)}</span></div>
+      <div class="row"><span class="teams">${esc(p.home)}${p.europe?.home ? " 🇪🇺" : ""} – ${esc(p.away)}${p.europe?.away ? " 🇪🇺" : ""}</span><span class="pick">${scoreText(r.best)}</span></div>
       ${probBar(r.prob)}
       <div class="meta">${formatDayTime(p.start_utc)}${type ? ` · ${type}` : ""}${p.lineup?.status === "confirmed" ? '<span class="tag ok">XI confirmed</span>' : ""}${p.odds ? "" : '<span class="tag">no odds</span>'}${p.draw && p.draw.level === "high" ? '<span class="tag draw">draw likely</span>' : ""}${r.split.length ? '<span class="tag split">split it</span>' : ""}</div>
     </a>`;
@@ -217,6 +217,15 @@ function streaks(pr, venue) {
   return pr.streaks.map((s) => `<div class="streak"><span class="small">${esc(s.label)} · Scores ${num(s.gf)} · Concedes ${num(s.ga)}</span>${form(s.form)}</div>`).join("");
 }
 
+const EU_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+function europeLine(e) {
+  if (!e) return "";
+  const when = e.days_before === 0 ? "same day" : e.days_before === 1 ? "1 day before" : `${e.days_before} days before`;
+  const day = EU_DAYS[new Date(e.start_utc).getDay()];
+  const res = e.score ? ` · ${e.result === "W" ? "won" : e.result === "L" ? "lost" : "drew"} ${esc(e.score)}` : " · not played yet";
+  return `<div class="europe small">🇪🇺 ${esc(e.competition)} (${day}, ${when}): ${e.venue === "home" ? "vs" : "at"} ${esc(e.opponent)}${res}</div>`;
+}
+
 function detailView(id) {
   const p = state.data.matches.find((x) => String(x.id) === id);
   if (!p) { location.hash = `#/${state.comp}`; return; }
@@ -243,8 +252,8 @@ function detailView(id) {
       ${r.top3.map((t) => `<div class="score"><span>${scoreText(t.score)}</span><span>${pct(t.p)}</span></div>`).join("")}</section>
     <section class="sec"><div class="h">Profile</div>
       <div class="profile">
-        <div><b>${esc(p.home)}</b> at home${streaks(ph, "home")}</div>
-        <div><b>${esc(p.away)}</b> away${streaks(pa, "away")}</div>
+        <div><b>${esc(p.home)}</b> at home${europeLine(p.europe?.home)}${streaks(ph, "home")}</div>
+        <div><b>${esc(p.away)}</b> away${europeLine(p.europe?.away)}${streaks(pa, "away")}</div>
       </div></section>
     ${trialBlock(p)}
     <section class="sec"><div class="h">Your adjustments</div>${withExtraTime(p) ? '<div class="small">In knockouts the adjustments change the 90\' goals and extra time and penalties are recomputed.</div>' : ""}

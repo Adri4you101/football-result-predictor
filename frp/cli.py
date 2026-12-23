@@ -524,6 +524,12 @@ def cmd_predict() -> int:
         except Exception as e:  # each competition on its own: one failure doesn't take down the others
             failures += 1
             print(f"{comp}: ERROR {type(e).__name__}: {e} (the previous JSON is kept)")
+    try:  # context only: European matches of each team in the 7 days before (doesn't change any prediction)
+        from frp.europe_week import update as europe_week
+        paths = [OUTPUT.with_name(f"{c}.json") for c in ("laliga", "champions", "copa", "premier")]
+        print(f"Europe this week: {europe_week(paths, now)} matches with a European match nearby")
+    except Exception as e:  # not counted as a failure: the predictions are already written
+        print(f"Europe this week: ERROR {type(e).__name__}: {e}")
     try:  # phase 5: the model's last pick before each match
         from frp.alerts import read_data
         from frp.picklog import update_log

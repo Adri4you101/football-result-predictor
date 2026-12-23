@@ -4,6 +4,7 @@
 **Phase:** phase 1 (LaLiga) in production since 2026-12-07: https://adri4you101.github.io/football-result-predictor/ (daily `predictions` workflow at 06:17 UTC, with the football-data.org token).
 
 ## Done
+- 2026-12-23 — European context on the website (`frp/europe_week.py`, step at the end of `predict`): each team's Champions / Europa / Conference League match in the 7 days before (ESPN), with rival, venue, result and days before; 🇪🇺 next to the team in the list. Context only, the prediction doesn't change (`docs/research/TENDENCIES.md`).
 - 2026-12-23 — Adrián's context tendencies measured with current-season signals only (`experiments/tendencies/`, `docs/research/TENDENCIES.md`; European match dates from ESPN since 2023 cached in `data/raw/espn/europe_dates/`): "scores anyway" (scoring/conceding residual vs the odds so far this season) and "tired after Europe" (European match 1-4 days before) add nothing over the market. Not adopted.
 - 2026-12-23 — Both-teams-to-score odds (BSD) now enter the market goals model (`goal_probs`, `market_goals_params(..., p_btts)`); JSON field `goal_markets`, shown on the website. LaLiga and Copa matches with BSD odds use it.
 - 2026-12-23 — More goal markets measured against production (`experiments/fullmarket/compare.py`, `docs/research/FULL_MARKET.md`, 932 BSD matches of 2026/27): over/under 1.5 and 3.5 add nothing, both-teams-to-score +0.0018 exact-score log-lik (significant but tiny, points level), a 4th draw parameter is worse. Production unchanged; measure again at the end of the season.
