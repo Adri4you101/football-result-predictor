@@ -89,12 +89,12 @@ With so few matches, ±0.1 points per match is noise.
 
 - [x] Phase 1: LaLiga
 - [x] Phase 2: Champions League and Copa del Rey (Champions League with extra time and penalties as Kicktipp scores them; Copa at 90')
-- [ ] Phase 3: lineups + Telegram alerts
-- [ ] Phase 4: knockouts fine-tuned
-- [ ] Phase 5: prediction log and comparison
-- [ ] Phase 6: bar pool
-- [ ] Phase 7: quality
-- [ ] Phase X: match preview
+- [x] Phase 3: lineups + Telegram alerts
+- [x] Phase 4: knockouts fine-tuned (live check pending: Copa in January, Champions League in February)
+- [x] Phase 5: prediction log and comparison (calibrating the adjustment buttons with the log is pending)
+- [x] Phase 6: bar pool
+- [x] Phase 7: quality
+- [x] Phase X: match preview (key players by stats pending)
 
 Details in [`docs/PHASES.md`](docs/PHASES.md).
 
