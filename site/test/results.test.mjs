@@ -37,3 +37,11 @@ test("stat rows: 0-0 splits evenly, possession in %, Spanish decimals, junk skip
   assert.equal(statRows({ shots: ["x", 3] }), "");
   assert.equal(statRows(null), "");
 });
+
+test("verdict note: translated sentence for known verdicts, nothing for anything else (never raw data)", async () => {
+  const { verdictNote } = await import("../format.js");
+  setLang("en");
+  assert.equal(verdictNote("unlucky"), "The stats favoured our pick: bad luck, not a model error.");
+  assert.equal(verdictNote("x<img src=x onerror=alert(1)>"), "");
+  assert.equal(verdictNote(undefined), "");
+});

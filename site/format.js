@@ -144,6 +144,8 @@ export function verdictTag(v) {
   return VERDICTS.includes(v) ? `<span class="tag v-${v}">${t(`verdict_${v}`)}</span>` : "";
 }
 
+export const verdictNote = (v) => (VERDICTS.includes(v) ? t(`verdict_note_${v}`) : "");
+
 // Match stats as two-sided bars (home left, away right), in a fixed order; a stat that isn't two numbers is skipped.
 const STAT_ORDER = ["xg", "shots", "on_target", "corners", "possession"];
 export function statRows(stats) {

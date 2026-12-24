@@ -1,5 +1,5 @@
 import { matrix, finalMatrix, blend, expectedPoints } from "./calc.js";
-import { formatDayTime, formatDate, scoreText, pct, esc, previewBlock, pitchBlock, reasonText, parseRoute, selectedMatch, gamesList, crestImg, teamsLine, verdictTag, statRows } from "./format.js";
+import { formatDayTime, formatDate, scoreText, pct, esc, previewBlock, pitchBlock, reasonText, parseRoute, selectedMatch, gamesList, crestImg, teamsLine, verdictTag, verdictNote, statRows } from "./format.js";
 import { t, lang, setLang, locale, dataText, decimal } from "./i18n.js";
 
 const COMPS = {
@@ -330,15 +330,15 @@ function resultsList(target = app, selected = null) {
 function resultsDetail(id, target = app, wide = false) {
   const m = resultMatches().find((x) => resultKey(x) === id);
   if (!m) { location.hash = "#/results"; return; }
-  const when = `${m.competition} · ${formatDayTime(m.start_utc)}`;
+  const when = `${esc(m.competition)} · ${formatDayTime(m.start_utc)}`;
   if (!wide) {
     document.getElementById("title").innerHTML = `<span class="back">‹</span> ${esc(m.home)} – ${esc(m.away)}`;
-    document.getElementById("subtitle").textContent = when;
+    document.getElementById("subtitle").innerHTML = when;
   }
   target.innerHTML = `${wide ? `<div class="detail-title"><b class="teams">${teamsLine(m.home, m.away, state.crests)}</b><div class="small">${when}</div></div>` : ""}
     <section class="sec"><div class="res-score"><div><div class="small">${t("our_pick")}</div><b>${esc(m.pick)}</b></div>
       <div><div class="small">${t("result")}</div><b>${esc(m.result)}</b></div>${pointsBadge(m.points)}</div>
-      <div class="mt">${verdictTag(m.verdict)} <span class="small">${t(`verdict_note_${m.verdict}`)}</span></div></section>
+      <div class="mt">${verdictTag(m.verdict)} <span class="small">${verdictNote(m.verdict)}</span></div></section>
     <section class="sec"><div class="h">${t("our_1x2")}</div>${probBar(m.p)}</section>
     ${m.stats ? `<section class="sec"><div class="h">${t("stats")}</div><div class="stats-head"><span>${esc(m.home)}</span><span>${esc(m.away)}</span></div>${statRows(m.stats)}</section>` : ""}`;
 }
