@@ -78,3 +78,32 @@ def test_report_explains_in_plain_numbers():
 def test_factors_stay_in_bounds(current):
     d = drift.decide(_season(goals=0.6, draws=2.0), current)
     assert 0.85 <= d.goal_factor <= 1.15 and 0.85 <= d.draw_factor <= 1.15
+
+
+def test_cmd_drift_writes_config_and_telegram_only_on_change(tmp_path, monkeypatch):
+    import json
+    from datetime import datetime, timezone
+
+    from frp import cli
+    cfg, doc, res = tmp_path / "config.json", tmp_path / "DRIFT.md", tmp_path / "results.json"
+    cfg.write_text(json.dumps({"LaLiga": {"model_weight": 0.5, "xi": 0.0019}}))
+    res.write_text(json.dumps({"rounds": [{"matches": [
+        {"competition": "Champions", "result": "1-1", "p": [0.5, 0.25, 0.25]},
+        {"competition": "LaLiga", "result": "2-0", "p": [0.5, 0.25, 0.25]}]}]}))
+    sent = []
+    monkeypatch.setattr("frp.alerts.send_telegram", lambda token, chat, text, client=None: sent.append(text))
+    monkeypatch.setattr("frp.config.secret", lambda name: "x")
+    monkeypatch.setattr("frp.evaluation.predictions", lambda *a, **k: [])
+    now = datetime(2026, 12, 28, 6, 17, tzinfo=timezone.utc)
+    kw = dict(now=now, config_path=cfg, drift_doc=doc, results_path=res)
+
+    monkeypatch.setattr(drift, "season_rows", lambda preds: _season(goals=0.85))
+    assert cli.cmd_drift(telegram=True, **kw) == 0
+    laliga = json.loads(cfg.read_text())["LaLiga"]
+    assert laliga["goal_factor"] < 1.0 and laliga["model_weight"] == 0.5
+    assert len(sent) == 1 and "From today" in sent[0] and "Champions (1 matches" in sent[0]
+    assert doc.read_text().startswith("# Drift alarm") and "2026-12-28" in doc.read_text()
+
+    monkeypatch.setattr(drift, "season_rows", lambda preds: _season(goals=0.85))
+    cli.cmd_drift(telegram=True, **kw)  # same bias, same factor: nothing new to say
+    assert len(sent) == 1 and doc.read_text().count("## 2026-12-28") == 2

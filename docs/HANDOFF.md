@@ -32,6 +32,7 @@ Read this first when resuming in a new session. Talk to Adrián in Spanish; code
 
 ## Pool win probability
 - `python -m frp pool [--matches FILE] [--within-hours N] [--telegram]` reads `data/private/pool_picks.csv` (every player's pick per match, from Kicktipp screenshots; append each new round) and `data/private/pool_pairs.json`. Run it locally or, with the private repo in Actions, it goes to Telegram daily.
+- `python -m frp drift [--telegram]` (Mondays in Actions, before `predict`): drift alarm, `frp/drift.py`. Writes `docs/DRIFT.md` every time; changes `goal_factor` / `draw_factor` in `data/config.json` (LaLiga) and messages Telegram only when a repeated bias is proven. `python -m frp backtest` keeps those factors.
 
 ## Open items
 See "Next" in `docs/PROGRESS.md` and the roadmap in `docs/PHASES.md`.

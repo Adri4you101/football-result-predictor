@@ -116,3 +116,6 @@ Adrián's call: the "top scorer out / key defender out / rotation / nothing at s
 
 ## 2026-12-24 — Results tab verdicts
 A missed pick is "unlucky" when the stats favoured our side by xG ≥ 0.5 (or, without xG, shots on target ≥ 3), "model wrong" when they favoured the actual result's side by that much, "tight" otherwise; a drawn pick is unlucky when the stats were even. Starting values, for Adrián's reading only: the verdict never changes the model (that's the drift alarm's job, part 2). BSD's stats are never shown (licence); co.uk and ESPN only.
+
+## 2026-12-24 — Drift alarm: how the model corrects itself
+Adrián wants the model to learn from its misses without chasing luck. Weekly, on the season's LaLiga matches, the uncorrected production model's biases (goals, draws, home wins, points) are measured with bootstrap CIs; a factor is applied only if its bias is significant and the factor, chosen on the first two thirds of the season and halved towards 1 (the full one overshot on noisy simulated seasons), improves exact-score likelihood on the last third. Bounded to 0.85–1.15; back to 1.0 when the bias goes; < 60 matches (start of a season) → 1.0. Champions League, Copa and Premier League are only reported (few matches, no production matrices to correct). Report in `docs/DRIFT.md` (not EVALUATION.md: the backtest rewrites that one daily).

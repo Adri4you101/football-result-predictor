@@ -24,6 +24,8 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("alert", help="If the confirmed XI of a match in the next hour is out, recomputes and alerts")
     c = sub.add_parser("compare", help="Your logged picks vs the model's (phase 5)")
     c.add_argument("--telegram", action="store_true", help="send the summary to Telegram instead of printing it")
+    d = sub.add_parser("drift", help="Weekly drift alarm: corrects a repeated, proven LaLiga bias")
+    d.add_argument("--telegram", action="store_true", help="send the report to Telegram when a factor changes")
     q = sub.add_parser("pool", help="Probability of winning the pairs pool and the pair's picks (private data)")
     q.add_argument("--matches", help="JSON like site/data/*.json with the round to play (default: the website's)")
     q.add_argument("--within-hours", type=float, default=48, help="only matches starting within this many hours")
@@ -679,6 +681,61 @@ def cmd_pool(matches_file: str | None, within_hours: float, telegram: bool) -> i
     return 0
 
 
+DRIFT_DOC = Path("docs/DRIFT.md")
+
+
+def _logged_rates(results_path: Path) -> dict:
+    """Draw and home-win rates, expected (our logged 1X2) and actual, per competition other than LaLiga."""
+    try:
+        rounds = json.loads(Path(results_path).read_text()).get("rounds", [])
+    except (OSError, ValueError):
+        return {}
+    by: dict[str, list] = {}
+    for m in (m for r in rounds for m in r.get("matches", [])):
+        if m.get("competition") != "LaLiga" and m.get("p") and m.get("result"):
+            by.setdefault(m["competition"], []).append(m)
+    out = {}
+    for comp, ms in sorted(by.items()):
+        res = [tuple(int(x) for x in m["result"].split("-")) for m in ms]
+        out[comp] = {"n": len(ms), "draws_expected": sum(m["p"][1] for m in ms) / len(ms),
+                     "draws_actual": sum(a == b for a, b in res) / len(ms),
+                     "home_expected": sum(m["p"][0] for m in ms) / len(ms),
+                     "home_actual": sum(a > b for a, b in res) / len(ms)}
+    return out
+
+
+def cmd_drift(telegram: bool = False, now: datetime | None = None, config_path: Path = CONFIG,
+              drift_doc: Path = DRIFT_DOC, results_path: Path = OUTPUT.with_name("results.json")) -> int:
+    """Weekly (Mondays): docs/DRIFT.md always; data/config.json and Telegram only when a factor changes."""
+    from frp import drift, evaluation
+    from frp.config import model_config, set_drift_factors
+    now = now or datetime.now(timezone.utc)
+    today = now.date()
+    season_start = date(today.year if today.month >= 7 else today.year - 1, 7, 1)
+    current = model_config(config_path)["LaLiga"]
+    rows = drift.season_rows(evaluation.predictions(history(), since=season_start, xi=current["xi"]))
+    decision = drift.decide(rows, current)
+    text = drift.report(decision, drift.biases(rows) if rows else {}, _logged_rates(results_path), previous=current)
+    print(text)
+    if decision.changed:
+        set_drift_factors(config_path, "LaLiga", decision.goal_factor, decision.draw_factor)
+    header = ("# Drift alarm (weekly)\n\nWritten by `python -m frp drift` every Monday, newest first; the rules are in "
+              "`frp/drift.py`.\n")
+    old = drift_doc.read_text() if drift_doc.exists() else ""
+    older = old[len(header):] if old.startswith(header) else ""
+    section = f"\n## {today.isoformat()}\n\n" + "\n".join(f"{line}  " for line in text.splitlines()) + "\n"
+    drift_doc.write_text(header + section + older)
+    if telegram and decision.changed:
+        from frp.alerts import send_telegram
+        from frp.config import secret
+        token, chat = secret("TELEGRAM_BOT_TOKEN"), secret("TELEGRAM_CHAT_ID")
+        if token and chat:
+            send_telegram(token, chat, text)
+        else:
+            print("Drift: TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID missing; not sent")
+    return 0
+
+
 def cmd_alert() -> int:
     from frp import alerts
     from frp.config import secret
@@ -698,6 +755,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_alert()
     elif args.command == "compare":
         return cmd_compare(args.telegram)
+    elif args.command == "drift":
+        return cmd_drift(args.telegram)
     elif args.command == "pool":
         return cmd_pool(args.matches, args.within_hours, args.telegram)
     return 0

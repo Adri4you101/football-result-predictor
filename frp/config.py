@@ -47,3 +47,15 @@ def write_model_config(path: Path, weight: float, xi: float) -> None:
     out = {c: {"model_weight": weight, "xi": xi, **{k: v for k, v in old.get(c, {}).items() if k in DRIFT_KEYS}}
            for c in COMPETITIONS}
     path.write_text(json.dumps(out, indent=2) + "\n")
+
+
+def set_drift_factors(path: Path, competition: str, goal_factor: float, draw_factor: float) -> None:
+    """Writes the drift alarm's factors into one competition's block, keeping everything else."""
+    import json
+    path = Path(path)
+    data = json.loads(path.read_text()) if path.exists() else {}
+    if "model_weight" in data:
+        data = {c: dict(data) for c in COMPETITIONS}
+    block = data.setdefault(competition, {})
+    block["goal_factor"], block["draw_factor"] = round(goal_factor, 3), round(draw_factor, 3)
+    path.write_text(json.dumps(data, indent=2) + "\n")

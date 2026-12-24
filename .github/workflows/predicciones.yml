@@ -92,6 +92,8 @@ jobs:
         run: |
           if [ "$ALERTS" = "true" ]; then python -m frp alert; exit $?; fi
           python -m frp update; r1=$?
+          # Mondays: drift alarm (frp/drift.py) before predicting, so a new correction is used in this same run
+          if [ "$(date -u +%u)" = "1" ]; then python -m frp drift --telegram || echo "Drift: failed (not counted)"; fi
           python -m frp predict; r2=$?
           python -m frp backtest; r3=$?
           exit $(( r1 || r2 || r3 ))
@@ -132,7 +134,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ site/data/ docs/EVALUATION.md
+          git add data/ site/data/ docs/EVALUATION.md docs/DRIFT.md
           if ! git diff --cached --quiet; then
             git commit -m "data: ${{ (github.event.schedule == '*/10 9-20 * * *' || inputs.modo == 'avisos') && 'lineup update' || 'daily update' }}"
             git pull --rebase origin main
