@@ -10,7 +10,8 @@ from pathlib import Path
 
 LOG = Path("data/model_log.csv")
 FIELDS = ["competition", "id", "start_utc", "round", "home", "away", "pick", "trial_pick", "p1", "px", "p2"]
-COMPETITIONS = {"laliga": "LaLiga", "champions": "Champions", "copa": "Copa"}
+# Premier League: Boxing Day only, but its rows stay after 27 Dec (the results tab reads them).
+COMPETITIONS = {"laliga": "LaLiga", "champions": "Champions", "copa": "Copa", "premier": "Premier"}
 
 
 def _start(s: str) -> datetime:
@@ -25,7 +26,7 @@ def read_log(path: Path = LOG) -> dict[tuple[str, str], dict]:
 
 
 def rows_from(data: dict[str, dict]) -> list[dict]:
-    """One row per match of the website JSONs (keyed by file stem: laliga, champions, copa)."""
+    """One row per match of the website JSONs (keyed by file stem: laliga, champions, copa, premier)."""
     out = []
     for stem, comp in COMPETITIONS.items():
         for p in (data.get(stem) or {}).get("matches", []):
