@@ -160,3 +160,14 @@ export function statRows(stats) {
         + `<span class="sv">${show(k, a)}</span></div></div>`;
     }).join("");
 }
+
+// Results tab: "You 1-1 +3 · Model 1-2 +0 · Result 0-0" with whichever picks the match has (Adrián's only for played
+// matches). Points are numbers from our own data; anything else is left out.
+export function pickLine(m) {
+  const pts = (n) => (Number.isInteger(n) ? ` <span class="pt p${n}">+${n}</span>` : "");
+  const parts = [];
+  if (m.mine) parts.push(`${t("you")} <b>${esc(m.mine)}</b>${pts(m.mine_points)}`);
+  if (m.pick) parts.push(`${t("model")} <b>${esc(m.pick)}</b>${pts(m.points)}`);
+  parts.push(`${t("result")} <b>${esc(m.result)}</b>`);
+  return parts.join(" · ");
+}

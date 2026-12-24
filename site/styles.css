@@ -137,9 +137,18 @@ main { background: var(--card); }
 .tag.v-wrong { background: #fee2e2; color: #991b1b; }
 :root[data-theme="dark"] .tag.v-wrong { background: #3b1515; color: #fecaca; }
 .tag.v-tight { background: var(--draw); color: var(--draw-text); }
-.res-score { display: flex; align-items: center; gap: 28px; }
+.res-score { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 28px; }
 .res-score b { font-size: 26px; }
-.res-score .ptsb { margin-left: auto; font-size: 18px; padding: 6px 12px; }
+.res-score .ptsb { margin-left: 8px; vertical-align: 4px; }
+.row > .tag { flex: none; }
+.pt { font-size: 11px; font-weight: 800; padding: 0 5px; border-radius: 6px; background: var(--tab); color: var(--soft); }
+.pt.p2, .pt.p3 { background: var(--ok); color: var(--ok-text); }
+.pt.p6 { background: var(--v1); color: #fff; }
+.round > summary { cursor: pointer; list-style: none; }
+.round > summary::-webkit-details-marker { display: none; }
+.round > summary > span:first-child::before { content: "▸ "; }
+.round[open] > summary > span:first-child::before { content: "▾ "; }
+.both-line { padding: 10px 16px; font-size: 13px; font-weight: 600; background: var(--best); border-bottom: 1px solid var(--line); }
 .stats-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
 .srow { margin: 8px 0; }
 .sl { text-align: center; font-size: 12px; color: var(--soft); margin-bottom: 2px; }

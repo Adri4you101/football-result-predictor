@@ -58,9 +58,13 @@ export const STRINGS = {
     verdict_note_tight: "An even match by the stats: it could have gone either way.",
     verdict_note_miss: "Missed (no stats for this match).",
     stat_xg: "xG", stat_shots: "Shots", stat_on_target: "On target", stat_corners: "Corners", stat_possession: "Possession",
-    season_line: "Season: {pts} pts in {n} matches ({avg} per match) · {hits} results · {exact} exact",
-    empty_results: "No finished matches with a logged pick yet.", our_pick: "Our pick", result: "Result",
+   
+    empty_results: "No finished matches with a logged pick yet.", result: "Result",
     points_n: "{n} pts", week_of: "week of {date}", stats: "Match stats", our_1x2: "Our 1X2 before the match",
+    you: "You", model: "Model", your_pick: "Your pick", no_model: "No model pick (before 7 Dec)",
+    round_points: "You {mine} · Model {model}", round_points_mine: "You {mine} pts", round_points_partial: "You {mine} · Model {model} ({n} of {total})",
+    season_mine: "You: {pts} pts in {n} ({avg} per match)", season_model: "Model: {pts} pts in {n} ({avg})",
+    season_both: "On the same {n} matches: you {mine} pts, model {model} pts",
   },
   es: {
     page_title: "Porra · Predicciones", competitions: "Competiciones", loading: "Cargando…",
@@ -119,9 +123,13 @@ export const STRINGS = {
     verdict_note_tight: "Partido igualado según las estadísticas: pudo caer de cualquier lado.",
     verdict_note_miss: "Fallado (no hay estadísticas de este partido).",
     stat_xg: "xG", stat_shots: "Tiros", stat_on_target: "A puerta", stat_corners: "Córners", stat_possession: "Posesión",
-    season_line: "Temporada: {pts} pts en {n} partidos ({avg} por partido) · {hits} signos · {exact} exactos",
-    empty_results: "Todavía no hay partidos terminados con pronóstico guardado.", our_pick: "Nuestro pronóstico", result: "Resultado",
+   
+    empty_results: "Todavía no hay partidos terminados con pronóstico guardado.", result: "Resultado",
     points_n: "{n} pts", week_of: "semana del {date}", stats: "Estadísticas del partido", our_1x2: "Nuestro 1X2 antes del partido",
+    you: "Tú", model: "Modelo", your_pick: "Tu pronóstico", no_model: "Sin pronóstico del modelo (antes del 7 dic)",
+    round_points: "Tú {mine} · Modelo {model}", round_points_mine: "Tú {mine} pts", round_points_partial: "Tú {mine} · Modelo {model} ({n} de {total})",
+    season_mine: "Tú: {pts} pts en {n} ({avg} por partido)", season_model: "Modelo: {pts} pts en {n} ({avg})",
+    season_both: "En los mismos {n} partidos: tú {mine} pts, modelo {model} pts",
   },
 };
 

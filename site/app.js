@@ -1,5 +1,5 @@
 import { matrix, finalMatrix, blend, expectedPoints, adjustDraws } from "./calc.js";
-import { formatDayTime, formatDate, scoreText, pct, esc, previewBlock, pitchBlock, reasonText, parseRoute, selectedMatch, gamesList, crestImg, teamsLine, verdictTag, verdictNote, statRows } from "./format.js";
+import { formatDayTime, formatDate, scoreText, pct, esc, previewBlock, pitchBlock, reasonText, parseRoute, selectedMatch, gamesList, crestImg, teamsLine, verdictTag, verdictNote, statRows, pickLine } from "./format.js";
 import { t, lang, setLang, locale, dataText, decimal } from "./i18n.js";
 
 const COMPS = {
@@ -307,20 +307,41 @@ const dayMonth = (iso) => new Intl.DateTimeFormat(locale(), { day: "numeric", mo
 const resultsRoundLabel = (r) => `${r.competition} · ${r.round != null ? t("matchday_n", { n: r.round }) : t("week_of", { date: dayMonth(r.date) })}`;
 const pointsBadge = (n) => `<span class="ptsb p${n}">+${n}</span>`;
 
+// Rounds the user opened (kept across re-renders); the newest one starts open.
+const openRounds = new Set();
+let roundsInitialised = false;
+
 function resultsList(target = app, selected = null) {
   document.getElementById("title").textContent = t("results_title");
   const s = state.data.season;
-  document.getElementById("subtitle").textContent = s?.matches
-    ? t("season_line", { pts: s.points, n: s.matches, avg: decimal(s.per_match), hits: s.hits, exact: s.exact }) : "";
+  const model = s?.model ?? (s?.matches ? s : null);  // results.json from before Adrián's picks: the model's only
+  const sub = [];
+  if (s?.mine?.matches) sub.push(t("season_mine", { pts: s.mine.points, n: s.mine.matches, avg: decimal(s.mine.per_match) }));
+  if (model?.matches) sub.push(t("season_model", { pts: model.points, n: model.matches, avg: decimal(model.per_match) }));
+  document.getElementById("subtitle").textContent = sub.join(" · ");
   const rounds = state.data.rounds ?? [];
   if (!rounds.length) {
     target.innerHTML = `<div class="empty">${t("empty_results")}<br>${t("updated_daily")}</div>`;
     return;
   }
-  target.innerHTML = rounds.map((r) => `<div class="round-h"><span>${esc(resultsRoundLabel(r))}</span><span>${t("points_n", { n: r.points })}</span></div>`
-    + r.matches.map((m) => `<a class="match${resultKey(m) === selected ? " on" : ""}" href="#/results/p/${encodeURIComponent(resultKey(m))}">
-      <div class="row"><span class="teams">${teamsLine(m.home, m.away, state.crests, {}, true)}</span>${pointsBadge(m.points)}</div>
-      <div class="meta">${t("our_pick")} ${esc(m.pick)} → ${esc(m.result)} ${verdictTag(m.verdict)}</div></a>`).join("")).join("");
+  if (!roundsInitialised) { openRounds.add(rounds[0].key); roundsInitialised = true; }
+  const both = s?.both?.matches
+    ? `<div class="both-line">${t("season_both", { n: s.both.matches, mine: s.both.mine_points, model: s.both.model_points })}</div>` : "";
+  target.innerHTML = both + rounds.map((r) => {
+    const hasMine = r.matches.some((m) => m.mine), nModel = r.matches.filter((m) => m.pick).length, hasModel = nModel > 0;
+    const pts = hasMine && hasModel ? (nModel < r.matches.length
+      ? t("round_points_partial", { mine: r.mine_points, model: r.model_points, n: nModel, total: r.matches.length })
+      : t("round_points", { mine: r.mine_points, model: r.model_points }))
+      : hasMine ? t("round_points_mine", { mine: r.mine_points }) : t("points_n", { n: r.model_points ?? r.points });
+    const open = openRounds.has(r.key) || r.matches.some((m) => resultKey(m) === selected);
+    const rows = r.matches.map((m) => `<a class="match${resultKey(m) === selected ? " on" : ""}" href="#/results/p/${encodeURIComponent(resultKey(m))}">
+      <div class="row"><span class="teams">${teamsLine(m.home, m.away, state.crests, {}, true)}</span>${verdictTag(m.verdict)}</div>
+      <div class="meta">${pickLine(m)}</div></a>`).join("");
+    return `<details class="round" data-key="${esc(r.key)}"${open ? " open" : ""}><summary class="round-h"><span>${esc(resultsRoundLabel(r))}</span><span>${esc(pts)}</span></summary>${rows}</details>`;
+  }).join("");
+  target.querySelectorAll("details.round").forEach((d) => d.addEventListener("toggle", () => {
+    if (d.open) openRounds.add(d.dataset.key); else openRounds.delete(d.dataset.key);
+  }));
 }
 
 function resultsDetail(id, target = app, wide = false) {
@@ -331,11 +352,13 @@ function resultsDetail(id, target = app, wide = false) {
     document.getElementById("title").innerHTML = `<span class="back">‹</span> ${esc(m.home)} – ${esc(m.away)}`;
     document.getElementById("subtitle").innerHTML = when;
   }
+  const cell = (label, score, pts) => `<div><div class="small">${label}</div><b>${esc(score)}</b>${pts != null ? pointsBadge(pts) : ""}</div>`;
   target.innerHTML = `${wide ? `<div class="detail-title"><b class="teams">${teamsLine(m.home, m.away, state.crests)}</b><div class="small">${when}</div></div>` : ""}
-    <section class="sec"><div class="res-score"><div><div class="small">${t("our_pick")}</div><b>${esc(m.pick)}</b></div>
-      <div><div class="small">${t("result")}</div><b>${esc(m.result)}</b></div>${pointsBadge(m.points)}</div>
-      <div class="mt">${verdictTag(m.verdict)} <span class="small">${verdictNote(m.verdict)}</span></div></section>
-    <section class="sec"><div class="h">${t("our_1x2")}</div>${probBar(m.p)}</section>
+    <section class="sec"><div class="res-score">${m.mine ? cell(t("your_pick"), m.mine, m.mine_points) : ""}${
+      m.pick ? cell(t("model"), m.pick, m.points) : ""}${cell(t("result"), m.result, null)}</div>
+      ${m.pick ? `<div class="mt">${verdictTag(m.verdict)} <span class="small">${verdictNote(m.verdict)}</span></div>`
+        : `<div class="small mt">${t("no_model")}</div>`}</section>
+    ${m.p ? `<section class="sec"><div class="h">${t("our_1x2")}</div>${probBar(m.p)}</section>` : ""}
     ${m.stats ? `<section class="sec"><div class="h">${t("stats")}</div><div class="stats-head"><span>${esc(m.home)}</span><span>${esc(m.away)}</span></div>${statRows(m.stats)}</section>` : ""}`;
 }
 

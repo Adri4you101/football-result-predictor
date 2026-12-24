@@ -45,3 +45,18 @@ test("verdict note: translated sentence for known verdicts, nothing for anything
   assert.equal(verdictNote("x<img src=x onerror=alert(1)>"), "");
   assert.equal(verdictNote(undefined), "");
 });
+
+test("pick line: you and model with their points, then the result; whichever exist; escaped", async () => {
+  const { pickLine } = await import("../format.js");
+  setLang("en");
+  assert.equal(pickLine({ mine: "1-1", mine_points: 3, pick: "1-2", points: 0, result: "0-0" }),
+    'You <b>1-1</b> <span class="pt p3">+3</span> · Model <b>1-2</b> <span class="pt p0">+0</span> · Result <b>0-0</b>');
+  assert.equal(pickLine({ mine: "2-0", mine_points: 2, pick: null, points: null, result: "1-0" }),
+    'You <b>2-0</b> <span class="pt p2">+2</span> · Result <b>1-0</b>');
+  assert.equal(pickLine({ pick: "1-0", points: 6, result: "1-0" }), 'Model <b>1-0</b> <span class="pt p6">+6</span> · Result <b>1-0</b>');
+  assert.match(pickLine({ mine: "<i>", mine_points: 0, result: "0-0" }), /&lt;i&gt;/);
+  assert.doesNotMatch(pickLine({ mine: "1-0", mine_points: "6 onerror", result: "1-0" }), /onerror/);
+  setLang("es");
+  assert.match(pickLine({ mine: "1-1", mine_points: 3, pick: "1-2", points: 0, result: "0-0" }), /^Tú .* · Modelo .* · Resultado <b>0-0<\/b>$/);
+  setLang("en");
+});
