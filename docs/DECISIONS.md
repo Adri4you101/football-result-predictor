@@ -113,3 +113,6 @@ Adrián asked to combine everything. Odds + Dixon-Coles + recent form (×0.9/wee
 
 ## 2026-12-23 — No manual adjustment buttons
 Adrián's call: the "top scorer out / key defender out / rotation / nothing at stake" buttons are gone. Their factors were provisional and never calibrated, and the odds (100% of LaLiga and Premier League picks with goal odds) already price absences, rotations and motivation, refreshed when the XI is confirmed. Matches without odds (some Champions League and Copa ones) lose the manual lever; bring it back for those only if he misses it.
+
+## 2026-12-24 — Results tab verdicts
+A missed pick is "unlucky" when the stats favoured our side by xG ≥ 0.5 (or, without xG, shots on target ≥ 3), "model wrong" when they favoured the actual result's side by that much, "tight" otherwise; a drawn pick is unlucky when the stats were even. Starting values, for Adrián's reading only: the verdict never changes the model (that's the drift alarm's job, part 2). BSD's stats are never shown (licence); co.uk and ESPN only.
