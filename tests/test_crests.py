@@ -78,3 +78,9 @@ def test_a_league_that_fails_does_not_stop_the_rest(tmp_path):
 
     have, missing = crests.update([path], tmp_path / "crests", fetch=fetch, download=lambda url: PNG)
     assert (have, missing) == (1, ["Betis"])
+
+
+def test_names_on_site_reads_the_results_tab(tmp_path):
+    path = tmp_path / "results.json"
+    path.write_text(json.dumps({"rounds": [{"matches": [{"home": "Zamora CF", "away": "Betis"}]}]}))
+    assert crests.names_on_site([path]) == {"Zamora CF", "Betis"}

@@ -562,7 +562,7 @@ def cmd_predict() -> int:
         print(f"Europe this week: ERROR {type(e).__name__}: {e}")
     try:  # website only: crests of the teams and their streaks' opponents (ESPN logos, downloaded once)
         from frp.crests import update as crests
-        have, missing = crests(paths, OUTPUT.with_name("crests"))
+        have, missing = crests([*paths, OUTPUT.with_name("results.json")], OUTPUT.with_name("crests"))
         print(f"Crests: {have} teams" + (f", none for {', '.join(missing)}" if missing else ""))
     except Exception as e:
         print(f"Crests: ERROR {type(e).__name__}: {e}")

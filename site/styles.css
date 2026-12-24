@@ -126,3 +126,25 @@ main { background: var(--card); }
 .more { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--accent); }
 /* dark theme: many crests are dark (Tottenham, Newcastle, Real Sociedad…): a light disc behind every crest */
 :root[data-theme="dark"] img.crest { background: #e9eeea; border-radius: 50%; padding: 2px; }
+
+/* Results tab */
+.round-h { display: flex; justify-content: space-between; padding: 14px 16px 6px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--soft); background: var(--page); border-bottom: 1px solid var(--line); }
+.ptsb { flex: none; min-width: 34px; text-align: center; font-weight: 800; font-size: 14px; padding: 3px 8px; border-radius: 8px; background: var(--tab); color: var(--soft); }
+.ptsb.p2, .ptsb.p3 { background: var(--ok); color: var(--ok-text); }
+.ptsb.p6 { background: var(--v1); color: #fff; }
+.tag.v-exact, .tag.v-hit { background: var(--ok); color: var(--ok-text); }
+.tag.v-unlucky { background: var(--split); color: var(--split-text); }
+.tag.v-wrong { background: #fee2e2; color: #991b1b; }
+:root[data-theme="dark"] .tag.v-wrong { background: #3b1515; color: #fecaca; }
+.tag.v-tight { background: var(--draw); color: var(--draw-text); }
+.res-score { display: flex; align-items: center; gap: 28px; }
+.res-score b { font-size: 26px; }
+.res-score .ptsb { margin-left: auto; font-size: 18px; padding: 6px 12px; }
+.stats-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.srow { margin: 8px 0; }
+.sl { text-align: center; font-size: 12px; color: var(--soft); margin-bottom: 2px; }
+.sline { display: flex; align-items: center; gap: 10px; }
+.sv { flex: none; width: 36px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sbar { flex: 1; display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--tab); }
+.sh { background: var(--v1); }
+.sa { background: var(--soft); opacity: .55; }

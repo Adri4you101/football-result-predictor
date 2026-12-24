@@ -1,4 +1,4 @@
-import { t, lang, locale } from "./i18n.js";
+import { t, lang, locale, decimal } from "./i18n.js";
 
 const ZONE = "Europe/Madrid";
 
@@ -136,4 +136,25 @@ export function teamsLine(home, away, crests, europe = {}, short = false) {
     return `<span class="tm"${title}>${crestImg(name, crests)}<span class="nm">${esc(shown)}${eu ? " 🇪🇺" : ""}</span></span>`;
   };
   return `${team(home, europe.home)}<span class="sep">–</span>${team(away, europe.away)}`;
+}
+
+// Results tab: the verdict of a finished match (frp/results.py): exact, hit, unlucky, wrong, tight or miss.
+const VERDICTS = ["exact", "hit", "unlucky", "wrong", "tight", "miss"];
+export function verdictTag(v) {
+  return VERDICTS.includes(v) ? `<span class="tag v-${v}">${t(`verdict_${v}`)}</span>` : "";
+}
+
+// Match stats as two-sided bars (home left, away right), in a fixed order; a stat that isn't two numbers is skipped.
+const STAT_ORDER = ["xg", "shots", "on_target", "corners", "possession"];
+export function statRows(stats) {
+  if (!stats) return "";
+  const show = (k, v) => (k === "xg" ? decimal(v.toFixed(1)) : k === "possession" ? `${Math.round(v)}%` : String(v));
+  return STAT_ORDER.filter((k) => Array.isArray(stats[k]) && stats[k].every((v) => typeof v === "number" && Number.isFinite(v)))
+    .map((k) => {
+      const [h, a] = stats[k];
+      const wh = h + a > 0 ? (h / (h + a)) * 100 : 50;
+      return `<div class="srow"><div class="sl">${t(`stat_${k}`)}</div><div class="sline"><span class="sv">${show(k, h)}</span>`
+        + `<div class="sbar"><div class="sh" data-w="${wh}"></div><div class="sa" data-w="${100 - wh}"></div></div>`
+        + `<span class="sv">${show(k, a)}</span></div></div>`;
+    }).join("");
 }

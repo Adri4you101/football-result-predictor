@@ -1,5 +1,5 @@
 import { matrix, finalMatrix, blend, expectedPoints } from "./calc.js";
-import { formatDayTime, formatDate, scoreText, pct, esc, previewBlock, pitchBlock, reasonText, parseRoute, selectedMatch, gamesList, crestImg, teamsLine } from "./format.js";
+import { formatDayTime, formatDate, scoreText, pct, esc, previewBlock, pitchBlock, reasonText, parseRoute, selectedMatch, gamesList, crestImg, teamsLine, verdictTag, statRows } from "./format.js";
 import { t, lang, setLang, locale, dataText, decimal } from "./i18n.js";
 
 const COMPS = {
@@ -7,6 +7,7 @@ const COMPS = {
   champions: { name: "Champions", file: "data/champions.json" },
   copa: { name: "Copa", file: "data/copa.json" },
   bar: { file: "data/bar.json" },
+  results: { file: "data/results.json" },
   // One-off: Premier League Boxing Day matchday (pool round). The tab disappears by itself after the last match.
   premier: { name: "Premier", file: "data/premier.json", until: "2026-12-28T00:00:00Z" },
 };
@@ -58,7 +59,8 @@ const roundLabel = (type) => (type && type !== "league" ? t(`ko_${type}`) : "");
 
 const shortDate = (iso) => new Intl.DateTimeFormat(locale(), { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Madrid" }).format(new Date(`${iso}T12:00:00Z`));
 
-const listTitle = () => (state.comp === "bar" ? t("bar_pool") : t("matchday_title", { comp: COMPS[state.comp].name }));
+const listTitle = () => (state.comp === "bar" ? t("bar_pool") : state.comp === "results" ? t("results_title")
+  : t("matchday_title", { comp: COMPS[state.comp].name }));
 
 function barView() {
   const d = state.data;
@@ -302,7 +304,47 @@ const saveComp = (c) => save("comp", c);
 // 2026-12-23-desktop-layout-design.md). Below, one column as on the phone.
 const WIDE = window.matchMedia("(min-width: 900px)");
 
+// Results tab (frp/results.py): rounds of finished matches, our pick frozen at kick-off against the result.
+const resultKey = (m) => `${m.competition}:${m.id}`;
+const resultMatches = () => (state.data.rounds ?? []).flatMap((r) => r.matches);
+const dayMonth = (iso) => new Intl.DateTimeFormat(locale(), { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
+const resultsRoundLabel = (r) => `${r.competition} · ${r.round != null ? t("matchday_n", { n: r.round }) : t("week_of", { date: dayMonth(r.date) })}`;
+const pointsBadge = (n) => `<span class="ptsb p${n}">+${n}</span>`;
+
+function resultsList(target = app, selected = null) {
+  document.getElementById("title").textContent = t("results_title");
+  const s = state.data.season;
+  document.getElementById("subtitle").textContent = s?.matches
+    ? t("season_line", { pts: s.points, n: s.matches, avg: decimal(s.per_match), hits: s.hits, exact: s.exact }) : "";
+  const rounds = state.data.rounds ?? [];
+  if (!rounds.length) {
+    target.innerHTML = `<div class="empty">${t("empty_results")}<br>${t("updated_daily")}</div>`;
+    return;
+  }
+  target.innerHTML = rounds.map((r) => `<div class="round-h"><span>${esc(resultsRoundLabel(r))}</span><span>${t("points_n", { n: r.points })}</span></div>`
+    + r.matches.map((m) => `<a class="match${resultKey(m) === selected ? " on" : ""}" href="#/results/p/${encodeURIComponent(resultKey(m))}">
+      <div class="row"><span class="teams">${teamsLine(m.home, m.away, state.crests, {}, true)}</span>${pointsBadge(m.points)}</div>
+      <div class="meta">${t("our_pick")} ${esc(m.pick)} → ${esc(m.result)} ${verdictTag(m.verdict)}</div></a>`).join("")).join("");
+}
+
+function resultsDetail(id, target = app, wide = false) {
+  const m = resultMatches().find((x) => resultKey(x) === id);
+  if (!m) { location.hash = "#/results"; return; }
+  const when = `${m.competition} · ${formatDayTime(m.start_utc)}`;
+  if (!wide) {
+    document.getElementById("title").innerHTML = `<span class="back">‹</span> ${esc(m.home)} – ${esc(m.away)}`;
+    document.getElementById("subtitle").textContent = when;
+  }
+  target.innerHTML = `${wide ? `<div class="detail-title"><b class="teams">${teamsLine(m.home, m.away, state.crests)}</b><div class="small">${when}</div></div>` : ""}
+    <section class="sec"><div class="res-score"><div><div class="small">${t("our_pick")}</div><b>${esc(m.pick)}</b></div>
+      <div><div class="small">${t("result")}</div><b>${esc(m.result)}</b></div>${pointsBadge(m.points)}</div>
+      <div class="mt">${verdictTag(m.verdict)} <span class="small">${t(`verdict_note_${m.verdict}`)}</span></div></section>
+    <section class="sec"><div class="h">${t("our_1x2")}</div>${probBar(m.p)}</section>
+    ${m.stats ? `<section class="sec"><div class="h">${t("stats")}</div><div class="stats-head"><span>${esc(m.home)}</span><span>${esc(m.away)}</span></div>${statRows(m.stats)}</section>` : ""}`;
+}
+
 function render(id) {
+  if (state.comp === "results") return renderResults(id);
   const matches = state.data.matches ?? [];
   const wide = WIDE.matches && state.comp !== "bar" && matches.length > 0;
   const selected = selectedMatch(id ?? null, matches, wide);
@@ -317,6 +359,25 @@ function render(id) {
     detailView(selected);
   } else {
     listView();
+  }
+  applyWidths();
+}
+
+function renderResults(id) {
+  const items = resultMatches().map((m) => ({ id: resultKey(m) }));
+  const wide = WIDE.matches && items.length > 0;
+  const selected = selectedMatch(id ?? null, items, wide);
+  app.classList.toggle("split", wide);
+  if (wide) {
+    const keep = app.querySelector(".list-pane")?.scrollTop ?? 0;
+    app.innerHTML = '<div class="list-pane"></div><div class="detail-pane"></div>';
+    resultsList(app.querySelector(".list-pane"), selected);
+    resultsDetail(selected, app.querySelector(".detail-pane"), true);
+    app.querySelector(".list-pane").scrollTop = keep;
+  } else if (selected) {
+    resultsDetail(selected);
+  } else {
+    resultsList();
   }
   applyWidths();
 }
@@ -364,6 +425,7 @@ const themeButton = document.getElementById("theme");
 function paintHeader() {
   document.title = t("page_title");
   document.getElementById("tabs").setAttribute("aria-label", t("competitions"));
+  document.querySelector('.tab[data-comp="results"]').textContent = t("tab_results");
   const dark = root.dataset.theme === "dark";
   langButton.textContent = t("other_lang");
   themeButton.textContent = dark ? "☀️" : "🌙";

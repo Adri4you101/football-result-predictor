@@ -33,7 +33,7 @@ def names_on_site(paths) -> set[str]:
             data = json.loads(Path(path).read_text())
         except (OSError, ValueError):
             continue
-        for p in data.get("matches", []):
+        for p in data.get("matches", []) + [m for r in data.get("rounds", []) for m in r.get("matches", [])]:
             names |= {p.get("home"), p.get("away")}
             for side in ("home", "away"):
                 for s in ((p.get("profile") or {}).get(side) or {}).get("streaks") or []:
