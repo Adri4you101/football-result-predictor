@@ -1,4 +1,4 @@
-import { matrix, finalMatrix, blend, expectedPoints } from "./calc.js";
+import { matrix, finalMatrix, blend, expectedPoints, adjustDraws } from "./calc.js";
 import { formatDayTime, formatDate, scoreText, pct, esc, previewBlock, pitchBlock, reasonText, parseRoute, selectedMatch, gamesList, crestImg, teamsLine, verdictTag, verdictNote, statRows } from "./format.js";
 import { t, lang, setLang, locale, dataText, decimal } from "./i18n.js";
 
@@ -25,11 +25,6 @@ const withExtraTime = (p) => p.knockout?.extra_time !== null && p.knockout?.extr
 // Mirror of frp.model.knockout: in the Champions League league phase, 90' draws are multiplied by 0.6.
 const CHAMPIONS_LEAGUE_PHASE_DRAW_FACTOR = 0.6;
 
-function adjustDraws(m, factor) {
-  const a = m.map((row, i) => row.map((v, j) => (i === j ? v * factor : v)));
-  const s = a.flat().reduce((x, y) => x + y, 0);
-  return a.map((row) => row.map((v) => v / s));
-}
 
 const parse = (s) => s.split("-").map(Number);
 const num = (v) => (v == null ? "–" : decimal(v));
@@ -247,6 +242,7 @@ function matchMatrix(p, lh, la) {
   let m90 = matrix(lh, la, p.rho);
   if (state.comp === "champions" && p.knockout?.type === "league") m90 = adjustDraws(m90, CHAMPIONS_LEAGUE_PHASE_DRAW_FACTOR);
   m90 = blend(m90, implied(p.odds), p.model_weight);
+  if (p.draw_factor) m90 = adjustDraws(m90, p.draw_factor);  // drift alarm's correction (frp/drift.py), as in Python
   return withExtraTime(p) ? finalMatrix(m90, lh, la, p.knockout.extra_time) : m90;
 }
 

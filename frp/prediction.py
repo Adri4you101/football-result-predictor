@@ -100,8 +100,11 @@ def _previous(m: np.ndarray) -> dict:
 
 
 def _entry(id_, start_utc, home, away, matchday, m90, lh, la, rho, odds, model_weight, hist,
-           extra_time=None, knockout=None, scored_after="90", goal_odds=None, with_draw=True) -> dict:
-    from frp.model.knockout import final_matrix
+           extra_time=None, knockout=None, scored_after="90", goal_odds=None, with_draw=True,
+           goal_factor=1.0, draw_factor=1.0) -> dict:
+    """goal_factor / draw_factor: the drift alarm's corrections (frp/drift.py, LaLiga only): λ × goal_factor before
+    the blend, draws × draw_factor after it (the website's matchMatrix does the same)."""
+    from frp.model.knockout import adjust_draws, final_matrix
     p_market = implied_probs(*odds) if odds else None
     # With over/under 2.5 odds the goals come from the market ("1X2 + over/under 2.5": better exact-score
     # likelihood than the Dixon-Coles blend in every season, docs/research/ASIAN_HANDICAP.md). The website rebuilds
@@ -113,7 +116,12 @@ def _entry(id_, start_utc, home, away, matchday, m90, lh, la, rho, odds, model_w
         previous = _previous(blend(m90, p_market, model_weight))
         lh, la, rho = market
         m90 = matrix(lh, la, rho)
+    if goal_factor != 1.0:
+        lh, la = lh * goal_factor, la * goal_factor
+        m90 = matrix(lh, la, rho)
     m = blend(m90, p_market, model_weight)  # odds = 1X2 at 90'
+    if draw_factor != 1.0:
+        m = adjust_draws(m, draw_factor)
     m_90 = m
     if extra_time:
         m = final_matrix(m, *extra_time)
@@ -124,8 +132,9 @@ def _entry(id_, start_utc, home, away, matchday, m90, lh, la, rho, odds, model_w
     model_prob = prob_1x2(m)
     # The 1X2 shown is the odds' one (better calibrated, see MODELS.md), unless there can be extra time:
     # then the odds (at 90') are no use for the result after penalties.
-    prob = p_market if (p_market and not extra_time) else model_prob
-    return {
+    # (with a draw correction the odds' draw probability is known to be off: show the corrected matrix's)
+    prob = p_market if (p_market and not extra_time and draw_factor == 1.0) else model_prob
+    out = {
         "id": id_,
         "start_utc": _iso(start_utc),
         "home": home,
@@ -150,10 +159,14 @@ def _entry(id_, start_utc, home, away, matchday, m90, lh, la, rho, odds, model_w
         "goal_markets": (["over/under 2.5"] + (["both teams to score"] if p_btts is not None else [])) if market else [],
         "trial": previous,
     }
+    if draw_factor != 1.0:
+        out["draw_factor"] = draw_factor
+    return out
 
 
 def predict(model: DCModel, matches: list[Match], odds: dict, model_weight: float,
-            history: pd.DataFrame, now: datetime | None = None, goal_odds: dict | None = None) -> dict:
+            history: pd.DataFrame, now: datetime | None = None, goal_odds: dict | None = None,
+            goal_factor: float = 1.0, draw_factor: float = 1.0) -> dict:
     now = now or datetime.now(timezone.utc)
     hist = history.sort_values("date", kind="stable")
     out = []
@@ -161,7 +174,8 @@ def predict(model: DCModel, matches: list[Match], odds: dict, model_weight: floa
         lh, la = lambdas(model, p.home, p.away)
         out.append(_entry(p.id, p.start_utc, p.home, p.away, p.matchday, matrix(lh, la, model.rho),
                           lh, la, model.rho, odds.get((p.home, p.away)), model_weight, hist,
-                          goal_odds=(goal_odds or {}).get((p.home, p.away))))
+                          goal_odds=(goal_odds or {}).get((p.home, p.away)),
+                          goal_factor=goal_factor, draw_factor=draw_factor))
     return {"updated": _iso(now), "competition": "LaLiga", "matches": out}
 
 

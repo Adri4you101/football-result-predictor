@@ -287,7 +287,8 @@ def cmd_backtest() -> None:
     selection, test = split(preds, EVALUATION_CUTOFF)
     weight, sel_results = choose_weight(selection)
     # Champions/Copa: ESPN doesn't keep historical odds, so they inherit LaLiga's weight
-    CONFIG.write_text(json.dumps({c: {"model_weight": weight, "xi": xi} for c in ("LaLiga", *ESPN_START)}, indent=2) + "\n")
+    from frp.config import write_model_config
+    write_model_config(CONFIG, weight, xi)  # keeps the drift alarm's factors
     today = datetime.now(timezone.utc).date().isoformat()
     lines = [
         "# Model evaluation (LaLiga)",
@@ -426,7 +427,8 @@ def _predict_laliga(now, hist, cfg) -> int:
     _LALIGA_ODDS.update(odds)
     _LALIGA_GOAL_ODDS.clear()
     _LALIGA_GOAL_ODDS.update(goal_odds)
-    data = predict(model, matches, odds, cfg["model_weight"], hist, now=now, goal_odds=goal_odds)
+    data = predict(model, matches, odds, cfg["model_weight"], hist, now=now, goal_odds=goal_odds,
+                   goal_factor=cfg.get("goal_factor", 1.0), draw_factor=cfg.get("draw_factor", 1.0))
     _add_previews(data)
     _set_lineups(data, ctx, "co.uk")
     _add_news(data)

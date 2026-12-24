@@ -84,3 +84,18 @@ test("partnerScore: next best with the same tendency (same as Python)", () => {
   for (const [i, j] of [[1, 0], [2, 1], [2, 0], [3, 1], [3, 0]]) m[i][j] = 0.16;
   assert.deepEqual(partnerScore(m).score, [2, 0]);
 });
+
+test("adjustDraws: same as Python's adjust_draws, and the drift draw factor gives Python's pick", async () => {
+  const { adjustDraws } = await import("../calc.js");
+  const m = adjustDraws(matrix(1.4, 1.1, -0.05), 1.1);
+  // frp.model.knockout.adjust_draws(matrix(1.4, 1.1, -0.05), 1.1)
+  assert.ok(Math.abs(m[1][1] - 0.1420418626) < 1e-9 && Math.abs(m[2][1] - 0.0860859774) < 1e-9);
+  // frp.prediction._entry(..., odds (2.0, 3.4, 3.8), weight 0.5, draw_factor=1.25): best 1-1, 1.44 pts, X 32.56%
+  const inv = [1 / 2.0, 1 / 3.4, 1 / 3.8];
+  const s = inv[0] + inv[1] + inv[2];
+  const m90 = adjustDraws(blend(matrix(1.4, 1.1, -0.05), inv.map((v) => v / s), 0.5), 1.25);
+  const best = bestPrediction(m90);
+  assert.deepEqual(best.score, [1, 1]);
+  assert.ok(Math.abs(best.expectedPoints - 1.44) < 0.005);
+  assert.ok(Math.abs(prob1x2(m90)[1] - 0.3256) < 0.0001);
+});

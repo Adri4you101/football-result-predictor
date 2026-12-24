@@ -102,7 +102,7 @@ def test_config_old_format(tmp_path):
     path = tmp_path / "config.json"
     path.write_text(json.dumps({"model_weight": 0.4, "xi": 0.002}))
     c = model_config(path)
-    assert c["LaLiga"] == {"model_weight": 0.4, "xi": 0.002}
+    assert c["LaLiga"] == {"model_weight": 0.4, "xi": 0.002, "goal_factor": 1.0, "draw_factor": 1.0}
     assert c["Champions"]["model_weight"] == 0.4 and c["Copa"]["model_weight"] == 0.4
     assert model_config(tmp_path / "does_not_exist.json")["LaLiga"]["model_weight"] == 0.5
 

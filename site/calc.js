@@ -154,3 +154,10 @@ export function finalMatrix(m90, lh, la, d, max = 15) {
   }
   return normalize(out);
 }
+
+// Mirror of frp.model.knockout.adjust_draws: draws × factor, renormalised (Champions League league phase; drift alarm).
+export function adjustDraws(m, factor) {
+  const a = m.map((row, i) => row.map((v, j) => (i === j ? v * factor : v)));
+  const s = a.flat().reduce((x, y) => x + y, 0);
+  return a.map((row) => row.map((v) => v / s));
+}

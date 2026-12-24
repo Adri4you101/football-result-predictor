@@ -229,3 +229,27 @@ def test_copa_uses_goal_odds_champions_does_not(context):
     league = _em("c", 16, "B", "C", "league-phase", odds=(2.0, 3.4, 3.6))
     p = predict_espn(model, [league], [league], 0.5, df, "Champions", now=NOW, goal_odds=goals)["matches"][0]
     assert p["goals_source"] == "model" and p["trial"] is None
+
+
+def _factor_entry(goal_factor=1.0, draw_factor=1.0, goal_odds=None):
+    import pandas as pd
+
+    from frp.model.dixon_coles import matrix
+    from frp.prediction import _entry
+    hist = pd.DataFrame({"date": pd.to_datetime(["2026-11-01"]), "home": ["A"], "away": ["B"],
+                         "home_goals": [1], "away_goals": [0]})
+    return _entry("x", NOW, "A", "B", 17, matrix(1.4, 1.1, -0.05), 1.4, 1.1, -0.05, (2.0, 3.4, 3.8), 0.5, hist,
+                  goal_odds=goal_odds, goal_factor=goal_factor, draw_factor=draw_factor)
+
+
+def test_entry_applies_goal_and_draw_factors():
+    from frp.prediction import _entry  # noqa: F401
+    base = _factor_entry()
+    assert "draw_factor" not in base and base == _factor_entry(1.0, 1.0)
+    more = _factor_entry(goal_factor=1.1)
+    assert more["lambda"]["home"] == round(1.4 * 1.1, 3) and more["lambda"]["away"] == round(1.1 * 1.1, 3)
+    draws = _factor_entry(draw_factor=1.1)
+    assert draws["draw_factor"] == 1.1 and draws["prob"]["X"] > base["prob"]["X"]
+    market = _factor_entry(goal_odds=(1.9, 1.9))
+    market_more = _factor_entry(goal_factor=1.1, goal_odds=(1.9, 1.9))
+    assert abs(market_more["lambda"]["home"] - market["lambda"]["home"] * 1.1) < 0.002

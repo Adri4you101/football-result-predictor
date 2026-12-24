@@ -22,7 +22,9 @@ def secret(name: str) -> str | None:
 
 
 COMPETITIONS = ("LaLiga", "Champions", "Copa")
-_DEFAULTS = {"model_weight": 0.5, "xi": 0.0019}
+# goal_factor / draw_factor: the drift alarm's corrections (frp/drift.py), per competition and never inherited
+DRIFT_KEYS = ("goal_factor", "draw_factor")
+_DEFAULTS = {"model_weight": 0.5, "xi": 0.0019, "goal_factor": 1.0, "draw_factor": 1.0}
 
 
 def model_config(path: Path) -> dict[str, dict]:
@@ -31,5 +33,17 @@ def model_config(path: Path) -> dict[str, dict]:
     data = json.loads(Path(path).read_text()) if Path(path).exists() else {}
     if "model_weight" in data:
         data = {c: dict(data) for c in COMPETITIONS}
-    base = data.get("LaLiga", _DEFAULTS)
+    base = {k: v for k, v in data.get("LaLiga", {}).items() if k not in DRIFT_KEYS}
     return {c: {**_DEFAULTS, **base, **data.get(c, {})} for c in COMPETITIONS}
+
+
+def write_model_config(path: Path, weight: float, xi: float) -> None:
+    """The backtest's choice (weight, ξ) for every competition, keeping each one's drift factors."""
+    import json
+    path = Path(path)
+    old = json.loads(path.read_text()) if path.exists() else {}
+    if "model_weight" in old:  # old single-block format: no factors in it
+        old = {}
+    out = {c: {"model_weight": weight, "xi": xi, **{k: v for k, v in old.get(c, {}).items() if k in DRIFT_KEYS}}
+           for c in COMPETITIONS}
+    path.write_text(json.dumps(out, indent=2) + "\n")
