@@ -107,7 +107,8 @@ def test_build_joins_and_totals():
     copa = out["rounds"][1]["matches"][0]
     assert copa["result"] == "1-1" and copa["points"] == 0  # Kicktipp scores the Copa at 90'
     assert copa["stats"] == {"shots": [12, 9]} and copa["p"] == [0.5, 0.25, 0.25]
-    assert out["season"] == {"matches": 3, "points": 6, "per_match": 2.0, "hits": 1, "exact": 1}
+    assert {k: out["season"][k] for k in ("matches", "points", "per_match", "hits", "exact")} == {
+        "matches": 3, "points": 6, "per_match": 2.0, "hits": 1, "exact": 1}
 
 
 def test_a_couk_match_is_paired_only_near_its_date():
@@ -126,7 +127,7 @@ def test_update_writes_site_json(tmp_path):
     (raw / "SP1_2627.csv").write_bytes(b"\xef\xbb\xbf" + CSV.encode("latin-1"))
     espn_dir = raw / "espn"
     (espn_dir / "Champions").mkdir(parents=True)
-    shutil.copy("data/raw/espn/Champions/20251022.json", espn_dir / "Champions" / "20251022.json")
+    shutil.copy("data/raw/espn/Champions/20261209.json", espn_dir / "Champions" / "20261209.json")
     from frp.sources.espn import load
     cl = next(m for m in load(espn_dir / "Champions") if m.finished)
     log = tmp_path / "model_log.csv"
@@ -139,7 +140,7 @@ def test_update_writes_site_json(tmp_path):
         calls.append(url)
         return _summary()
     out, cache = tmp_path / "site" / "results.json", tmp_path / "summary_stats.json"
-    kw = dict(log_path=log, raw=raw, espn_dir=espn_dir, cache_path=cache, fetch=fetch)
+    kw = dict(log_path=log, raw=raw, espn_dir=espn_dir, cache_path=cache, fetch=fetch, mine_path=tmp_path / "none.csv")
     assert results.update(out, datetime(2026, 12, 24, tzinfo=timezone.utc), **kw) == 2
     data = json.loads(out.read_text())
     assert data["updated"] == "2026-12-24T00:00:00Z" and data["season"]["matches"] == 2
@@ -147,3 +148,74 @@ def test_update_writes_site_json(tmp_path):
                                                      "possession": [71.4, 28.6]}}
     results.update(out, datetime(2026, 12, 24, tzinfo=timezone.utc), **kw)
     assert len(calls) == 1  # cached: ESPN is asked once per match
+
+
+# ---- Adrián's picks (played matches only) ----
+NOW = datetime(2026, 12, 24, 10, tzinfo=timezone.utc)
+SEASON = date(2026, 7, 1)
+
+
+def _cl(id_, day, home, away, hg, ag, status="FT", rnd="league-phase"):
+    return EspnMatch(id=id_, competition="Champions", start_utc=datetime(2026, 9, day, 19, tzinfo=timezone.utc) if day < 31
+                     else datetime(2026, 10, day - 30, 19, tzinfo=timezone.utc),
+                     home=home, away=away, round=rnd, leg=None, neutral=False, status=status,
+                     home_goals=hg, away_goals=ag, home_penalties=None, away_penalties=None, odds=None)
+
+
+def _mine(comp, md, home, away, pick):
+    return {"competition": comp, "matchday": md, "home": home, "away": away, "pick": pick}
+
+
+COUK = {("Atlético de Madrid", "Sevilla"): [{"date": date(2025, 10, 5), "score": (0, 3), "stats": {}},  # last season
+                                            {"date": date(2026, 12, 20), "score": (2, 0), "stats": {"xg": [1.9, 0.4]}}],
+        ("Betis", "Celta"): [{"date": date(2026, 8, 16), "score": (1, 1), "stats": {}}]}
+
+
+def test_read_mine(tmp_path):
+    path = tmp_path / "my_predictions.csv"
+    path.write_text("competition,matchday,home,away,result,prediction,points,note\n"
+                    "LaLiga,1,Real Betis,Celta Vigo,1-1,2-1,0,gut feeling\nChampions,2,Bayern Munich,Slavia Prague,3-5,3-0,0,\n")
+    assert results.read_mine(path) == [_mine("LaLiga", 1, "Betis", "Celta", "2-1"),
+                                       _mine("Champions", 2, "Bayern Munich", "Slavia Prague", "3-0")]
+    assert results.read_mine(tmp_path / "missing.csv") == []
+
+
+def test_my_picks_only_for_finished_matches():
+    mine = [_mine("LaLiga", 1, "Betis", "Celta", "2-1"),               # played: kept
+            _mine("LaLiga", 18, "Rayo Vallecano", "Getafe", "1-0"),     # not played yet: never published
+            _mine("Champions", 3, "Arsenal", "Lille", "2-0")]           # no finished ESPN match: dropped
+    espn = {"9": _cl("9", 30, "Arsenal", "Lille", None, None, status="SCHEDULED")}
+    out = results.build([], COUK, espn, lambda *a: None, mine=mine, now=NOW, season_start=SEASON)
+    ms = [m for r in out["rounds"] for m in r["matches"]]
+    assert [(m["home"], m["mine"], m["result"], m["mine_points"], m["pick"]) for m in ms] == [
+        ("Betis", "2-1", "1-1", 0, None)]
+    assert "note" not in str(out) and "gut" not in str(out)
+
+
+def test_a_match_with_both_picks_is_one_entry_and_last_season_is_ignored():
+    log = [_row("LaLiga", "1", "2026-12-20T20:00:00Z", "17", "Atlético de Madrid", "Sevilla", "2-1")]
+    mine = [_mine("LaLiga", 17, "Atlético de Madrid", "Sevilla", "2-0")]
+    out = results.build(log, COUK, {}, lambda *a: None, mine=mine, now=NOW, season_start=SEASON)
+    (r,) = out["rounds"]
+    (m,) = r["matches"]
+    assert (m["mine"], m["mine_points"], m["pick"], m["points"], m["result"]) == ("2-0", 6, "2-1", 2, "2-0")
+    assert (r["mine_points"], r["model_points"], r["round"]) == (6, 2, 17)
+    assert out["season"]["both"] == {"matches": 1, "mine_points": 6, "model_points": 2}
+
+
+def test_champions_matchday_is_the_rank_of_the_week():
+    espn = {"1": _cl("1", 16, "Arsenal", "Lille", 2, 0), "2": _cl("2", 17, "Betis", "Como", 1, 1),
+            "3": _cl("3", 30, "Lille", "Betis", 0, 1)}
+    mine = [_mine("Champions", None, "Arsenal", "Lille", "1-0"), _mine("Champions", None, "Betis", "Como", "1-1"),
+            _mine("Champions", None, "Lille", "Betis", "1-1")]
+    out = results.build([], {}, espn, lambda *a: None, mine=mine, now=NOW, season_start=SEASON)
+    assert [(r["key"], len(r["matches"])) for r in out["rounds"]] == [("Champions · 2", 1), ("Champions · 1", 2)]
+
+
+def test_season_totals_mine_model_and_same_matches():
+    log = [_row("LaLiga", "1", "2026-12-20T20:00:00Z", "17", "Atlético de Madrid", "Sevilla", "2-1")]
+    mine = [_mine("LaLiga", 17, "Atlético de Madrid", "Sevilla", "1-0"), _mine("LaLiga", 1, "Betis", "Celta", "1-1")]
+    s = results.build(log, COUK, {}, lambda *a: None, mine=mine, now=NOW, season_start=SEASON)["season"]
+    assert s["mine"] == {"matches": 2, "points": 8, "per_match": 4.0, "hits": 2, "exact": 1}  # 1-0 vs 2-0 = 2; 1-1 = 6
+    assert s["model"] == {"matches": 1, "points": 2, "per_match": 2.0, "hits": 1, "exact": 0}
+    assert s["both"] == {"matches": 1, "mine_points": 2, "model_points": 2}

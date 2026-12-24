@@ -8,7 +8,7 @@ Never BSD's (its licence doesn't allow showing them). Writes `site/data/results.
 """
 import json
 import math
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from frp.kicktipp import points
@@ -139,48 +139,139 @@ def _actual(row: dict, couk: dict, espn: dict[str, EspnMatch], stats_for) -> tup
     return c["score"], (c["stats"] or None)
 
 
-def _round_key(row: dict) -> tuple[str, int | None]:
-    if row["competition"] not in ESPN_LEAGUES and str(row.get("round", "")).isdigit():
-        return f"{row['competition']} · {int(row['round'])}", int(row["round"])
-    d = _start(row["start_utc"]).date()
-    return f"{row['competition']} · {(d - timedelta(days=d.weekday())).isoformat()}", None
+def read_mine(path: Path) -> list[dict]:
+    """Adrián's picks (private CSV: competition, matchday, home, away, result, prediction, points, note).
+    Only what's needed is kept; the note never leaves this function. Missing file → []."""
+    import csv
+    path = Path(path)
+    if not path.exists():
+        return []
+    out = []
+    with open(path, newline="") as f:
+        for r in csv.DictReader(f):
+            comp, pick = (r.get("competition") or "").strip(), (r.get("prediction") or "").strip()
+            if not comp or not pick:
+                continue
+            home, away = r["home"].strip(), r["away"].strip()
+            if comp == "LaLiga":
+                try:
+                    home, away = normalize(home), normalize(away)
+                except UnknownTeam:
+                    continue
+            md = (r.get("matchday") or "").strip()
+            out.append({"competition": comp, "matchday": int(md) if md.isdigit() else None, "home": home,
+                        "away": away, "pick": pick})
+    return out
 
 
-def build(log_rows, couk: dict, espn: dict[str, EspnMatch], stats_for) -> dict:
-    rounds: dict[str, dict] = {}
-    for row in sorted(log_rows, key=lambda r: (r["start_utc"], r["competition"], r["id"])):
+def _iso(dt: datetime) -> str:
+    return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _monday(d: date) -> date:
+    return d - timedelta(days=d.weekday())
+
+
+def _summary(pts: list[int]) -> dict:
+    total = sum(pts)
+    return {"matches": len(pts), "points": total, "per_match": round(total / len(pts), 2) if pts else None,
+            "hits": sum(p > 0 for p in pts), "exact": sum(p == 6 for p in pts)}
+
+
+def build(log_rows, couk: dict, espn: dict[str, EspnMatch], stats_for, mine=(), now: datetime | None = None,
+          season_start: date | None = None) -> dict:
+    """One entry per finished match of the season with a model pick (the log) and/or a pick of Adrián's. His picks
+    are published only for matches found finished in our sources and kicked off before `now`."""
+    now = now or datetime.now(timezone.utc)
+    season_start = season_start or date(now.year if now.month >= 7 else now.year - 1, 7, 1)
+    entries: dict[tuple, dict] = {}
+
+    def entry(comp, home, away, start_utc, actual, stats, id_, espn_match=None):
+        key = (comp, home, away)
+        if key not in entries:
+            entries[key] = {"id": id_, "competition": comp, "start_utc": start_utc, "home": home, "away": away,
+                            "mine": None, "mine_points": None, "pick": None, "points": None, "verdict": None,
+                            "p": None, "result": f"{actual[0]}-{actual[1]}", "stats": stats, "_actual": actual,
+                            "_espn": espn_match, "_matchday": None}
+        return entries[key]
+
+    for row in log_rows:
+        if _start(row["start_utc"]).date() < season_start:
+            continue
         got = _actual(row, couk, espn, stats_for)
         if got is None:
             continue
         actual, stats = got
+        e = entry(row["competition"], row["home"], row["away"], row["start_utc"], actual, stats, row["id"],
+                  espn.get(row["id"]))
         pick = tuple(int(x) for x in row["pick"].split("-"))
-        key, number = _round_key(row)
-        r = rounds.setdefault(key, {"key": key, "competition": row["competition"], "round": number,
-                                    "date": row["start_utc"][:10], "points": 0, "matches": []})
-        pts = points(pick, actual)
-        r["points"] += pts
-        r["matches"].append({"id": row["id"], "competition": row["competition"], "start_utc": row["start_utc"],
-                             "home": row["home"], "away": row["away"], "pick": row["pick"],
-                             "result": f"{actual[0]}-{actual[1]}", "points": pts,
-                             "verdict": verdict(pick, actual, stats),
-                             "p": [float(row[k]) for k in ("p1", "px", "p2")], "stats": stats})
-    ordered = sorted(rounds.values(), key=lambda r: max(m["start_utc"] for m in r["matches"]), reverse=True)
-    matches = [m for r in ordered for m in r["matches"]]
-    total = sum(m["points"] for m in matches)
-    season = {"matches": len(matches), "points": total,
-              "per_match": round(total / len(matches), 2) if matches else None,
-              "hits": sum(m["points"] > 0 for m in matches), "exact": sum(m["points"] == 6 for m in matches)}
-    return {"rounds": ordered, "season": season}
+        e.update(pick=row["pick"], points=points(pick, actual), verdict=verdict(pick, actual, stats),
+                 p=[float(row[k]) for k in ("p1", "px", "p2")])
+        if str(row.get("round", "")).isdigit():
+            e["_matchday"] = int(row["round"])
 
+    finished = {(m.competition, m.home, m.away): m for m in espn.values()
+                if m.finished and m.start_utc.date() >= season_start and m.start_utc < now}
+    for r in mine:
+        comp, home, away = r["competition"], r["home"], r["away"]
+        if comp in ESPN_LEAGUES:
+            m = finished.get((comp, home, away))
+            score = kicktipp_result(m) if m else None
+            if not score:
+                continue  # guard: not a finished match in our sources
+            e = entry(comp, home, away, _iso(m.start_utc), tuple(score), stats_for(m.id, comp), m.id, m)
+        else:
+            played = [c for c in couk.get((home, away), []) if season_start <= c["date"] < now.date()]
+            if not played:
+                continue  # guard: not played (or not in the source yet)
+            c = played[-1]
+            e = entry(comp, home, away, f"{c['date'].isoformat()}T12:00:00Z", c["score"], c["stats"] or None,
+                      f"{comp}-{home}-{away}")
+        pick = tuple(int(x) for x in r["pick"].split("-"))
+        e.update(mine=r["pick"], mine_points=points(pick, e["_actual"]))
+        if r["matchday"] is not None and comp not in ESPN_LEAGUES:
+            e["_matchday"] = r["matchday"]
+
+    # Champions League league phase: matchday = rank of the ISO week among the season's league-phase weeks
+    weeks = sorted({_monday(m.start_utc.date()) for m in espn.values()
+                    if m.competition == "Champions" and m.round == "league-phase" and m.start_utc.date() >= season_start})
+    rounds: dict[str, dict] = {}
+    for e in sorted(entries.values(), key=lambda e: (e["start_utc"], e["competition"], e["home"])):
+        m = e.pop("_espn")
+        day = _start(e["start_utc"]).date()
+        number = e.pop("_matchday")
+        if e["competition"] == "Champions" and m is not None and m.round == "league-phase":
+            number = weeks.index(_monday(m.start_utc.date())) + 1
+        if number is not None:
+            key = f"{e['competition']} · {number}"
+        else:
+            key = f"{e['competition']} · {_monday(day).isoformat()}"
+        e.pop("_actual")
+        r = rounds.setdefault(key, {"key": key, "competition": e["competition"], "round": number,
+                                    "date": e["start_utc"][:10], "matches": []})
+        r["matches"].append(e)
+    ordered = sorted(rounds.values(), key=lambda r: max(m["start_utc"] for m in r["matches"]), reverse=True)
+    for r in ordered:
+        r["model_points"] = sum(m["points"] or 0 for m in r["matches"])
+        r["mine_points"] = sum(m["mine_points"] or 0 for m in r["matches"])
+        r["points"] = r["model_points"]
+    ms = [m for r in ordered for m in r["matches"]]
+    model = _summary([m["points"] for m in ms if m["points"] is not None])
+    both = [m for m in ms if m["points"] is not None and m["mine_points"] is not None]
+    season = {**model, "model": model, "mine": _summary([m["mine_points"] for m in ms if m["mine_points"] is not None]),
+              "both": {"matches": len(both), "mine_points": sum(m["mine_points"] for m in both),
+                       "model_points": sum(m["points"] for m in both)}}
+    return {"rounds": ordered, "season": season}
 
 LOG = Path("data/model_log.csv")
 RAW = Path("data/raw")
 ESPN = RAW / "espn"
 CACHE = ESPN / "summary_stats.json"
+MINE = Path("data/private/my_predictions.csv")  # private repo checkout (gitignored); absent → model picks only
 
 
 def update(out: Path, now: datetime, log_path: Path = LOG, raw: Path = RAW, espn_dir: Path = ESPN,
-           cache_path: Path = CACHE, fetch=_fetch) -> int:
+           cache_path: Path = CACHE, fetch=_fetch, mine_path: Path = MINE) -> int:
     """Rebuilds `out` (site/data/results.json) from the log; returns how many matches it holds."""
     from frp.picklog import read_log
     from frp.prediction import write_json_atomic
@@ -193,8 +284,9 @@ def update(out: Path, now: datetime, log_path: Path = LOG, raw: Path = RAW, espn
     except (OSError, ValueError):
         cache = {}
     before = dict(cache)
-    data = build(read_log(log_path).values(), couk, espn, lambda event_id, comp: espn_stats(event_id, comp, cache, fetch))
+    data = build(read_log(log_path).values(), couk, espn, lambda event_id, comp: espn_stats(event_id, comp, cache, fetch),
+                 mine=read_mine(mine_path), now=now)
     if cache != before:
         write_json_atomic(dict(sorted(cache.items())), Path(cache_path))
     write_json_atomic({"updated": now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), **data}, Path(out))
-    return data["season"]["matches"]
+    return len([m for r in data["rounds"] for m in r["matches"]])
