@@ -18,6 +18,15 @@ def _no_real_europe_week(request, monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _no_real_results(request, monkeypatch):
+    """`predict` ends by rebuilding the real site/data/results.json (and asking ESPN for stats): never in tests."""
+    if request.module.__name__.endswith("test_results"):
+        return
+    import frp.results as res
+    monkeypatch.setattr(res, "update", lambda *a, **k: 0)
+
+
+@pytest.fixture(autouse=True)
 def _no_real_crests(request, monkeypatch):
     """`predict` ends by downloading the crests of the real website's teams: never in tests."""
     if request.module.__name__.endswith("test_crests"):

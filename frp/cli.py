@@ -566,6 +566,11 @@ def cmd_predict() -> int:
         print(f"Crests: {have} teams" + (f", none for {', '.join(missing)}" if missing else ""))
     except Exception as e:
         print(f"Crests: ERROR {type(e).__name__}: {e}")
+    try:  # website only: each logged pick against the result, with the match stats (results tab)
+        from frp.results import update as results
+        print(f"Results: {results(OUTPUT.with_name('results.json'), now)} matches")
+    except Exception as e:
+        print(f"Results: ERROR {type(e).__name__}: {e}")
     try:  # phase 5: the model's last pick before each match
         from frp.alerts import read_data
         from frp.picklog import update_log

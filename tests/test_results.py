@@ -114,3 +114,36 @@ def test_a_couk_match_is_paired_only_near_its_date():
     log = [_row("LaLiga", "1", "2026-12-20T20:00:00Z", "17", "Atlético de Madrid", "Sevilla", "2-0")]
     far = {("Atlético de Madrid", "Sevilla"): [{"date": date(2026, 9, 1), "score": (0, 0), "stats": {}}]}
     assert results.build(log, far, {}, lambda *a: None)["rounds"] == []
+
+
+def test_update_writes_site_json(tmp_path):
+    import json
+    import shutil
+
+    from frp.picklog import write_log
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    (raw / "SP1_2627.csv").write_bytes(b"\xef\xbb\xbf" + CSV.encode("latin-1"))
+    espn_dir = raw / "espn"
+    (espn_dir / "Champions").mkdir(parents=True)
+    shutil.copy("data/raw/espn/Champions/20251022.json", espn_dir / "Champions" / "20251022.json")
+    from frp.sources.espn import load
+    cl = next(m for m in load(espn_dir / "Champions") if m.finished)
+    log = tmp_path / "model_log.csv"
+    rows = [_row("LaLiga", "1", "2026-12-20T20:00:00Z", "17", "Atlético de Madrid", "Sevilla", "2-0"),
+            _row("Champions", cl.id, cl.start_utc.strftime("%Y-%m-%dT%H:%M:%SZ"), "", cl.home, cl.away, "1-1")]
+    write_log({(r["competition"], r["id"]): r for r in rows}, log)
+    calls = []
+
+    def fetch(url):
+        calls.append(url)
+        return _summary()
+    out, cache = tmp_path / "site" / "results.json", tmp_path / "summary_stats.json"
+    kw = dict(log_path=log, raw=raw, espn_dir=espn_dir, cache_path=cache, fetch=fetch)
+    assert results.update(out, datetime(2026, 12, 24, tzinfo=timezone.utc), **kw) == 2
+    data = json.loads(out.read_text())
+    assert data["updated"] == "2026-12-24T00:00:00Z" and data["season"]["matches"] == 2
+    assert json.loads(cache.read_text()) == {cl.id: {"shots": [23, 7], "on_target": [9, 5], "corners": [13, 1],
+                                                     "possession": [71.4, 28.6]}}
+    results.update(out, datetime(2026, 12, 24, tzinfo=timezone.utc), **kw)
+    assert len(calls) == 1  # cached: ESPN is asked once per match

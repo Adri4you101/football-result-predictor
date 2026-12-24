@@ -8,7 +8,7 @@ Never BSD's (its licence doesn't allow showing them). Writes `site/data/results.
 """
 import json
 import math
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from frp.kicktipp import points
@@ -171,3 +171,30 @@ def build(log_rows, couk: dict, espn: dict[str, EspnMatch], stats_for) -> dict:
               "per_match": round(total / len(matches), 2) if matches else None,
               "hits": sum(m["points"] > 0 for m in matches), "exact": sum(m["points"] == 6 for m in matches)}
     return {"rounds": ordered, "season": season}
+
+
+LOG = Path("data/model_log.csv")
+RAW = Path("data/raw")
+ESPN = RAW / "espn"
+CACHE = ESPN / "summary_stats.json"
+
+
+def update(out: Path, now: datetime, log_path: Path = LOG, raw: Path = RAW, espn_dir: Path = ESPN,
+           cache_path: Path = CACHE, fetch=_fetch) -> int:
+    """Rebuilds `out` (site/data/results.json) from the log; returns how many matches it holds."""
+    from frp.picklog import read_log
+    from frp.prediction import write_json_atomic
+    from frp.sources.espn import load
+    couk = couk_results(sorted(Path(raw).glob("SP1_*.csv")))
+    couk.update(couk_results(sorted((Path(raw) / "europe").glob("E0_*.csv")), normalizer=str.strip))
+    espn = {m.id: m for comp in ESPN_LEAGUES if (Path(espn_dir) / comp).exists() for m in load(Path(espn_dir) / comp)}
+    try:
+        cache = json.loads(Path(cache_path).read_text())
+    except (OSError, ValueError):
+        cache = {}
+    before = dict(cache)
+    data = build(read_log(log_path).values(), couk, espn, lambda event_id, comp: espn_stats(event_id, comp, cache, fetch))
+    if cache != before:
+        write_json_atomic(dict(sorted(cache.items())), Path(cache_path))
+    write_json_atomic({"updated": now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), **data}, Path(out))
+    return data["season"]["matches"]

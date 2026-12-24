@@ -1,0 +1,1927 @@
+{
+ "updated": "2026-12-24T09:52:04Z",
+ "rounds": [
+  {
+   "key": "LaLiga · 17",
+   "competition": "LaLiga",
+   "round": 17,
+   "date": "2026-12-19",
+   "points": 24,
+   "matches": [
+    {
+     "id": "564797",
+     "competition": "LaLiga",
+     "start_utc": "2026-12-19T13:00:00Z",
+     "home": "Sevilla",
+     "away": "Racing de Santander",
+     "pick": "2-1",
+     "result": "4-0",
+     "points": 2,
+     "verdict": "hit",
+     "p": [
+      0.6457,
+      0.1964,
+      0.1579
+     ],
+     "stats": {
+      "xg": [
+       3.56,
+       0.68
+      ],
+      "shots": [
+       23,
+       11
+      ],
+      "on_target": [
+       10,
+       3
+      ],
+      "corners": [
+       6,
+       2
+      ]
+     }
+    },
+    {
+     "id": "564791",
+     "competition": "LaLiga",
+     "start_utc": "2026-12-19T15:15:00Z",
+     "home": "Valencia",
+     "away": "Espanyol",
+     "pick": "1-0",
+     "result": "0-2",
+     "points": 0,
+     "verdict": "tight",
+     "p": [
+      0.4359,
+      0.2879,
+      0.2762
+     ],
+     "stats": {
+      "xg": [
+       0.87,
+       0.89
+      ],
+      "shots": [
+       14,
+       13
+      ],
+      "on_target": [
+       4,
+       6
+      ],
+      "corners": [
+       7,
+       7
+      ]
+     }
+    },
+    {
+     "id": "564792",
+     "competition": "LaLiga",
+     "start_utc": "2026-12-19T17:30:00Z",
+     "home": "Osasuna",
+     "away": "Villarreal",
+     "pick": "1-2",
+     "result": "1-3",
+     "points": 2,
+     "verdict": "hit",
+     "p": [
+      0.2927,
+      0.2648,
+      0.4425
+     ],
+     "stats": {
+      "xg": [
+       2.1,
+       2.28
+      ],
+      "shots": [
+       15,
+       15
+      ],
+      "on_target": [
+       6,
+       6
+      ],
+      "corners": [
+       3,
+       5
+      ]
+     }
+    },
+    {
+     "id": "564793",
+     "competition": "LaLiga",
+     "start_utc": "2026-12-19T20:00:00Z",
+     "home": "Barcelona",
+     "away": "Real Sociedad",
+     "pick": "3-1",
+     "result": "3-0",
+     "points": 2,
+     "verdict": "hit",
+     "p": [
+      0.833,
+      0.1006,
+      0.0664
+     ],
+     "stats": {
+      "xg": [
+       3.05,
+       0.94
+      ],
+      "shots": [
+       20,
+       11
+      ],
+      "on_target": [
+       7,
+       4
+      ],
+      "corners": [
+       6,
+       4
+      ]
+     }
+    },
+    {
+     "id": "564795",
+     "competition": "LaLiga",
+     "start_utc": "2026-12-20T13:00:00Z",
+     "home": "Rayo Vallecano",
+     "away": "Málaga",
+     "pick": "1-0",
+     "result": "3-2",
+     "points": 3,
+     "verdict": "hit",
+     "p": [
+      0.6205,
+      0.2163,
+      0.1632
+     ],
+     "stats": {
+      "xg": [
+       1.52,
+       2.16
+      ],
+      "shots": [
+       17,
+       17
+      ],
+      "on_target": [
+       8,
+       4
+      ],
+      "corners": [
+       12,
+       7
+      ]
+     }
+    },
+    {
+     "id": "564794",
+     "competition": "LaLiga",
+     "start_utc": "2026-12-20T15:15:00Z",
+     "home": "Celta",
+     "away": "Atlético de Madrid",
+     "pick": "0-1",
+     "result": "0-2",
+     "points": 2,
+     "verdict": "hit",
+     "p": [
+      0.2432,
+      0.2825,
+      0.4743
+     ],
+     "stats": {
+      "xg": [
+       0.58,
+       0.96
+      ],
+      "shots": [
+       13,
+       17
+      ],
+      "on_target": [
+       3,
+       6
+      ],
+      "corners": [
+       6,
+       8
+      ]
+     }
+    },
+    {
+     "id": "564789",
+     "competition": "LaLiga",
+     "start_utc": "2026-12-20T17:30:00Z",
+     "home": "Getafe",
+     "away": "Levante",
+     "pick": "1-0",
+     "result": "1-0",
+     "points": 6,
+     "verdict": "exact",
+     "p": [
+      0.4041,
+      0.305,
+      0.2909
+     ],
+     "stats": {
+      "xg": [
+       1.45,
+       0.19
+      ],
+      "shots": [
+       16,
+       5
+      ],
+      "on_target": [
+       2,
+       2
+      ],
+      "corners": [
+       4,
+       2
+      ]
+     }
+    },
+    {
+     "id": "564790",
+     "competition": "LaLiga",
+     "start_utc": "2026-12-20T17:30:00Z",
+     "home": "Alavés",
+     "away": "Elche",
+     "pick": "1-0",
+     "result": "2-0",
+     "points": 2,
+     "verdict": "hit",
+     "p": [
+      0.531,
+      0.2604,
+      0.2086
+     ],
+     "stats": {
+      "xg": [
+       2.86,
+       0.35
+      ],
+      "shots": [
+       18,
+       7
+      ],
+      "on_target": [
+       7,
+       2
+      ],
+      "corners": [
+       6,
+       1
+      ]
+     }
+    },
+    {
+     "id": "564796",
+     "competition": "LaLiga",
+     "start_utc": "2026-12-20T20:00:00Z",
+     "home": "Deportivo de La Coruña",
+     "away": "Real Madrid",
+     "pick": "0-1",
+     "result": "0-3",
+     "points": 2,
+     "verdict": "hit",
+     "p": [
+      0.0793,
+      0.1315,
+      0.7892
+     ],
+     "stats": {
+      "xg": [
+       0.79,
+       3.31
+      ],
+      "shots": [
+       14,
+       14
+      ],
+      "on_target": [
+       7,
+       6
+      ],
+      "corners": [
+       4,
+       6
+      ]
+     }
+    },
+    {
+     "id": "564788",
+     "competition": "LaLiga",
+     "start_utc": "2026-12-21T20:00:00Z",
+     "home": "Athletic Club",
+     "away": "Betis",
+     "pick": "1-0",
+     "result": "2-1",
+     "points": 3,
+     "verdict": "hit",
+     "p": [
+      0.496,
+      0.25,
+      0.254
+     ],
+     "stats": {
+      "xg": [
+       2.23,
+       1.83
+      ],
+      "shots": [
+       18,
+       11
+      ],
+      "on_target": [
+       4,
+       4
+      ],
+      "corners": [
+       5,
+       3
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "Copa · 2026-12-14",
+   "competition": "Copa",
+   "round": null,
+   "date": "2026-12-15",
+   "points": 38,
+   "matches": [
+    {
+     "id": "401938071",
+     "competition": "Copa",
+     "start_utc": "2026-12-15T18:00:00Z",
+     "home": "Zamora CF",
+     "away": "Betis",
+     "pick": "0-1",
+     "result": "0-3",
+     "points": 2,
+     "verdict": "hit",
+     "p": [
+      0.1271,
+      0.19,
+      0.6829
+     ],
+     "stats": {
+      "shots": [
+       16,
+       13
+      ],
+      "on_target": [
+       3,
+       5
+      ],
+      "corners": [
+       8,
+       5
+      ],
+      "possession": [
+       42.1,
+       57.9
+      ]
+     }
+    },
+    {
+     "id": "401938086",
+     "competition": "Copa",
+     "start_utc": "2026-12-15T18:00:00Z",
+     "home": "CE Europa",
+     "away": "Málaga",
+     "pick": "1-2",
+     "result": "1-0",
+     "points": 0,
+     "verdict": "tight",
+     "p": [
+      0.3095,
+      0.2698,
+      0.4207
+     ],
+     "stats": {
+      "shots": [
+       20,
+       14
+      ],
+      "on_target": [
+       5,
+       3
+      ],
+      "corners": [
+       6,
+       5
+      ],
+      "possession": [
+       47.1,
+       52.9
+      ]
+     }
+    },
+    {
+     "id": "401938072",
+     "competition": "Copa",
+     "start_utc": "2026-12-15T20:00:00Z",
+     "home": "FC Cartagena",
+     "away": "Sevilla",
+     "pick": "1-2",
+     "result": "1-1",
+     "points": 0,
+     "verdict": "unlucky",
+     "p": [
+      0.191,
+      0.2179,
+      0.5911
+     ],
+     "stats": {
+      "shots": [
+       17,
+       31
+      ],
+      "on_target": [
+       5,
+       12
+      ],
+      "corners": [
+       4,
+       7
+      ],
+      "possession": [
+       41.4,
+       58.6
+      ]
+     }
+    },
+    {
+     "id": "401938080",
+     "competition": "Copa",
+     "start_utc": "2026-12-15T20:00:00Z",
+     "home": "Real Zaragoza",
+     "away": "Barcelona",
+     "pick": "0-3",
+     "result": "0-3",
+     "points": 6,
+     "verdict": "exact",
+     "p": [
+      0.0534,
+      0.0889,
+      0.8577
+     ],
+     "stats": {
+      "shots": [
+       14,
+       9
+      ],
+      "on_target": [
+       3,
+       6
+      ],
+      "corners": [
+       7,
+       5
+      ],
+      "possession": [
+       34.3,
+       65.7
+      ]
+     }
+    },
+    {
+     "id": "401938087",
+     "competition": "Copa",
+     "start_utc": "2026-12-15T20:00:00Z",
+     "home": "Antequera CF",
+     "away": "Villarreal",
+     "pick": "1-2",
+     "result": "1-1",
+     "points": 0,
+     "verdict": "tight",
+     "p": [
+      0.1166,
+      0.1696,
+      0.7138
+     ],
+     "stats": {
+      "shots": [
+       16,
+       22
+      ],
+      "on_target": [
+       5,
+       6
+      ],
+      "corners": [
+       6,
+       5
+      ],
+      "possession": [
+       37.7,
+       62.3
+      ]
+     }
+    },
+    {
+     "id": "401938082",
+     "competition": "Copa",
+     "start_utc": "2026-12-16T18:00:00Z",
+     "home": "Reus FC Reddis",
+     "away": "Real Sociedad",
+     "pick": "1-2",
+     "result": "1-2",
+     "points": 6,
+     "verdict": "exact",
+     "p": [
+      0.1,
+      0.1541,
+      0.7459
+     ],
+     "stats": {
+      "shots": [
+       7,
+       21
+      ],
+      "on_target": [
+       2,
+       6
+      ],
+      "corners": [
+       3,
+       5
+      ],
+      "possession": [
+       44.1,
+       55.9
+      ]
+     }
+    },
+    {
+     "id": "401938085",
+     "competition": "Copa",
+     "start_utc": "2026-12-16T18:00:00Z",
+     "home": "Girona",
+     "away": "Alavés",
+     "pick": "2-1",
+     "result": "0-3",
+     "points": 0,
+     "verdict": "tight",
+     "p": [
+      0.3412,
+      0.2708,
+      0.388
+     ],
+     "stats": {
+      "shots": [
+       5,
+       13
+      ],
+      "on_target": [
+       3,
+       5
+      ],
+      "corners": [
+       3,
+       0
+      ],
+      "possession": [
+       49.4,
+       50.6
+      ]
+     }
+    },
+    {
+     "id": "401938088",
+     "competition": "Copa",
+     "start_utc": "2026-12-16T18:00:00Z",
+     "home": "Castellón",
+     "away": "Albacete",
+     "pick": "2-1",
+     "result": "3-1",
+     "points": 2,
+     "verdict": "hit",
+     "p": [
+      0.602,
+      0.2218,
+      0.1762
+     ],
+     "stats": {
+      "shots": [
+       10,
+       14
+      ],
+      "on_target": [
+       6,
+       2
+      ],
+      "corners": [
+       6,
+       8
+      ],
+      "possession": [
+       45.4,
+       54.6
+      ]
+     }
+    },
+    {
+     "id": "401938067",
+     "competition": "Copa",
+     "start_utc": "2026-12-16T20:00:00Z",
+     "home": "Rayo Majadahonda",
+     "away": "Osasuna",
+     "pick": "0-1",
+     "result": "2-1",
+     "points": 0,
+     "verdict": "tight",
+     "p": [
+      0.2046,
+      0.2476,
+      0.5478
+     ],
+     "stats": {
+      "shots": [
+       6,
+       21
+      ],
+      "on_target": [
+       2,
+       4
+      ],
+      "corners": [
+       3,
+       6
+      ],
+      "possession": [
+       33.3,
+       66.7
+      ]
+     }
+    },
+    {
+     "id": "401938069",
+     "competition": "Copa",
+     "start_utc": "2026-12-16T20:00:00Z",
+     "home": "Sant Andreu",
+     "away": "Valencia",
+     "pick": "0-1",
+     "result": "1-2",
+     "points": 3,
+     "verdict": "hit",
+     "p": [
+      0.2114,
+      0.2541,
+      0.5345
+     ],
+     "stats": {
+      "shots": [
+       19,
+       16
+      ],
+      "on_target": [
+       6,
+       6
+      ],
+      "corners": [
+       5,
+       7
+      ],
+      "possession": [
+       40.0,
+       60.0
+      ]
+     }
+    },
+    {
+     "id": "401938081",
+     "competition": "Copa",
+     "start_utc": "2026-12-16T20:00:00Z",
+     "home": "Arosa",
+     "away": "Atlético de Madrid",
+     "pick": "0-2",
+     "result": "0-5",
+     "points": 2,
+     "verdict": "hit",
+     "p": [
+      0.043,
+      0.0879,
+      0.8691
+     ],
+     "stats": {
+      "shots": [
+       7,
+       20
+      ],
+      "on_target": [
+       1,
+       10
+      ],
+      "corners": [
+       3,
+       4
+      ],
+      "possession": [
+       36.4,
+       63.6
+      ]
+     }
+    },
+    {
+     "id": "401938084",
+     "competition": "Copa",
+     "start_utc": "2026-12-16T20:00:00Z",
+     "home": "Mirandés",
+     "away": "Deportivo de La Coruña",
+     "pick": "1-2",
+     "result": "1-2",
+     "points": 6,
+     "verdict": "exact",
+     "p": [
+      0.2398,
+      0.2585,
+      0.5017
+     ],
+     "stats": {
+      "shots": [
+       11,
+       19
+      ],
+      "on_target": [
+       6,
+       8
+      ],
+      "corners": [
+       6,
+       6
+      ],
+      "possession": [
+       48.9,
+       51.1
+      ]
+     }
+    },
+    {
+     "id": "401938068",
+     "competition": "Copa",
+     "start_utc": "2026-12-17T18:00:00Z",
+     "home": "Cádiz",
+     "away": "Sporting Gijón",
+     "pick": "1-1",
+     "result": "1-1",
+     "points": 6,
+     "verdict": "exact",
+     "p": [
+      0.3574,
+      0.2893,
+      0.3533
+     ],
+     "stats": {
+      "shots": [
+       15,
+       26
+      ],
+      "on_target": [
+       5,
+       10
+      ],
+      "corners": [
+       8,
+       7
+      ],
+      "possession": [
+       37.4,
+       62.6
+      ]
+     }
+    },
+    {
+     "id": "401938073",
+     "competition": "Copa",
+     "start_utc": "2026-12-17T18:00:00Z",
+     "home": "FC Andorra",
+     "away": "Tenerife",
+     "pick": "2-1",
+     "result": "1-1",
+     "points": 0,
+     "verdict": "unlucky",
+     "p": [
+      0.507,
+      0.2705,
+      0.2225
+     ],
+     "stats": {
+      "shots": [
+       26,
+       9
+      ],
+      "on_target": [
+       8,
+       2
+      ],
+      "corners": [
+       10,
+       4
+      ],
+      "possession": [
+       63.2,
+       36.8
+      ]
+     }
+    },
+    {
+     "id": "401938070",
+     "competition": "Copa",
+     "start_utc": "2026-12-17T20:00:00Z",
+     "home": "Granada",
+     "away": "Athletic Club",
+     "pick": "1-2",
+     "result": "0-6",
+     "points": 2,
+     "verdict": "hit",
+     "p": [
+      0.1703,
+      0.231,
+      0.5987
+     ],
+     "stats": {
+      "shots": [
+       4,
+       26
+      ],
+      "on_target": [
+       2,
+       15
+      ],
+      "corners": [
+       5,
+       8
+      ],
+      "possession": [
+       40.6,
+       59.4
+      ]
+     }
+    },
+    {
+     "id": "401938083",
+     "competition": "Copa",
+     "start_utc": "2026-12-17T20:00:00Z",
+     "home": "Real Ávila",
+     "away": "Real Madrid",
+     "pick": "0-2",
+     "result": "1-3",
+     "points": 3,
+     "verdict": "hit",
+     "p": [
+      0.0241,
+      0.0496,
+      0.9263
+     ],
+     "stats": {
+      "shots": [
+       15,
+       26
+      ],
+      "on_target": [
+       6,
+       9
+      ],
+      "corners": [
+       4,
+       11
+      ],
+      "possession": [
+       31.2,
+       68.8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "LaLiga · 16",
+   "competition": "LaLiga",
+   "round": 16,
+   "date": "2026-12-11",
+   "points": 14,
+   "matches": [
+    {
+     "id": "564783",
+     "competition": "LaLiga",
+     "start_utc": "2026-12-11T20:00:00Z",
+     "home": "Elche",
+     "away": "Sevilla",
+     "pick": "1-2",
+     "result": "0-0",
+     "points": 0,
+     "verdict": "tight",
+     "p": [
+      0.2375,
+      0.2677,
+      0.4948
+     ],
+     "stats": {
+      "xg": [
+       0.94,
+       0.51
+      ],
+      "shots": [
+       14,
+       9
+      ],
+      "on_target": [
+       2,
+       3
+      ],
+      "corners": [
+       6,
+       1
+      ]
+     }
+    },
+    {
+     "id": "564782",
+     "competition": "LaLiga",
+     "start_utc": "2026-12-12T13:00:00Z",
+     "home": "Levante",
+     "away": "Alavés",
+     "pick": "1-0",
+     "result": "3-3",
+     "points": 0,
+     "verdict": "tight",
+     "p": [
+      0.3501,
+      0.2746,
+      0.3753
+     ],
+     "stats": {
+      "xg": [
+       2.02,
+       2.49
+      ],
+      "shots": [
+       15,
+       9
+      ],
+      "on_target": [
+       5,
+       4
+      ],
+      "corners": [
+       2,
+       2
+      ]
+     }
+    },
+    {
+     "id": "564784",
+     "competition": "LaLiga",
+     "start_utc": "2026-12-12T15:15:00Z",
+     "home": "Villarreal",
+     "away": "Rayo Vallecano",
+     "pick": "1-0",
+     "result": "2-0",
+     "points": 2,
+     "verdict": "hit",
+     "p": [
+      0.5658,
+      0.2228,
+      0.2114
+     ],
+     "stats": {
+      "xg": [
+       1.93,
+       1.53
+      ],
+      "shots": [
+       23,
+       13
+      ],
+      "on_target": [
+       7,
+       2
+      ],
+      "corners": [
+       9,
+       5
+      ]
+     }
+    },
+    {
+     "id": "564779",
+     "competition": "LaLiga",
+     "start_utc": "2026-12-12T17:30:00Z",
+     "home": "Málaga",
+     "away": "Barcelona",
+     "pick": "0-3",
+     "result": "0-6",
+     "points": 2,
+     "verdict": "hit",
+     "p": [
+      0.0694,
+      0.1079,
+      0.8227
+     ],
+     "stats": {
+      "xg": [
+       1.11,
+       4.14
+      ],
+      "shots": [
+       7,
+       21
+      ],
+      "on_target": [
+       2,
+       12
+      ],
+      "corners": [
+       2,
+       5
+      ]
+     }
+    },
+    {
+     "id": "564785",
+     "competition": "LaLiga",
+     "start_utc": "2026-12-12T20:00:00Z",
+     "home": "Betis",
+     "away": "Racing de Santander",
+     "pick": "2-1",
+     "result": "1-1",
+     "points": 0,
+     "verdict": "unlucky",
+     "p": [
+      0.6474,
+      0.1868,
+      0.1658
+     ],
+     "stats": {
+      "xg": [
+       2.94,
+       1.52
+      ],
+      "shots": [
+       23,
+       8
+      ],
+      "on_target": [
+       6,
+       4
+      ],
+      "corners": [
+       7,
+       2
+      ]
+     }
+    },
+    {
+     "id": "564787",
+     "competition": "LaLiga",
+     "start_utc": "2026-12-13T13:00:00Z",
+     "home": "Atlético de Madrid",
+     "away": "Valencia",
+     "pick": "1-0",
+     "result": "2-2",
+     "points": 0,
+     "verdict": "tight",
+     "p": [
+      0.6799,
+      0.1998,
+      0.1203
+     ],
+     "stats": {
+      "xg": [
+       0.63,
+       1.12
+      ],
+      "shots": [
+       12,
+       4
+      ],
+      "on_target": [
+       2,
+       3
+      ],
+      "corners": [
+       3,
+       2
+      ]
+     }
+    },
+    {
+     "id": "564781",
+     "competition": "LaLiga",
+     "start_utc": "2026-12-13T15:15:00Z",
+     "home": "Deportivo de La Coruña",
+     "away": "Athletic Club",
+     "pick": "0-1",
+     "result": "1-1",
+     "points": 0,
+     "verdict": "unlucky",
+     "p": [
+      0.2782,
+      0.279,
+      0.4428
+     ],
+     "stats": {
+      "xg": [
+       0.62,
+       1.48
+      ],
+      "shots": [
+       4,
+       25
+      ],
+      "on_target": [
+       1,
+       4
+      ],
+      "corners": [
+       2,
+       8
+      ]
+     }
+    },
+    {
+     "id": "564786",
+     "competition": "LaLiga",
+     "start_utc": "2026-12-13T17:30:00Z",
+     "home": "Real Sociedad",
+     "away": "Getafe",
+     "pick": "1-0",
+     "result": "2-0",
+     "points": 2,
+     "verdict": "hit",
+     "p": [
+      0.6051,
+      0.2325,
+      0.1624
+     ],
+     "stats": {
+      "xg": [
+       2.02,
+       1.05
+      ],
+      "shots": [
+       13,
+       12
+      ],
+      "on_target": [
+       5,
+       3
+      ],
+      "corners": [
+       10,
+       3
+      ]
+     }
+    },
+    {
+     "id": "564780",
+     "competition": "LaLiga",
+     "start_utc": "2026-12-13T20:00:00Z",
+     "home": "Real Madrid",
+     "away": "Osasuna",
+     "pick": "2-0",
+     "result": "5-0",
+     "points": 2,
+     "verdict": "hit",
+     "p": [
+      0.8517,
+      0.0972,
+      0.0511
+     ],
+     "stats": {
+      "xg": [
+       3.9,
+       0.93
+      ],
+      "shots": [
+       29,
+       7
+      ],
+      "on_target": [
+       10,
+       0
+      ],
+      "corners": [
+       10,
+       0
+      ]
+     }
+    },
+    {
+     "id": "564778",
+     "competition": "LaLiga",
+     "start_utc": "2026-12-14T20:00:00Z",
+     "home": "Espanyol",
+     "away": "Celta",
+     "pick": "1-1",
+     "result": "1-1",
+     "points": 6,
+     "verdict": "exact",
+     "p": [
+      0.3614,
+      0.3004,
+      0.3382
+     ],
+     "stats": {
+      "xg": [
+       2.6,
+       1.28
+      ],
+      "shots": [
+       21,
+       13
+      ],
+      "on_target": [
+       6,
+       4
+      ],
+      "corners": [
+       11,
+       7
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "Champions · 2026-12-07",
+   "competition": "Champions",
+   "round": null,
+   "date": "2026-12-08",
+   "points": 22,
+   "matches": [
+    {
+     "id": "401915290",
+     "competition": "Champions",
+     "start_utc": "2026-12-08T17:45:00Z",
+     "home": "Viking FK",
+     "away": "Feyenoord Rotterdam",
+     "pick": "2-1",
+     "result": "3-2",
+     "points": 3,
+     "verdict": "hit",
+     "p": [
+      0.4464,
+      0.2372,
+      0.3164
+     ],
+     "stats": {
+      "shots": [
+       22,
+       21
+      ],
+      "on_target": [
+       8,
+       6
+      ],
+      "corners": [
+       4,
+       5
+      ],
+      "possession": [
+       42.3,
+       57.7
+      ]
+     }
+    },
+    {
+     "id": "401915372",
+     "competition": "Champions",
+     "start_utc": "2026-12-08T17:45:00Z",
+     "home": "Villarreal",
+     "away": "Sabah FK",
+     "pick": "3-1",
+     "result": "4-2",
+     "points": 3,
+     "verdict": "hit",
+     "p": [
+      0.8182,
+      0.1141,
+      0.0677
+     ],
+     "stats": {
+      "shots": [
+       25,
+       14
+      ],
+      "on_target": [
+       10,
+       6
+      ],
+      "corners": [
+       7,
+       3
+      ],
+      "possession": [
+       60.3,
+       39.7
+      ]
+     }
+    },
+    {
+     "id": "401915284",
+     "competition": "Champions",
+     "start_utc": "2026-12-08T20:00:00Z",
+     "home": "Bayern Munich",
+     "away": "Slavia Prague",
+     "pick": "3-0",
+     "result": "3-5",
+     "points": 0,
+     "verdict": "unlucky",
+     "p": [
+      0.8108,
+      0.1163,
+      0.0729
+     ],
+     "stats": {
+      "shots": [
+       23,
+       7
+      ],
+      "on_target": [
+       9,
+       5
+      ],
+      "corners": [
+       13,
+       1
+      ],
+      "possession": [
+       71.4,
+       28.6
+      ]
+     }
+    },
+    {
+     "id": "401915285",
+     "competition": "Champions",
+     "start_utc": "2026-12-08T20:00:00Z",
+     "home": "Barcelona",
+     "away": "Manchester City",
+     "pick": "2-1",
+     "result": "2-1",
+     "points": 6,
+     "verdict": "exact",
+     "p": [
+      0.4727,
+      0.2272,
+      0.3001
+     ],
+     "stats": {
+      "shots": [
+       16,
+       8
+      ],
+      "on_target": [
+       6,
+       6
+      ],
+      "corners": [
+       5,
+       4
+      ],
+      "possession": [
+       57.5,
+       42.5
+      ]
+     }
+    },
+    {
+     "id": "401915286",
+     "competition": "Champions",
+     "start_utc": "2026-12-08T20:00:00Z",
+     "home": "Aston Villa",
+     "away": "Paris Saint-Germain",
+     "pick": "1-2",
+     "result": "1-1",
+     "points": 0,
+     "verdict": "tight",
+     "p": [
+      0.2651,
+      0.2445,
+      0.4904
+     ],
+     "stats": {
+      "shots": [
+       20,
+       13
+      ],
+      "on_target": [
+       7,
+       1
+      ],
+      "corners": [
+       7,
+       5
+      ],
+      "possession": [
+       36.8,
+       63.2
+      ]
+     }
+    },
+    {
+     "id": "401915287",
+     "competition": "Champions",
+     "start_utc": "2026-12-08T20:00:00Z",
+     "home": "Napoli",
+     "away": "Club Brugge",
+     "pick": "2-1",
+     "result": "2-1",
+     "points": 6,
+     "verdict": "exact",
+     "p": [
+      0.5127,
+      0.2268,
+      0.2605
+     ],
+     "stats": {
+      "shots": [
+       18,
+       19
+      ],
+      "on_target": [
+       7,
+       7
+      ],
+      "corners": [
+       4,
+       6
+      ],
+      "possession": [
+       42.9,
+       57.1
+      ]
+     }
+    },
+    {
+     "id": "401915288",
+     "competition": "Champions",
+     "start_utc": "2026-12-08T20:00:00Z",
+     "home": "AS Roma",
+     "away": "Sporting CP",
+     "pick": "2-1",
+     "result": "0-0",
+     "points": 0,
+     "verdict": "tight",
+     "p": [
+      0.6215,
+      0.2045,
+      0.174
+     ],
+     "stats": {
+      "shots": [
+       13,
+       13
+      ],
+      "on_target": [
+       3,
+       4
+      ],
+      "corners": [
+       6,
+       4
+      ],
+      "possession": [
+       57.2,
+       42.8
+      ]
+     }
+    },
+    {
+     "id": "401915289",
+     "competition": "Champions",
+     "start_utc": "2026-12-08T20:00:00Z",
+     "home": "AEK Athens",
+     "away": "Galatasaray",
+     "pick": "2-1",
+     "result": "3-3",
+     "points": 0,
+     "verdict": "tight",
+     "p": [
+      0.3843,
+      0.2732,
+      0.3425
+     ],
+     "stats": {
+      "shots": [
+       14,
+       23
+      ],
+      "on_target": [
+       5,
+       6
+      ],
+      "corners": [
+       5,
+       5
+      ],
+      "possession": [
+       48.4,
+       51.6
+      ]
+     }
+    },
+    {
+     "id": "401915371",
+     "competition": "Champions",
+     "start_utc": "2026-12-08T20:00:00Z",
+     "home": "Manchester United",
+     "away": "RB Leipzig",
+     "pick": "2-1",
+     "result": "1-1",
+     "points": 0,
+     "verdict": "tight",
+     "p": [
+      0.4719,
+      0.2285,
+      0.2996
+     ],
+     "stats": {
+      "shots": [
+       8,
+       28
+      ],
+      "on_target": [
+       5,
+       7
+      ],
+      "corners": [
+       2,
+       5
+      ],
+      "possession": [
+       51.4,
+       48.6
+      ]
+     }
+    },
+    {
+     "id": "401915282",
+     "competition": "Champions",
+     "start_utc": "2026-12-09T17:45:00Z",
+     "home": "Slovan Bratislava",
+     "away": "Shakhtar Donetsk",
+     "pick": "0-1",
+     "result": "0-3",
+     "points": 2,
+     "verdict": "hit",
+     "p": [
+      0.1902,
+      0.2369,
+      0.5729
+     ],
+     "stats": {
+      "shots": [
+       8,
+       20
+      ],
+      "on_target": [
+       1,
+       7
+      ],
+      "corners": [
+       3,
+       4
+      ],
+      "possession": [
+       30.6,
+       69.4
+      ]
+     }
+    },
+    {
+     "id": "401915283",
+     "competition": "Champions",
+     "start_utc": "2026-12-09T17:45:00Z",
+     "home": "Betis",
+     "away": "Como",
+     "pick": "1-2",
+     "result": "0-0",
+     "points": 0,
+     "verdict": "unlucky",
+     "p": [
+      0.3661,
+      0.2546,
+      0.3793
+     ],
+     "stats": {
+      "shots": [
+       10,
+       14
+      ],
+      "on_target": [
+       0,
+       3
+      ],
+      "corners": [
+       6,
+       5
+      ],
+      "possession": [
+       43.5,
+       56.5
+      ]
+     }
+    },
+    {
+     "id": "401915281",
+     "competition": "Champions",
+     "start_utc": "2026-12-09T20:00:00Z",
+     "home": "LASK Linz",
+     "away": "Fenerbahce",
+     "pick": "1-2",
+     "result": "2-2",
+     "points": 0,
+     "verdict": "tight",
+     "p": [
+      0.3348,
+      0.2511,
+      0.4141
+     ],
+     "stats": {
+      "shots": [
+       16,
+       23
+      ],
+      "on_target": [
+       6,
+       5
+      ],
+      "corners": [
+       2,
+       6
+      ],
+      "possession": [
+       45.1,
+       54.9
+      ]
+     }
+    },
+    {
+     "id": "401915365",
+     "competition": "Champions",
+     "start_utc": "2026-12-09T20:00:00Z",
+     "home": "VfB Stuttgart",
+     "away": "Lille",
+     "pick": "2-1",
+     "result": "0-1",
+     "points": 0,
+     "verdict": "wrong",
+     "p": [
+      0.4838,
+      0.2451,
+      0.2711
+     ],
+     "stats": {
+      "shots": [
+       12,
+       13
+      ],
+      "on_target": [
+       0,
+       5
+      ],
+      "corners": [
+       9,
+       3
+      ],
+      "possession": [
+       56.1,
+       43.9
+      ]
+     }
+    },
+    {
+     "id": "401915366",
+     "competition": "Champions",
+     "start_utc": "2026-12-09T20:00:00Z",
+     "home": "PSV Eindhoven",
+     "away": "Atlético de Madrid",
+     "pick": "1-2",
+     "result": "1-1",
+     "points": 0,
+     "verdict": "unlucky",
+     "p": [
+      0.2544,
+      0.2354,
+      0.5102
+     ],
+     "stats": {
+      "shots": [
+       9,
+       15
+      ],
+      "on_target": [
+       2,
+       5
+      ],
+      "corners": [
+       3,
+       4
+      ],
+      "possession": [
+       53.2,
+       46.8
+      ]
+     }
+    },
+    {
+     "id": "401915367",
+     "competition": "Champions",
+     "start_utc": "2026-12-09T20:00:00Z",
+     "home": "Arsenal",
+     "away": "Real Madrid",
+     "pick": "1-0",
+     "result": "2-4",
+     "points": 0,
+     "verdict": "wrong",
+     "p": [
+      0.4202,
+      0.2549,
+      0.3249
+     ],
+     "stats": {
+      "shots": [
+       17,
+       11
+      ],
+      "on_target": [
+       3,
+       6
+      ],
+      "corners": [
+       9,
+       4
+      ],
+      "possession": [
+       50.1,
+       49.9
+      ]
+     }
+    },
+    {
+     "id": "401915368",
+     "competition": "Champions",
+     "start_utc": "2026-12-09T20:00:00Z",
+     "home": "Borussia Dortmund",
+     "away": "Internazionale",
+     "pick": "1-2",
+     "result": "2-1",
+     "points": 0,
+     "verdict": "tight",
+     "p": [
+      0.3583,
+      0.2556,
+      0.3861
+     ],
+     "stats": {
+      "shots": [
+       9,
+       11
+      ],
+      "on_target": [
+       5,
+       4
+      ],
+      "corners": [
+       4,
+       6
+      ],
+      "possession": [
+       57.4,
+       42.6
+      ]
+     }
+    },
+    {
+     "id": "401915369",
+     "competition": "Champions",
+     "start_utc": "2026-12-09T20:00:00Z",
+     "home": "Liverpool",
+     "away": "FC Porto",
+     "pick": "1-0",
+     "result": "1-2",
+     "points": 0,
+     "verdict": "unlucky",
+     "p": [
+      0.6344,
+      0.2064,
+      0.1592
+     ],
+     "stats": {
+      "shots": [
+       21,
+       14
+      ],
+      "on_target": [
+       7,
+       3
+      ],
+      "corners": [
+       8,
+       3
+      ],
+      "possession": [
+       58.8,
+       41.2
+      ]
+     }
+    },
+    {
+     "id": "401915370",
+     "competition": "Champions",
+     "start_utc": "2026-12-09T20:00:00Z",
+     "home": "Lens",
+     "away": "Bodo/Glimt",
+     "pick": "2-1",
+     "result": "4-0",
+     "points": 2,
+     "verdict": "hit",
+     "p": [
+      0.3893,
+      0.2483,
+      0.3624
+     ],
+     "stats": {
+      "shots": [
+       14,
+       12
+      ],
+      "on_target": [
+       7,
+       2
+      ],
+      "corners": [
+       3,
+       6
+      ],
+      "possession": [
+       50.0,
+       50.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "LaLiga · 15",
+   "competition": "LaLiga",
+   "round": 15,
+   "date": "2026-12-07",
+   "points": 2,
+   "matches": [
+    {
+     "id": "564769",
+     "competition": "LaLiga",
+     "start_utc": "2026-12-07T20:00:00Z",
+     "home": "Sevilla",
+     "away": "Málaga",
+     "pick": "1-0",
+     "result": "6-1",
+     "points": 2,
+     "verdict": "hit",
+     "p": [
+      0.6586,
+      0.2074,
+      0.134
+     ],
+     "stats": {
+      "xg": [
+       2.34,
+       0.38
+      ],
+      "shots": [
+       17,
+       9
+      ],
+      "on_target": [
+       9,
+       1
+      ],
+      "corners": [
+       5,
+       4
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "season": {
+  "matches": 55,
+  "points": 100,
+  "per_match": 1.82,
+  "hits": 31,
+  "exact": 8
+ }
+}
