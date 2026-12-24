@@ -55,17 +55,22 @@ LaLiga,564789,2026-12-20T17:30:00Z,17,Getafe,Levante,1-0,1-1,0.4041,0.3050,0.290
 LaLiga,564790,2026-12-20T17:30:00Z,17,Alavés,Elche,1-0,1-0,0.5310,0.2604,0.2086
 LaLiga,564796,2026-12-20T20:00:00Z,17,Deportivo de La Coruña,Real Madrid,0-1,0-2,0.0793,0.1315,0.7892
 LaLiga,564788,2026-12-21T20:00:00Z,17,Athletic Club,Betis,1-0,2-1,0.4960,0.2500,0.2540
-Premier,pl-Aston Villa-Leeds,2026-12-26T12:30:00Z,17,Aston Villa,Leeds,2-1,2-1,0.4321,0.2762,0.2917
-Premier,pl-Everton-Sunderland,2026-12-26T15:00:00Z,17,Everton,Sunderland,1-0,1-0,0.5134,0.2731,0.2135
-Premier,pl-Fulham-Brighton,2026-12-26T15:00:00Z,17,Fulham,Brighton,1-2,1-2,0.2410,0.2590,0.5000
-Premier,pl-Ipswich-Brentford,2026-12-26T15:00:00Z,17,Ipswich,Brentford,1-2,1-2,0.2099,0.2305,0.5596
-Premier,pl-Tottenham-Bournemouth,2026-12-26T15:00:00Z,17,Tottenham,Bournemouth,2-1,2-1,0.4283,0.2672,0.3045
-Premier,pl-Hull-Liverpool,2026-12-26T17:30:00Z,17,Hull,Liverpool,1-2,1-2,0.1666,0.2122,0.6212
-Premier,pl-Newcastle-Man City,2026-12-26T20:00:00Z,17,Newcastle,Man City,1-2,1-2,0.2499,0.2367,0.5134
-Premier,pl-Coventry-Chelsea,2026-12-27T14:00:00Z,17,Coventry,Chelsea,1-2,1-2,0.2027,0.2203,0.5770
-Premier,pl-Man United-Nott'm Forest,2026-12-27T16:30:00Z,17,Man United,Nott'm Forest,2-1,2-1,0.4551,0.2547,0.2902
-Premier,pl-Crystal Palace-Arsenal,2026-12-27T19:00:00Z,17,Crystal Palace,Arsenal,1-2,1-2,0.1402,0.1992,0.6606
+Premier,pl-Aston Villa-Leeds,2026-12-26T12:30:00Z,17,Aston Villa,Leeds,1-0,2-1,0.4343,0.2740,0.2917
+Premier,pl-Everton-Sunderland,2026-12-26T15:00:00Z,17,Everton,Sunderland,1-0,1-0,0.5106,0.2739,0.2155
+Premier,pl-Fulham-Brighton,2026-12-26T15:00:00Z,17,Fulham,Brighton,1-2,1-2,0.2406,0.2591,0.5003
+Premier,pl-Ipswich-Brentford,2026-12-26T15:00:00Z,17,Ipswich,Brentford,1-2,1-2,0.2104,0.2299,0.5597
+Premier,pl-Tottenham-Bournemouth,2026-12-26T15:00:00Z,17,Tottenham,Bournemouth,2-1,2-1,0.4267,0.2675,0.3058
+Premier,pl-Hull-Liverpool,2026-12-26T17:30:00Z,17,Hull,Liverpool,1-2,1-2,0.1691,0.2123,0.6186
+Premier,pl-Newcastle-Man City,2026-12-26T20:00:00Z,17,Newcastle,Man City,1-2,1-2,0.2516,0.2370,0.5114
+Premier,pl-Coventry-Chelsea,2026-12-27T14:00:00Z,17,Coventry,Chelsea,1-2,1-2,0.2021,0.2191,0.5788
+Premier,pl-Man United-Nott'm Forest,2026-12-27T16:30:00Z,17,Man United,Nott'm Forest,2-1,2-1,0.4630,0.2547,0.2823
+Premier,pl-Crystal Palace-Arsenal,2026-12-27T19:00:00Z,17,Crystal Palace,Arsenal,1-2,1-2,0.1399,0.1979,0.6622
 LaLiga,564807,2027-01-02T13:00:00Z,18,Rayo Vallecano,Atlético de Madrid,0-1,,0.2338,0.2635,0.5027
-LaLiga,564800,2027-01-02T15:15:00Z,18,Levante,Valencia,1-0,,0.4104,0.2728,0.3168
-LaLiga,564799,2027-01-02T17:30:00Z,18,Real Sociedad,Osasuna,2-1,,0.5064,0.2467,0.2469
+LaLiga,564800,2027-01-02T15:15:00Z,18,Levante,Valencia,1-0,,0.4105,0.2728,0.3167
+LaLiga,564799,2027-01-02T17:30:00Z,18,Real Sociedad,Osasuna,2-1,,0.5065,0.2467,0.2468
 LaLiga,564805,2027-01-02T20:00:00Z,18,Espanyol,Barcelona,1-2,,0.1361,0.1916,0.6723
+LaLiga,564806,2027-01-03T13:00:00Z,18,Villarreal,Sevilla,2-1,,0.5913,0.2151,0.1936
+LaLiga,564798,2027-01-03T15:15:00Z,18,Real Madrid,Getafe,2-0,,0.7520,0.1820,0.0660
+LaLiga,564801,2027-01-03T17:30:00Z,18,Racing de Santander,Athletic Club,1-2,,0.2629,0.2296,0.5075
+LaLiga,564802,2027-01-03T17:30:00Z,18,Málaga,Elche,1-2,,0.2510,0.2444,0.5046
+LaLiga,564804,2027-01-03T20:00:00Z,18,Celta,Deportivo de La Coruña,1-0,,0.5098,0.2664,0.2238

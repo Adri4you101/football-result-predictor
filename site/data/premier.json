@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T19:06:45Z",
+ "updated": "2026-12-24T13:55:11Z",
  "competition": "Premier",
  "matches": [
   {
@@ -9,48 +9,48 @@
    "away": "Leeds",
    "matchday": 17,
    "prob": {
-    "1": 0.4321,
-    "X": 0.2762,
+    "1": 0.4343,
+    "X": 0.274,
     "2": 0.2917
    },
    "model_prob": {
-    "1": 0.4318,
-    "X": 0.2767,
-    "2": 0.2915
+    "1": 0.4339,
+    "X": 0.2745,
+    "2": 0.2916
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1319
-    },
-    {
-     "score": "2-1",
-     "p": 0.0909
+     "p": 0.1308
     },
     {
      "score": "1-0",
-     "p": 0.0897
+     "p": 0.0913
+    },
+    {
+     "score": "2-1",
+     "p": 0.091
     }
    ],
    "best": {
-    "score": "2-1",
-    "expected_points": 1.35,
+    "score": "1-0",
+    "expected_points": 1.36,
     "most_likely": "1-1"
    },
    "partner": {
-    "score": "1-0",
+    "score": "2-1",
     "expected_points": 1.35
    },
    "split": [],
    "lambda": {
     "home": 1.503,
-    "away": 1.198
+    "away": 1.194
    },
-   "rho": -0.0933,
+   "rho": -0.0837,
    "model_weight": 0.5,
    "odds": {
-    "1": 2.18,
-    "X": 3.41,
+    "1": 2.17,
+    "X": 3.44,
     "2": 3.23
    },
    "profile": {
@@ -386,7 +386,7 @@
       "M. Cash",
       "J. Manzambi",
       "B. Kamara",
-      "I. Mbaye",
+      "E. Buendía",
       "Alysson",
       "J. McGinn",
       "N. Jackson"
@@ -399,15 +399,14 @@
       2,
       44,
       8,
-      19,
+      10,
       47,
       7,
       11
      ],
      "missing": {
       "attack": [
-       "J. Gomes",
-       "E. Buendía"
+       "J. Gomes"
       ],
       "defence": [
        "V. Lindelöf"
@@ -440,7 +439,7 @@
      "formation": "3-4-2-1",
      "starters": [
       "J. Trafford",
-      "G. Gudmundsson",
+      "M. Bard",
       "T. Muharemović",
       "N. Elvedi",
       "J. Justin",
@@ -453,7 +452,7 @@
      ],
      "numbers": [
       1,
-      3,
+      26,
       5,
       30,
       24,
@@ -470,6 +469,11 @@
      },
      "absences": [
       {
+       "name": "A. Stach",
+       "reason": "injury (Knock Injury)",
+       "reason_es": "golpe"
+      },
+      {
        "name": "B. Aaronson",
        "reason": "injury (Foot Injury)",
        "reason_es": "lesión en el pie"
@@ -478,6 +482,11 @@
        "name": "E. Ampadu",
        "reason": "suspension (yellow_card_accumulation_suspension)",
        "reason_es": "sancionado"
+      },
+      {
+       "name": "G. Gudmundsson",
+       "reason": "injury (Muscle Injury)",
+       "reason_es": "lesión muscular"
       },
       {
        "name": "M. Joseph",
@@ -529,11 +538,11 @@
      "picks": [
       {
        "score": "2-1",
-       "share": 0.35
+       "share": 0.4
       },
       {
        "score": "1-1",
-       "share": 0.3
+       "share": 0.25
       }
      ]
     },
@@ -542,7 +551,7 @@
      "picks": [
       {
        "score": "2-1",
-       "share": 0.55
+       "share": 0.5
       },
       {
        "score": "2-0",
@@ -559,49 +568,49 @@
    "away": "Bournemouth",
    "matchday": 17,
    "prob": {
-    "1": 0.4283,
-    "X": 0.2672,
-    "2": 0.3045
+    "1": 0.4267,
+    "X": 0.2675,
+    "2": 0.3058
    },
    "model_prob": {
-    "1": 0.4282,
-    "X": 0.2674,
-    "2": 0.3044
+    "1": 0.4266,
+    "X": 0.2676,
+    "2": 0.3058
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1263
+     "p": 0.1264
     },
     {
      "score": "2-1",
-     "p": 0.0909
+     "p": 0.0908
     },
     {
      "score": "1-0",
-     "p": 0.0811
+     "p": 0.0804
     }
    ],
    "best": {
     "score": "2-1",
-    "expected_points": 1.34,
+    "expected_points": 1.33,
     "most_likely": "1-1"
    },
    "partner": {
     "score": "1-0",
-    "expected_points": 1.31
+    "expected_points": 1.3
    },
    "split": [],
    "lambda": {
-    "home": 1.559,
-    "away": 1.284
+    "home": 1.558,
+    "away": 1.289
    },
-   "rho": -0.0838,
+   "rho": -0.0853,
    "model_weight": 0.5,
    "odds": {
-    "1": 2.19,
+    "1": 2.2,
     "X": 3.51,
-    "2": 3.08
+    "2": 3.07
    },
    "profile": {
     "home": {
@@ -922,7 +931,7 @@
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
     "score": "2-1",
-    "expected_points": 1.34
+    "expected_points": 1.33
    },
    "lineup": {
     "status": "predicted",
@@ -1114,19 +1123,19 @@
    "away": "Brentford",
    "matchday": 17,
    "prob": {
-    "1": 0.2099,
-    "X": 0.2305,
-    "2": 0.5596
+    "1": 0.2104,
+    "X": 0.2299,
+    "2": 0.5597
    },
    "model_prob": {
-    "1": 0.2099,
-    "X": 0.2304,
+    "1": 0.2104,
+    "X": 0.2299,
     "2": 0.5597
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1075
+     "p": 0.1072
     },
     {
      "score": "1-2",
@@ -1134,7 +1143,7 @@
     },
     {
      "score": "0-2",
-     "p": 0.0888
+     "p": 0.0887
     }
    ],
    "best": {
@@ -1148,14 +1157,14 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.114,
+    "home": 1.115,
     "away": 1.936
    },
-   "rho": -0.0525,
+   "rho": -0.0498,
    "model_weight": 0.5,
    "odds": {
-    "1": 4.48,
-    "X": 4.08,
+    "1": 4.47,
+    "X": 4.09,
     "2": 1.68
    },
    "profile": {
@@ -1490,7 +1499,7 @@
       "I. Diop",
       "C. Kipré",
       "A. Ouattara",
-      "S. Lukić",
+      "F. Luís",
       "D. Maeda",
       "J. Enciso",
       "A. F. Issahaku",
@@ -1503,7 +1512,7 @@
       6,
       4,
       42,
-      23,
+      12,
       38,
       10,
       7,
@@ -1674,19 +1683,19 @@
    "away": "Brighton",
    "matchday": 17,
    "prob": {
-    "1": 0.241,
-    "X": 0.259,
-    "2": 0.5
+    "1": 0.2406,
+    "X": 0.2591,
+    "2": 0.5003
    },
    "model_prob": {
-    "1": 0.241,
-    "X": 0.2593,
-    "2": 0.4997
+    "1": 0.2405,
+    "X": 0.2597,
+    "2": 0.4998
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1232
+     "p": 0.1234
     },
     {
      "score": "1-2",
@@ -1694,7 +1703,7 @@
     },
     {
      "score": "0-1",
-     "p": 0.0922
+     "p": 0.0926
     }
    ],
    "best": {
@@ -1708,13 +1717,13 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.117,
-    "away": 1.696
+    "home": 1.114,
+    "away": 1.693
    },
-   "rho": -0.0848,
+   "rho": -0.0859,
    "model_weight": 0.5,
    "odds": {
-    "1": 3.9,
+    "1": 3.91,
     "X": 3.63,
     "2": 1.88
    },
@@ -2112,12 +2121,12 @@
       "B. Verbruggen",
       "M. De Cuyper",
       "L. Vušković",
-      "M. Svoboda",
-      "F. Kadıoğlu",
+      "O. Boscagli",
+      "Costinha",
       "P. Groß",
-      "Y. Ayari",
-      "I. Osman",
       "C. Andrés",
+      "I. Osman",
+      "G. Rutter",
       "D. Gómez",
       "C. Kostoulas"
      ],
@@ -2125,12 +2134,12 @@
       1,
       29,
       44,
-      30,
-      24,
+      21,
+      20,
       13,
-      26,
-      15,
       14,
+      15,
+      10,
       25,
       19
      ],
@@ -2153,6 +2162,11 @@
        "name": "M. Yalcouyé",
        "reason": "injury (Appendicitis)",
        "reason_es": "apendicitis"
+      },
+      {
+       "name": "S. Tzimas",
+       "reason": "injury (Cruciate Ligament Injury)",
+       "reason_es": "lesión del ligamento cruzado"
       }
      ]
     }
@@ -2224,49 +2238,49 @@
    "away": "Sunderland",
    "matchday": 17,
    "prob": {
-    "1": 0.5134,
-    "X": 0.2731,
-    "2": 0.2135
+    "1": 0.5106,
+    "X": 0.2739,
+    "2": 0.2155
    },
    "model_prob": {
-    "1": 0.5133,
-    "X": 0.2732,
-    "2": 0.2135
+    "1": 0.5103,
+    "X": 0.2742,
+    "2": 0.2155
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1296
+     "p": 0.1302
     },
     {
      "score": "1-0",
-     "p": 0.1199
+     "p": 0.1192
     },
     {
      "score": "2-0",
-     "p": 0.1014
+     "p": 0.1007
     }
    ],
    "best": {
     "score": "1-0",
-    "expected_points": 1.63,
+    "expected_points": 1.62,
     "most_likely": "1-1"
    },
    "partner": {
     "score": "2-1",
-    "expected_points": 1.55
+    "expected_points": 1.54
    },
    "split": [],
    "lambda": {
-    "home": 1.565,
-    "away": 0.926
+    "home": 1.56,
+    "away": 0.932
    },
-   "rho": -0.0804,
+   "rho": -0.083,
    "model_weight": 0.5,
    "odds": {
-    "1": 1.83,
-    "X": 3.44,
-    "2": 4.4
+    "1": 1.84,
+    "X": 3.43,
+    "2": 4.36
    },
    "profile": {
     "home": {
@@ -2587,7 +2601,7 @@
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
     "score": "1-0",
-    "expected_points": 1.63
+    "expected_points": 1.62
    },
    "lineup": {
     "status": "predicted",
@@ -2597,33 +2611,38 @@
       "J. Pickford",
       "V. Mykolenko",
       "J. Branthwaite",
-      "H. Armstrong",
+      "J. Tarkowski",
       "J. O'Brien",
-      "K. Dewsbury-Hall",
       "M. Röhl",
-      "T. Barry",
+      "H. Armstrong",
+      "T. George",
+      "K. Dewsbury-Hall",
       "T. Dibling",
-      "B. Johnson",
-      "T. George"
+      "T. Barry"
      ],
      "numbers": [
       1,
       16,
       4,
-      45,
+      6,
       15,
-      8,
       34,
-      11,
+      45,
+      19,
+      8,
       20,
-      22,
-      19
+      11
      ],
      "missing": {
       "attack": [],
       "defence": []
      },
      "absences": [
+      {
+       "name": "C. Nørgaard",
+       "reason": "injury (Achilles Tendon Injury)",
+       "reason_es": "lesión del tendón de Aquiles"
+      },
       {
        "name": "J. Garner",
        "reason": "suspension (yellow_card_accumulation_suspension)",
@@ -2638,26 +2657,26 @@
       "R. Mandava",
       "L. O'Nien",
       "K. Danso",
-      "T. Hume",
+      "N. Mukiele",
       "J. Ahoka",
       "N. Sadiki",
       "N. Angulo",
-      "E. Le Fée",
-      "C. Rigg",
-      "N. Mukiele"
+      "T. Hume",
+      "J. T. Bi",
+      "W. Isidor"
      ],
      "numbers": [
       22,
       17,
       13,
       4,
-      32,
+      20,
       29,
       27,
       10,
-      28,
-      11,
-      20
+      32,
+      37,
+      18
      ],
      "missing": {
       "attack": [],
@@ -2670,9 +2689,19 @@
        "reason_es": "lesión de tobillo"
       },
       {
+       "name": "B. Brobbey",
+       "reason": "injury (Thigh Injury)",
+       "reason_es": "lesión en el muslo"
+      },
+      {
        "name": "C. Talbi",
        "reason": "injury (Hamstring Injury)",
        "reason_es": "lesión en los isquiotibiales"
+      },
+      {
+       "name": "G. Xhaka",
+       "reason": "injury (Muscle Injury)",
+       "reason_es": "lesión muscular"
       },
       {
        "name": "R. Mundle",
@@ -2693,11 +2722,11 @@
      "picks": [
       {
        "score": "2-1",
-       "share": 0.55
+       "share": 0.6
       },
       {
        "score": "1-0",
-       "share": 0.3
+       "share": 0.25
       }
      ]
     },
@@ -2706,11 +2735,11 @@
      "picks": [
       {
        "score": "2-1",
-       "share": 0.75
+       "share": 0.8
       },
       {
        "score": "1-0",
-       "share": 0.15
+       "share": 0.1
       }
      ]
     },
@@ -2749,27 +2778,27 @@
    "away": "Liverpool",
    "matchday": 17,
    "prob": {
-    "1": 0.1666,
-    "X": 0.2122,
-    "2": 0.6212
+    "1": 0.1691,
+    "X": 0.2123,
+    "2": 0.6186
    },
    "model_prob": {
-    "1": 0.1667,
-    "X": 0.2127,
-    "2": 0.6206
+    "1": 0.1692,
+    "X": 0.2128,
+    "2": 0.618
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.0997
-    },
-    {
-     "score": "0-2",
-     "p": 0.0996
+     "p": 0.0998
     },
     {
      "score": "1-2",
      "p": 0.0995
+    },
+    {
+     "score": "0-2",
+     "p": 0.0991
     }
    ],
    "best": {
@@ -2783,15 +2812,15 @@
    },
    "split": [],
    "lambda": {
-    "home": 0.999,
-    "away": 2.092
+    "home": 1.004,
+    "away": 2.082
    },
-   "rho": -0.0516,
+   "rho": -0.0472,
    "model_weight": 0.5,
    "odds": {
-    "1": 5.63,
-    "X": 4.42,
-    "2": 1.51
+    "1": 5.56,
+    "X": 4.43,
+    "2": 1.52
    },
    "profile": {
     "home": {
@@ -3160,6 +3189,16 @@
        "reason_es": "lesión abdominal"
       },
       {
+       "name": "H. Morita",
+       "reason": "injury (Muscle Injury)",
+       "reason_es": "lesión muscular"
+      },
+      {
+       "name": "M. Targett",
+       "reason": "injury (Ankle Injury)",
+       "reason_es": "lesión de tobillo"
+      },
+      {
        "name": "O. McBurnie",
        "reason": "injury (Muscle Injury)",
        "reason_es": "lesión muscular"
@@ -3183,7 +3222,7 @@
       "M. Kerkez",
       "R. Araújo",
       "J. Jacquet",
-      "J. Gomez",
+      "V. van Dijk",
       "D. Szoboszlai",
       "A. Mac Allister",
       "B. Barcola",
@@ -3196,7 +3235,7 @@
       6,
       33,
       5,
-      2,
+      4,
       8,
       10,
       29,
@@ -3210,8 +3249,7 @@
        "T. Nyoni"
       ],
       "defence": [
-       "K. Tsimikas",
-       "V. van Dijk"
+       "K. Tsimikas"
       ]
      },
      "absences": [
@@ -3305,32 +3343,32 @@
    "away": "Man City",
    "matchday": 17,
    "prob": {
-    "1": 0.2499,
-    "X": 0.2367,
-    "2": 0.5134
+    "1": 0.2516,
+    "X": 0.237,
+    "2": 0.5114
    },
    "model_prob": {
-    "1": 0.2499,
-    "X": 0.2367,
-    "2": 0.5134
+    "1": 0.2516,
+    "X": 0.2371,
+    "2": 0.5113
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1071
+     "p": 0.1073
     },
     {
      "score": "1-2",
-     "p": 0.0959
+     "p": 0.0958
     },
     {
      "score": "0-2",
-     "p": 0.0741
+     "p": 0.0739
     }
    ],
    "best": {
     "score": "1-2",
-    "expected_points": 1.53,
+    "expected_points": 1.52,
     "most_likely": "1-1"
    },
    "partner": {
@@ -3339,15 +3377,15 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.294,
-    "away": 1.921
+    "home": 1.297,
+    "away": 1.915
    },
-   "rho": -0.0736,
+   "rho": -0.0729,
    "model_weight": 0.5,
    "odds": {
-    "1": 3.76,
+    "1": 3.74,
     "X": 3.97,
-    "2": 1.83
+    "2": 1.84
    },
    "profile": {
     "home": {
@@ -3678,7 +3716,7 @@
       "L. Horníček",
       "L. Hall",
       "M. Thiaw",
-      "F. Schär",
+      "D. Burn",
       "A. Dedić",
       "L. Miley",
       "N. González",
@@ -3691,7 +3729,7 @@
       21,
       3,
       12,
-      5,
+      33,
       37,
       67,
       6,
@@ -3706,9 +3744,14 @@
      },
      "absences": [
       {
-       "name": "D. Burn",
-       "reason": "injury (Ankle Injury)",
-       "reason_es": "lesión de tobillo"
+       "name": "E. Jaouen",
+       "reason": "injury (Hamstring Injury)",
+       "reason_es": "lesión en los isquiotibiales"
+      },
+      {
+       "name": "T. Livramento",
+       "reason": "injury (Hamstring Injury)",
+       "reason_es": "lesión en los isquiotibiales"
       },
       {
        "name": "Y. Wissa",
@@ -3746,12 +3789,8 @@
       9
      ],
      "missing": {
-      "attack": [
-       "P. Foden"
-      ],
-      "defence": [
-       "R. Dias"
-      ]
+      "attack": [],
+      "defence": []
      },
      "absences": [
       {
@@ -3829,19 +3868,19 @@
    "away": "Chelsea",
    "matchday": 17,
    "prob": {
-    "1": 0.2027,
-    "X": 0.2203,
-    "2": 0.577
+    "1": 0.2021,
+    "X": 0.2191,
+    "2": 0.5788
    },
    "model_prob": {
-    "1": 0.2027,
-    "X": 0.22,
-    "2": 0.5773
+    "1": 0.2021,
+    "X": 0.2192,
+    "2": 0.5787
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1008
+     "p": 0.1003
     },
     {
      "score": "1-2",
@@ -3849,7 +3888,7 @@
     },
     {
      "score": "0-2",
-     "p": 0.086
+     "p": 0.0859
     }
    ],
    "best": {
@@ -3863,15 +3902,15 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.145,
-    "away": 2.049
+    "home": 1.147,
+    "away": 2.056
    },
-   "rho": -0.0468,
+   "rho": -0.0472,
    "model_weight": 0.5,
    "odds": {
     "1": 4.64,
-    "X": 4.27,
-    "2": 1.63
+    "X": 4.28,
+    "2": 1.62
    },
    "profile": {
     "home": {
@@ -4230,6 +4269,16 @@
      },
      "absences": [
       {
+       "name": "H. Wright",
+       "reason": "injury (Muscle Injury)",
+       "reason_es": "lesión muscular"
+      },
+      {
+       "name": "J. Eccles",
+       "reason": "injury (Knock Injury)",
+       "reason_es": "golpe"
+      },
+      {
        "name": "T. Awoniyi",
        "reason": "injury (Ankle Injury)",
        "reason_es": "lesión de tobillo"
@@ -4369,49 +4418,49 @@
    "away": "Nott'm Forest",
    "matchday": 17,
    "prob": {
-    "1": 0.4551,
+    "1": 0.463,
     "X": 0.2547,
-    "2": 0.2902
+    "2": 0.2823
    },
    "model_prob": {
-    "1": 0.455,
-    "X": 0.2548,
-    "2": 0.2902
+    "1": 0.4628,
+    "X": 0.255,
+    "2": 0.2822
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1192
+     "p": 0.1191
     },
     {
      "score": "2-1",
-     "p": 0.0931
+     "p": 0.0938
     },
     {
      "score": "1-0",
-     "p": 0.0806
+     "p": 0.0786
     }
    ],
    "best": {
     "score": "2-1",
-    "expected_points": 1.4,
+    "expected_points": 1.42,
     "most_likely": "1-1"
    },
    "partner": {
     "score": "1-0",
-    "expected_points": 1.36
+    "expected_points": 1.37
    },
    "split": [],
    "lambda": {
-    "home": 1.658,
-    "away": 1.284
+    "home": 1.69,
+    "away": 1.279
    },
-   "rho": -0.0615,
+   "rho": -0.074,
    "model_weight": 0.5,
    "odds": {
-    "1": 2.06,
-    "X": 3.68,
-    "2": 3.23
+    "1": 2.03,
+    "X": 3.69,
+    "2": 3.33
    },
    "profile": {
     "home": {
@@ -4732,7 +4781,7 @@
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
     "score": "2-1",
-    "expected_points": 1.4
+    "expected_points": 1.41
    },
    "lineup": {
     "status": "predicted",
@@ -4769,8 +4818,8 @@
        "M. Cunha"
       ],
       "defence": [
-       "L. Yoro",
-       "N. Mazraoui"
+       "N. Mazraoui",
+       "L. Yoro"
       ]
      },
      "absences": [
@@ -4806,7 +4855,7 @@
       "O. Aina",
       "M. Gibbs-White",
       "X. Schlager",
-      "I. Sangaré",
+      "R. Yates",
       "D. Ndoye",
       "L. Delap",
       "D. Muñoz"
@@ -4819,7 +4868,7 @@
       34,
       10,
       21,
-      6,
+      22,
       14,
       19,
       27
@@ -4862,11 +4911,11 @@
      "name": "AntiVini",
      "picks": [
       {
-       "score": "1-0",
+       "score": "2-1",
        "share": 0.55
       },
       {
-       "score": "2-1",
+       "score": "1-0",
        "share": 0.45
       }
      ]
@@ -4889,10 +4938,10 @@
      "picks": [
       {
        "score": "2-1",
-       "share": 0.4
+       "share": 0.45
       },
       {
-       "score": "1-0",
+       "score": "1-1",
        "share": 0.2
       }
      ]
@@ -4902,7 +4951,7 @@
      "picks": [
       {
        "score": "2-1",
-       "share": 0.45
+       "share": 0.4
       },
       {
        "score": "2-0",
@@ -4919,27 +4968,27 @@
    "away": "Arsenal",
    "matchday": 17,
    "prob": {
-    "1": 0.1402,
-    "X": 0.1992,
-    "2": 0.6606
+    "1": 0.1399,
+    "X": 0.1979,
+    "2": 0.6622
    },
    "model_prob": {
-    "1": 0.1402,
-    "X": 0.1991,
-    "2": 0.6607
+    "1": 0.1399,
+    "X": 0.1978,
+    "2": 0.6623
    },
    "top3": [
     {
      "score": "0-2",
-     "p": 0.1074
+     "p": 0.1077
     },
     {
      "score": "1-2",
-     "p": 0.0983
+     "p": 0.0982
     },
     {
-     "score": "1-1",
-     "p": 0.0938
+     "score": "0-1",
+     "p": 0.0943
     }
    ],
    "best": {
@@ -4949,18 +4998,18 @@
    },
    "partner": {
     "score": "0-2",
-    "expected_points": 1.84
+    "expected_points": 1.85
    },
    "split": [],
    "lambda": {
-    "home": 0.915,
-    "away": 2.195
+    "home": 0.912,
+    "away": 2.197
    },
-   "rho": -0.0469,
+   "rho": -0.0419,
    "model_weight": 0.5,
    "odds": {
-    "1": 6.69,
-    "X": 4.71,
+    "1": 6.72,
+    "X": 4.75,
     "2": 1.42
    },
    "profile": {
@@ -5290,35 +5339,40 @@
      "formation": "3-4-2-1",
      "starters": [
       "D. Henderson",
+      "J. Canvot",
       "A. Disasi",
       "C. Richards",
-      "J. Canvot",
       "Y. Pino",
-      "A. Wharton",
-      "D. Kamada",
       "J. Lerma",
-      "E. Guessand",
-      "J. Larsen",
-      "D. Osorio"
+      "D. Kamada",
+      "A. Wharton",
+      "D. McNeil",
+      "E. Nketiah",
+      "Ó. Mingueza"
      ],
      "numbers": [
       1,
+      6,
       5,
       26,
-      6,
       10,
-      20,
-      18,
       8,
-      29,
-      22,
-      24
+      18,
+      20,
+      11,
+      9,
+      30
      ],
      "missing": {
       "attack": [],
       "defence": []
      },
      "absences": [
+      {
+       "name": "B. Chilwell",
+       "reason": "injury (Calf Injury)",
+       "reason_es": "lesión en el gemelo"
+      },
       {
        "name": "C. Riad",
        "reason": "injury (Knee Injury)",
@@ -5343,6 +5397,11 @@
        "name": "J. Mateta",
        "reason": "injury (Hamstring Injury)",
        "reason_es": "lesión en los isquiotibiales"
+      },
+      {
+       "name": "J. Larsen",
+       "reason": "injury (Ankle Injury)",
+       "reason_es": "lesión de tobillo"
       },
       {
        "name": "Q. Timber",
@@ -5386,9 +5445,7 @@
      ],
      "missing": {
       "attack": [
-       "V. Gyökeres",
-       "E. Eze",
-       "M. Merino"
+       "V. Gyökeres"
       ],
       "defence": []
      },

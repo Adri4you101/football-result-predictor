@@ -1,6 +1,6 @@
 # Model evaluation (LaLiga)
 
-Generated on 2026-12-23 with `python -m frp backtest`. Temporal validation: each week the model is fitted only with earlier matches. Prediction = score with maximum expected points (win 2/3/6, draw 3/6). Odds: pre-match average (`Avg`), the same ones available in production.
+Generated on 2026-12-24 with `python -m frp backtest`. Temporal validation: each week the model is fitted only with earlier matches. Prediction = score with maximum expected points (win 2/3/6, draw 3/6). Odds: pre-match average (`Avg`), the same ones available in production.
 
 - **Weight selection** model/market: 2025/26 season (380 matches) → model weight **0.5** (used when a match has no goal odds).
 - **Measurement** (out of sample): 2026/27 season to date (172 matches), not used to choose anything.
