@@ -171,3 +171,6 @@ export function pickLine(m) {
   parts.push(`${t("result")} <b>${esc(m.result)}</b>`);
   return parts.join(" · ");
 }
+
+// Results tab: the pool's double-points matches (their points already count twice in the JSON).
+export const doubleTag = (m) => (m.double === true ? `<span class="tag x2" title="${t("double_points")}">×2</span>` : "");

@@ -1,5 +1,5 @@
 import { matrix, finalMatrix, blend, expectedPoints, adjustDraws } from "./calc.js";
-import { formatDayTime, formatDate, scoreText, pct, esc, previewBlock, pitchBlock, reasonText, parseRoute, selectedMatch, gamesList, crestImg, teamsLine, verdictTag, verdictNote, statRows, pickLine } from "./format.js";
+import { formatDayTime, formatDate, scoreText, pct, esc, previewBlock, pitchBlock, reasonText, parseRoute, selectedMatch, gamesList, crestImg, teamsLine, verdictTag, verdictNote, statRows, pickLine, doubleTag } from "./format.js";
 import { t, lang, setLang, locale, dataText, decimal } from "./i18n.js";
 
 const COMPS = {
@@ -335,7 +335,7 @@ function resultsList(target = app, selected = null) {
       : hasMine ? t("round_points_mine", { mine: r.mine_points }) : t("points_n", { n: r.model_points ?? r.points });
     const open = openRounds.has(r.key) || r.matches.some((m) => resultKey(m) === selected);
     const rows = r.matches.map((m) => `<a class="match${resultKey(m) === selected ? " on" : ""}" href="#/results/p/${encodeURIComponent(resultKey(m))}">
-      <div class="row"><span class="teams">${teamsLine(m.home, m.away, state.crests, {}, true)}</span>${verdictTag(m.verdict)}</div>
+      <div class="row"><span class="teams">${teamsLine(m.home, m.away, state.crests, {}, true)}</span>${doubleTag(m)}${verdictTag(m.verdict)}</div>
       <div class="meta">${pickLine(m)}</div></a>`).join("");
     return `<details class="round" data-key="${esc(r.key)}"${open ? " open" : ""}><summary class="round-h"><span>${esc(resultsRoundLabel(r))}</span><span>${esc(pts)}</span></summary>${rows}</details>`;
   }).join("");
@@ -356,6 +356,7 @@ function resultsDetail(id, target = app, wide = false) {
   target.innerHTML = `${wide ? `<div class="detail-title"><b class="teams">${teamsLine(m.home, m.away, state.crests)}</b><div class="small">${when}</div></div>` : ""}
     <section class="sec"><div class="res-score">${m.mine ? cell(t("your_pick"), m.mine, m.mine_points) : ""}${
       m.pick ? cell(t("model"), m.pick, m.points) : ""}${cell(t("result"), m.result, null)}</div>
+      ${m.double ? `<div class="mt">${doubleTag(m)} <span class="small">${t("double_points")}</span></div>` : ""}
       ${m.pick ? `<div class="mt">${verdictTag(m.verdict)} <span class="small">${verdictNote(m.verdict)}</span></div>`
         : `<div class="small mt">${t("no_model")}</div>`}</section>
     ${m.p ? `<section class="sec"><div class="h">${t("our_1x2")}</div>${probBar(m.p)}</section>` : ""}

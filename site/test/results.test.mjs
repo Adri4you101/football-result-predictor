@@ -60,3 +60,12 @@ test("pick line: you and model with their points, then the result; whichever exi
   assert.match(pickLine({ mine: "1-1", mine_points: 3, pick: "1-2", points: 0, result: "0-0" }), /^Tú .* · Modelo .* · Resultado <b>0-0<\/b>$/);
   setLang("en");
 });
+
+test("double-points tag only for double matches", async () => {
+  const { doubleTag } = await import("../format.js");
+  setLang("es");
+  assert.equal(doubleTag({ double: true }), '<span class="tag x2" title="Partido a puntos dobles">×2</span>');
+  setLang("en");
+  assert.equal(doubleTag({ double: false }), "");
+  assert.equal(doubleTag({}), "");
+});

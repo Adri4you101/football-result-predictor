@@ -164,6 +164,16 @@ def read_mine(path: Path) -> list[dict]:
     return out
 
 
+def read_doubles(path: Path) -> set[tuple[str, str]]:
+    """Double-points matches of the pool ("Home – Away", as the website writes them) from the private
+    pool_pairs.json; missing file → none."""
+    try:
+        names = json.loads(Path(path).read_text()).get("double_points", [])
+    except (OSError, ValueError):
+        return set()
+    return {tuple(n.split(" – ", 1)) for n in names if " – " in n}
+
+
 def _iso(dt: datetime) -> str:
     return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -172,14 +182,15 @@ def _monday(d: date) -> date:
     return d - timedelta(days=d.weekday())
 
 
-def _summary(pts: list[int]) -> dict:
-    total = sum(pts)
+def _summary(pts: list[tuple[int, int]]) -> dict:
+    """(points, points before the double-points multiplier) per match."""
+    total = sum(p for p, _ in pts)
     return {"matches": len(pts), "points": total, "per_match": round(total / len(pts), 2) if pts else None,
-            "hits": sum(p > 0 for p in pts), "exact": sum(p == 6 for p in pts)}
+            "hits": sum(b > 0 for _, b in pts), "exact": sum(b == 6 for _, b in pts)}
 
 
 def build(log_rows, couk: dict, espn: dict[str, EspnMatch], stats_for, mine=(), now: datetime | None = None,
-          season_start: date | None = None) -> dict:
+          season_start: date | None = None, doubles: set = frozenset()) -> dict:
     """One entry per finished match of the season with a model pick (the log) and/or a pick of Adrián's. His picks
     are published only for matches found finished in our sources and kicked off before `now`."""
     now = now or datetime.now(timezone.utc)
@@ -192,7 +203,8 @@ def build(log_rows, couk: dict, espn: dict[str, EspnMatch], stats_for, mine=(), 
             entries[key] = {"id": id_, "competition": comp, "start_utc": start_utc, "home": home, "away": away,
                             "mine": None, "mine_points": None, "pick": None, "points": None, "verdict": None,
                             "p": None, "result": f"{actual[0]}-{actual[1]}", "stats": stats, "_actual": actual,
-                            "_espn": espn_match, "_matchday": None}
+                            "_espn": espn_match, "_matchday": None, "double": (home, away) in doubles,
+                            "_mine_base": None, "_model_base": None}
         return entries[key]
 
     for row in log_rows:
@@ -205,7 +217,9 @@ def build(log_rows, couk: dict, espn: dict[str, EspnMatch], stats_for, mine=(), 
         e = entry(row["competition"], row["home"], row["away"], row["start_utc"], actual, stats, row["id"],
                   espn.get(row["id"]))
         pick = tuple(int(x) for x in row["pick"].split("-"))
-        e.update(pick=row["pick"], points=points(pick, actual), verdict=verdict(pick, actual, stats),
+        base = points(pick, actual)
+        e.update(pick=row["pick"], points=base * (2 if e["double"] else 1), _model_base=base,
+                 verdict=verdict(pick, actual, stats),
                  p=[float(row[k]) for k in ("p1", "px", "p2")])
         if str(row.get("round", "")).isdigit():
             e["_matchday"] = int(row["round"])
@@ -228,7 +242,8 @@ def build(log_rows, couk: dict, espn: dict[str, EspnMatch], stats_for, mine=(), 
             e = entry(comp, home, away, f"{c['date'].isoformat()}T12:00:00Z", c["score"], c["stats"] or None,
                       f"{comp}-{home}-{away}")
         pick = tuple(int(x) for x in r["pick"].split("-"))
-        e.update(mine=r["pick"], mine_points=points(pick, e["_actual"]))
+        base = points(pick, e["_actual"])
+        e.update(mine=r["pick"], mine_points=base * (2 if e["double"] else 1), _mine_base=base)
         if r["matchday"] is not None and comp not in ESPN_LEAGUES:
             e["_matchday"] = r["matchday"]
 
@@ -256,9 +271,13 @@ def build(log_rows, couk: dict, espn: dict[str, EspnMatch], stats_for, mine=(), 
         r["mine_points"] = sum(m["mine_points"] or 0 for m in r["matches"])
         r["points"] = r["model_points"]
     ms = [m for r in ordered for m in r["matches"]]
-    model = _summary([m["points"] for m in ms if m["points"] is not None])
+    model = _summary([(m["points"], m.pop("_model_base")) for m in ms if m["points"] is not None])
+    mine_pts = [(m["mine_points"], m.pop("_mine_base")) for m in ms if m["mine_points"] is not None]
+    for m in ms:  # the keys left by matches without that pick
+        m.pop("_model_base", None)
+        m.pop("_mine_base", None)
     both = [m for m in ms if m["points"] is not None and m["mine_points"] is not None]
-    season = {**model, "model": model, "mine": _summary([m["mine_points"] for m in ms if m["mine_points"] is not None]),
+    season = {**model, "model": model, "mine": _summary(mine_pts),
               "both": {"matches": len(both), "mine_points": sum(m["mine_points"] for m in both),
                        "model_points": sum(m["points"] for m in both)}}
     return {"rounds": ordered, "season": season}
@@ -267,11 +286,12 @@ LOG = Path("data/model_log.csv")
 RAW = Path("data/raw")
 ESPN = RAW / "espn"
 CACHE = ESPN / "summary_stats.json"
+PAIRS = Path("data/private/pool_pairs.json")  # its double_points list: those matches count twice
 MINE = Path("data/private/my_predictions.csv")  # private repo checkout (gitignored); absent → model picks only
 
 
 def update(out: Path, now: datetime, log_path: Path = LOG, raw: Path = RAW, espn_dir: Path = ESPN,
-           cache_path: Path = CACHE, fetch=_fetch, mine_path: Path = MINE) -> int:
+           cache_path: Path = CACHE, fetch=_fetch, mine_path: Path = MINE, pairs_path: Path = PAIRS) -> int:
     """Rebuilds `out` (site/data/results.json) from the log; returns how many matches it holds."""
     from frp.picklog import read_log
     from frp.prediction import write_json_atomic
@@ -285,7 +305,7 @@ def update(out: Path, now: datetime, log_path: Path = LOG, raw: Path = RAW, espn
         cache = {}
     before = dict(cache)
     data = build(read_log(log_path).values(), couk, espn, lambda event_id, comp: espn_stats(event_id, comp, cache, fetch),
-                 mine=read_mine(mine_path), now=now)
+                 mine=read_mine(mine_path), now=now, doubles=read_doubles(pairs_path))
     if cache != before:
         write_json_atomic(dict(sorted(cache.items())), Path(cache_path))
     write_json_atomic({"updated": now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), **data}, Path(out))

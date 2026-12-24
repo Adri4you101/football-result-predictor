@@ -140,7 +140,8 @@ def test_update_writes_site_json(tmp_path):
         calls.append(url)
         return _summary()
     out, cache = tmp_path / "site" / "results.json", tmp_path / "summary_stats.json"
-    kw = dict(log_path=log, raw=raw, espn_dir=espn_dir, cache_path=cache, fetch=fetch, mine_path=tmp_path / "none.csv")
+    kw = dict(log_path=log, raw=raw, espn_dir=espn_dir, cache_path=cache, fetch=fetch, mine_path=tmp_path / "none.csv",
+              pairs_path=tmp_path / "none.json")
     assert results.update(out, datetime(2026, 12, 24, tzinfo=timezone.utc), **kw) == 2
     data = json.loads(out.read_text())
     assert data["updated"] == "2026-12-24T00:00:00Z" and data["season"]["matches"] == 2
@@ -219,3 +220,20 @@ def test_season_totals_mine_model_and_same_matches():
     assert s["mine"] == {"matches": 2, "points": 8, "per_match": 4.0, "hits": 2, "exact": 1}  # 1-0 vs 2-0 = 2; 1-1 = 6
     assert s["model"] == {"matches": 1, "points": 2, "per_match": 2.0, "hits": 1, "exact": 0}
     assert s["both"] == {"matches": 1, "mine_points": 2, "model_points": 2}
+
+
+def test_double_points_matches_count_twice(tmp_path):
+    import json
+    pairs = tmp_path / "pool_pairs.json"
+    pairs.write_text(json.dumps({"pairs": [], "double_points": ["Atlético de Madrid – Sevilla", "Nobody – Else"]}))
+    doubles = results.read_doubles(pairs)
+    assert doubles == {("Atlético de Madrid", "Sevilla"), ("Nobody", "Else")}
+    assert results.read_doubles(tmp_path / "missing.json") == set()
+    log = [_row("LaLiga", "1", "2026-12-20T20:00:00Z", "17", "Atlético de Madrid", "Sevilla", "2-1")]
+    mine = [_mine("LaLiga", 17, "Atlético de Madrid", "Sevilla", "2-0"), _mine("LaLiga", 1, "Betis", "Celta", "1-1")]
+    out = results.build(log, COUK, {}, lambda *a: None, mine=mine, now=NOW, season_start=SEASON, doubles=doubles)
+    ms = {m["home"]: m for r in out["rounds"] for m in r["matches"]}
+    assert (ms["Atlético de Madrid"]["mine_points"], ms["Atlético de Madrid"]["points"], ms["Atlético de Madrid"]["double"]) == (12, 4, True)
+    assert (ms["Betis"]["mine_points"], ms["Betis"]["double"]) == (6, False)
+    assert ms["Atlético de Madrid"]["verdict"] == "hit"  # the verdict is about the pick, not the multiplier
+    assert out["season"]["mine"]["points"] == 18 and out["season"]["mine"]["exact"] == 2
