@@ -1,5 +1,5 @@
 import { matrix, finalMatrix, blend, expectedPoints, adjustDraws } from "./calc.js";
-import { formatDayTime, formatDate, scoreText, pct, esc, previewBlock, pitchBlock, reasonText, parseRoute, selectedMatch, gamesList, crestImg, teamsLine, verdictTag, verdictNote, statRows, pickLine, doubleTag } from "./format.js";
+import { formatDayTime, formatDate, scoreText, pct, esc, previewBlock, pitchBlock, reasonText, parseRoute, selectedMatch, gamesList, crestImg, teamsLine, verdictTag, verdictNote, statRows, pickLine, doubleTag, rivalsBlock } from "./format.js";
 import { t, lang, setLang, locale, dataText, decimal } from "./i18n.js";
 
 const COMPS = {
@@ -223,6 +223,7 @@ function detailView(id, target = app, wide = false) {
     <section class="sec"><div class="h">${t("best_kicktipp")}</div>
       <div class="best"><div class="row"><b>${scoreText(r.best)}</b><span>${t("pts_avg", { pts: num(r.ep.toFixed(2)) })}</span></div>${gap}</div></section>
     ${partnerBlock(r)}
+    ${rivalsBlock(p.rivals, scoreText(r.best))}
     ${drawBlock(p)}
     ${lineupBlock(p)}
     ${previewBlock(p)}

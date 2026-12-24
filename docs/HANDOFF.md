@@ -24,7 +24,7 @@ Read this first when resuming in a new session. Talk to Adrián in Spanish; code
 - `partner` in the JSON / "For your partner" block: next best score with the same tendency and its cost. Advice given: split same-tendency scores only when the cost is small (≤0.04); at ≥0.10 both should pick the model's score.
 - `split` / "split it" tag: another tendency within `SPLIT_TOLERANCE = 0.05` expected points.
 - Strategy (updated 2026-12-22): follow the model's EP-max picks, plus **cheap deviations** from the rivals' usual picks when they cost little (see `docs/DECISIONS.md`); costly contrarian play only late in the season. Don't suggest "cheap" deviations from the model (a suggested 1-1 cost Adrián 6 points).
-- Pool-specific notes (rivals, standings) live only in `data/private/POOL_NOTES.md` (gitignored).
+- Pool-specific notes (rivals, standings) live only in `data/private/POOL_NOTES.md` (gitignored). Exception (Adrián, 2026-12-24): the rivals' *guessed* picks, under their nicknames or the private aliases, are on the website's match previews (`frp/rivals.py`); their real picks stay private.
 
 ## Security rules (always)
 - Keys only in `.env` (gitignored) and GitHub secrets; never print them; don't ask Adrián to paste keys in chat.

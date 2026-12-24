@@ -121,3 +121,11 @@ def test_plan_doubles_points_and_costs_of_a_double_match():
     assert double.picks[0][2:4] == single.picks[0][2:4]
     assert abs(double.picks[0][4] - 2 * single.picks[0][4]) < 0.002
     assert abs(double.picks[0][5] - 2 * single.picks[0][5]) < 0.002
+
+
+def test_report_adds_the_rivals_likely_picks_under_each_match():
+    pl = pool.Plan({"us": 0.2, "cd": 0.5, "ef": 0.3}, {"us": 0.2, "cd": 0.5, "ef": 0.3},
+                   [("LaLiga: X – Y", (2, 1), (2, 1), (2, 1), 0.0, 0.0)], 100)
+    text = pool.report(pl, PAIRS, [{"c": [("2-1", 0.6), ("1-0", 0.2)]}])
+    assert "LaLiga: X – Y: a 2-1, b 2-1\n  Rivals (likely): c 2-1 (or 1-0)" in text
+    assert "Rivals" not in pool.report(pl, PAIRS)

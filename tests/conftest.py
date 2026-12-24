@@ -42,3 +42,12 @@ def _no_real_premier(monkeypatch):
 
     import frp.cli as cli
     monkeypatch.setattr(cli, "PREMIER_UNTIL", datetime(2000, 1, 1, tzinfo=timezone.utc))
+
+
+@pytest.fixture(autouse=True)
+def _no_real_rivals(request, monkeypatch):
+    """`predict` writes the pool rivals' likely picks into the real website JSONs from the private data: never in tests."""
+    if request.module.__name__.endswith("test_rivals"):
+        return
+    import frp.rivals as rv
+    monkeypatch.setattr(rv, "update", lambda *a, **k: 0)

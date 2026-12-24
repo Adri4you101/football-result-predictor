@@ -564,6 +564,11 @@ def cmd_predict() -> int:
         print(f"Europe this week: {europe_week(paths, now)} matches with a European match nearby")
     except Exception as e:  # not counted as a failure: the predictions are already written
         print(f"Europe this week: ERROR {type(e).__name__}: {e}")
+    try:  # website only: the pool rivals' likely picks (needs the private pool data; Adrián's decision, 2026-12-24)
+        from frp.rivals import update as rivals
+        print(f"Rivals' likely picks: {rivals(paths, hist)} matches")
+    except Exception as e:
+        print(f"Rivals' likely picks: ERROR {type(e).__name__}: {e}")
     try:  # website only: crests of the teams and their streaks' opponents (ESPN logos, downloaded once)
         from frp.crests import update as crests
         have, missing = crests([*paths, OUTPUT.with_name("results.json")], OUTPUT.with_name("crests"))
@@ -665,8 +670,10 @@ def cmd_pool(matches_file: str | None, within_hours: float, telegram: bool) -> i
         print("Pool: no matches in the window; nothing to plan")
         return 0
     rivals = [p for v in pairs["rivals"].values() for p in v]
-    plan = pool.plan(matches, picks, pairs, pool.rival_model(picks, history(), rivals))
-    text = pool.report(plan, pairs)
+    from frp.rivals import likely
+    model = pool.rival_model(picks, history(), rivals)
+    plan = pool.plan(matches, picks, pairs, model)
+    text = pool.report(plan, pairs, [likely(model, m.p1x2) for m in matches])
     if not telegram:
         print(text)
         return 0

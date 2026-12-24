@@ -174,3 +174,16 @@ export function pickLine(m) {
 
 // Results tab: the pool's double-points matches (their points already count twice in the JSON).
 export const doubleTag = (m) => (m.double === true ? `<span class="tag x2" title="${t("double_points")}">×2</span>` : "");
+
+// Match preview: the pool rivals' likely picks (frp/rivals.py), with a mark where their top pick is our best one.
+export function rivalsBlock(rivals, best) {
+  if (!rivals?.length) return "";
+  const row = (r) => {
+    const [top, ...rest] = r.picks;
+    const same = top.score === best ? ` <span class="tag same">${t("same_as_ours")}</span>` : "";
+    const alt = rest.map((p) => ` · ${esc(p.score)} ${pct(p.share)}`).join("");
+    return `<div class="score"><span>${esc(r.name)}</span><span><b>${esc(top.score)}</b> ${pct(top.share)}${alt}${same}</span></div>`;
+  };
+  return `<section class="sec"><div class="h">${t("rivals_title")}</div>${rivals.filter((r) => r.picks?.length).map(row).join("")}
+    <div class="small">${t("rivals_note")}</div></section>`;
+}

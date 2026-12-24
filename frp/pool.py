@@ -223,7 +223,9 @@ def matches_from_site(data: dict, competition: str, double: tuple = ()) -> list[
     return out
 
 
-def report(pl: Plan, pairs: dict) -> str:
+def report(pl: Plan, pairs: dict, guesses: list[dict] | None = None) -> str:
+    """`guesses`: the rivals' likely picks of each match (`frp.rivals.likely`), in the order of `pl.picks`."""
+    from frp.rivals import lines as rival_line
     names = {"us": " + ".join(pairs["us"]), **{k: k for k in pairs["rivals"]}}
     fmt = lambda s: f"{s[0]}-{s[1]}"  # noqa: E731
     lines = [f"Pool win probability ({pl.remaining} matches left after this round)"]
@@ -231,7 +233,9 @@ def report(pl: Plan, pairs: dict) -> str:
         lines.append(f"  {names[k]}: {pl.p_win_now[k]:.1%} with the model's picks -> {pl.p_win_best[k]:.1%} with these")
     lines.append("")
     p1, p2 = pairs["us"]
-    for label, ep_pick, a, b, ca, cb in pl.picks:
+    for k, (label, ep_pick, a, b, ca, cb) in enumerate(pl.picks):
         extra = "" if a == b == ep_pick else f"  (model {fmt(ep_pick)}; cost {ca:.2f} / {cb:.2f})"
         lines.append(f"{label}: {p1} {fmt(a)}, {p2} {fmt(b)}{extra}")
+        if guesses and guesses[k]:
+            lines.append("  " + rival_line(guesses[k], pairs.get("aliases", {})))
     return "\n".join(lines)

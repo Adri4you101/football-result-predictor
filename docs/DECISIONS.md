@@ -122,3 +122,12 @@ Adrián wants the model to learn from its misses without chasing luck. Weekly, o
 
 ## 2026-12-24 — Adrián's picks on the website, played matches only
 Adrián's call: his past picks may be public (pool members see them in Kicktipp once a match closes); before kick-off, never. `frp/results.py` publishes a pick of his only when the match is found finished in our sources and kicked off before now; a row that pairs with nothing is dropped even if his CSV has a result; his notes are never read into the JSON. Shown as "You", without his name or the pool's. This relaxes the 2026-12-08 decision ("the website doesn't collect them") for played matches only; rivals' picks stay private.
+
+## 2026-12-24 — The pool rivals' likely picks go on the website
+Adrián asked for each match's preview (website) and the pool's Telegram plan to show what each rival will probably
+pick. Guess: each rival's most common picks in the 20 past LaLiga matches with the closest odds (`frp/rivals.py`,
+the planner's model). Measured on matchdays 1-17, each guessed only from earlier ones: exact score ~40% AntiVini,
+~48% ElJeQuEeE, ~36% RealMarfil; 1X2 73-87%. Champions/Copa/Premier use the same LaLiga habits (not measured).
+Privacy: Adrián accepts the rivals' nicknames and these guesses on the public website ("they don't touch computers");
+when the project goes public, aliases go in the private `pool_pairs.json` (`"aliases"`). Their real picks
+(`pool_picks.csv`) stay private, and his own picks never appear before kick-off.
