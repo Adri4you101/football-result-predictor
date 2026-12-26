@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T16:51:16Z",
+ "updated": "2026-12-26T17:01:47Z",
  "competition": "Premier",
  "matches": [
   {
@@ -569,49 +569,49 @@
    "away": "Bournemouth",
    "matchday": 17,
    "prob": {
-    "1": 0.5846,
-    "X": 0.2884,
-    "2": 0.127
+    "1": 0.4309,
+    "X": 0.2696,
+    "2": 0.2995
    },
    "model_prob": {
-    "1": 0.5772,
-    "X": 0.291,
-    "2": 0.1318
+    "1": 0.4304,
+    "X": 0.2702,
+    "2": 0.2994
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1371
+     "p": 0.1272
     },
     {
-     "score": "2-0",
-     "p": 0.1257
+     "score": "2-1",
+     "p": 0.0915
     },
     {
      "score": "1-0",
-     "p": 0.1209
+     "p": 0.0748
     }
    ],
    "best": {
-    "score": "1-0",
-    "expected_points": 1.75,
+    "score": "2-1",
+    "expected_points": 1.34,
     "most_likely": "1-1"
    },
    "partner": {
-    "score": "2-0",
-    "expected_points": 1.72
+    "score": "1-0",
+    "expected_points": 1.29
    },
    "split": [],
    "lambda": {
-    "home": 1.688,
-    "away": 0.753
+    "home": 1.598,
+    "away": 1.304
    },
-   "rho": -0.25,
+   "rho": -0.1142,
    "model_weight": 0.5,
    "odds": {
-    "1": 1.86,
-    "X": 3.77,
-    "2": 8.56
+    "1": 2.19,
+    "X": 3.5,
+    "2": 3.15
    },
    "profile": {
     "home": {
@@ -932,12 +932,12 @@
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
     "score": "1-0",
-    "expected_points": 1.68
+    "expected_points": 1.52
    },
    "lineup": {
     "status": "confirmed",
     "home": {
-     "formation": "4-3-3",
+     "formation": "4-2-3-1",
      "starters": [
       "A. Kinský",
       "P. Porro",
@@ -945,11 +945,11 @@
       "M. van de Ven",
       "D. Udogie",
       "S. Tonali",
-      "J. Maddison",
       "M. Fernandes",
       "M. Kudus",
-      "D. Solanke",
-      "L. Williams-Barnett"
+      "J. Maddison",
+      "L. Williams-Barnett",
+      "D. Solanke"
      ],
      "numbers": [
       31,
@@ -958,11 +958,11 @@
       37,
       13,
       16,
-      10,
       18,
       20,
-      19,
-      68
+      10,
+      68,
+      19
      ],
      "missing": {
       "attack": [],
@@ -1011,9 +1011,9 @@
       "A. Truffert",
       "T. Adams",
       "A. Scott",
+      "M. Tavernier",
       "Rayan",
       "J. Kluivert",
-      "M. Tavernier",
       "J. Kroupi"
      ],
      "numbers": [
@@ -1024,9 +1024,9 @@
       3,
       12,
       8,
+      16,
       37,
       19,
-      16,
       22
      ],
      "missing": {
@@ -1062,12 +1062,12 @@
      "name": "AntiVini",
      "picks": [
       {
-       "score": "2-0",
-       "share": 0.5
+       "score": "2-1",
+       "share": 0.55
       },
       {
-       "score": "2-1",
-       "share": 0.2
+       "score": "1-0",
+       "share": 0.4
       }
      ]
     },
@@ -1076,11 +1076,11 @@
      "picks": [
       {
        "score": "2-1",
-       "share": 0.45
+       "share": 0.55
       },
       {
-       "score": "2-0",
-       "share": 0.3
+       "score": "1-1",
+       "share": 0.2
       }
      ]
     },
@@ -1089,11 +1089,11 @@
      "picks": [
       {
        "score": "2-1",
-       "share": 0.55
+       "share": 0.35
       },
       {
-       "score": "2-0",
-       "share": 0.25
+       "score": "1-1",
+       "share": 0.3
       }
      ]
     },
@@ -1102,11 +1102,11 @@
      "picks": [
       {
        "score": "2-1",
-       "share": 0.4
+       "share": 0.5
       },
       {
        "score": "2-0",
-       "share": 0.25
+       "share": 0.3
       }
      ]
     }
@@ -1119,49 +1119,49 @@
    "away": "Brentford",
    "matchday": 17,
    "prob": {
-    "1": 0.2088,
-    "X": 0.3162,
-    "2": 0.475
+    "1": 0.2141,
+    "X": 0.2606,
+    "2": 0.5253
    },
    "model_prob": {
-    "1": 0.2088,
-    "X": 0.3164,
-    "2": 0.4748
+    "1": 0.2143,
+    "X": 0.2581,
+    "2": 0.5276
    },
    "top3": [
     {
-     "score": "0-1",
-     "p": 0.1887
-    },
-    {
-     "score": "0-0",
-     "p": 0.1665
-    },
-    {
      "score": "1-1",
-     "p": 0.1248
+     "p": 0.1206
+    },
+    {
+     "score": "1-2",
+     "p": 0.0977
+    },
+    {
+     "score": "0-2",
+     "p": 0.0841
     }
    ],
    "best": {
-    "score": "0-1",
-    "expected_points": 1.78,
-    "most_likely": "0-1"
+    "score": "1-2",
+    "expected_points": 1.56,
+    "most_likely": "1-1"
    },
    "partner": {
-    "score": "1-2",
-    "expected_points": 1.43
+    "score": "0-1",
+    "expected_points": 1.49
    },
    "split": [],
    "lambda": {
-    "home": 0.653,
-    "away": 1.145
+    "home": 1.162,
+    "away": 1.902
    },
-   "rho": -0.0085,
+   "rho": -0.1573,
    "model_weight": 0.5,
    "odds": {
-    "1": 4.89,
-    "X": 3.23,
-    "2": 2.15
+    "1": 4.71,
+    "X": 3.87,
+    "2": 1.92
    },
    "profile": {
     "home": {
@@ -1482,35 +1482,35 @@
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
     "score": "0-1",
-    "expected_points": 1.69
+    "expected_points": 1.88
    },
    "lineup": {
     "status": "confirmed",
     "home": {
-     "formation": "3-4-2-1",
+     "formation": "4-2-3-1",
      "starters": [
       "C. Walton",
-      "D. O'Shea",
-      "I. Diop",
-      "A. Matusiwa",
       "A. Ouattara",
-      "S. Lukić",
-      "F. Luís",
+      "I. Diop",
+      "D. O'Shea",
       "L. Davis",
+      "A. Matusiwa",
+      "S. Lukić",
       "A. F. Issahaku",
+      "F. Luís",
       "J. Clarke",
       "Z. Flemming"
      ],
      "numbers": [
       28,
-      26,
-      6,
-      5,
       42,
-      23,
-      12,
+      6,
+      26,
       3,
+      5,
+      23,
       7,
+      12,
       47,
       9
      ],
@@ -1618,7 +1618,7 @@
      "picks": [
       {
        "score": "1-2",
-       "share": 0.55
+       "share": 0.6
       },
       {
        "score": "0-1",
@@ -1631,11 +1631,11 @@
      "picks": [
       {
        "score": "1-2",
-       "share": 0.8
+       "share": 0.75
       },
       {
        "score": "1-3",
-       "share": 0.05
+       "share": 0.1
       }
      ]
     },
@@ -1644,10 +1644,10 @@
      "picks": [
       {
        "score": "1-2",
-       "share": 0.45
+       "share": 0.5
       },
       {
-       "score": "0-2",
+       "score": "1-3",
        "share": 0.15
       }
      ]
@@ -1657,11 +1657,11 @@
      "picks": [
       {
        "score": "1-2",
-       "share": 0.3
+       "share": 0.4
       },
       {
        "score": "1-3",
-       "share": 0.25
+       "share": 0.2
       }
      ]
     }
@@ -1674,49 +1674,49 @@
    "away": "Brighton",
    "matchday": 17,
    "prob": {
-    "1": 0.0175,
-    "X": 0.0583,
-    "2": 0.9242
+    "1": 0.1578,
+    "X": 0.2385,
+    "2": 0.6037
    },
    "model_prob": {
-    "1": 0.0355,
-    "X": 0.0688,
-    "2": 0.8957
+    "1": 0.158,
+    "X": 0.2397,
+    "2": 0.6023
    },
    "top3": [
     {
+     "score": "1-1",
+     "p": 0.1143
+    },
+    {
      "score": "0-2",
-     "p": 0.1432
+     "p": 0.1058
     },
     {
-     "score": "0-3",
-     "p": 0.1383
-    },
-    {
-     "score": "0-1",
-     "p": 0.1116
+     "score": "1-2",
+     "p": 0.0996
     }
    ],
    "best": {
-    "score": "0-2",
-    "expected_points": 2.45,
-    "most_likely": "0-2"
+    "score": "1-2",
+    "expected_points": 1.73,
+    "most_likely": "1-1"
    },
    "partner": {
-    "score": "0-3",
-    "expected_points": 2.4
+    "score": "0-2",
+    "expected_points": 1.71
    },
    "split": [],
    "lambda": {
-    "home": 0.513,
-    "away": 2.896
+    "home": 0.942,
+    "away": 1.979
    },
-   "rho": 0.25,
+   "rho": -0.1434,
    "model_weight": 0.5,
    "odds": {
-    "1": 76.75,
-    "X": 22.99,
-    "2": 1.45
+    "1": 6.62,
+    "X": 4.38,
+    "2": 1.73
    },
    "profile": {
     "home": {
@@ -2037,37 +2037,37 @@
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
     "score": "0-2",
-    "expected_points": 2.41
+    "expected_points": 2.01
    },
    "lineup": {
     "status": "confirmed",
     "home": {
-     "formation": "3-4-2-1",
+     "formation": "4-3-3",
      "starters": [
       "B. Leno",
       "K. Tete",
       "D. Affengruber",
       "C. Bassey",
+      "T. Castagne",
       "M. Á. Morán",
       "S. Berge",
       "H. Reed",
-      "T. Castagne",
       "M. Zepa",
-      "A. Iwobi",
-      "R. Muniz"
+      "R. Muniz",
+      "A. Iwobi"
      ],
      "numbers": [
       1,
       2,
       22,
       3,
+      21,
       20,
       16,
       6,
-      21,
       35,
-      17,
-      9
+      9,
+      17
      ],
      "missing": {
       "attack": [],
@@ -2114,8 +2114,8 @@
       "L. Vušković",
       "P. Struijk",
       "O. Boscagli",
-      "P. Groß",
       "C. Andrés",
+      "P. Groß",
       "D. Gómez",
       "J. Hinshelwood",
       "M. De Cuyper",
@@ -2127,8 +2127,8 @@
       44,
       4,
       21,
-      13,
       14,
+      13,
       25,
       8,
       29,
@@ -2172,12 +2172,12 @@
      "name": "AntiVini",
      "picks": [
       {
-       "score": "1-3",
-       "share": 0.42
+       "score": "1-2",
+       "share": 0.37
       },
       {
-       "score": "1-4",
-       "share": 0.16
+       "score": "1-3",
+       "share": 0.26
       }
      ]
     },
@@ -2185,11 +2185,11 @@
      "name": "ElJeQuEeE",
      "picks": [
       {
-       "score": "1-3",
-       "share": 0.35
+       "score": "1-2",
+       "share": 0.5
       },
       {
-       "score": "1-4",
+       "score": "1-3",
        "share": 0.2
       }
      ]
@@ -2199,11 +2199,11 @@
      "picks": [
       {
        "score": "1-2",
-       "share": 0.25
+       "share": 0.35
       },
       {
-       "score": "1-4",
-       "share": 0.2
+       "score": "1-3",
+       "share": 0.25
       }
      ]
     },
@@ -2212,7 +2212,7 @@
      "picks": [
       {
        "score": "1-2",
-       "share": 0.45
+       "share": 0.55
       },
       {
        "score": "1-3",
@@ -2229,49 +2229,49 @@
    "away": "Sunderland",
    "matchday": 17,
    "prob": {
-    "1": 0.1255,
-    "X": 0.327,
-    "2": 0.5475
+    "1": 0.5183,
+    "X": 0.2726,
+    "2": 0.2091
    },
    "model_prob": {
-    "1": 0.1385,
-    "X": 0.3175,
-    "2": 0.544
+    "1": 0.5177,
+    "X": 0.2731,
+    "2": 0.2092
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1489
+     "p": 0.1298
     },
     {
-     "score": "0-0",
-     "p": 0.1266
+     "score": "1-0",
+     "p": 0.1183
     },
     {
-     "score": "0-1",
-     "p": 0.1215
+     "score": "2-0",
+     "p": 0.1023
     }
    ],
    "best": {
-    "score": "0-1",
-    "expected_points": 1.69,
+    "score": "1-0",
+    "expected_points": 1.63,
     "most_likely": "1-1"
    },
    "partner": {
-    "score": "0-2",
-    "expected_points": 1.63
+    "score": "2-1",
+    "expected_points": 1.56
    },
    "split": [],
    "lambda": {
-    "home": 0.772,
-    "away": 1.593
+    "home": 1.583,
+    "away": 0.924
    },
-   "rho": -0.25,
+   "rho": -0.0907,
    "model_weight": 0.5,
    "odds": {
-    "1": 14.36,
-    "X": 5.51,
-    "2": 3.29
+    "1": 1.82,
+    "X": 3.46,
+    "2": 4.51
    },
    "profile": {
     "home": {
@@ -2592,7 +2592,7 @@
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
     "score": "1-1",
-    "expected_points": 1.49
+    "expected_points": 1.28
    },
    "lineup": {
     "status": "confirmed",
@@ -2604,8 +2604,8 @@
       "J. Tarkowski",
       "J. Branthwaite",
       "V. Mykolenko",
-      "H. Hackney",
       "H. Armstrong",
+      "H. Hackney",
       "T. Dibling",
       "K. Dewsbury-Hall",
       "J. Grealish",
@@ -2617,8 +2617,8 @@
       6,
       4,
       16,
-      30,
       45,
+      30,
       20,
       8,
       10,
@@ -2642,32 +2642,32 @@
      ]
     },
     "away": {
-     "formation": "4-2-3-1",
+     "formation": "5-3-2",
      "starters": [
       "R. Roefs",
+      "T. Hume",
       "N. Mukiele",
       "K. Danso",
       "L. O'Nien",
       "R. Mandava",
-      "N. Sadiki",
-      "J. Ahoka",
-      "T. Hume",
       "H. Diarra",
-      "N. Angulo",
-      "T. Tuterov"
+      "J. Ahoka",
+      "N. Sadiki",
+      "T. Tuterov",
+      "N. Angulo"
      ],
      "numbers": [
       22,
+      32,
       20,
       4,
       13,
       17,
-      27,
-      29,
-      32,
       19,
-      10,
-      57
+      29,
+      27,
+      57,
+      10
      ],
      "missing": {
       "attack": [],
@@ -2717,12 +2717,12 @@
      "name": "AntiVini",
      "picks": [
       {
-       "score": "1-2",
-       "share": 0.5
+       "score": "2-1",
+       "share": 0.55
       },
       {
-       "score": "1-3",
-       "share": 0.2
+       "score": "1-0",
+       "share": 0.25
       }
      ]
     },
@@ -2730,12 +2730,12 @@
      "name": "ElJeQuEeE",
      "picks": [
       {
-       "score": "1-2",
-       "share": 0.65
+       "score": "2-1",
+       "share": 0.8
       },
       {
-       "score": "1-3",
-       "share": 0.15
+       "score": "1-0",
+       "share": 0.1
       }
      ]
     },
@@ -2743,11 +2743,11 @@
      "name": "RealMarfil",
      "picks": [
       {
-       "score": "1-2",
-       "share": 0.5
+       "score": "2-1",
+       "share": 0.4
       },
       {
-       "score": "1-3",
+       "score": "1-1",
        "share": 0.2
       }
      ]
@@ -2756,12 +2756,12 @@
      "name": "Guillem_pedri",
      "picks": [
       {
-       "score": "1-2",
-       "share": 0.55
+       "score": "2-1",
+       "share": 0.35
       },
       {
-       "score": "2-1",
-       "share": 0.15
+       "score": "3-1",
+       "share": 0.2
       }
      ]
     }
@@ -2774,49 +2774,49 @@
    "away": "Liverpool",
    "matchday": 17,
    "prob": {
-    "1": 0.166,
-    "X": 0.2011,
-    "2": 0.6329
+    "1": 0.1737,
+    "X": 0.2096,
+    "2": 0.6167
    },
    "model_prob": {
-    "1": 0.1661,
-    "X": 0.2015,
-    "2": 0.6324
+    "1": 0.1737,
+    "X": 0.2096,
+    "2": 0.6167
    },
    "top3": [
     {
      "score": "1-2",
-     "p": 0.0982
+     "p": 0.0984
     },
     {
      "score": "1-1",
-     "p": 0.092
+     "p": 0.0959
     },
     {
      "score": "0-2",
-     "p": 0.0918
+     "p": 0.0903
     }
    ],
    "best": {
     "score": "1-2",
-    "expected_points": 1.78,
+    "expected_points": 1.75,
     "most_likely": "1-2"
    },
    "partner": {
     "score": "0-2",
-    "expected_points": 1.73
+    "expected_points": 1.69
    },
    "split": [],
    "lambda": {
-    "home": 1.07,
-    "away": 2.23
+    "home": 1.089,
+    "away": 2.184
    },
-   "rho": -0.0478,
+   "rho": -0.0635,
    "model_weight": 0.5,
    "odds": {
-    "1": 5.68,
-    "X": 4.69,
-    "2": 1.49
+    "1": 5.43,
+    "X": 4.5,
+    "2": 1.53
    },
    "profile": {
     "home": {
@@ -3137,7 +3137,7 @@
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
     "score": "1-2",
-    "expected_points": 1.78
+    "expected_points": 1.76
    },
    "lineup": {
     "status": "confirmed",
@@ -3287,12 +3287,12 @@
      "name": "AntiVini",
      "picks": [
       {
-       "score": "1-3",
+       "score": "1-2",
        "share": 0.37
       },
       {
-       "score": "1-2",
-       "share": 0.32
+       "score": "1-3",
+       "share": 0.26
       }
      ]
     },
@@ -3301,11 +3301,11 @@
      "picks": [
       {
        "score": "1-2",
-       "share": 0.4
+       "share": 0.5
       },
       {
        "score": "1-3",
-       "share": 0.3
+       "share": 0.2
       }
      ]
     },
@@ -3313,11 +3313,11 @@
      "name": "RealMarfil",
      "picks": [
       {
-       "score": "1-3",
-       "share": 0.3
+       "score": "1-2",
+       "share": 0.35
       },
       {
-       "score": "1-2",
+       "score": "1-3",
        "share": 0.25
       }
      ]
@@ -3327,11 +3327,11 @@
      "picks": [
       {
        "score": "1-2",
-       "share": 0.5
+       "share": 0.55
       },
       {
        "score": "1-3",
-       "share": 0.3
+       "share": 0.2
       }
      ]
     }
