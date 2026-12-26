@@ -92,6 +92,37 @@
    ]
   }
  },
+ "premier:pl-Hull-Liverpool": {
+  "start": "2026-12-26T17:30:00Z",
+  "xi": {
+   "home": [
+    "K. Tzolakis",
+    "B. Norton-Cuffy",
+    "S. Ajayi",
+    "J. Egan",
+    "N. Mendy",
+    "L. Gourna-Douath",
+    "M. Belloumi",
+    "M. Crooks",
+    "R. Slater",
+    "S. Thomas",
+    "I. Ansah"
+   ],
+   "away": [
+    "Alisson",
+    "D. Szoboszlai",
+    "J. Jacquet",
+    "J. Gomez",
+    "M. Kerkez",
+    "A. Mac Allister",
+    "T. Nyoni",
+    "R. Ngumoha",
+    "V. Mu\u00f1oz",
+    "B. Barcola",
+    "A. Isak"
+   ]
+  }
+ },
  "premier:pl-Ipswich-Brentford": {
   "start": "2026-12-26T15:00:00Z",
   "xi": {

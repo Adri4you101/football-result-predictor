@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T14:51:10Z",
+ "updated": "2026-12-26T16:31:27Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -9,19 +9,19 @@
    "away": "Atlético de Madrid",
    "matchday": 18,
    "prob": {
-    "1": 0.2135,
-    "X": 0.2442,
-    "2": 0.5423
+    "1": 0.2132,
+    "X": 0.2438,
+    "2": 0.543
    },
    "model_prob": {
-    "1": 0.2135,
-    "X": 0.2433,
-    "2": 0.5432
+    "1": 0.2132,
+    "X": 0.243,
+    "2": 0.5438
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1153
+     "p": 0.1151
     },
     {
      "score": "1-2",
@@ -29,7 +29,7 @@
     },
     {
      "score": "0-1",
-     "p": 0.0963
+     "p": 0.0964
     }
    ],
    "best": {
@@ -43,14 +43,14 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.059,
-    "away": 1.813
+    "home": 1.058,
+    "away": 1.814
    },
-   "rho": -0.0571,
+   "rho": -0.0563,
    "model_weight": 0.5,
    "odds": {
-    "1": 4.37,
-    "X": 3.82,
+    "1": 4.38,
+    "X": 3.83,
     "2": 1.72
    },
    "profile": {
@@ -364,9 +364,9 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2433,
+    "prob": 0.243,
     "level": "medium",
-    "points_1_1": 1.08,
+    "points_1_1": 1.07,
     "gap_1_1": 0.54
    },
    "goals_source": "market",
@@ -610,22 +610,22 @@
     "2": 0.345
    },
    "model_prob": {
-    "1": 0.3725,
-    "X": 0.2825,
-    "2": 0.345
+    "1": 0.3729,
+    "X": 0.2818,
+    "2": 0.3453
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1348
+     "p": 0.1344
     },
     {
      "score": "1-0",
-     "p": 0.0856
+     "p": 0.0872
     },
     {
      "score": "2-1",
-     "p": 0.0839
+     "p": 0.0837
     }
    ],
    "best": {
@@ -637,12 +637,17 @@
     "score": "0-0",
     "expected_points": 1.09
    },
-   "split": [],
+   "split": [
+    {
+     "score": "1-0",
+     "expected_points": 1.21
+    }
+   ],
    "lambda": {
-    "home": 1.35,
-    "away": 1.291
+    "home": 1.345,
+    "away": 1.286
    },
-   "rho": -0.0851,
+   "rho": -0.0767,
    "model_weight": 0.5,
    "odds": {
     "1": 2.51,
@@ -960,14 +965,15 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2825,
+    "prob": 0.2818,
     "level": "high",
     "points_1_1": 1.25,
     "gap_1_1": 0.0
    },
    "goals_source": "market",
    "goal_markets": [
-    "over/under 2.5"
+    "over/under 2.5",
+    "both teams to score"
    ],
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
@@ -1775,27 +1781,27 @@
    "away": "Barcelona",
    "matchday": 18,
    "prob": {
-    "1": 0.0835,
-    "X": 0.1322,
-    "2": 0.7843
+    "1": 0.0844,
+    "X": 0.133,
+    "2": 0.7826
    },
    "model_prob": {
-    "1": 0.0835,
-    "X": 0.1322,
-    "2": 0.7843
+    "1": 0.0844,
+    "X": 0.133,
+    "2": 0.7826
    },
    "top3": [
     {
      "score": "0-2",
-     "p": 0.0927
+     "p": 0.0924
     },
     {
      "score": "0-3",
-     "p": 0.0908
+     "p": 0.0903
     },
     {
      "score": "1-2",
-     "p": 0.0837
+     "p": 0.0838
     }
    ],
    "best": {
@@ -1809,14 +1815,14 @@
    },
    "split": [],
    "lambda": {
-    "home": 0.903,
-    "away": 2.94
+    "home": 0.908,
+    "away": 2.935
    },
-   "rho": -0.0251,
+   "rho": -0.0264,
    "model_weight": 0.5,
    "odds": {
-    "1": 11.27,
-    "X": 7.12,
+    "1": 11.13,
+    "X": 7.06,
     "2": 1.2
    },
    "profile": {
@@ -2130,10 +2136,10 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.1322,
+    "prob": 0.133,
     "level": "low",
-    "points_1_1": 0.57,
-    "gap_1_1": 1.48
+    "points_1_1": 0.58,
+    "gap_1_1": 1.47
    },
    "goals_source": "market",
    "goal_markets": [
@@ -2142,7 +2148,7 @@
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
     "score": "1-2",
-    "expected_points": 2.02
+    "expected_points": 2.01
    },
    "preview": {
     "headline": "Espanyol (10th) host Barcelona (1st); Barcelona start as favourites.",
@@ -2964,46 +2970,50 @@
    "away": "Getafe",
    "matchday": 18,
    "prob": {
-    "1": 0.752,
-    "X": 0.182,
-    "2": 0.066
+    "1": 0.8636,
+    "X": 0.0898,
+    "2": 0.0466
    },
    "model_prob": {
-    "1": 0.752,
-    "X": 0.182,
-    "2": 0.066
+    "1": 0.8636,
+    "X": 0.0898,
+    "2": 0.0466
    },
    "top3": [
     {
-     "score": "2-0",
-     "p": 0.1702
-    },
-    {
-     "score": "1-0",
-     "p": 0.1593
-    },
-    {
      "score": "3-0",
-     "p": 0.1182
+     "p": 0.1214
+    },
+    {
+     "score": "2-0",
+     "p": 0.1165
+    },
+    {
+     "score": "4-0",
+     "p": 0.0949
     }
    ],
    "best": {
     "score": "2-0",
-    "expected_points": 2.25,
-    "most_likely": "2-0"
+    "expected_points": 2.29,
+    "most_likely": "3-0"
    },
    "partner": {
-    "score": "1-0",
-    "expected_points": 2.23
+    "score": "3-0",
+    "expected_points": 2.28
    },
    "split": [],
    "lambda": {
-    "home": 2.085,
-    "away": 0.462
+    "home": 3.127,
+    "away": 0.611
    },
-   "rho": -0.0527,
+   "rho": 0.0705,
    "model_weight": 0.5,
-   "odds": null,
+   "odds": {
+    "1": 1.09,
+    "X": 10.48,
+    "2": 20.23
+   },
    "profile": {
     "home": {
      "gf_home": 3.1,
@@ -3315,14 +3325,20 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.182,
+    "prob": 0.0898,
     "level": "low",
-    "points_1_1": 0.78,
-    "gap_1_1": 1.46
+    "points_1_1": 0.4,
+    "gap_1_1": 1.89
    },
-   "goals_source": "model",
-   "goal_markets": [],
-   "trial": null,
+   "goals_source": "market",
+   "goal_markets": [
+    "over/under 2.5"
+   ],
+   "trial": {
+    "model": "Dixon-Coles + 1X2 odds (previous model)",
+    "score": "2-0",
+    "expected_points": 2.41
+   },
    "preview": {
     "headline": "Real Madrid (2nd) host Getafe (16th); Real Madrid start as favourites.",
     "form": [
@@ -3336,7 +3352,7 @@
      "Getafe average 1.8 shots on target per match away from home (away sides' average: 4.2).",
      "Both teams scored in 0 of Getafe's 8 matches away from home."
     ],
-    "probability": "Real Madrid win 75%, draw 18%, Getafe win 7%.",
+    "probability": "Real Madrid win 86%, draw 9%, Getafe win 5%.",
     "es": {
      "headline": "Real Madrid (2.º) recibe a Getafe (16.º); Real Madrid parte como favorito.",
      "form": [
@@ -3350,7 +3366,7 @@
       "Getafe promedia 1,8 tiros a puerta por partido fuera de casa (media de los visitantes: 4,2).",
       "Marcaron los dos equipos en 0 de los 8 partidos de Getafe fuera de casa."
      ],
-     "probability": "Gana Real Madrid 75%, empate 18%, gana Getafe 7%.",
+     "probability": "Gana Real Madrid 86%, empate 9%, gana Getafe 5%.",
      "news": [
       "Real Madrid: bajas: D. Huijsen (lesión de ligamentos), R. Asencio (lesión en la pierna), Rodrygo (lesión del ligamento cruzado); titulares habituales fuera del once previsto: A. Tchouaméni, Vinícius Jr., E. Camavinga.",
       "Getafe: bajas: C. Uche (lesión del ligamento cruzado), M. Martín (lesión de rodilla), O. Mangala (lesión muscular), R. Terrats (sancionado); titulares habituales fuera del once previsto: S. Boselli."
@@ -3480,7 +3496,7 @@
      ]
     }
    },
-   "odds_source": null,
+   "odds_source": "bsd",
    "europe": {
     "home": null,
     "away": null
@@ -3491,11 +3507,11 @@
      "picks": [
       {
        "score": "3-1",
-       "share": 0.45
+       "share": 0.35
       },
       {
        "score": "4-1",
-       "share": 0.25
+       "share": 0.3
       }
      ]
     },
@@ -3504,11 +3520,11 @@
      "picks": [
       {
        "score": "3-1",
-       "share": 0.4
+       "share": 0.35
       },
       {
        "score": "3-0",
-       "share": 0.25
+       "share": 0.3
       }
      ]
     },
@@ -3517,11 +3533,11 @@
      "picks": [
       {
        "score": "3-1",
-       "share": 0.35
+       "share": 0.3
       },
       {
-       "score": "2-1",
-       "share": 0.25
+       "score": "3-0",
+       "share": 0.2
       }
      ]
     },
@@ -3530,11 +3546,11 @@
      "picks": [
       {
        "score": "3-0",
-       "share": 0.45
+       "share": 0.5
       },
       {
        "score": "2-0",
-       "share": 0.25
+       "share": 0.2
       }
      ]
     }
