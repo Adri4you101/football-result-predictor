@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T16:31:27Z",
+ "updated": "2026-12-26T16:41:14Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -2381,46 +2381,50 @@
    "away": "Sevilla",
    "matchday": 18,
    "prob": {
-    "1": 0.5913,
-    "X": 0.2151,
-    "2": 0.1936
+    "1": 0.4898,
+    "X": 0.2488,
+    "2": 0.2614
    },
    "model_prob": {
-    "1": 0.5913,
-    "X": 0.2151,
-    "2": 0.1936
+    "1": 0.4898,
+    "X": 0.2488,
+    "2": 0.2614
    },
    "top3": [
     {
-     "score": "2-1",
-     "p": 0.0983
-    },
-    {
      "score": "1-1",
-     "p": 0.0979
+     "p": 0.1153
     },
     {
-     "score": "2-0",
-     "p": 0.0861
+     "score": "2-1",
+     "p": 0.0956
+    },
+    {
+     "score": "1-0",
+     "p": 0.0762
     }
    ],
    "best": {
     "score": "2-1",
-    "expected_points": 1.7,
-    "most_likely": "2-1"
+    "expected_points": 1.48,
+    "most_likely": "1-1"
    },
    "partner": {
     "score": "1-0",
-    "expected_points": 1.64
+    "expected_points": 1.42
    },
    "split": [],
    "lambda": {
-    "home": 2.114,
-    "away": 1.142
+    "home": 1.79,
+    "away": 1.261
    },
-   "rho": -0.0527,
+   "rho": -0.0796,
    "model_weight": 0.5,
-   "odds": null,
+   "odds": {
+    "1": 1.91,
+    "X": 3.76,
+    "2": 3.58
+   },
    "profile": {
     "home": {
      "gf_home": 2.0,
@@ -2732,14 +2736,20 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2151,
-    "level": "low",
-    "points_1_1": 0.94,
-    "gap_1_1": 0.76
+    "prob": 0.2488,
+    "level": "medium",
+    "points_1_1": 1.09,
+    "gap_1_1": 0.39
    },
-   "goals_source": "model",
-   "goal_markets": [],
-   "trial": null,
+   "goals_source": "market",
+   "goal_markets": [
+    "over/under 2.5"
+   ],
+   "trial": {
+    "model": "Dixon-Coles + 1X2 odds (previous model)",
+    "score": "2-1",
+    "expected_points": 1.56
+   },
    "preview": {
     "headline": "Villarreal (7th) host Sevilla (5th); Villarreal start as favourites.",
     "form": [
@@ -2753,7 +2763,7 @@
      "Sevilla average 2.6 corners per match away from home (away sides' average: 4.4).",
      "In Sevilla's matches away from home, 75% of the goals come in the second half (league: 57%)."
     ],
-    "probability": "Villarreal win 59%, draw 22%, Sevilla win 19%.",
+    "probability": "Villarreal win 49%, draw 25%, Sevilla win 26%.",
     "es": {
      "headline": "Villarreal (7.º) recibe a Sevilla (5.º); Villarreal parte como favorito.",
      "form": [
@@ -2767,7 +2777,7 @@
       "Sevilla promedia 2,6 córners por partido fuera de casa (media de los visitantes: 4,4).",
       "En los partidos de Sevilla fuera de casa, el 75% de los goles llega en la segunda parte (liga: 57%)."
      ],
-     "probability": "Gana Villarreal 59%, empate 22%, gana Sevilla 19%.",
+     "probability": "Gana Villarreal 49%, empate 25%, gana Sevilla 26%.",
      "news": [
       "Villarreal: bajas: N. Saliba (lesión de tobillo), R. Veiga (lesión de rodilla), S. Comesaña (sancionado), T. Buchanan (lesión en los isquiotibiales); titulares habituales fuera del once previsto: S. Mouriño.",
       "Sevilla: bajas: A. González (lesión del ligamento cruzado), J. Á. Carmona (pierna rota), L. Agoumé (sancionado), Miguel Sierra (lesión de clavícula), P. Fernández (lesión del ligamento cruzado)."
@@ -2903,7 +2913,7 @@
      ]
     }
    },
-   "odds_source": null,
+   "odds_source": "bsd",
    "europe": {
     "home": null,
     "away": null
@@ -2913,12 +2923,12 @@
      "name": "AntiVini",
      "picks": [
       {
-       "score": "2-0",
-       "share": 0.45
+       "score": "2-1",
+       "share": 0.6
       },
       {
-       "score": "2-1",
-       "share": 0.2
+       "score": "1-0",
+       "share": 0.4
       }
      ]
     },
@@ -2927,11 +2937,11 @@
      "picks": [
       {
        "score": "2-1",
-       "share": 0.5
+       "share": 0.7
       },
       {
-       "score": "2-0",
-       "share": 0.25
+       "score": "1-1",
+       "share": 0.15
       }
      ]
     },
@@ -2940,11 +2950,11 @@
      "picks": [
       {
        "score": "2-1",
-       "share": 0.5
+       "share": 0.3
       },
       {
-       "score": "2-0",
-       "share": 0.25
+       "score": "1-1",
+       "share": 0.3
       }
      ]
     },
@@ -2953,11 +2963,11 @@
      "picks": [
       {
        "score": "2-1",
-       "share": 0.4
+       "share": 0.3
       },
       {
-       "score": "3-1",
-       "share": 0.25
+       "score": "2-0",
+       "share": 0.2
       }
      ]
     }
