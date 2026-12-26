@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T16:41:14Z",
+ "updated": "2026-12-26T16:51:16Z",
  "competition": "Premier",
  "matches": [
   {
@@ -569,49 +569,49 @@
    "away": "Bournemouth",
    "matchday": 17,
    "prob": {
-    "1": 0.561,
-    "X": 0.2835,
-    "2": 0.1555
+    "1": 0.5846,
+    "X": 0.2884,
+    "2": 0.127
    },
    "model_prob": {
-    "1": 0.556,
-    "X": 0.2876,
-    "2": 0.1564
+    "1": 0.5772,
+    "X": 0.291,
+    "2": 0.1318
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1377
+     "p": 0.1371
     },
     {
      "score": "2-0",
-     "p": 0.113
+     "p": 0.1257
     },
     {
      "score": "1-0",
-     "p": 0.1025
+     "p": 0.1209
     }
    ],
    "best": {
     "score": "1-0",
-    "expected_points": 1.65,
+    "expected_points": 1.75,
     "most_likely": "1-1"
    },
    "partner": {
-    "score": "2-1",
-    "expected_points": 1.63
+    "score": "2-0",
+    "expected_points": 1.72
    },
    "split": [],
    "lambda": {
-    "home": 1.729,
-    "away": 0.862
+    "home": 1.688,
+    "away": 0.753
    },
    "rho": -0.25,
    "model_weight": 0.5,
    "odds": {
-    "1": 1.88,
-    "X": 3.72,
-    "2": 6.78
+    "1": 1.86,
+    "X": 3.77,
+    "2": 8.56
    },
    "profile": {
     "home": {
@@ -931,8 +931,8 @@
    ],
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
-    "score": "2-1",
-    "expected_points": 1.62
+    "score": "1-0",
+    "expected_points": 1.68
    },
    "lineup": {
     "status": "confirmed",
@@ -1063,11 +1063,11 @@
      "picks": [
       {
        "score": "2-0",
-       "share": 0.45
+       "share": 0.5
       },
       {
        "score": "2-1",
-       "share": 0.3
+       "share": 0.2
       }
      ]
     },
@@ -1076,11 +1076,11 @@
      "picks": [
       {
        "score": "2-1",
-       "share": 0.6
+       "share": 0.45
       },
       {
        "score": "2-0",
-       "share": 0.2
+       "share": 0.3
       }
      ]
     },
@@ -1102,11 +1102,11 @@
      "picks": [
       {
        "score": "2-1",
-       "share": 0.45
+       "share": 0.4
       },
       {
-       "score": "3-1",
-       "share": 0.3
+       "score": "2-0",
+       "share": 0.25
       }
      ]
     }
@@ -1119,49 +1119,49 @@
    "away": "Brentford",
    "matchday": 17,
    "prob": {
-    "1": 0.2024,
-    "X": 0.2899,
-    "2": 0.5077
+    "1": 0.2088,
+    "X": 0.3162,
+    "2": 0.475
    },
    "model_prob": {
-    "1": 0.2024,
-    "X": 0.2908,
-    "2": 0.5068
+    "1": 0.2088,
+    "X": 0.3164,
+    "2": 0.4748
    },
    "top3": [
     {
      "score": "0-1",
-     "p": 0.1574
-    },
-    {
-     "score": "1-1",
-     "p": 0.1296
+     "p": 0.1887
     },
     {
      "score": "0-0",
-     "p": 0.1253
+     "p": 0.1665
+    },
+    {
+     "score": "1-1",
+     "p": 0.1248
     }
    ],
    "best": {
     "score": "0-1",
-    "expected_points": 1.74,
+    "expected_points": 1.78,
     "most_likely": "0-1"
    },
    "partner": {
     "score": "1-2",
-    "expected_points": 1.53
+    "expected_points": 1.43
    },
    "split": [],
    "lambda": {
-    "home": 0.759,
-    "away": 1.364
+    "home": 0.653,
+    "away": 1.145
    },
-   "rho": -0.0489,
+   "rho": -0.0085,
    "model_weight": 0.5,
    "odds": {
-    "1": 4.84,
-    "X": 3.38,
-    "2": 1.93
+    "1": 4.89,
+    "X": 3.23,
+    "2": 2.15
    },
    "profile": {
     "home": {
@@ -1482,7 +1482,7 @@
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
     "score": "0-1",
-    "expected_points": 1.66
+    "expected_points": 1.69
    },
    "lineup": {
     "status": "confirmed",
@@ -1618,11 +1618,11 @@
      "picks": [
       {
        "score": "1-2",
-       "share": 0.6
+       "share": 0.55
       },
       {
        "score": "0-1",
-       "share": 0.25
+       "share": 0.3
       }
      ]
     },
@@ -1631,11 +1631,11 @@
      "picks": [
       {
        "score": "1-2",
-       "share": 0.7
+       "share": 0.8
       },
       {
        "score": "1-3",
-       "share": 0.1
+       "share": 0.05
       }
      ]
     },
@@ -1647,7 +1647,7 @@
        "share": 0.45
       },
       {
-       "score": "1-3",
+       "score": "0-2",
        "share": 0.15
       }
      ]
@@ -1657,10 +1657,10 @@
      "picks": [
       {
        "score": "1-2",
-       "share": 0.4
+       "share": 0.3
       },
       {
-       "score": "2-1",
+       "score": "1-3",
        "share": 0.25
       }
      ]
@@ -1674,49 +1674,49 @@
    "away": "Brighton",
    "matchday": 17,
    "prob": {
-    "1": 0.0211,
-    "X": 0.0814,
-    "2": 0.8975
+    "1": 0.0175,
+    "X": 0.0583,
+    "2": 0.9242
    },
    "model_prob": {
-    "1": 0.04,
-    "X": 0.0898,
-    "2": 0.8702
+    "1": 0.0355,
+    "X": 0.0688,
+    "2": 0.8957
    },
    "top3": [
     {
      "score": "0-2",
-     "p": 0.1351
+     "p": 0.1432
     },
     {
      "score": "0-3",
-     "p": 0.1281
+     "p": 0.1383
     },
     {
      "score": "0-1",
-     "p": 0.1029
+     "p": 0.1116
     }
    ],
    "best": {
     "score": "0-2",
-    "expected_points": 2.37,
+    "expected_points": 2.45,
     "most_likely": "0-2"
    },
    "partner": {
     "score": "0-3",
-    "expected_points": 2.32
+    "expected_points": 2.4
    },
    "split": [],
    "lambda": {
-    "home": 0.587,
-    "away": 2.844
+    "home": 0.513,
+    "away": 2.896
    },
-   "rho": 0.1417,
+   "rho": 0.25,
    "model_weight": 0.5,
    "odds": {
-    "1": 63.08,
-    "X": 16.32,
-    "2": 1.48
+    "1": 76.75,
+    "X": 22.99,
+    "2": 1.45
    },
    "profile": {
     "home": {
@@ -2037,7 +2037,7 @@
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
     "score": "0-2",
-    "expected_points": 2.36
+    "expected_points": 2.41
    },
    "lineup": {
     "status": "confirmed",
@@ -2229,49 +2229,49 @@
    "away": "Sunderland",
    "matchday": 17,
    "prob": {
-    "1": 0.3311,
-    "X": 0.3473,
-    "2": 0.3216
+    "1": 0.1255,
+    "X": 0.327,
+    "2": 0.5475
    },
    "model_prob": {
-    "1": 0.3311,
-    "X": 0.347,
-    "2": 0.3219
+    "1": 0.1385,
+    "X": 0.3175,
+    "2": 0.544
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1649
+     "p": 0.1489
     },
     {
      "score": "0-0",
-     "p": 0.1294
+     "p": 0.1266
     },
     {
-     "score": "1-0",
-     "p": 0.0806
+     "score": "0-1",
+     "p": 0.1215
     }
    ],
    "best": {
-    "score": "1-1",
-    "expected_points": 1.54,
+    "score": "0-1",
+    "expected_points": 1.69,
     "most_likely": "1-1"
    },
    "partner": {
-    "score": "0-0",
-    "expected_points": 1.43
+    "score": "0-2",
+    "expected_points": 1.63
    },
    "split": [],
    "lambda": {
-    "home": 1.179,
-    "away": 1.161
+    "home": 0.772,
+    "away": 1.593
    },
    "rho": -0.25,
    "model_weight": 0.5,
    "odds": {
-    "1": 3.43,
-    "X": 3.27,
-    "2": 3.53
+    "1": 14.36,
+    "X": 5.51,
+    "2": 3.29
    },
    "profile": {
     "home": {
@@ -2592,7 +2592,7 @@
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
     "score": "1-1",
-    "expected_points": 1.51
+    "expected_points": 1.49
    },
    "lineup": {
     "status": "confirmed",
@@ -2717,12 +2717,12 @@
      "name": "AntiVini",
      "picks": [
       {
-       "score": "2-1",
-       "share": 0.3
+       "score": "1-2",
+       "share": 0.5
       },
       {
-       "score": "1-0",
-       "share": 0.25
+       "score": "1-3",
+       "share": 0.2
       }
      ]
     },
@@ -2730,12 +2730,12 @@
      "name": "ElJeQuEeE",
      "picks": [
       {
-       "score": "2-1",
-       "share": 0.3
+       "score": "1-2",
+       "share": 0.65
       },
       {
-       "score": "1-1",
-       "share": 0.25
+       "score": "1-3",
+       "share": 0.15
       }
      ]
     },
@@ -2743,12 +2743,12 @@
      "name": "RealMarfil",
      "picks": [
       {
-       "score": "1-1",
-       "share": 0.4
+       "score": "1-2",
+       "share": 0.5
       },
       {
-       "score": "2-1",
-       "share": 0.25
+       "score": "1-3",
+       "share": 0.2
       }
      ]
     },
@@ -2756,12 +2756,12 @@
      "name": "Guillem_pedri",
      "picks": [
       {
-       "score": "2-1",
-       "share": 0.45
+       "score": "1-2",
+       "share": 0.55
       },
       {
-       "score": "1-1",
-       "share": 0.25
+       "score": "2-1",
+       "share": 0.15
       }
      ]
     }
@@ -2774,27 +2774,27 @@
    "away": "Liverpool",
    "matchday": 17,
    "prob": {
-    "1": 0.1651,
-    "X": 0.201,
-    "2": 0.6339
+    "1": 0.166,
+    "X": 0.2011,
+    "2": 0.6329
    },
    "model_prob": {
-    "1": 0.1652,
-    "X": 0.2012,
-    "2": 0.6336
+    "1": 0.1661,
+    "X": 0.2015,
+    "2": 0.6324
    },
    "top3": [
     {
      "score": "1-2",
-     "p": 0.098
+     "p": 0.0982
     },
     {
      "score": "1-1",
-     "p": 0.0916
+     "p": 0.092
     },
     {
      "score": "0-2",
-     "p": 0.091
+     "p": 0.0918
     }
    ],
    "best": {
@@ -2808,14 +2808,14 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.076,
-    "away": 2.247
+    "home": 1.07,
+    "away": 2.23
    },
-   "rho": -0.052,
+   "rho": -0.0478,
    "model_weight": 0.5,
    "odds": {
-    "1": 5.72,
-    "X": 4.7,
+    "1": 5.68,
+    "X": 4.69,
     "2": 1.49
    },
    "profile": {
@@ -4424,14 +4424,14 @@
    "away": "Nott'm Forest",
    "matchday": 17,
    "prob": {
-    "1": 0.4609,
-    "X": 0.2541,
-    "2": 0.285
+    "1": 0.4602,
+    "X": 0.2544,
+    "2": 0.2854
    },
    "model_prob": {
-    "1": 0.461,
-    "X": 0.254,
-    "2": 0.285
+    "1": 0.4603,
+    "X": 0.2542,
+    "2": 0.2855
    },
    "top3": [
     {
@@ -4444,7 +4444,7 @@
     },
     {
      "score": "1-0",
-     "p": 0.0753
+     "p": 0.075
     }
    ],
    "best": {
@@ -4459,14 +4459,14 @@
    "split": [],
    "lambda": {
     "home": 1.71,
-    "away": 1.306
+    "away": 1.308
    },
-   "rho": -0.0774,
+   "rho": -0.0781,
    "model_weight": 0.5,
    "odds": {
     "1": 2.04,
-    "X": 3.7,
-    "2": 3.3
+    "X": 3.69,
+    "2": 3.29
    },
    "profile": {
     "home": {
