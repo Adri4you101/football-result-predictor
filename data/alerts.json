@@ -154,6 +154,37 @@
    ]
   }
  },
+ "premier:pl-Newcastle-Man City": {
+  "start": "2026-12-26T20:00:00Z",
+  "xi": {
+   "home": [
+    "L. Horn\u00ed\u010dek",
+    "L. Miley",
+    "M. Thiaw",
+    "D. Burn",
+    "L. Hall",
+    "N. Gonz\u00e1lez",
+    "J. Ramsey",
+    "J. Murphy",
+    "Joelinton",
+    "H. Barnes",
+    "M. Fern\u00e1ndez-Pardo"
+   ],
+   "away": [
+    "G. Donnarumma",
+    "A. Khusanov",
+    "R. Dias",
+    "M. Gu\u00e9hi",
+    "J. Gvardiol",
+    "E. Anderson",
+    "A. Bouaddi",
+    "A. Semenyo",
+    "E. Fern\u00e1ndez",
+    "J. Doku",
+    "E. Haaland"
+   ]
+  }
+ },
  "premier:pl-Tottenham-Bournemouth": {
   "start": "2026-12-26T15:00:00Z",
   "xi": {
