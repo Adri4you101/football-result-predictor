@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T13:05:54Z",
+ "updated": "2026-12-26T14:01:39Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -10,26 +10,26 @@
    "matchday": 18,
    "prob": {
     "1": 0.2135,
-    "X": 0.2447,
-    "2": 0.5418
+    "X": 0.2442,
+    "2": 0.5423
    },
    "model_prob": {
     "1": 0.2135,
-    "X": 0.2447,
-    "2": 0.5418
+    "X": 0.2432,
+    "2": 0.5433
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1158
+     "p": 0.1152
     },
     {
      "score": "1-2",
-     "p": 0.0985
+     "p": 0.0983
     },
     {
      "score": "0-1",
-     "p": 0.0925
+     "p": 0.096
     }
    ],
    "best": {
@@ -39,19 +39,19 @@
    },
    "partner": {
     "score": "0-1",
-    "expected_points": 1.59
+    "expected_points": 1.61
    },
    "split": [],
    "lambda": {
-    "home": 1.074,
-    "away": 1.826
+    "home": 1.06,
+    "away": 1.816
    },
-   "rho": -0.0733,
+   "rho": -0.0571,
    "model_weight": 0.5,
    "odds": {
-    "1": 4.39,
-    "X": 3.83,
-    "2": 1.73
+    "1": 4.37,
+    "X": 3.82,
+    "2": 1.72
    },
    "profile": {
     "home": {
@@ -364,14 +364,15 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2447,
+    "prob": 0.2432,
     "level": "medium",
     "points_1_1": 1.08,
-    "gap_1_1": 0.53
+    "gap_1_1": 0.54
    },
    "goals_source": "market",
    "goal_markets": [
-    "over/under 2.5"
+    "over/under 2.5",
+    "both teams to score"
    ],
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
