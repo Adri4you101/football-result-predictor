@@ -1,192 +1,33 @@
 {
- "laliga:564788": {
-  "start": "2026-12-21T20:00:00Z",
+ "premier:pl-Aston Villa-Leeds": {
+  "start": "2026-12-26T12:30:00Z",
   "xi": {
    "home": [
-    "U. Sim\u00f3n",
-    "H. Rinc\u00f3n",
-    "D. Vivian",
-    "A. Laporte",
-    "Y. Berchiche",
-    "I. R. d. Galarreta",
-    "B. Gerenabarrena",
-    "R. Navarro",
-    "O. Sancet",
-    "N. Williams",
-    "I. Williams"
+    "Z. Suzuki",
+    "M. Cash",
+    "T. Harwood-Bellis",
+    "T. Mings",
+    "I. Maatsen",
+    "B. Kamara",
+    "R. Barkley",
+    "J. McGinn",
+    "E. Buend\u00eda",
+    "J. Manzambi",
+    "N. Jackson"
    ],
    "away": [
-    "\u00c1. Valles",
-    "H. Beller\u00edn",
-    "M. Bartra",
-    "Natan",
-    "J. Firpo",
-    "N. Deossa",
-    "Isco",
-    "M. Roca",
-    "A. Ruibal",
-    "C. Hern\u00e1ndez",
-    "A. Ezzalzouli"
+    "J. Trafford",
+    "J. Justin",
+    "N. Elvedi",
+    "T. Muharemovi\u0107",
+    "J. Bogle",
+    "I. Gruev",
+    "A. Tanaka",
+    "M. Bard",
+    "S. Longstaff",
+    "H. Wilson",
+    "D. Calvert-Lewin"
    ]
   }
- },
- "laliga:564789": {
-  "start": "2026-12-20T17:30:00Z",
-  "xi": {
-   "home": [
-    "D. Soria",
-    "D. Carvajal",
-    "S. Boselli",
-    "Djen\u00e9",
-    "Z. Romero",
-    "J. Mojica",
-    "A. Garc\u00eda",
-    "N. Gudelj",
-    "M. Mart\u00edn",
-    "M. Satriano",
-    "I. A. Monz\u00f3n"
-   ],
-   "away": [
-    "M. Ryan",
-    "N. P\u00e9rez",
-    "Adri",
-    "A. Mandi",
-    "M. Santos",
-    "E. Bardeli",
-    "H. Sotelo",
-    "J. A. Olasagasti",
-    "R. Brugu\u00e9",
-    "P. Ratkov",
-    "I. Romero"
-   ]
-  }
- },
- "laliga:564790": {
-  "start": "2026-12-20T17:30:00Z",
-  "xi": {
-   "home": [
-    "A. Rodr\u00edguez",
-    "J. Otto",
-    "N. Tenaglia",
-    "V. Koski",
-    "A. Rebbach",
-    "\u00c1. P\u00e9rez",
-    "P. Ib\u00e1\u00f1ez",
-    "A. Blanco",
-    "D. Su\u00e1rez",
-    "T. Mart\u00ednez",
-    "L. Boy\u00e9"
-   ],
-   "away": [
-    "M. Dituro",
-    "B. Sangar\u00e9",
-    "V. Chust",
-    "P. Bigas",
-    "R. Revivo",
-    "J. Morcillo",
-    "M. Aguado",
-    "M. Neto",
-    "T. Morente",
-    "F. Ni\u00f1o",
-    "G. Valera"
-   ]
-  }
- },
- "laliga:564791": "2026-12-19T15:15:00Z",
- "laliga:564792": "2026-12-19T17:30:00Z",
- "laliga:564793": "2026-12-19T20:00:00Z",
- "laliga:564794": {
-  "start": "2026-12-20T15:15:00Z",
-  "xi": {
-   "home": [
-    "I. Radu",
-    "J. Rodr\u00edguez",
-    "C. Starfelt",
-    "Y. Lago",
-    "J. Rueda",
-    "H. Burcio",
-    "I. Moriba",
-    "S. Carreira",
-    "H. \u00c1lvarez",
-    "P. Dur\u00e1n",
-    "\u00c1. Arcos"
-   ],
-   "away": [
-    "J. Oblak",
-    "M. Llorente",
-    "C. Romero",
-    "D. Hancko",
-    "A. Grimaldo",
-    "G. Simeone",
-    "J. Cardoso",
-    "Koke",
-    "P. Barrios",
-    "A. Ortiz",
-    "K. Lee"
-   ]
-  }
- },
- "laliga:564795": {
-  "start": "2026-12-20T13:00:00Z",
-  "xi": {
-   "home": [
-    "E. Audero",
-    "A. Ra\u021biu",
-    "P. I. Ciss",
-    "M. Sadick",
-    "A. Pedrosa",
-    "I. Palaz\u00f3n",
-    "\u00d3. Valent\u00edn",
-    "U. L\u00f3pez",
-    "J. de Frutos",
-    "S. Camello",
-    "\u00c1. Garc\u00eda"
-   ],
-   "away": [
-    "A. Herrero",
-    "D. Murillo",
-    "F. Calero",
-    "\u00c1. Recio",
-    "O. Gonzalez",
-    "D. Larrubia",
-    "R. Rodr\u00edguez",
-    "P. Mart\u00ednez",
-    "J. Mu\u00f1oz",
-    "A. Ni\u00f1o",
-    "Chupete"
-   ]
-  }
- },
- "laliga:564796": {
-  "start": "2026-12-20T20:00:00Z",
-  "xi": {
-   "home": [
-    "L. Rom\u00e1n",
-    "A. Altimira",
-    "L. Noubi",
-    "M. Loureiro",
-    "G. Quagliata",
-    "D. Mella",
-    "L. Amatucci",
-    "D. Villares",
-    "M. Soriano",
-    "P. Aubameyang",
-    "B. Nsongo"
-   ],
-   "away": [
-    "T. Courtois",
-    "F. Valverde",
-    "I. Konat\u00e9",
-    "A. R\u00fcdiger",
-    "M. Cucurella",
-    "A. Tchouam\u00e9ni",
-    "E. Camavinga",
-    "A. G\u00fcler",
-    "J. Bellingham",
-    "Y. Diomande",
-    "K. Mbapp\u00e9"
-   ]
-  }
- },
- "laliga:564797": "2026-12-19T13:00:00Z"
+ }
 }

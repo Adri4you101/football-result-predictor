@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T13:48:56Z",
+ "updated": "2026-12-26T11:31:43Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -9,19 +9,19 @@
    "away": "Atlético de Madrid",
    "matchday": 18,
    "prob": {
-    "1": 0.2141,
-    "X": 0.245,
-    "2": 0.5409
+    "1": 0.2135,
+    "X": 0.2447,
+    "2": 0.5418
    },
    "model_prob": {
-    "1": 0.2141,
-    "X": 0.245,
-    "2": 0.5409
+    "1": 0.2135,
+    "X": 0.2447,
+    "2": 0.5418
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1159
+     "p": 0.1158
     },
     {
      "score": "1-2",
@@ -29,7 +29,7 @@
     },
     {
      "score": "0-1",
-     "p": 0.0924
+     "p": 0.0925
     }
    ],
    "best": {
@@ -43,14 +43,14 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.076,
-    "away": 1.824
+    "home": 1.074,
+    "away": 1.826
    },
-   "rho": -0.0736,
+   "rho": -0.0733,
    "model_weight": 0.5,
    "odds": {
-    "1": 4.37,
-    "X": 3.82,
+    "1": 4.39,
+    "X": 3.83,
     "2": 1.73
    },
    "profile": {
@@ -364,10 +364,10 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.245,
+    "prob": 0.2447,
     "level": "medium",
     "points_1_1": 1.08,
-    "gap_1_1": 0.52
+    "gap_1_1": 0.53
    },
    "goals_source": "market",
    "goal_markets": [
@@ -604,46 +604,50 @@
    "away": "Valencia",
    "matchday": 18,
    "prob": {
-    "1": 0.4105,
-    "X": 0.2727,
-    "2": 0.3168
+    "1": 0.3725,
+    "X": 0.2825,
+    "2": 0.345
    },
    "model_prob": {
-    "1": 0.4105,
-    "X": 0.2727,
-    "2": 0.3168
+    "1": 0.3725,
+    "X": 0.2825,
+    "2": 0.345
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.13
+     "p": 0.1348
     },
     {
      "score": "1-0",
-     "p": 0.0946
+     "p": 0.0856
     },
     {
      "score": "2-1",
-     "p": 0.0879
+     "p": 0.0839
     }
    ],
    "best": {
-    "score": "1-0",
-    "expected_points": 1.32,
+    "score": "1-1",
+    "expected_points": 1.25,
     "most_likely": "1-1"
    },
    "partner": {
-    "score": "2-1",
-    "expected_points": 1.3
+    "score": "0-0",
+    "expected_points": 1.09
    },
    "split": [],
    "lambda": {
-    "home": 1.423,
-    "away": 1.221
+    "home": 1.35,
+    "away": 1.291
    },
-   "rho": -0.0527,
+   "rho": -0.0851,
    "model_weight": 0.5,
-   "odds": null,
+   "odds": {
+    "1": 2.51,
+    "X": 3.31,
+    "2": 2.71
+   },
    "profile": {
     "home": {
      "gf_home": 2.3,
@@ -955,14 +959,20 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2727,
-    "level": "medium",
-    "points_1_1": 1.21,
-    "gap_1_1": 0.11
+    "prob": 0.2825,
+    "level": "high",
+    "points_1_1": 1.25,
+    "gap_1_1": 0.0
    },
-   "goals_source": "model",
-   "goal_markets": [],
-   "trial": null,
+   "goals_source": "market",
+   "goal_markets": [
+    "over/under 2.5"
+   ],
+   "trial": {
+    "model": "Dixon-Coles + 1X2 odds (previous model)",
+    "score": "1-0",
+    "expected_points": 1.26
+   },
    "preview": {
     "headline": "Levante (18th) host Valencia (15th); a very even match.",
     "form": [
@@ -976,7 +986,7 @@
      "Valencia average 2.5 shots on target per match away from home (away sides' average: 4.2).",
      "Both teams scored in 3 of Valencia's 8 matches away from home."
     ],
-    "probability": "Levante win 41%, draw 27%, Valencia win 32%.",
+    "probability": "Levante win 37%, draw 28%, Valencia win 34%.",
     "es": {
      "headline": "Levante (18.º) recibe a Valencia (15.º); un partido muy igualado.",
      "form": [
@@ -990,7 +1000,7 @@
       "Valencia promedia 2,5 tiros a puerta por partido fuera de casa (media de los visitantes: 4,2).",
       "Marcaron los dos equipos en 3 de los 8 partidos de Valencia fuera de casa."
      ],
-     "probability": "Gana Levante 41%, empate 27%, gana Valencia 32%.",
+     "probability": "Gana Levante 37%, empate 28%, gana Valencia 34%.",
      "news": [
       "Levante: bajas: J. Toljan (lesión en los isquiotibiales), M. Sánchez (lesión del ligamento cruzado), N. Pérez (sancionado), O. Rey (lesión muscular); titulares habituales fuera del once previsto: I. Romero.",
       "Valencia: bajas: A. Dieng (lesión en los isquiotibiales), D. López (lesión del ligamento cruzado); titulares habituales fuera del once previsto: P. Maffeo, Pepelu."
@@ -1112,7 +1122,7 @@
      ]
     }
    },
-   "odds_source": null,
+   "odds_source": "bsd",
    "europe": {
     "home": null,
     "away": null
@@ -1123,20 +1133,7 @@
      "picks": [
       {
        "score": "2-1",
-       "share": 0.6
-      },
-      {
-       "score": "1-0",
-       "share": 0.25
-      }
-     ]
-    },
-    {
-     "name": "ElJeQuEeE",
-     "picks": [
-      {
-       "score": "2-1",
-       "share": 0.65
+       "share": 0.45
       },
       {
        "score": "1-1",
@@ -1145,11 +1142,24 @@
      ]
     },
     {
+     "name": "ElJeQuEeE",
+     "picks": [
+      {
+       "score": "2-1",
+       "share": 0.45
+      },
+      {
+       "score": "1-1",
+       "share": 0.25
+      }
+     ]
+    },
+    {
      "name": "RealMarfil",
      "picks": [
       {
        "score": "1-1",
-       "share": 0.4
+       "share": 0.45
       },
       {
        "score": "2-1",
@@ -1162,11 +1172,11 @@
      "picks": [
       {
        "score": "2-1",
-       "share": 0.5
+       "share": 0.45
       },
       {
        "score": "1-1",
-       "share": 0.3
+       "share": 0.35
       }
      ]
     }
@@ -1179,46 +1189,50 @@
    "away": "Osasuna",
    "matchday": 18,
    "prob": {
-    "1": 0.5064,
-    "X": 0.2467,
-    "2": 0.2469
+    "1": 0.5667,
+    "X": 0.2326,
+    "2": 0.2007
    },
    "model_prob": {
-    "1": 0.5064,
-    "X": 0.2467,
-    "2": 0.2469
+    "1": 0.5667,
+    "X": 0.2326,
+    "2": 0.2007
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.116
+     "p": 0.1096
     },
     {
      "score": "2-1",
-     "p": 0.0968
+     "p": 0.0992
     },
     {
-     "score": "1-0",
-     "p": 0.0888
+     "score": "2-0",
+     "p": 0.0936
     }
    ],
    "best": {
     "score": "2-1",
-    "expected_points": 1.53,
+    "expected_points": 1.66,
     "most_likely": "1-1"
    },
    "partner": {
     "score": "1-0",
-    "expected_points": 1.5
+    "expected_points": 1.64
    },
    "split": [],
    "lambda": {
-    "home": 1.756,
-    "away": 1.165
+    "home": 1.913,
+    "away": 1.06
    },
-   "rho": -0.0527,
+   "rho": -0.0562,
    "model_weight": 0.5,
-   "odds": null,
+   "odds": {
+    "1": 1.65,
+    "X": 4.02,
+    "2": 4.66
+   },
    "profile": {
     "home": {
      "gf_home": 1.5,
@@ -1530,14 +1544,20 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2467,
+    "prob": 0.2326,
     "level": "medium",
-    "points_1_1": 1.09,
-    "gap_1_1": 0.44
+    "points_1_1": 1.03,
+    "gap_1_1": 0.64
    },
-   "goals_source": "model",
-   "goal_markets": [],
-   "trial": null,
+   "goals_source": "market",
+   "goal_markets": [
+    "over/under 2.5"
+   ],
+   "trial": {
+    "model": "Dixon-Coles + 1X2 odds (previous model)",
+    "score": "2-1",
+    "expected_points": 1.62
+   },
    "preview": {
     "headline": "Real Sociedad (8th) host Osasuna (14th); Real Sociedad start as favourites.",
     "form": [
@@ -1551,7 +1571,7 @@
      "Osasuna average 2.4 corners per match away from home (away sides' average: 4.4).",
      "Osasuna's matches away from home average 4.1 goals (league: 3.0)."
     ],
-    "probability": "Real Sociedad win 51%, draw 25%, Osasuna win 25%.",
+    "probability": "Real Sociedad win 57%, draw 23%, Osasuna win 20%.",
     "es": {
      "headline": "Real Sociedad (8.º) recibe a Osasuna (14.º); Real Sociedad parte como favorito.",
      "form": [
@@ -1565,7 +1585,7 @@
       "Osasuna promedia 2,4 córners por partido fuera de casa (media de los visitantes: 4,4).",
       "Los partidos de Osasuna fuera de casa promedian 4,1 goles (liga: 3,0)."
      ],
-     "probability": "Gana Real Sociedad 51%, empate 25%, gana Osasuna 25%.",
+     "probability": "Gana Real Sociedad 57%, empate 23%, gana Osasuna 20%.",
      "news": [
       "Real Sociedad: bajas: Á. Odriozola (lesión del ligamento cruzado), J. Ochieng (lesión de tobillo); titulares habituales fuera del once previsto: O. S. Óskarsson, G. Guedes, C. Soler.",
       "Osasuna: bajas: A. Bretones (lesión en el gemelo), A. Fernández (lesión en el gemelo), E. Boyomo (sancionado), J. Moncayola (sancionado)."
@@ -1687,7 +1707,7 @@
      ]
     }
    },
-   "odds_source": null,
+   "odds_source": "bsd",
    "europe": {
     "home": null,
     "away": null
@@ -1697,12 +1717,12 @@
      "name": "AntiVini",
      "picks": [
       {
-       "score": "2-1",
-       "share": 0.65
+       "score": "2-0",
+       "share": 0.4
       },
       {
-       "score": "1-0",
-       "share": 0.25
+       "score": "2-1",
+       "share": 0.35
       }
      ]
     },
@@ -1711,11 +1731,11 @@
      "picks": [
       {
        "score": "2-1",
-       "share": 0.85
+       "share": 0.7
       },
       {
-       "score": "1-1",
-       "share": 0.05
+       "score": "1-0",
+       "share": 0.1
       }
      ]
     },
@@ -1724,11 +1744,11 @@
      "picks": [
       {
        "score": "2-1",
-       "share": 0.5
+       "share": 0.55
       },
       {
-       "score": "1-0",
-       "share": 0.2
+       "score": "2-0",
+       "share": 0.15
       }
      ]
     },
@@ -1736,12 +1756,12 @@
      "name": "Guillem_pedri",
      "picks": [
       {
-       "score": "2-0",
-       "share": 0.25
+       "score": "2-1",
+       "share": 0.45
       },
       {
-       "score": "2-1",
-       "share": 0.25
+       "score": "3-1",
+       "share": 0.3
       }
      ]
     }
@@ -1754,46 +1774,50 @@
    "away": "Barcelona",
    "matchday": 18,
    "prob": {
-    "1": 0.1361,
-    "X": 0.1916,
-    "2": 0.6723
+    "1": 0.0835,
+    "X": 0.1322,
+    "2": 0.7843
    },
    "model_prob": {
-    "1": 0.1361,
-    "X": 0.1916,
-    "2": 0.6723
+    "1": 0.0835,
+    "X": 0.1322,
+    "2": 0.7843
    },
    "top3": [
     {
      "score": "0-2",
-     "p": 0.1026
+     "p": 0.0927
+    },
+    {
+     "score": "0-3",
+     "p": 0.0908
     },
     {
      "score": "1-2",
-     "p": 0.0974
-    },
-    {
-     "score": "1-1",
-     "p": 0.0892
+     "p": 0.0837
     }
    ],
    "best": {
-    "score": "1-2",
-    "expected_points": 1.86,
+    "score": "0-2",
+    "expected_points": 2.05,
     "most_likely": "0-2"
    },
    "partner": {
-    "score": "0-2",
-    "expected_points": 1.85
+    "score": "1-3",
+    "expected_points": 2.02
    },
    "split": [],
    "lambda": {
-    "home": 0.949,
-    "away": 2.3
+    "home": 0.903,
+    "away": 2.94
    },
-   "rho": -0.0527,
+   "rho": -0.0251,
    "model_weight": 0.5,
-   "odds": null,
+   "odds": {
+    "1": 11.27,
+    "X": 7.12,
+    "2": 1.2
+   },
    "profile": {
     "home": {
      "gf_home": 1.0,
@@ -2105,14 +2129,20 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.1916,
+    "prob": 0.1322,
     "level": "low",
-    "points_1_1": 0.84,
-    "gap_1_1": 1.02
+    "points_1_1": 0.57,
+    "gap_1_1": 1.48
    },
-   "goals_source": "model",
-   "goal_markets": [],
-   "trial": null,
+   "goals_source": "market",
+   "goal_markets": [
+    "over/under 2.5"
+   ],
+   "trial": {
+    "model": "Dixon-Coles + 1X2 odds (previous model)",
+    "score": "1-2",
+    "expected_points": 2.02
+   },
    "preview": {
     "headline": "Espanyol (10th) host Barcelona (1st); Barcelona start as favourites.",
     "form": [
@@ -2126,7 +2156,7 @@
      "Barcelona average 8.5 shots on target per match away from home (away sides' average: 4.2).",
      "Barcelona's matches away from home average 5.2 goals (league: 3.0)."
     ],
-    "probability": "Espanyol win 14%, draw 19%, Barcelona win 67%.",
+    "probability": "Espanyol win 8%, draw 13%, Barcelona win 78%.",
     "es": {
      "headline": "Espanyol (10.º) recibe a Barcelona (1.º); Barcelona parte como favorito.",
      "form": [
@@ -2140,7 +2170,7 @@
       "Barcelona promedia 8,5 tiros a puerta por partido fuera de casa (media de los visitantes: 4,2).",
       "Los partidos de Barcelona fuera de casa promedian 5,2 goles (liga: 3,0)."
      ],
-     "probability": "Gana Espanyol 14%, empate 19%, gana Barcelona 67%.",
+     "probability": "Gana Espanyol 8%, empate 13%, gana Barcelona 78%.",
      "news": [
       "Espanyol: bajas: Á. Calatrava (lesión del ligamento cruzado), E. Expósito (lesión de hombro), G. Moscardo (lesión del ligamento cruzado).",
       "Barcelona: bajas: A. Christensen (molestias físicas), F. de Jong (lesión en el gemelo), G. Martín (sancionado), H. Abdelkarim (lesión en el muslo), L. Yamal (lesión muscular), R. Bardghji (lesión del ligamento cruzado); titulares habituales fuera del once previsto: A. Gordon, F. López, D. Olmo."
@@ -2277,7 +2307,7 @@
      ]
     }
    },
-   "odds_source": null,
+   "odds_source": "bsd",
    "europe": {
     "home": null,
     "away": null
@@ -2291,7 +2321,7 @@
        "share": 0.42
       },
       {
-       "score": "0-2",
+       "score": "1-4",
        "share": 0.16
       }
      ]
@@ -2304,8 +2334,8 @@
        "share": 0.35
       },
       {
-       "score": "1-2",
-       "share": 0.25
+       "score": "1-4",
+       "share": 0.2
       }
      ]
     },
@@ -2318,7 +2348,7 @@
       },
       {
        "score": "1-3",
-       "share": 0.25
+       "share": 0.2
       }
      ]
     },
@@ -2331,7 +2361,7 @@
       },
       {
        "score": "1-3",
-       "share": 0.25
+       "share": 0.2
       }
      ]
     }
@@ -3905,12 +3935,12 @@
      "probability": "Gana Racing de Santander 26%, empate 23%, gana Athletic Club 51%.",
      "news": [
       "Racing de Santander: bajas: A. Mantilla (lesión del ligamento cruzado), A. Martín (lesión en los isquiotibiales), I. Vicente (sancionado), M. Gueye (lesión en los isquiotibiales), P. García (lesión en los isquiotibiales), P. Ramón (lesión de tobillo).",
-      "Athletic Club: bajas: B. Gerenabarrena (lesión de ligamentos), B. Prados (lesión del ligamento cruzado), G. Guruzeta (lesión del ligamento cruzado), I. Williams (sancionado), I. R. d. Galarreta (lesión en los isquiotibiales), U. Eguíluz (lesión del ligamento cruzado), Y. Álvarez (lesión en el gemelo)."
+      "Athletic Club: bajas: A. Laporte (lesión de rodilla), B. Gerenabarrena (lesión de ligamentos), B. Prados (lesión del ligamento cruzado), G. Guruzeta (lesión del ligamento cruzado), I. Williams (sancionado), I. R. d. Galarreta (lesión en los isquiotibiales), U. Eguíluz (lesión del ligamento cruzado), Y. Álvarez (lesión en el gemelo)."
      ]
     },
     "news": [
      "Racing de Santander: out: A. Mantilla (cruciate ligament injury), A. Martín (hamstring injury), I. Vicente (suspended), M. Gueye (hamstring injury), P. García (hamstring injury), P. Ramón (ankle injury).",
-     "Athletic Club: out: B. Gerenabarrena (ligament injury), B. Prados (cruciate ligament injury), G. Guruzeta (cruciate ligament injury), I. Williams (suspended), I. R. d. Galarreta (hamstring injury), U. Eguíluz (cruciate ligament injury), Y. Álvarez (calf injury)."
+     "Athletic Club: out: A. Laporte (knee injury), B. Gerenabarrena (ligament injury), B. Prados (cruciate ligament injury), G. Guruzeta (cruciate ligament injury), I. Williams (suspended), I. R. d. Galarreta (hamstring injury), U. Eguíluz (cruciate ligament injury), Y. Álvarez (calf injury)."
     ]
    },
    "lineup": {
@@ -3989,8 +4019,8 @@
      "starters": [
       "U. Simón",
       "Y. Berchiche",
-      "A. Laporte",
       "D. Vivian",
+      "A. Paredes",
       "H. Rincón",
       "Á. Berenguer",
       "P. Canales",
@@ -4002,8 +4032,8 @@
      "numbers": [
       1,
       17,
-      14,
       3,
+      4,
       15,
       7,
       28,
@@ -4017,9 +4047,16 @@
        "I. Williams",
        "B. Gerenabarrena"
       ],
-      "defence": []
+      "defence": [
+       "A. Laporte"
+      ]
      },
      "absences": [
+      {
+       "name": "A. Laporte",
+       "reason": "injury (Knee Injury)",
+       "reason_es": "lesión de rodilla"
+      },
       {
        "name": "B. Gerenabarrena",
        "reason": "injury (Ligament Injury)",
@@ -5318,7 +5355,7 @@
     },
     {
      "score": "1-0",
-     "p": 0.0997
+     "p": 0.0998
     },
     {
      "score": "2-1",
