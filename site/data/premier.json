@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T14:01:39Z",
+ "updated": "2026-12-26T14:11:15Z",
  "competition": "Premier",
  "matches": [
   {
@@ -1482,7 +1482,7 @@
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
     "score": "1-2",
-    "expected_points": 1.63
+    "expected_points": 1.62
    },
    "lineup": {
     "status": "confirmed",
@@ -1674,27 +1674,27 @@
    "away": "Brighton",
    "matchday": 17,
    "prob": {
-    "1": 0.2198,
-    "X": 0.2582,
-    "2": 0.522
+    "1": 0.2187,
+    "X": 0.2576,
+    "2": 0.5237
    },
    "model_prob": {
-    "1": 0.2197,
-    "X": 0.2587,
-    "2": 0.5216
+    "1": 0.2187,
+    "X": 0.258,
+    "2": 0.5233
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1233
+     "p": 0.123
     },
     {
      "score": "0-1",
-     "p": 0.0977
+     "p": 0.0982
     },
     {
      "score": "1-2",
-     "p": 0.0974
+     "p": 0.0975
     }
    ],
    "best": {
@@ -1704,19 +1704,19 @@
    },
    "partner": {
     "score": "1-2",
-    "expected_points": 1.56
+    "expected_points": 1.57
    },
    "split": [],
    "lambda": {
-    "home": 1.047,
-    "away": 1.721
+    "home": 1.043,
+    "away": 1.723
    },
-   "rho": -0.0921,
+   "rho": -0.0903,
    "model_weight": 0.5,
    "odds": {
-    "1": 4.3,
+    "1": 4.31,
     "X": 3.66,
-    "2": 1.81
+    "2": 1.8
    },
    "profile": {
     "home": {
@@ -2036,7 +2036,7 @@
    ],
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
-    "score": "1-2",
+    "score": "0-1",
     "expected_points": 1.57
    },
    "lineup": {
@@ -2592,7 +2592,7 @@
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
     "score": "1-0",
-    "expected_points": 1.58
+    "expected_points": 1.59
    },
    "lineup": {
     "status": "confirmed",
@@ -2774,14 +2774,14 @@
    "away": "Liverpool",
    "matchday": 17,
    "prob": {
-    "1": 0.1605,
-    "X": 0.1987,
-    "2": 0.6408
+    "1": 0.1599,
+    "X": 0.1992,
+    "2": 0.6409
    },
    "model_prob": {
-    "1": 0.1608,
-    "X": 0.1999,
-    "2": 0.6393
+    "1": 0.1602,
+    "X": 0.2003,
+    "2": 0.6395
    },
    "top3": [
     {
@@ -2794,7 +2794,7 @@
     },
     {
      "score": "1-1",
-     "p": 0.0914
+     "p": 0.0917
     }
    ],
    "best": {
@@ -2808,14 +2808,14 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.055,
-    "away": 2.247
+    "home": 1.054,
+    "away": 2.248
    },
-   "rho": -0.0536,
+   "rho": -0.0567,
    "model_weight": 0.5,
    "odds": {
-    "1": 5.87,
-    "X": 4.74,
+    "1": 5.89,
+    "X": 4.73,
     "2": 1.47
    },
    "profile": {

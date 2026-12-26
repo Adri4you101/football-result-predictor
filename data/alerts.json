@@ -29,5 +29,129 @@
     "D. Calvert-Lewin"
    ]
   }
+ },
+ "premier:pl-Everton-Sunderland": {
+  "start": "2026-12-26T15:00:00Z",
+  "xi": {
+   "home": [
+    "J. Pickford",
+    "M. R\u00f6hl",
+    "J. Tarkowski",
+    "J. Branthwaite",
+    "V. Mykolenko",
+    "H. Hackney",
+    "H. Armstrong",
+    "T. Dibling",
+    "K. Dewsbury-Hall",
+    "J. Grealish",
+    "T. Barry"
+   ],
+   "away": [
+    "R. Roefs",
+    "N. Mukiele",
+    "K. Danso",
+    "L. O'Nien",
+    "R. Mandava",
+    "N. Sadiki",
+    "J. Ahoka",
+    "T. Hume",
+    "H. Diarra",
+    "N. Angulo",
+    "T. Tuterov"
+   ]
+  }
+ },
+ "premier:pl-Fulham-Brighton": {
+  "start": "2026-12-26T15:00:00Z",
+  "xi": {
+   "home": [
+    "B. Leno",
+    "K. Tete",
+    "D. Affengruber",
+    "C. Bassey",
+    "M. \u00c1. Mor\u00e1n",
+    "S. Berge",
+    "H. Reed",
+    "T. Castagne",
+    "M. Zepa",
+    "A. Iwobi",
+    "R. Muniz"
+   ],
+   "away": [
+    "B. Verbruggen",
+    "F. Kad\u0131o\u011flu",
+    "L. Vu\u0161kovi\u0107",
+    "P. Struijk",
+    "O. Boscagli",
+    "P. Gro\u00df",
+    "C. Andr\u00e9s",
+    "D. G\u00f3mez",
+    "J. Hinshelwood",
+    "M. De Cuyper",
+    "C. Kostoulas"
+   ]
+  }
+ },
+ "premier:pl-Ipswich-Brentford": {
+  "start": "2026-12-26T15:00:00Z",
+  "xi": {
+   "home": [
+    "C. Walton",
+    "D. O'Shea",
+    "I. Diop",
+    "A. Matusiwa",
+    "A. Ouattara",
+    "S. Luki\u0107",
+    "F. Lu\u00eds",
+    "L. Davis",
+    "A. F. Issahaku",
+    "J. Clarke",
+    "Z. Flemming"
+   ],
+   "away": [
+    "E. Balcombe",
+    "M. Kayode",
+    "K. Ajer",
+    "S. van den Berg",
+    "K. Lewis-Potter",
+    "Y. Yarmoliuk",
+    "V. Janelt",
+    "D. Ouattara",
+    "M. Damsgaard",
+    "J. Anthony",
+    "I. Thiago"
+   ]
+  }
+ },
+ "premier:pl-Tottenham-Bournemouth": {
+  "start": "2026-12-26T15:00:00Z",
+  "xi": {
+   "home": [
+    "A. Kinsk\u00fd",
+    "P. Porro",
+    "J. P. van Hecke",
+    "M. van de Ven",
+    "D. Udogie",
+    "S. Tonali",
+    "J. Maddison",
+    "M. Fernandes",
+    "M. Kudus",
+    "D. Solanke",
+    "L. Williams-Barnett"
+   ],
+   "away": [
+    "\u0110. Petrovi\u0107",
+    "A. Smith",
+    "J. Hill",
+    "A. Silva",
+    "A. Truffert",
+    "T. Adams",
+    "A. Scott",
+    "Rayan",
+    "J. Kluivert",
+    "M. Tavernier",
+    "J. Kroupi"
+   ]
+  }
  }
 }
