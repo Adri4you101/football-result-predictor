@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T16:21:15Z",
+ "updated": "2026-12-27T18:02:02Z",
  "competition": "Premier",
  "matches": [
   {
@@ -4424,49 +4424,49 @@
    "away": "Nott'm Forest",
    "matchday": 17,
    "prob": {
-    "1": 0.4679,
-    "X": 0.2582,
-    "2": 0.2739
+    "1": 0.7642,
+    "X": 0.1737,
+    "2": 0.0621
    },
    "model_prob": {
-    "1": 0.4677,
-    "X": 0.2584,
-    "2": 0.2739
+    "1": 0.7576,
+    "X": 0.1766,
+    "2": 0.0658
    },
    "top3": [
     {
-     "score": "1-1",
-     "p": 0.1202
+     "score": "2-0",
+     "p": 0.1171
+    },
+    {
+     "score": "3-0",
+     "p": 0.1019
     },
     {
      "score": "2-1",
-     "p": 0.0943
-    },
-    {
-     "score": "2-0",
-     "p": 0.0733
+     "p": 0.09
     }
    ],
    "best": {
-    "score": "2-1",
-    "expected_points": 1.43,
-    "most_likely": "1-1"
+    "score": "2-0",
+    "expected_points": 2.08,
+    "most_likely": "2-0"
    },
    "partner": {
-    "score": "1-0",
-    "expected_points": 1.36
+    "score": "3-0",
+    "expected_points": 1.99
    },
    "split": [],
    "lambda": {
-    "home": 1.733,
-    "away": 1.288
+    "home": 2.612,
+    "away": 0.769
    },
-   "rho": -0.1053,
+   "rho": -0.25,
    "model_weight": 0.5,
    "odds": {
-    "1": 2.02,
-    "X": 3.66,
-    "2": 3.45
+    "1": 1.65,
+    "X": 7.26,
+    "2": 20.29
    },
    "profile": {
     "home": {
@@ -4787,7 +4787,7 @@
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
     "score": "2-1",
-    "expected_points": 1.42
+    "expected_points": 1.88
    },
    "lineup": {
     "status": "confirmed",
@@ -4926,12 +4926,12 @@
      "name": "AntiVini",
      "picks": [
       {
-       "score": "2-1",
-       "share": 0.55
+       "score": "3-1",
+       "share": 0.45
       },
       {
-       "score": "1-0",
-       "share": 0.45
+       "score": "4-1",
+       "share": 0.25
       }
      ]
     },
@@ -4939,12 +4939,12 @@
      "name": "ElJeQuEeE",
      "picks": [
       {
-       "score": "2-1",
-       "share": 0.55
+       "score": "3-1",
+       "share": 0.4
       },
       {
-       "score": "1-0",
-       "share": 0.3
+       "score": "3-0",
+       "share": 0.25
       }
      ]
     },
@@ -4952,12 +4952,12 @@
      "name": "RealMarfil",
      "picks": [
       {
-       "score": "2-1",
-       "share": 0.45
+       "score": "3-1",
+       "share": 0.35
       },
       {
-       "score": "1-1",
-       "share": 0.2
+       "score": "2-1",
+       "share": 0.25
       }
      ]
     },
@@ -4965,12 +4965,12 @@
      "name": "Guillem_pedri",
      "picks": [
       {
-       "score": "2-1",
-       "share": 0.35
+       "score": "3-0",
+       "share": 0.45
       },
       {
        "score": "2-0",
-       "share": 0.35
+       "share": 0.25
       }
      ]
     }
@@ -4983,19 +4983,19 @@
    "away": "Arsenal",
    "matchday": 17,
    "prob": {
-    "1": 0.1197,
-    "X": 0.1911,
-    "2": 0.6892
+    "1": 0.1201,
+    "X": 0.1901,
+    "2": 0.6898
    },
    "model_prob": {
-    "1": 0.12,
-    "X": 0.1916,
-    "2": 0.6884
+    "1": 0.1203,
+    "X": 0.1906,
+    "2": 0.6891
    },
    "top3": [
     {
      "score": "0-2",
-     "p": 0.1144
+     "p": 0.1145
     },
     {
      "score": "1-2",
@@ -5003,7 +5003,7 @@
     },
     {
      "score": "0-1",
-     "p": 0.0958
+     "p": 0.0965
     }
    ],
    "best": {
@@ -5017,14 +5017,14 @@
    },
    "split": [],
    "lambda": {
-    "home": 0.847,
-    "away": 2.26
+    "home": 0.846,
+    "away": 2.259
    },
-   "rho": -0.0635,
+   "rho": -0.0572,
    "model_weight": 0.5,
    "odds": {
-    "1": 7.89,
-    "X": 4.94,
+    "1": 7.87,
+    "X": 4.97,
     "2": 1.37
    },
    "profile": {
@@ -5349,34 +5349,34 @@
     "expected_points": 1.93
    },
    "lineup": {
-    "status": "predicted",
+    "status": "confirmed",
     "home": {
      "formation": "3-4-2-1",
      "starters": [
       "D. Henderson",
-      "J. Canvot",
-      "A. Disasi",
       "C. Richards",
-      "Y. Pino",
-      "J. Lerma",
-      "D. Kamada",
+      "A. Disasi",
+      "J. Canvot",
+      "A. Khalaili",
       "A. Wharton",
-      "D. McNeil",
-      "E. Nketiah",
-      "Ó. Mingueza"
+      "D. Kamada",
+      "T. Mitchell",
+      "D. Osorio",
+      "Y. Pino",
+      "E. Nketiah"
      ],
      "numbers": [
       1,
-      6,
-      5,
       26,
-      10,
-      8,
-      18,
+      5,
+      6,
+      25,
       20,
-      11,
-      9,
-      30
+      18,
+      3,
+      24,
+      10,
+      9
      ],
      "missing": {
       "attack": [],
@@ -5417,11 +5417,6 @@
        "name": "Q. Timber",
        "reason": "injury (Ankle Injury)",
        "reason_es": "lesión de tobillo"
-      },
-      {
-       "name": "T. Mitchell",
-       "reason": "injury (Physical Discomfort)",
-       "reason_es": "molestias físicas"
       }
      ]
     },
@@ -5429,35 +5424,39 @@
      "formation": "4-2-3-1",
      "starters": [
       "D. Raya",
-      "P. Hincapié",
-      "G. Magalhães",
-      "E. Konsa",
       "B. White",
+      "W. Saliba",
+      "G. Magalhães",
+      "R. Calafiori",
       "D. Rice",
-      "B. Guimarães",
-      "C. Tzolis",
+      "M. Merino",
+      "M. Dowman",
       "M. Ødegaard",
-      "N. Madueke",
+      "C. Tzolis",
       "K. Havertz"
      ],
      "numbers": [
       1,
-      5,
-      6,
-      15,
       4,
+      2,
+      6,
+      33,
       41,
-      39,
-      17,
+      23,
+      56,
       8,
-      20,
+      17,
       29
      ],
      "missing": {
       "attack": [
-       "V. Gyökeres"
+       "V. Gyökeres",
+       "N. Madueke"
       ],
-      "defence": []
+      "defence": [
+       "E. Konsa",
+       "P. Hincapié"
+      ]
      },
      "absences": [
       {

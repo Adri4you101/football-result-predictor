@@ -61,6 +61,37 @@
    ]
   }
  },
+ "premier:pl-Crystal Palace-Arsenal": {
+  "start": "2026-12-27T19:00:00Z",
+  "xi": {
+   "home": [
+    "D. Henderson",
+    "C. Richards",
+    "A. Disasi",
+    "J. Canvot",
+    "A. Khalaili",
+    "A. Wharton",
+    "D. Kamada",
+    "T. Mitchell",
+    "D. Osorio",
+    "Y. Pino",
+    "E. Nketiah"
+   ],
+   "away": [
+    "D. Raya",
+    "B. White",
+    "W. Saliba",
+    "G. Magalh\u00e3es",
+    "R. Calafiori",
+    "D. Rice",
+    "M. Merino",
+    "M. Dowman",
+    "M. \u00d8degaard",
+    "C. Tzolis",
+    "K. Havertz"
+   ]
+  }
+ },
  "premier:pl-Everton-Sunderland": {
   "start": "2026-12-26T15:00:00Z",
   "xi": {
