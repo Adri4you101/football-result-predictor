@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T15:50:40Z",
+ "updated": "2026-12-27T16:01:42Z",
  "competition": "Premier",
  "matches": [
   {
@@ -3874,49 +3874,49 @@
    "away": "Chelsea",
    "matchday": 17,
    "prob": {
-    "1": 0.0198,
-    "X": 0.0642,
-    "2": 0.916
+    "1": 0.1856,
+    "X": 0.2291,
+    "2": 0.5853
    },
    "model_prob": {
-    "1": 0.0357,
-    "X": 0.0711,
-    "2": 0.8932
+    "1": 0.185,
+    "X": 0.2247,
+    "2": 0.5903
    },
    "top3": [
     {
-     "score": "0-2",
-     "p": 0.1443
-    },
-    {
-     "score": "0-3",
-     "p": 0.1396
+     "score": "1-1",
+     "p": 0.1063
     },
     {
      "score": "0-1",
-     "p": 0.1119
+     "p": 0.1007
+    },
+    {
+     "score": "0-2",
+     "p": 0.1
     }
    ],
    "best": {
-    "score": "0-2",
-    "expected_points": 2.45,
-    "most_likely": "0-2"
+    "score": "0-1",
+    "expected_points": 1.72,
+    "most_likely": "1-1"
    },
    "partner": {
-    "score": "0-3",
-    "expected_points": 2.4
+    "score": "1-2",
+    "expected_points": 1.71
    },
    "split": [],
    "lambda": {
-    "home": 0.498,
-    "away": 2.901
+    "home": 0.987,
+    "away": 1.946
    },
-   "rho": 0.25,
+   "rho": -0.0194,
    "model_weight": 0.5,
    "odds": {
-    "1": 64.69,
-    "X": 19.96,
-    "2": 1.4
+    "1": 5.11,
+    "X": 4.14,
+    "2": 1.62
    },
    "profile": {
     "home": {
@@ -4237,7 +4237,7 @@
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
     "score": "0-2",
-    "expected_points": 2.4
+    "expected_points": 1.99
    },
    "lineup": {
     "status": "confirmed",
@@ -4245,28 +4245,28 @@
      "formation": "3-4-2-1",
      "starters": [
       "C. Rushworth",
+      "A. Amenda",
       "B. Thomas",
       "E. Pinnock",
-      "A. Amenda",
       "M. v. Ewijk",
-      "G. Hamer",
       "V. Torp",
+      "G. Hamer",
       "S. Mfuni",
-      "Y. Gboho",
       "T. Sakamoto",
+      "Y. Gboho",
       "S. Cherif"
      ],
      "numbers": [
       19,
+      24,
       4,
       2,
-      24,
       27,
-      38,
       29,
+      38,
       12,
-      34,
       7,
+      34,
       49
      ],
      "missing": {
@@ -4317,7 +4317,7 @@
       10,
       17,
       7,
-      20
+      9
      ],
      "missing": {
       "attack": [],
@@ -4367,12 +4367,12 @@
      "name": "AntiVini",
      "picks": [
       {
-       "score": "1-3",
-       "share": 0.42
+       "score": "1-2",
+       "share": 0.5
       },
       {
-       "score": "1-4",
-       "share": 0.16
+       "score": "1-3",
+       "share": 0.2
       }
      ]
     },
@@ -4380,12 +4380,12 @@
      "name": "ElJeQuEeE",
      "picks": [
       {
-       "score": "1-3",
-       "share": 0.35
+       "score": "1-2",
+       "share": 0.65
       },
       {
-       "score": "1-4",
-       "share": 0.2
+       "score": "1-3",
+       "share": 0.15
       }
      ]
     },
@@ -4394,10 +4394,10 @@
      "picks": [
       {
        "score": "1-2",
-       "share": 0.25
+       "share": 0.45
       },
       {
-       "score": "1-4",
+       "score": "1-3",
        "share": 0.2
       }
      ]
@@ -4407,10 +4407,10 @@
      "picks": [
       {
        "score": "1-2",
-       "share": 0.45
+       "share": 0.5
       },
       {
-       "score": "1-3",
+       "score": "2-1",
        "share": 0.2
       }
      ]
@@ -4983,49 +4983,49 @@
    "away": "Arsenal",
    "matchday": 17,
    "prob": {
-    "1": 0.1213,
-    "X": 0.1925,
-    "2": 0.6862
+    "1": 0.1199,
+    "X": 0.1914,
+    "2": 0.6887
    },
    "model_prob": {
-    "1": 0.1214,
-    "X": 0.1928,
-    "2": 0.6858
+    "1": 0.1201,
+    "X": 0.1918,
+    "2": 0.6881
    },
    "top3": [
     {
      "score": "0-2",
-     "p": 0.1143
+     "p": 0.1145
     },
     {
      "score": "1-2",
-     "p": 0.097
+     "p": 0.0969
     },
     {
      "score": "0-1",
-     "p": 0.0963
+     "p": 0.0961
     }
    ],
    "best": {
     "score": "0-2",
-    "expected_points": 1.92,
+    "expected_points": 1.93,
     "most_likely": "0-2"
    },
    "partner": {
     "score": "1-2",
-    "expected_points": 1.89
+    "expected_points": 1.9
    },
    "split": [],
    "lambda": {
-    "home": 0.849,
-    "away": 2.248
+    "home": 0.846,
+    "away": 2.257
    },
-   "rho": -0.0621,
+   "rho": -0.0626,
    "model_weight": 0.5,
    "odds": {
-    "1": 7.81,
-    "X": 4.92,
-    "2": 1.38
+    "1": 7.87,
+    "X": 4.93,
+    "2": 1.37
    },
    "profile": {
     "home": {
