@@ -63,16 +63,17 @@ Premier,pl-Tottenham-Bournemouth,2026-12-26T15:00:00Z,17,Tottenham,Bournemouth,2
 Premier,pl-Hull-Liverpool,2026-12-26T17:30:00Z,17,Hull,Liverpool,1-2,1-2,0.1768,0.2120,0.6112
 Premier,pl-Newcastle-Man City,2026-12-26T20:00:00Z,17,Newcastle,Man City,1-2,1-2,0.2610,0.2493,0.4897
 Premier,pl-Coventry-Chelsea,2026-12-27T14:00:00Z,17,Coventry,Chelsea,1-2,1-2,0.1921,0.2304,0.5775
-Premier,pl-Man United-Nott'm Forest,2026-12-27T16:30:00Z,17,Man United,Nott'm Forest,2-1,2-1,0.4594,0.2594,0.2812
-Premier,pl-Crystal Palace-Arsenal,2026-12-27T19:00:00Z,17,Crystal Palace,Arsenal,0-2,0-2,0.1228,0.1931,0.6841
-LaLiga,564807,2027-01-02T13:00:00Z,18,Rayo Vallecano,Atlético de Madrid,1-2,0-1,0.2107,0.2423,0.5470
+Premier,pl-Man United-Nott'm Forest,2026-12-27T16:30:00Z,17,Man United,Nott'm Forest,2-1,2-1,0.4599,0.2604,0.2797
+Premier,pl-Crystal Palace-Arsenal,2026-12-27T19:00:00Z,17,Crystal Palace,Arsenal,0-2,0-2,0.1214,0.1925,0.6861
+LaLiga,564807,2027-01-02T13:00:00Z,18,Rayo Vallecano,Atlético de Madrid,1-2,0-1,0.2103,0.2424,0.5473
 LaLiga,564800,2027-01-02T15:15:00Z,18,Levante,Valencia,1-1,1-0,0.3730,0.2828,0.3442
-LaLiga,564799,2027-01-02T17:30:00Z,18,Real Sociedad,Osasuna,2-1,2-1,0.5661,0.2332,0.2007
-LaLiga,564805,2027-01-02T20:00:00Z,18,Espanyol,Barcelona,0-2,1-2,0.0818,0.1310,0.7872
-LaLiga,564806,2027-01-03T13:00:00Z,18,Villarreal,Sevilla,2-1,2-1,0.4901,0.2483,0.2616
-LaLiga,564798,2027-01-03T15:15:00Z,18,Real Madrid,Getafe,2-0,2-0,0.8635,0.0902,0.0463
+LaLiga,564799,2027-01-02T17:30:00Z,18,Real Sociedad,Osasuna,2-1,2-1,0.5665,0.2334,0.2001
+LaLiga,564805,2027-01-02T20:00:00Z,18,Espanyol,Barcelona,0-2,1-2,0.0813,0.1306,0.7881
+LaLiga,564806,2027-01-03T13:00:00Z,18,Villarreal,Sevilla,2-1,2-1,0.4895,0.2486,0.2619
+LaLiga,564798,2027-01-03T15:15:00Z,18,Real Madrid,Getafe,2-0,2-0,0.8640,0.0898,0.0462
 LaLiga,564801,2027-01-03T17:30:00Z,18,Racing de Santander,Athletic Club,1-2,1-2,0.2334,0.2288,0.5378
 LaLiga,564802,2027-01-03T17:30:00Z,18,Málaga,Elche,2-1,1-2,0.3713,0.2689,0.3598
-LaLiga,564804,2027-01-03T20:00:00Z,18,Celta,Deportivo de La Coruña,1-0,1-0,0.5062,0.2660,0.2278
+LaLiga,564804,2027-01-03T20:00:00Z,18,Celta,Deportivo de La Coruña,1-0,1-0,0.5029,0.2673,0.2298
 LaLiga,564803,2027-01-04T20:00:00Z,18,Betis,Alavés,1-0,,0.5248,0.2490,0.2262
 Copa,401945503,2027-01-05T20:00:00Z,,Rayo Majadahonda,Atlético de Madrid,0-2,,0.0955,0.1739,0.7306
+Copa,401945483,2027-01-06T15:30:00Z,,Antequera CF,Real Sociedad,0-1,,0.2488,0.2555,0.4957

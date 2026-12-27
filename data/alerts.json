@@ -185,6 +185,37 @@
    ]
   }
  },
+ "premier:pl-Man United-Nott'm Forest": {
+  "start": "2026-12-27T16:30:00Z",
+  "xi": {
+   "home": [
+    "S. Lammens",
+    "N. Mazraoui",
+    "H. Maguire",
+    "L. Shaw",
+    "P. Dorgu",
+    "Y. Tielemans",
+    "K. Mainoo",
+    "B. Mbeumo",
+    "B. Fernandes",
+    "M. Mount",
+    "M. Rashford"
+   ],
+   "away": [
+    "M. Sels",
+    "Jair",
+    "O. Diomande",
+    "Murillo",
+    "D. Mu\u00f1oz",
+    "I. Sangar\u00e9",
+    "X. Schlager",
+    "L. Netz",
+    "D. Ndoye",
+    "M. Gibbs-White",
+    "L. Delap"
+   ]
+  }
+ },
  "premier:pl-Newcastle-Man City": {
   "start": "2026-12-26T20:00:00Z",
   "xi": {

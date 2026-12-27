@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T13:51:19Z",
+ "updated": "2026-12-27T15:31:33Z",
  "competition": "Premier",
  "matches": [
   {
@@ -3874,49 +3874,49 @@
    "away": "Chelsea",
    "matchday": 17,
    "prob": {
-    "1": 0.1921,
-    "X": 0.2304,
-    "2": 0.5775
+    "1": 0.0493,
+    "X": 0.1463,
+    "2": 0.8044
    },
    "model_prob": {
-    "1": 0.1922,
-    "X": 0.2312,
-    "2": 0.5766
+    "1": 0.0577,
+    "X": 0.1521,
+    "2": 0.7902
    },
    "top3": [
     {
-     "score": "1-1",
-     "p": 0.1083
-    },
-    {
-     "score": "1-2",
-     "p": 0.0995
-    },
-    {
      "score": "0-2",
-     "p": 0.0926
+     "p": 0.1326
+    },
+    {
+     "score": "0-3",
+     "p": 0.1135
+    },
+    {
+     "score": "0-1",
+     "p": 0.095
     }
    ],
    "best": {
-    "score": "1-2",
-    "expected_points": 1.68,
-    "most_likely": "1-1"
+    "score": "0-2",
+    "expected_points": 2.2,
+    "most_likely": "0-2"
    },
    "partner": {
-    "score": "0-1",
-    "expected_points": 1.64
+    "score": "0-3",
+    "expected_points": 2.09
    },
    "split": [],
    "lambda": {
-    "home": 1.074,
-    "away": 1.981
+    "home": 0.664,
+    "away": 2.568
    },
-   "rho": -0.0843,
+   "rho": -0.1209,
    "model_weight": 0.5,
    "odds": {
-    "1": 4.93,
-    "X": 4.11,
-    "2": 1.64
+    "1": 22.82,
+    "X": 7.7,
+    "2": 1.4
    },
    "profile": {
     "home": {
@@ -4237,7 +4237,7 @@
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
     "score": "1-2",
-    "expected_points": 1.68
+    "expected_points": 2.01
    },
    "lineup": {
     "status": "confirmed",
@@ -4367,12 +4367,12 @@
      "name": "AntiVini",
      "picks": [
       {
-       "score": "1-2",
-       "share": 0.55
+       "score": "1-3",
+       "share": 0.42
       },
       {
-       "score": "0-1",
-       "share": 0.15
+       "score": "1-4",
+       "share": 0.16
       }
      ]
     },
@@ -4380,12 +4380,12 @@
      "name": "ElJeQuEeE",
      "picks": [
       {
-       "score": "1-2",
-       "share": 0.7
+       "score": "1-3",
+       "share": 0.35
       },
       {
-       "score": "1-3",
-       "share": 0.15
+       "score": "1-4",
+       "share": 0.2
       }
      ]
     },
@@ -4394,10 +4394,10 @@
      "picks": [
       {
        "score": "1-2",
-       "share": 0.45
+       "share": 0.25
       },
       {
-       "score": "1-3",
+       "score": "1-4",
        "share": 0.2
       }
      ]
@@ -4407,10 +4407,10 @@
      "picks": [
       {
        "score": "1-2",
-       "share": 0.5
+       "share": 0.45
       },
       {
-       "score": "2-1",
+       "score": "1-3",
        "share": 0.2
       }
      ]
@@ -4424,27 +4424,27 @@
    "away": "Nott'm Forest",
    "matchday": 17,
    "prob": {
-    "1": 0.4594,
-    "X": 0.2594,
-    "2": 0.2812
+    "1": 0.4599,
+    "X": 0.2604,
+    "2": 0.2797
    },
    "model_prob": {
-    "1": 0.4592,
-    "X": 0.2598,
-    "2": 0.281
+    "1": 0.4598,
+    "X": 0.2605,
+    "2": 0.2797
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.121
+     "p": 0.1214
     },
     {
      "score": "2-1",
-     "p": 0.0937
+     "p": 0.0938
     },
     {
      "score": "1-0",
-     "p": 0.0731
+     "p": 0.0733
     }
    ],
    "best": {
@@ -4458,15 +4458,15 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.707,
-    "away": 1.299
+    "home": 1.706,
+    "away": 1.294
    },
-   "rho": -0.1038,
+   "rho": -0.1052,
    "model_weight": 0.5,
    "odds": {
     "1": 2.05,
-    "X": 3.63,
-    "2": 3.35
+    "X": 3.62,
+    "2": 3.37
    },
    "profile": {
     "home": {
@@ -4790,41 +4790,40 @@
     "expected_points": 1.41
    },
    "lineup": {
-    "status": "predicted",
+    "status": "confirmed",
     "home": {
      "formation": "4-2-3-1",
      "starters": [
       "S. Lammens",
-      "L. Shaw",
+      "N. Mazraoui",
       "H. Maguire",
-      "A. Heaven",
-      "D. Dalot",
-      "K. Mainoo",
+      "L. Shaw",
+      "P. Dorgu",
       "Y. Tielemans",
-      "M. Rashford",
-      "B. Fernandes",
+      "K. Mainoo",
       "B. Mbeumo",
-      "J. Zirkzee"
+      "B. Fernandes",
+      "M. Mount",
+      "M. Rashford"
      ],
      "numbers": [
       1,
-      23,
+      3,
       5,
-      26,
-      2,
-      37,
+      23,
+      13,
       18,
-      9,
-      8,
+      37,
       19,
-      11
+      8,
+      7,
+      9
      ],
      "missing": {
       "attack": [
        "M. Cunha"
       ],
       "defence": [
-       "N. Mazraoui",
        "L. Yoro"
       ]
      },
@@ -4865,29 +4864,29 @@
      "formation": "3-4-2-1",
      "starters": [
       "M. Sels",
-      "N. Williams",
       "Jair",
+      "O. Diomande",
       "Murillo",
-      "O. Aina",
-      "M. Gibbs-White",
+      "D. Muñoz",
+      "I. Sangaré",
       "X. Schlager",
-      "R. Yates",
+      "L. Netz",
       "D. Ndoye",
-      "L. Delap",
-      "D. Muñoz"
+      "M. Gibbs-White",
+      "L. Delap"
      ],
      "numbers": [
       26,
-      3,
       23,
+      2,
       5,
-      34,
-      10,
+      27,
+      6,
       21,
-      22,
+      25,
       14,
-      19,
-      27
+      10,
+      19
      ],
      "missing": {
       "attack": [],
@@ -4984,27 +4983,27 @@
    "away": "Arsenal",
    "matchday": 17,
    "prob": {
-    "1": 0.1228,
-    "X": 0.1931,
-    "2": 0.6841
+    "1": 0.1214,
+    "X": 0.1925,
+    "2": 0.6861
    },
    "model_prob": {
-    "1": 0.1229,
-    "X": 0.1933,
-    "2": 0.6838
+    "1": 0.1216,
+    "X": 0.1928,
+    "2": 0.6856
    },
    "top3": [
     {
      "score": "0-2",
-     "p": 0.114
+     "p": 0.1143
     },
     {
      "score": "1-2",
-     "p": 0.0971
+     "p": 0.097
     },
     {
      "score": "0-1",
-     "p": 0.0965
+     "p": 0.0964
     }
    ],
    "best": {
@@ -5018,14 +5017,14 @@
    },
    "split": [],
    "lambda": {
-    "home": 0.852,
-    "away": 2.242
+    "home": 0.849,
+    "away": 2.248
    },
-   "rho": -0.0595,
+   "rho": -0.0615,
    "model_weight": 0.5,
    "odds": {
-    "1": 7.69,
-    "X": 4.89,
+    "1": 7.8,
+    "X": 4.92,
     "2": 1.38
    },
    "profile": {
@@ -5413,11 +5412,6 @@
        "name": "J. Mateta",
        "reason": "injury (Hamstring Injury)",
        "reason_es": "lesión en los isquiotibiales"
-      },
-      {
-       "name": "J. Larsen",
-       "reason": "injury (Ankle Injury)",
-       "reason_es": "lesión de tobillo"
       },
       {
        "name": "Q. Timber",
