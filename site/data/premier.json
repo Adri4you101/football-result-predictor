@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T15:41:14Z",
+ "updated": "2026-12-27T15:50:40Z",
  "competition": "Premier",
  "matches": [
   {
@@ -3874,48 +3874,48 @@
    "away": "Chelsea",
    "matchday": 17,
    "prob": {
-    "1": 0.0205,
-    "X": 0.0764,
-    "2": 0.9031
+    "1": 0.0198,
+    "X": 0.0642,
+    "2": 0.916
    },
    "model_prob": {
-    "1": 0.0389,
-    "X": 0.0841,
-    "2": 0.877
+    "1": 0.0357,
+    "X": 0.0711,
+    "2": 0.8932
    },
    "top3": [
     {
      "score": "0-2",
-     "p": 0.1345
+     "p": 0.1443
     },
     {
      "score": "0-3",
-     "p": 0.1295
+     "p": 0.1396
     },
     {
      "score": "0-1",
-     "p": 0.1023
+     "p": 0.1119
     }
    ],
    "best": {
     "score": "0-2",
-    "expected_points": 2.38,
+    "expected_points": 2.45,
     "most_likely": "0-2"
    },
    "partner": {
     "score": "0-3",
-    "expected_points": 2.34
+    "expected_points": 2.4
    },
    "split": [],
    "lambda": {
-    "home": 0.576,
-    "away": 2.888
+    "home": 0.498,
+    "away": 2.901
    },
-   "rho": 0.1704,
+   "rho": 0.25,
    "model_weight": 0.5,
    "odds": {
-    "1": 61.61,
-    "X": 16.54,
+    "1": 64.69,
+    "X": 19.96,
     "2": 1.4
    },
    "profile": {
@@ -4237,7 +4237,7 @@
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
     "score": "0-2",
-    "expected_points": 2.34
+    "expected_points": 2.4
    },
    "lineup": {
     "status": "confirmed",
@@ -4424,19 +4424,19 @@
    "away": "Nott'm Forest",
    "matchday": 17,
    "prob": {
-    "1": 0.4599,
-    "X": 0.2604,
-    "2": 0.2797
+    "1": 0.4602,
+    "X": 0.2606,
+    "2": 0.2792
    },
    "model_prob": {
-    "1": 0.4598,
-    "X": 0.2605,
-    "2": 0.2797
+    "1": 0.4601,
+    "X": 0.2608,
+    "2": 0.2791
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1214
+     "p": 0.1216
     },
     {
      "score": "2-1",
@@ -4444,7 +4444,7 @@
     },
     {
      "score": "1-0",
-     "p": 0.0733
+     "p": 0.0734
     }
    ],
    "best": {
@@ -4459,14 +4459,14 @@
    "split": [],
    "lambda": {
     "home": 1.706,
-    "away": 1.294
+    "away": 1.292
    },
-   "rho": -0.1052,
+   "rho": -0.1064,
    "model_weight": 0.5,
    "odds": {
     "1": 2.05,
     "X": 3.62,
-    "2": 3.37
+    "2": 3.38
    },
    "profile": {
     "home": {
