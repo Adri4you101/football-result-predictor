@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T18:21:24Z",
+ "updated": "2026-12-27T18:31:28Z",
  "competition": "Copa",
  "matches": [
   {
@@ -1057,7 +1057,7 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.958,
+    "home": 1.957,
     "away": 1.037
    },
    "rho": -0.0368,

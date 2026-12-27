@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T18:21:24Z",
+ "updated": "2026-12-27T18:31:28Z",
  "competition": "Premier",
  "matches": [
   {
@@ -4424,49 +4424,49 @@
    "away": "Nott'm Forest",
    "matchday": 17,
    "prob": {
-    "1": 0.8353,
-    "X": 0.1329,
-    "2": 0.0318
+    "1": 0.5132,
+    "X": 0.2716,
+    "2": 0.2152
    },
    "model_prob": {
-    "1": 0.8158,
-    "X": 0.14,
-    "2": 0.0442
+    "1": 0.5136,
+    "X": 0.2712,
+    "2": 0.2152
    },
    "top3": [
     {
+     "score": "1-1",
+     "p": 0.1276
+    },
+    {
+     "score": "2-1",
+     "p": 0.0978
+    },
+    {
      "score": "2-0",
-     "p": 0.1484
-    },
-    {
-     "score": "3-0",
-     "p": 0.1255
-    },
-    {
-     "score": "1-0",
-     "p": 0.1117
+     "p": 0.0841
     }
    ],
    "best": {
-    "score": "2-0",
-    "expected_points": 2.31,
-    "most_likely": "2-0"
+    "score": "2-1",
+    "expected_points": 1.53,
+    "most_likely": "1-1"
    },
    "partner": {
-    "score": "3-0",
-    "expected_points": 2.19
+    "score": "2-0",
+    "expected_points": 1.44
    },
    "split": [],
    "lambda": {
-    "home": 2.536,
-    "away": 0.564
+    "home": 1.856,
+    "away": 1.163
    },
-   "rho": -0.0818,
+   "rho": -0.209,
    "model_weight": 0.5,
    "odds": {
-    "1": 1.61,
-    "X": 10.12,
-    "2": 42.33
+    "1": 2.0,
+    "X": 3.78,
+    "2": 4.77
    },
    "profile": {
     "home": {
@@ -4787,7 +4787,7 @@
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
     "score": "2-0",
-    "expected_points": 2.23
+    "expected_points": 1.85
    },
    "lineup": {
     "status": "confirmed",
@@ -4926,11 +4926,11 @@
      "name": "AntiVini",
      "picks": [
       {
-       "score": "3-1",
-       "share": 0.35
+       "score": "2-1",
+       "share": 0.55
       },
       {
-       "score": "4-1",
+       "score": "1-0",
        "share": 0.3
       }
      ]
@@ -4939,12 +4939,12 @@
      "name": "ElJeQuEeE",
      "picks": [
       {
-       "score": "3-1",
-       "share": 0.35
+       "score": "2-1",
+       "share": 0.75
       },
       {
-       "score": "3-0",
-       "share": 0.3
+       "score": "1-0",
+       "share": 0.15
       }
      ]
     },
@@ -4952,12 +4952,12 @@
      "name": "RealMarfil",
      "picks": [
       {
-       "score": "3-1",
-       "share": 0.3
+       "score": "2-1",
+       "share": 0.45
       },
       {
-       "score": "3-0",
-       "share": 0.2
+       "score": "1-0",
+       "share": 0.25
       }
      ]
     },
@@ -4965,12 +4965,12 @@
      "name": "Guillem_pedri",
      "picks": [
       {
-       "score": "3-0",
-       "share": 0.5
+       "score": "2-0",
+       "share": 0.25
       },
       {
-       "score": "2-0",
-       "share": 0.2
+       "score": "2-1",
+       "share": 0.25
       }
      ]
     }
@@ -4983,49 +4983,49 @@
    "away": "Arsenal",
    "matchday": 17,
    "prob": {
-    "1": 0.1256,
-    "X": 0.1948,
-    "2": 0.6796
+    "1": 0.1271,
+    "X": 0.1978,
+    "2": 0.6751
    },
    "model_prob": {
-    "1": 0.1257,
-    "X": 0.1949,
-    "2": 0.6794
+    "1": 0.1272,
+    "X": 0.1981,
+    "2": 0.6747
    },
    "top3": [
     {
      "score": "0-2",
-     "p": 0.1147
+     "p": 0.1141
     },
     {
      "score": "0-1",
-     "p": 0.0992
+     "p": 0.0984
     },
     {
      "score": "1-2",
-     "p": 0.0973
+     "p": 0.0976
     }
    ],
    "best": {
     "score": "0-2",
-    "expected_points": 1.91,
+    "expected_points": 1.9,
     "most_likely": "0-2"
    },
    "partner": {
     "score": "0-1",
-    "expected_points": 1.89
+    "expected_points": 1.88
    },
    "split": [],
    "lambda": {
-    "home": 0.849,
-    "away": 2.211
+    "home": 0.856,
+    "away": 2.197
    },
-   "rho": -0.0519,
+   "rho": -0.0615,
    "model_weight": 0.5,
    "odds": {
-    "1": 7.52,
-    "X": 4.85,
-    "2": 1.39
+    "1": 7.44,
+    "X": 4.78,
+    "2": 1.4
    },
    "profile": {
     "home": {
@@ -5346,7 +5346,7 @@
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
     "score": "0-2",
-    "expected_points": 1.91
+    "expected_points": 1.9
    },
    "lineup": {
     "status": "confirmed",
