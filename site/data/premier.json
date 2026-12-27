@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T18:31:28Z",
+ "updated": "2026-12-27T18:41:14Z",
  "competition": "Premier",
  "matches": [
   {
@@ -4424,49 +4424,49 @@
    "away": "Nott'm Forest",
    "matchday": 17,
    "prob": {
-    "1": 0.5132,
-    "X": 0.2716,
-    "2": 0.2152
+    "1": 0.5182,
+    "X": 0.2742,
+    "2": 0.2076
    },
    "model_prob": {
-    "1": 0.5136,
-    "X": 0.2712,
-    "2": 0.2152
+    "1": 0.5189,
+    "X": 0.2734,
+    "2": 0.2077
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1276
+     "p": 0.129
     },
     {
      "score": "2-1",
-     "p": 0.0978
+     "p": 0.0981
     },
     {
      "score": "2-0",
-     "p": 0.0841
+     "p": 0.0859
     }
    ],
    "best": {
     "score": "2-1",
-    "expected_points": 1.53,
+    "expected_points": 1.54,
     "most_likely": "1-1"
    },
    "partner": {
     "score": "2-0",
-    "expected_points": 1.44
+    "expected_points": 1.46
    },
    "split": [],
    "lambda": {
-    "home": 1.856,
-    "away": 1.163
+    "home": 1.866,
+    "away": 1.142
    },
-   "rho": -0.209,
+   "rho": -0.2217,
    "model_weight": 0.5,
    "odds": {
     "1": 2.0,
     "X": 3.78,
-    "2": 4.77
+    "2": 4.99
    },
    "profile": {
     "home": {
@@ -4786,8 +4786,8 @@
    ],
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
-    "score": "2-0",
-    "expected_points": 1.85
+    "score": "2-1",
+    "expected_points": 1.54
    },
    "lineup": {
     "status": "confirmed",
@@ -4931,7 +4931,7 @@
       },
       {
        "score": "1-0",
-       "share": 0.3
+       "share": 0.25
       }
      ]
     },
@@ -4940,11 +4940,11 @@
      "picks": [
       {
        "score": "2-1",
-       "share": 0.75
+       "share": 0.8
       },
       {
        "score": "1-0",
-       "share": 0.15
+       "share": 0.1
       }
      ]
     },
@@ -4953,11 +4953,11 @@
      "picks": [
       {
        "score": "2-1",
-       "share": 0.45
+       "share": 0.4
       },
       {
-       "score": "1-0",
-       "share": 0.25
+       "score": "1-1",
+       "share": 0.2
       }
      ]
     },
@@ -4965,12 +4965,12 @@
      "name": "Guillem_pedri",
      "picks": [
       {
-       "score": "2-0",
-       "share": 0.25
+       "score": "2-1",
+       "share": 0.35
       },
       {
-       "score": "2-1",
-       "share": 0.25
+       "score": "3-1",
+       "share": 0.2
       }
      ]
     }
@@ -4984,22 +4984,22 @@
    "matchday": 17,
    "prob": {
     "1": 0.1271,
-    "X": 0.1978,
-    "2": 0.6751
+    "X": 0.1981,
+    "2": 0.6748
    },
    "model_prob": {
-    "1": 0.1272,
-    "X": 0.1981,
-    "2": 0.6747
+    "1": 0.1273,
+    "X": 0.1984,
+    "2": 0.6743
    },
    "top3": [
     {
      "score": "0-2",
-     "p": 0.1141
+     "p": 0.114
     },
     {
      "score": "0-1",
-     "p": 0.0984
+     "p": 0.0983
     },
     {
      "score": "1-2",
@@ -5018,13 +5018,13 @@
    "split": [],
    "lambda": {
     "home": 0.856,
-    "away": 2.197
+    "away": 2.196
    },
-   "rho": -0.0615,
+   "rho": -0.0623,
    "model_weight": 0.5,
    "odds": {
-    "1": 7.44,
-    "X": 4.78,
+    "1": 7.43,
+    "X": 4.77,
     "2": 1.4
    },
    "profile": {
