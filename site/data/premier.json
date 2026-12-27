@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T18:41:14Z",
+ "updated": "2026-12-27T18:51:20Z",
  "competition": "Premier",
  "matches": [
   {
@@ -4983,49 +4983,49 @@
    "away": "Arsenal",
    "matchday": 17,
    "prob": {
-    "1": 0.1271,
-    "X": 0.1981,
-    "2": 0.6748
+    "1": 0.1313,
+    "X": 0.2019,
+    "2": 0.6668
    },
    "model_prob": {
-    "1": 0.1273,
-    "X": 0.1984,
-    "2": 0.6743
+    "1": 0.1313,
+    "X": 0.2018,
+    "2": 0.6669
    },
    "top3": [
     {
      "score": "0-2",
-     "p": 0.114
+     "p": 0.113
     },
     {
      "score": "0-1",
-     "p": 0.0983
+     "p": 0.0982
     },
     {
      "score": "1-2",
-     "p": 0.0976
+     "p": 0.0979
     }
    ],
    "best": {
     "score": "0-2",
-    "expected_points": 1.9,
+    "expected_points": 1.88,
     "most_likely": "0-2"
    },
    "partner": {
     "score": "0-1",
-    "expected_points": 1.88
+    "expected_points": 1.86
    },
    "split": [],
    "lambda": {
-    "home": 0.856,
-    "away": 2.196
+    "home": 0.866,
+    "away": 2.175
    },
-   "rho": -0.0623,
+   "rho": -0.0638,
    "model_weight": 0.5,
    "odds": {
-    "1": 7.43,
-    "X": 4.77,
-    "2": 1.4
+    "1": 7.21,
+    "X": 4.69,
+    "2": 1.42
    },
    "profile": {
     "home": {
@@ -5346,7 +5346,7 @@
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
     "score": "0-2",
-    "expected_points": 1.9
+    "expected_points": 1.88
    },
    "lineup": {
     "status": "confirmed",

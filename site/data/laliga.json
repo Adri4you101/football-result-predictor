@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T18:41:14Z",
+ "updated": "2026-12-27T18:51:20Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -3587,13 +3587,13 @@
    },
    "model_prob": {
     "1": 0.2334,
-    "X": 0.2281,
-    "2": 0.5385
+    "X": 0.2282,
+    "2": 0.5384
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1026
+     "p": 0.1028
     },
     {
      "score": "1-2",
@@ -3601,7 +3601,7 @@
     },
     {
      "score": "0-2",
-     "p": 0.0764
+     "p": 0.0766
     }
    ],
    "best": {
@@ -3615,10 +3615,10 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.263,
-    "away": 2.0
+    "home": 1.261,
+    "away": 1.996
    },
-   "rho": -0.0577,
+   "rho": -0.0578,
    "model_weight": 0.5,
    "odds": {
     "1": 4.01,
@@ -3936,7 +3936,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2281,
+    "prob": 0.2282,
     "level": "low",
     "points_1_1": 0.99,
     "gap_1_1": 0.59
@@ -4213,14 +4213,14 @@
     "2": 0.3602
    },
    "model_prob": {
-    "1": 0.3717,
-    "X": 0.2681,
-    "2": 0.3602
+    "1": 0.372,
+    "X": 0.2674,
+    "2": 0.3606
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1264
+     "p": 0.126
     },
     {
      "score": "2-1",
@@ -4251,10 +4251,10 @@
     }
    ],
    "lambda": {
-    "home": 1.435,
-    "away": 1.41
+    "home": 1.44,
+    "away": 1.414
    },
-   "rho": -0.0748,
+   "rho": -0.0714,
    "model_weight": 0.5,
    "odds": {
     "1": 2.51,
@@ -4572,14 +4572,15 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2681,
+    "prob": 0.2674,
     "level": "medium",
     "points_1_1": 1.18,
     "gap_1_1": 0.01
    },
    "goals_source": "market",
    "goal_markets": [
-    "over/under 2.5"
+    "over/under 2.5",
+    "both teams to score"
    ],
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
