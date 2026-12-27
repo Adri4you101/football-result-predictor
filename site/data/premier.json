@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T19:51:30Z",
+ "updated": "2026-12-27T13:01:47Z",
  "competition": "Premier",
  "matches": [
   {
@@ -2780,8 +2780,8 @@
    },
    "model_prob": {
     "1": 0.1792,
-    "X": 0.2328,
-    "2": 0.588
+    "X": 0.2326,
+    "2": 0.5882
    },
    "top3": [
     {
@@ -2790,11 +2790,11 @@
     },
     {
      "score": "1-2",
-     "p": 0.0983
+     "p": 0.0984
     },
     {
      "score": "0-2",
-     "p": 0.0883
+     "p": 0.0885
     }
    ],
    "best": {
@@ -2808,10 +2808,10 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.114,
-    "away": 2.116
+    "home": 1.111,
+    "away": 2.114
    },
-   "rho": -0.1431,
+   "rho": -0.1399,
    "model_weight": 0.5,
    "odds": {
     "1": 5.75,
@@ -3137,7 +3137,7 @@
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
     "score": "1-2",
-    "expected_points": 1.7
+    "expected_points": 1.69
    },
    "lineup": {
     "status": "confirmed",
@@ -3345,14 +3345,14 @@
    "away": "Man City",
    "matchday": 17,
    "prob": {
-    "1": 0.261,
-    "X": 0.2493,
-    "2": 0.4897
+    "1": 0.2631,
+    "X": 0.2499,
+    "2": 0.487
    },
    "model_prob": {
-    "1": 0.261,
-    "X": 0.2496,
-    "2": 0.4894
+    "1": 0.2631,
+    "X": 0.25,
+    "2": 0.4869
    },
    "top3": [
     {
@@ -3361,11 +3361,11 @@
     },
     {
      "score": "1-2",
-     "p": 0.095
+     "p": 0.0948
     },
     {
      "score": "0-2",
-     "p": 0.0722
+     "p": 0.0716
     }
    ],
    "best": {
@@ -3375,19 +3375,19 @@
    },
    "partner": {
     "score": "0-1",
-    "expected_points": 1.39
+    "expected_points": 1.38
    },
    "split": [],
    "lambda": {
-    "home": 1.316,
-    "away": 1.854
+    "home": 1.324,
+    "away": 1.852
    },
-   "rho": -0.1121,
+   "rho": -0.1132,
    "model_weight": 0.5,
    "odds": {
-    "1": 3.62,
-    "X": 3.79,
-    "2": 1.93
+    "1": 3.59,
+    "X": 3.78,
+    "2": 1.94
    },
    "profile": {
     "home": {
@@ -3713,7 +3713,7 @@
    "lineup": {
     "status": "confirmed",
     "home": {
-     "formation": "4-2-3-1",
+     "formation": "4-1-4-1",
      "starters": [
       "L. Horníček",
       "L. Miley",
@@ -3721,9 +3721,9 @@
       "D. Burn",
       "L. Hall",
       "N. González",
-      "J. Ramsey",
       "J. Murphy",
       "Joelinton",
+      "J. Ramsey",
       "H. Barnes",
       "M. Fernández-Pardo"
      ],
@@ -3734,9 +3734,9 @@
       33,
       3,
       6,
-      41,
       23,
       7,
+      41,
       11,
       20
      ],
@@ -3770,8 +3770,8 @@
       "R. Dias",
       "M. Guéhi",
       "J. Gvardiol",
-      "E. Anderson",
       "A. Bouaddi",
+      "E. Anderson",
       "A. Semenyo",
       "E. Fernández",
       "J. Doku",
@@ -3783,8 +3783,8 @@
       3,
       6,
       24,
-      5,
       32,
+      5,
       42,
       17,
       11,
@@ -3874,32 +3874,32 @@
    "away": "Chelsea",
    "matchday": 17,
    "prob": {
-    "1": 0.2033,
-    "X": 0.2215,
-    "2": 0.5752
+    "1": 0.2004,
+    "X": 0.2308,
+    "2": 0.5688
    },
    "model_prob": {
-    "1": 0.2033,
-    "X": 0.2214,
-    "2": 0.5753
+    "1": 0.2005,
+    "X": 0.2312,
+    "2": 0.5683
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1018
+     "p": 0.1081
     },
     {
      "score": "1-2",
-     "p": 0.0987
+     "p": 0.0992
     },
     {
      "score": "0-2",
-     "p": 0.0866
+     "p": 0.0907
     }
    ],
    "best": {
     "score": "1-2",
-    "expected_points": 1.67,
+    "expected_points": 1.66,
     "most_likely": "1-1"
    },
    "partner": {
@@ -3908,15 +3908,15 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.139,
-    "away": 2.032
+    "home": 1.093,
+    "away": 1.96
    },
-   "rho": -0.0485,
+   "rho": -0.0706,
    "model_weight": 0.5,
    "odds": {
-    "1": 4.64,
-    "X": 4.26,
-    "2": 1.64
+    "1": 4.71,
+    "X": 4.09,
+    "2": 1.66
    },
    "profile": {
     "home": {
@@ -4237,37 +4237,37 @@
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
     "score": "1-2",
-    "expected_points": 1.67
+    "expected_points": 1.66
    },
    "lineup": {
-    "status": "predicted",
+    "status": "confirmed",
     "home": {
-     "formation": "4-2-3-1",
+     "formation": "3-4-2-1",
      "starters": [
       "C. Rushworth",
-      "J. DaSilva",
-      "E. Pinnock",
-      "S. Mfuni",
-      "M. v. Ewijk",
       "B. Thomas",
-      "V. Torp",
+      "E. Pinnock",
+      "A. Amenda",
+      "M. v. Ewijk",
       "G. Hamer",
+      "V. Torp",
+      "S. Mfuni",
       "Y. Gboho",
       "T. Sakamoto",
-      "B. Thomas-Asante"
+      "S. Cherif"
      ],
      "numbers": [
       19,
-      3,
-      2,
-      12,
-      27,
       4,
-      29,
+      2,
+      24,
+      27,
       38,
+      29,
+      12,
       34,
       7,
-      23
+      49
      ],
      "missing": {
       "attack": [],
@@ -4295,29 +4295,29 @@
      "formation": "4-2-3-1",
      "starters": [
       "E. Martínez",
-      "P. Chavarría",
-      "M. Caicedo",
-      "W. Fofana",
+      "M. Gusto",
       "J. Acheampong",
-      "R. Lavia",
+      "M. Lacroix",
+      "P. Chavarría",
       "J. Henderson",
+      "M. Caicedo",
       "C. Palmer",
       "M. Rogers",
       "P. Neto",
-      "D. Welbeck"
+      "J. Pedro"
      ],
      "numbers": [
       1,
-      29,
-      25,
-      3,
+      27,
       34,
-      45,
+      5,
+      29,
       14,
+      25,
       10,
       17,
       7,
-      18
+      20
      ],
      "missing": {
       "attack": [],
@@ -4348,11 +4348,6 @@
        "name": "L. Colwill",
        "reason": "suspension (yellow_card_accumulation_suspension)",
        "reason_es": "sancionado"
-      },
-      {
-       "name": "M. Lacroix",
-       "reason": "injury (Hamstring Injury)",
-       "reason_es": "lesión en los isquiotibiales"
       },
       {
        "name": "R. James",
@@ -4429,19 +4424,19 @@
    "away": "Nott'm Forest",
    "matchday": 17,
    "prob": {
-    "1": 0.4594,
-    "X": 0.2552,
-    "2": 0.2854
+    "1": 0.4574,
+    "X": 0.2588,
+    "2": 0.2838
    },
    "model_prob": {
-    "1": 0.4593,
-    "X": 0.2553,
-    "2": 0.2854
+    "1": 0.4571,
+    "X": 0.2592,
+    "2": 0.2837
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1185
+     "p": 0.1207
     },
     {
      "score": "2-1",
@@ -4449,29 +4444,29 @@
     },
     {
      "score": "1-0",
-     "p": 0.0739
+     "p": 0.0734
     }
    ],
    "best": {
     "score": "2-1",
-    "expected_points": 1.41,
+    "expected_points": 1.4,
     "most_likely": "1-1"
    },
    "partner": {
     "score": "1-0",
-    "expected_points": 1.35
+    "expected_points": 1.34
    },
    "split": [],
    "lambda": {
-    "home": 1.712,
-    "away": 1.312
+    "home": 1.7,
+    "away": 1.304
    },
-   "rho": -0.0853,
+   "rho": -0.0996,
    "model_weight": 0.5,
    "odds": {
-    "1": 2.05,
-    "X": 3.69,
-    "2": 3.3
+    "1": 2.06,
+    "X": 3.64,
+    "2": 3.32
    },
    "profile": {
     "home": {
@@ -4802,7 +4797,7 @@
       "S. Lammens",
       "L. Shaw",
       "H. Maguire",
-      "L. Martínez",
+      "A. Heaven",
       "D. Dalot",
       "K. Mainoo",
       "Y. Tielemans",
@@ -4815,7 +4810,7 @@
       1,
       23,
       5,
-      6,
+      26,
       2,
       37,
       18,
@@ -4850,9 +4845,19 @@
        "reason_es": "lesión en los isquiotibiales"
       },
       {
+       "name": "L. Martínez",
+       "reason": "injury (Knock Injury)",
+       "reason_es": "golpe"
+      },
+      {
        "name": "M. Ugarte",
        "reason": "injury (Cruciate Ligament Injury)",
        "reason_es": "lesión del ligamento cruzado"
+      },
+      {
+       "name": "M. de Ligt",
+       "reason": "injury (Knock Injury)",
+       "reason_es": "golpe"
       }
      ]
     },
@@ -4979,32 +4984,32 @@
    "away": "Arsenal",
    "matchday": 17,
    "prob": {
-    "1": 0.1268,
-    "X": 0.1913,
-    "2": 0.6819
+    "1": 0.122,
+    "X": 0.1929,
+    "2": 0.6851
    },
    "model_prob": {
-    "1": 0.1269,
-    "X": 0.1914,
-    "2": 0.6817
+    "1": 0.1222,
+    "X": 0.1933,
+    "2": 0.6845
    },
    "top3": [
     {
      "score": "0-2",
-     "p": 0.112
+     "p": 0.114
     },
     {
      "score": "1-2",
-     "p": 0.0973
+     "p": 0.0971
     },
     {
      "score": "0-1",
-     "p": 0.0958
+     "p": 0.0961
     }
    ],
    "best": {
     "score": "0-2",
-    "expected_points": 1.9,
+    "expected_points": 1.92,
     "most_likely": "0-2"
    },
    "partner": {
@@ -5013,14 +5018,14 @@
    },
    "split": [],
    "lambda": {
-    "home": 0.869,
-    "away": 2.245
+    "home": 0.852,
+    "away": 2.246
    },
-   "rho": -0.0456,
+   "rho": -0.0627,
    "model_weight": 0.5,
    "odds": {
-    "1": 7.42,
-    "X": 4.92,
+    "1": 7.75,
+    "X": 4.9,
     "2": 1.38
    },
    "profile": {
@@ -5342,7 +5347,7 @@
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
     "score": "0-2",
-    "expected_points": 1.9
+    "expected_points": 1.91
    },
    "lineup": {
     "status": "predicted",

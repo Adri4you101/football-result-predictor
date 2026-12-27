@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T19:51:30Z",
+ "updated": "2026-12-27T13:01:47Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -9,27 +9,27 @@
    "away": "Atlético de Madrid",
    "matchday": 18,
    "prob": {
-    "1": 0.2117,
-    "X": 0.2425,
-    "2": 0.5458
+    "1": 0.2107,
+    "X": 0.2423,
+    "2": 0.547
    },
    "model_prob": {
-    "1": 0.2117,
-    "X": 0.2418,
-    "2": 0.5465
+    "1": 0.2107,
+    "X": 0.2422,
+    "2": 0.5471
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1146
+     "p": 0.1148
     },
     {
      "score": "1-2",
-     "p": 0.0985
+     "p": 0.0986
     },
     {
      "score": "0-1",
-     "p": 0.0971
+     "p": 0.0955
     }
    ],
    "best": {
@@ -39,18 +39,18 @@
    },
    "partner": {
     "score": "0-1",
-    "expected_points": 1.62
+    "expected_points": 1.61
    },
    "split": [],
    "lambda": {
-    "home": 1.052,
-    "away": 1.818
+    "home": 1.057,
+    "away": 1.826
    },
-   "rho": -0.0541,
+   "rho": -0.0621,
    "model_weight": 0.5,
    "odds": {
-    "1": 4.41,
-    "X": 3.85,
+    "1": 4.44,
+    "X": 3.86,
     "2": 1.71
    },
    "profile": {
@@ -364,7 +364,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2418,
+    "prob": 0.2422,
     "level": "medium",
     "points_1_1": 1.07,
     "gap_1_1": 0.55
@@ -549,7 +549,7 @@
      "picks": [
       {
        "score": "1-2",
-       "share": 0.6
+       "share": 0.55
       },
       {
        "score": "0-1",
@@ -575,10 +575,10 @@
      "picks": [
       {
        "score": "1-2",
-       "share": 0.45
+       "share": 0.5
       },
       {
-       "score": "2-1",
+       "score": "1-3",
        "share": 0.15
       }
      ]
@@ -605,27 +605,27 @@
    "away": "Valencia",
    "matchday": 18,
    "prob": {
-    "1": 0.3726,
-    "X": 0.2823,
-    "2": 0.3451
+    "1": 0.373,
+    "X": 0.2828,
+    "2": 0.3442
    },
    "model_prob": {
-    "1": 0.3729,
-    "X": 0.2818,
-    "2": 0.3453
+    "1": 0.3732,
+    "X": 0.2824,
+    "2": 0.3444
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1345
+     "p": 0.1348
     },
     {
      "score": "1-0",
-     "p": 0.0866
+     "p": 0.0862
     },
     {
      "score": "2-1",
-     "p": 0.0838
+     "p": 0.0839
     }
    ],
    "best": {
@@ -644,15 +644,15 @@
     }
    ],
    "lambda": {
-    "home": 1.348,
-    "away": 1.289
+    "home": 1.35,
+    "away": 1.288
    },
-   "rho": -0.0793,
+   "rho": -0.0826,
    "model_weight": 0.5,
    "odds": {
-    "1": 2.5,
-    "X": 3.3,
-    "2": 2.7
+    "1": 2.51,
+    "X": 3.31,
+    "2": 2.72
    },
    "profile": {
     "home": {
@@ -965,7 +965,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2818,
+    "prob": 0.2824,
     "level": "high",
     "points_1_1": 1.25,
     "gap_1_1": 0.0
@@ -993,7 +993,7 @@
      "Valencia average 2.5 shots on target per match away from home (away sides' average: 4.2).",
      "Both teams scored in 3 of Valencia's 8 matches away from home."
     ],
-    "probability": "Levante win 37%, draw 28%, Valencia win 35%.",
+    "probability": "Levante win 37%, draw 28%, Valencia win 34%.",
     "es": {
      "headline": "Levante (18.º) recibe a Valencia (15.º); un partido muy igualado.",
      "form": [
@@ -1007,15 +1007,15 @@
       "Valencia promedia 2,5 tiros a puerta por partido fuera de casa (media de los visitantes: 4,2).",
       "Marcaron los dos equipos en 3 de los 8 partidos de Valencia fuera de casa."
      ],
-     "probability": "Gana Levante 37%, empate 28%, gana Valencia 35%.",
+     "probability": "Gana Levante 37%, empate 28%, gana Valencia 34%.",
      "news": [
       "Levante: bajas: J. Toljan (lesión en los isquiotibiales), M. Sánchez (lesión del ligamento cruzado), N. Pérez (sancionado), O. Rey (lesión muscular); titulares habituales fuera del once previsto: I. Romero.",
-      "Valencia: bajas: A. Dieng (lesión en los isquiotibiales), D. López (lesión del ligamento cruzado); titulares habituales fuera del once previsto: P. Maffeo, Pepelu."
+      "Valencia: bajas: A. Dieng (lesión en los isquiotibiales), D. López (lesión del ligamento cruzado), J. Vázquez (lesión muscular); titulares habituales fuera del once previsto: P. Maffeo, Pepelu."
      ]
     },
     "news": [
      "Levante: out: J. Toljan (hamstring injury), M. Sánchez (cruciate ligament injury), N. Pérez (suspended), O. Rey (muscle injury); usual starters not in the predicted XI: I. Romero.",
-     "Valencia: out: A. Dieng (hamstring injury), D. López (cruciate ligament injury); usual starters not in the predicted XI: P. Maffeo, Pepelu."
+     "Valencia: out: A. Dieng (hamstring injury), D. López (cruciate ligament injury), J. Vázquez (muscle injury); usual starters not in the predicted XI: P. Maffeo, Pepelu."
     ]
    },
    "lineup": {
@@ -1125,6 +1125,11 @@
        "name": "D. López",
        "reason": "injury (Cruciate Ligament Injury)",
        "reason_es": "lesión del ligamento cruzado"
+      },
+      {
+       "name": "J. Vázquez",
+       "reason": "injury (Muscle Injury)",
+       "reason_es": "lesión muscular"
       }
      ]
     }
@@ -1157,7 +1162,7 @@
       },
       {
        "score": "1-1",
-       "share": 0.25
+       "share": 0.2
       }
      ]
     },
@@ -1166,7 +1171,7 @@
      "picks": [
       {
        "score": "1-1",
-       "share": 0.45
+       "share": 0.4
       },
       {
        "score": "2-1",
@@ -1183,7 +1188,7 @@
       },
       {
        "score": "1-1",
-       "share": 0.35
+       "share": 0.3
       }
      ]
     }
@@ -1196,19 +1201,19 @@
    "away": "Osasuna",
    "matchday": 18,
    "prob": {
-    "1": 0.5667,
-    "X": 0.2326,
+    "1": 0.5661,
+    "X": 0.2332,
     "2": 0.2007
    },
    "model_prob": {
-    "1": 0.5667,
-    "X": 0.2326,
+    "1": 0.5661,
+    "X": 0.2332,
     "2": 0.2007
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1095
+     "p": 0.1098
     },
     {
      "score": "2-1",
@@ -1216,7 +1221,7 @@
     },
     {
      "score": "2-0",
-     "p": 0.0934
+     "p": 0.0936
     }
    ],
    "best": {
@@ -1230,15 +1235,15 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.916,
-    "away": 1.062
+    "home": 1.911,
+    "away": 1.06
    },
-   "rho": -0.0573,
+   "rho": -0.058,
    "model_weight": 0.5,
    "odds": {
-    "1": 1.65,
-    "X": 4.02,
-    "2": 4.66
+    "1": 1.66,
+    "X": 4.03,
+    "2": 4.68
    },
    "profile": {
     "home": {
@@ -1551,10 +1556,10 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2326,
+    "prob": 0.2332,
     "level": "medium",
     "points_1_1": 1.03,
-    "gap_1_1": 0.64
+    "gap_1_1": 0.63
    },
    "goals_source": "market",
    "goal_markets": [
@@ -1781,48 +1786,48 @@
    "away": "Barcelona",
    "matchday": 18,
    "prob": {
-    "1": 0.0823,
-    "X": 0.1317,
-    "2": 0.786
+    "1": 0.0818,
+    "X": 0.131,
+    "2": 0.7872
    },
    "model_prob": {
-    "1": 0.0823,
-    "X": 0.1317,
-    "2": 0.786
+    "1": 0.0819,
+    "X": 0.131,
+    "2": 0.7871
    },
    "top3": [
     {
      "score": "0-2",
-     "p": 0.093
+     "p": 0.0982
     },
     {
      "score": "0-3",
-     "p": 0.0913
+     "p": 0.0946
     },
     {
      "score": "1-2",
-     "p": 0.0835
+     "p": 0.0845
     }
    ],
    "best": {
     "score": "0-2",
-    "expected_points": 2.06,
+    "expected_points": 2.08,
     "most_likely": "0-2"
    },
    "partner": {
-    "score": "1-3",
+    "score": "0-3",
     "expected_points": 2.03
    },
    "split": [],
    "lambda": {
-    "home": 0.897,
-    "away": 2.945
+    "home": 0.861,
+    "away": 2.89
    },
-   "rho": -0.0277,
+   "rho": -0.0083,
    "model_weight": 0.5,
    "odds": {
-    "1": 11.36,
-    "X": 7.1,
+    "1": 11.45,
+    "X": 7.15,
     "2": 1.19
    },
    "profile": {
@@ -2136,14 +2141,15 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.1317,
+    "prob": 0.131,
     "level": "low",
     "points_1_1": 0.57,
-    "gap_1_1": 1.49
+    "gap_1_1": 1.51
    },
    "goals_source": "market",
    "goal_markets": [
-    "over/under 2.5"
+    "over/under 2.5",
+    "both teams to score"
    ],
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
@@ -2381,48 +2387,48 @@
    "away": "Sevilla",
    "matchday": 18,
    "prob": {
-    "1": 0.4915,
-    "X": 0.2477,
-    "2": 0.2608
+    "1": 0.4898,
+    "X": 0.2488,
+    "2": 0.2614
    },
    "model_prob": {
-    "1": 0.4915,
-    "X": 0.2477,
-    "2": 0.2608
+    "1": 0.4898,
+    "X": 0.2488,
+    "2": 0.2614
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1148
+     "p": 0.1153
     },
     {
      "score": "2-1",
-     "p": 0.0957
+     "p": 0.0956
     },
     {
      "score": "1-0",
-     "p": 0.0768
+     "p": 0.0762
     }
    ],
    "best": {
     "score": "2-1",
-    "expected_points": 1.49,
+    "expected_points": 1.48,
     "most_likely": "1-1"
    },
    "partner": {
     "score": "1-0",
-    "expected_points": 1.43
+    "expected_points": 1.42
    },
    "split": [],
    "lambda": {
-    "home": 1.792,
-    "away": 1.258
+    "home": 1.79,
+    "away": 1.261
    },
-   "rho": -0.0751,
+   "rho": -0.0796,
    "model_weight": 0.5,
    "odds": {
-    "1": 1.9,
-    "X": 3.77,
+    "1": 1.91,
+    "X": 3.76,
     "2": 3.58
    },
    "profile": {
@@ -2736,10 +2742,10 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2477,
+    "prob": 0.2488,
     "level": "medium",
     "points_1_1": 1.09,
-    "gap_1_1": 0.4
+    "gap_1_1": 0.39
    },
    "goals_source": "market",
    "goal_markets": [
@@ -2980,27 +2986,27 @@
    "away": "Getafe",
    "matchday": 18,
    "prob": {
-    "1": 0.864,
-    "X": 0.0899,
-    "2": 0.0461
+    "1": 0.8635,
+    "X": 0.0902,
+    "2": 0.0463
    },
    "model_prob": {
-    "1": 0.864,
-    "X": 0.0899,
-    "2": 0.0461
+    "1": 0.8635,
+    "X": 0.0902,
+    "2": 0.0463
    },
    "top3": [
     {
      "score": "3-0",
-     "p": 0.1216
+     "p": 0.1214
     },
     {
      "score": "2-0",
-     "p": 0.1166
+     "p": 0.1165
     },
     {
      "score": "4-0",
-     "p": 0.0951
+     "p": 0.0949
     }
    ],
    "best": {
@@ -3014,15 +3020,15 @@
    },
    "split": [],
    "lambda": {
-    "home": 3.129,
-    "away": 0.609
+    "home": 3.127,
+    "away": 0.61
    },
-   "rho": 0.0671,
+   "rho": 0.0664,
    "model_weight": 0.5,
    "odds": {
     "1": 1.09,
-    "X": 10.48,
-    "2": 20.43
+    "X": 10.44,
+    "2": 20.33
    },
    "profile": {
     "home": {
@@ -3335,7 +3341,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.0899,
+    "prob": 0.0902,
     "level": "low",
     "points_1_1": 0.4,
     "gap_1_1": 1.89
@@ -3456,7 +3462,7 @@
       "Davinchi",
       "F. Serrano",
       "A. Risco",
-      "K. Femenía",
+      "D. Carvajal",
       "E. Ünal",
       "M. Satriano"
      ],
@@ -3469,7 +3475,7 @@
       3,
       16,
       28,
-      21,
+      14,
       19,
       10
      ],
@@ -3573,19 +3579,19 @@
    "away": "Athletic Club",
    "matchday": 18,
    "prob": {
-    "1": 0.2332,
-    "X": 0.2292,
-    "2": 0.5376
+    "1": 0.2334,
+    "X": 0.2288,
+    "2": 0.5378
    },
    "model_prob": {
-    "1": 0.2332,
-    "X": 0.2292,
-    "2": 0.5376
+    "1": 0.2334,
+    "X": 0.2288,
+    "2": 0.5378
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1026
+     "p": 0.1024
     },
     {
      "score": "1-2",
@@ -3593,7 +3599,7 @@
     },
     {
      "score": "0-2",
-     "p": 0.0752
+     "p": 0.0753
     }
    ],
    "best": {
@@ -3608,13 +3614,13 @@
    "split": [],
    "lambda": {
     "home": 1.28,
-    "away": 2.016
+    "away": 2.017
    },
-   "rho": -0.0743,
+   "rho": -0.0721,
    "model_weight": 0.5,
    "odds": {
     "1": 4.01,
-    "X": 4.08,
+    "X": 4.09,
     "2": 1.74
    },
    "profile": {
@@ -3928,10 +3934,10 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2292,
+    "prob": 0.2288,
     "level": "low",
-    "points_1_1": 1.0,
-    "gap_1_1": 0.58
+    "points_1_1": 0.99,
+    "gap_1_1": 0.59
    },
    "goals_source": "market",
    "goal_markets": [
@@ -3940,7 +3946,7 @@
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
     "score": "1-2",
-    "expected_points": 1.55
+    "expected_points": 1.56
    },
    "preview": {
     "headline": "Racing de Santander (12th) host Athletic Club (6th); Athletic Club start as favourites.",
@@ -4199,42 +4205,42 @@
    "away": "Elche",
    "matchday": 18,
    "prob": {
-    "1": 0.369,
-    "X": 0.2691,
-    "2": 0.3619
+    "1": 0.3713,
+    "X": 0.2689,
+    "2": 0.3598
    },
    "model_prob": {
-    "1": 0.369,
-    "X": 0.2691,
-    "2": 0.3619
+    "1": 0.3713,
+    "X": 0.2689,
+    "2": 0.3598
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1269
+     "p": 0.1268
     },
     {
      "score": "2-1",
-     "p": 0.0842
+     "p": 0.0844
     },
     {
      "score": "1-2",
-     "p": 0.0832
+     "p": 0.0829
     }
    ],
    "best": {
-    "score": "1-1",
+    "score": "2-1",
     "expected_points": 1.19,
     "most_likely": "1-1"
    },
    "partner": {
-    "score": "0-0",
-    "expected_points": 1.01
+    "score": "1-0",
+    "expected_points": 1.16
    },
    "split": [
     {
-     "score": "2-1",
-     "expected_points": 1.18
+     "score": "1-1",
+     "expected_points": 1.19
     },
     {
      "score": "1-2",
@@ -4242,15 +4248,15 @@
     }
    ],
    "lambda": {
-    "home": 1.433,
-    "away": 1.417
+    "home": 1.435,
+    "away": 1.41
    },
-   "rho": -0.0801,
+   "rho": -0.0781,
    "model_weight": 0.5,
    "odds": {
-    "1": 2.53,
-    "X": 3.47,
-    "2": 2.58
+    "1": 2.52,
+    "X": 3.48,
+    "2": 2.6
    },
    "profile": {
     "home": {
@@ -4563,7 +4569,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2691,
+    "prob": 0.2689,
     "level": "medium",
     "points_1_1": 1.19,
     "gap_1_1": 0.0
@@ -4575,7 +4581,7 @@
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
     "score": "1-2",
-    "expected_points": 1.31
+    "expected_points": 1.3
    },
    "preview": {
     "headline": "Málaga (20th) host Elche (19th); a very even match.",
@@ -4764,8 +4770,8 @@
        "share": 0.4
       },
       {
-       "score": "1-2",
-       "share": 0.25
+       "score": "1-1",
+       "share": 0.2
       }
      ]
     },
@@ -4790,7 +4796,7 @@
        "share": 0.4
       },
       {
-       "score": "1-2",
+       "score": "2-1",
        "share": 0.25
       }
      ]
@@ -4800,7 +4806,7 @@
      "picks": [
       {
        "score": "2-1",
-       "share": 0.45
+       "share": 0.5
       },
       {
        "score": "1-1",
@@ -4817,46 +4823,50 @@
    "away": "Deportivo de La Coruña",
    "matchday": 18,
    "prob": {
-    "1": 0.5097,
-    "X": 0.2664,
-    "2": 0.2239
+    "1": 0.5062,
+    "X": 0.266,
+    "2": 0.2278
    },
    "model_prob": {
-    "1": 0.5097,
-    "X": 0.2664,
-    "2": 0.2239
+    "1": 0.5062,
+    "X": 0.266,
+    "2": 0.2278
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1265
+     "p": 0.1266
     },
     {
      "score": "1-0",
-     "p": 0.1196
+     "p": 0.116
     },
     {
      "score": "2-0",
-     "p": 0.0986
+     "p": 0.0967
     }
    ],
    "best": {
     "score": "1-0",
-    "expected_points": 1.62,
+    "expected_points": 1.6,
     "most_likely": "1-1"
    },
    "partner": {
     "score": "2-1",
-    "expected_points": 1.54
+    "expected_points": 1.53
    },
    "split": [],
    "lambda": {
-    "home": 1.566,
-    "away": 0.955
+    "home": 1.575,
+    "away": 0.977
    },
-   "rho": -0.0527,
+   "rho": -0.0558,
    "model_weight": 0.5,
-   "odds": null,
+   "odds": {
+    "1": 1.85,
+    "X": 3.52,
+    "2": 4.11
+   },
    "profile": {
     "home": {
      "gf_home": 1.1,
@@ -5168,14 +5178,20 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2664,
+    "prob": 0.266,
     "level": "medium",
     "points_1_1": 1.18,
-    "gap_1_1": 0.44
+    "gap_1_1": 0.42
    },
-   "goals_source": "model",
-   "goal_markets": [],
-   "trial": null,
+   "goals_source": "market",
+   "goal_markets": [
+    "over/under 2.5"
+   ],
+   "trial": {
+    "model": "Dixon-Coles + 1X2 odds (previous model)",
+    "score": "1-0",
+    "expected_points": 1.61
+   },
    "preview": {
     "headline": "Celta (17th) host Deportivo de La Coruña (13th); Celta start as favourites.",
     "form": [
@@ -5189,7 +5205,7 @@
      "Deportivo de La Coruña average 5.5 corners per match away from home (away sides' average: 4.4).",
      "Both teams scored in 6 of Deportivo de La Coruña's 8 matches away from home."
     ],
-    "probability": "Celta win 51%, draw 27%, Deportivo de La Coruña win 22%.",
+    "probability": "Celta win 51%, draw 27%, Deportivo de La Coruña win 23%.",
     "es": {
      "headline": "Celta (17.º) recibe a Deportivo de La Coruña (13.º); Celta parte como favorito.",
      "form": [
@@ -5203,7 +5219,7 @@
       "Deportivo de La Coruña promedia 5,5 córners por partido fuera de casa (media de los visitantes: 4,4).",
       "Marcaron los dos equipos en 6 de los 8 partidos de Deportivo de La Coruña fuera de casa."
      ],
-     "probability": "Gana Celta 51%, empate 27%, gana Deportivo de La Coruña 22%.",
+     "probability": "Gana Celta 51%, empate 27%, gana Deportivo de La Coruña 23%.",
      "news": [
       "Celta: bajas: A. Núñez (apendicitis), B. Iglesias (lesión muscular), C. Starfelt (lesión en los isquiotibiales), I. Aspas (lesión en los isquiotibiales), S. Cáceres (lesión en el muslo); titulares habituales fuera del once previsto: J. Rueda, J. Galán, H. Álvarez.",
       "Deportivo de La Coruña: bajas: N. Carrillo (lesión muscular), Z. Eddahchouri (lesión en los isquiotibiales); titulares habituales fuera del once previsto: D. Mella."
@@ -5328,7 +5344,7 @@
      ]
     }
    },
-   "odds_source": null,
+   "odds_source": "bsd",
    "europe": {
     "home": null,
     "away": null
@@ -5368,7 +5384,7 @@
        "share": 0.5
       },
       {
-       "score": "1-0",
+       "score": "1-1",
        "share": 0.2
       }
      ]
@@ -5411,7 +5427,7 @@
     },
     {
      "score": "1-0",
-     "p": 0.0998
+     "p": 0.0997
     },
     {
      "score": "2-1",

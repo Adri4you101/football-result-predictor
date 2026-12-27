@@ -1,5 +1,506 @@
 {
- "updated": "2026-12-26T19:51:30Z",
+ "updated": "2026-12-27T13:01:47Z",
  "competition": "Copa",
- "matches": []
+ "matches": [
+  {
+   "id": "401945503",
+   "start_utc": "2027-01-05T20:00:00Z",
+   "home": "Rayo Majadahonda",
+   "away": "Atlético de Madrid",
+   "matchday": null,
+   "prob": {
+    "1": 0.0955,
+    "X": 0.1739,
+    "2": 0.7306
+   },
+   "model_prob": {
+    "1": 0.0955,
+    "X": 0.1739,
+    "2": 0.7306
+   },
+   "top3": [
+    {
+     "score": "0-2",
+     "p": 0.1291
+    },
+    {
+     "score": "0-1",
+     "p": 0.1084
+    },
+    {
+     "score": "0-3",
+     "p": 0.0997
+    }
+   ],
+   "best": {
+    "score": "0-2",
+    "expected_points": 2.07,
+    "most_likely": "0-2"
+   },
+   "partner": {
+    "score": "0-1",
+    "expected_points": 2.02
+   },
+   "split": [],
+   "lambda": {
+    "home": 0.718,
+    "away": 2.318
+   },
+   "rho": -0.0368,
+   "model_weight": 0.5,
+   "odds": null,
+   "profile": {
+    "home": {
+     "gf_home": 1.0,
+     "ga_home": 1.67,
+     "last5_home": "LDW",
+     "last5": "LWDW",
+     "last10": "LWDW",
+     "streaks": [
+      {
+       "label": "Last 5 home",
+       "form": "LDW",
+       "gf": 1.0,
+       "ga": 1.67,
+       "games": [
+        {
+         "date": "2025-10-28",
+         "opponent": "Talavera",
+         "venue": "H",
+         "score": "1-4"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Mallorca",
+         "venue": "H",
+         "score": "0-0"
+        },
+        {
+         "date": "2026-12-16",
+         "opponent": "Osasuna",
+         "venue": "H",
+         "score": "2-1"
+        }
+       ]
+      },
+      {
+       "label": "Last 5",
+       "form": "LWDW",
+       "gf": 1.0,
+       "ga": 1.25,
+       "games": [
+        {
+         "date": "2025-10-28",
+         "opponent": "Talavera",
+         "venue": "H",
+         "score": "1-4"
+        },
+        {
+         "date": "2026-10-27",
+         "opponent": "Ciudad De Lucena",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Mallorca",
+         "venue": "H",
+         "score": "0-0"
+        },
+        {
+         "date": "2026-12-16",
+         "opponent": "Osasuna",
+         "venue": "H",
+         "score": "2-1"
+        }
+       ]
+      },
+      {
+       "label": "Last 10",
+       "form": "LWDW",
+       "gf": 1.0,
+       "ga": 1.25,
+       "games": [
+        {
+         "date": "2025-10-28",
+         "opponent": "Talavera",
+         "venue": "H",
+         "score": "1-4"
+        },
+        {
+         "date": "2026-10-27",
+         "opponent": "Ciudad De Lucena",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Mallorca",
+         "venue": "H",
+         "score": "0-0"
+        },
+        {
+         "date": "2026-12-16",
+         "opponent": "Osasuna",
+         "venue": "H",
+         "score": "2-1"
+        }
+       ]
+      }
+     ]
+    },
+    "away": {
+     "gf_away": 2.8,
+     "ga_away": 1.0,
+     "last5_away": "WWWLW",
+     "last5": "WWLDW",
+     "last10": "WDLWWWWLDW",
+     "streaks": [
+      {
+       "label": "Last 5 away",
+       "form": "WWWLW",
+       "gf": 2.8,
+       "ga": 1.0,
+       "games": [
+        {
+         "date": "2025-12-17",
+         "opponent": "Atlético Baleares",
+         "venue": "A",
+         "score": "3-2"
+        },
+        {
+         "date": "2026-01-13",
+         "opponent": "Deportivo de La Coruña",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-02-05",
+         "opponent": "Betis",
+         "venue": "A",
+         "score": "5-0"
+        },
+        {
+         "date": "2026-03-03",
+         "opponent": "Barcelona",
+         "venue": "A",
+         "score": "0-3"
+        },
+        {
+         "date": "2026-12-16",
+         "opponent": "Arosa",
+         "venue": "A",
+         "score": "5-0"
+        }
+       ]
+      },
+      {
+       "label": "Last 5",
+       "form": "WWLDW",
+       "gf": 3.2,
+       "ga": 1.0,
+       "games": [
+        {
+         "date": "2026-02-05",
+         "opponent": "Betis",
+         "venue": "A",
+         "score": "5-0"
+        },
+        {
+         "date": "2026-02-12",
+         "opponent": "Barcelona",
+         "venue": "H",
+         "score": "4-0"
+        },
+        {
+         "date": "2026-03-03",
+         "opponent": "Barcelona",
+         "venue": "A",
+         "score": "0-3"
+        },
+        {
+         "date": "2026-04-18",
+         "opponent": "Real Sociedad",
+         "venue": "H",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-12-16",
+         "opponent": "Arosa",
+         "venue": "A",
+         "score": "5-0"
+        }
+       ]
+      },
+      {
+       "label": "Last 10",
+       "form": "WDLWWWWLDW",
+       "gf": 2.9,
+       "ga": 1.2,
+       "games": [
+        {
+         "date": "2025-02-04",
+         "opponent": "Getafe",
+         "venue": "H",
+         "score": "5-0"
+        },
+        {
+         "date": "2025-02-25",
+         "opponent": "Barcelona",
+         "venue": "A",
+         "score": "4-4"
+        },
+        {
+         "date": "2025-04-02",
+         "opponent": "Barcelona",
+         "venue": "H",
+         "score": "0-1"
+        },
+        {
+         "date": "2025-12-17",
+         "opponent": "Atlético Baleares",
+         "venue": "A",
+         "score": "3-2"
+        },
+        {
+         "date": "2026-01-13",
+         "opponent": "Deportivo de La Coruña",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-02-05",
+         "opponent": "Betis",
+         "venue": "A",
+         "score": "5-0"
+        },
+        {
+         "date": "2026-02-12",
+         "opponent": "Barcelona",
+         "venue": "H",
+         "score": "4-0"
+        },
+        {
+         "date": "2026-03-03",
+         "opponent": "Barcelona",
+         "venue": "A",
+         "score": "0-3"
+        },
+        {
+         "date": "2026-04-18",
+         "opponent": "Real Sociedad",
+         "venue": "H",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-12-16",
+         "opponent": "Arosa",
+         "venue": "A",
+         "score": "5-0"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "knockout": {
+    "type": "single",
+    "first_leg": null,
+    "warning": null,
+    "extra_time": null
+   },
+   "scored_after": "90",
+   "draw": null,
+   "goals_source": "model",
+   "goal_markets": [],
+   "trial": null,
+   "lineup": {
+    "status": "predicted",
+    "home": {
+     "formation": "4-2-3-1",
+     "starters": [
+      "T. Fuidias",
+      "J. Durán",
+      "B. Sina",
+      "A. D. Salomón",
+      "Gallardo",
+      "R. Quintanilla",
+      "Amaro",
+      "J. Jorge",
+      "R. Hernández",
+      "M. Gonzaga",
+      "J. Cambra"
+     ],
+     "numbers": [
+      1,
+      23,
+      24,
+      3,
+      5,
+      22,
+      8,
+      10,
+      11,
+      19,
+      21
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": []
+    },
+    "away": {
+     "formation": "4-4-2",
+     "starters": [
+      "J. Oblak",
+      "M.Pubill",
+      "D. Hancko",
+      "R. Le Normand",
+      "M. Llorente",
+      "A. Grimaldo",
+      "Koke",
+      "P. Barrios",
+      "G. Simeone",
+      "J. David",
+      "J. Álvarez"
+     ],
+     "numbers": [
+      13,
+      18,
+      17,
+      24,
+      14,
+      22,
+      6,
+      8,
+      20,
+      15,
+      19
+     ],
+     "missing": {
+      "attack": [
+       "K. Lee",
+       "A. Baena",
+       "J. Cardoso"
+      ],
+      "defence": []
+     },
+     "absences": [
+      {
+       "name": "A. Lookman",
+       "reason": "injury (Knee Injury)",
+       "reason_es": "lesión de rodilla"
+      },
+      {
+       "name": "A. Sørloth",
+       "reason": "injury (Muscle Injury)",
+       "reason_es": "lesión muscular"
+      },
+      {
+       "name": "A. Baena",
+       "reason": "injury (Groin Injury)",
+       "reason_es": "lesión en la ingle"
+      },
+      {
+       "name": "M. Hjulmand",
+       "reason": "injury (Thigh Injury)",
+       "reason_es": "lesión en el muslo"
+      }
+     ]
+    }
+   },
+   "odds_source": null,
+   "preview": {
+    "headline": "Rayo Majadahonda host Atlético de Madrid in the Copa del Rey: Rayo Majadahonda (lower division), Atlético de Madrid (LaLiga); Atlético de Madrid start as favourites.",
+    "form": [
+     "Rayo Majadahonda: in their last 3 matches they have 2 wins, 1 draw and 0 defeats (WDW). They are unbeaten in 3 matches.",
+     "Atlético de Madrid are 3rd in LaLiga with 38 points from 18 matches (39 goals scored and 22 conceded). In their last 5 matches they have 2 wins, 2 draws and 1 defeat (LDDWW). They are unbeaten in 4 matches."
+    ],
+    "h2h": null,
+    "stats": [
+     "Rayo Majadahonda, last 3 matches (all competitions): 1.0 goals scored and 0.3 conceded per match, 2 clean sheets.",
+     "Atlético de Madrid, last 10 matches (all competitions): 2.5 goals scored and 1.5 conceded per match, 4 clean sheets."
+    ],
+    "probability": "Rayo Majadahonda win 10%, draw 17%, Atlético de Madrid win 73% (at 90').",
+    "es": {
+     "headline": "Rayo Majadahonda recibe a Atlético de Madrid en la Copa del Rey: Rayo Majadahonda (categoría inferior), Atlético de Madrid (LaLiga); Atlético de Madrid parte como favorito.",
+     "form": [
+      "Rayo Majadahonda: en sus últimos 3 partidos suma 2 victorias, 1 empate y 0 derrotas (VEV). Lleva 3 partidos sin perder.",
+      "Atlético de Madrid es 3.º en LaLiga con 38 puntos en 18 partidos (39 goles a favor y 22 en contra). En sus últimos 5 partidos suma 2 victorias, 2 empates y 1 derrota (DEEVV). Lleva 4 partidos sin perder."
+     ],
+     "h2h": null,
+     "stats": [
+      "Rayo Majadahonda, últimos 3 partidos (todas las competiciones): 1,0 goles a favor y 0,3 en contra por partido, 2 porterías a cero.",
+      "Atlético de Madrid, últimos 10 partidos (todas las competiciones): 2,5 goles a favor y 1,5 en contra por partido, 4 porterías a cero."
+     ],
+     "probability": "Gana Rayo Majadahonda 10%, empate 17%, gana Atlético de Madrid 73% (a los 90').",
+     "news": [
+      "Atlético de Madrid: bajas: A. Lookman (lesión de rodilla), A. Sørloth (lesión muscular), A. Baena (lesión en la ingle), M. Hjulmand (lesión en el muslo); titulares habituales fuera del once previsto: K. Lee, J. Cardoso."
+     ]
+    },
+    "news": [
+     "Atlético de Madrid: out: A. Lookman (knee injury), A. Sørloth (muscle injury), A. Baena (groin injury), M. Hjulmand (thigh injury); usual starters not in the predicted XI: K. Lee, J. Cardoso."
+    ]
+   },
+   "europe": {
+    "home": null,
+    "away": null
+   },
+   "rivals": [
+    {
+     "name": "AntiVini",
+     "picks": [
+      {
+       "score": "1-3",
+       "share": 0.42
+      },
+      {
+       "score": "1-4",
+       "share": 0.16
+      }
+     ]
+    },
+    {
+     "name": "ElJeQuEeE",
+     "picks": [
+      {
+       "score": "1-3",
+       "share": 0.35
+      },
+      {
+       "score": "1-4",
+       "share": 0.2
+      }
+     ]
+    },
+    {
+     "name": "RealMarfil",
+     "picks": [
+      {
+       "score": "1-2",
+       "share": 0.25
+      },
+      {
+       "score": "0-3",
+       "share": 0.2
+      }
+     ]
+    },
+    {
+     "name": "Guillem_pedri",
+     "picks": [
+      {
+       "score": "1-2",
+       "share": 0.45
+      },
+      {
+       "score": "1-3",
+       "share": 0.2
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

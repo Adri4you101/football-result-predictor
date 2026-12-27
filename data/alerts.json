@@ -30,6 +30,37 @@
    ]
   }
  },
+ "premier:pl-Coventry-Chelsea": {
+  "start": "2026-12-27T14:00:00Z",
+  "xi": {
+   "home": [
+    "C. Rushworth",
+    "B. Thomas",
+    "E. Pinnock",
+    "A. Amenda",
+    "M. v. Ewijk",
+    "G. Hamer",
+    "V. Torp",
+    "S. Mfuni",
+    "Y. Gboho",
+    "T. Sakamoto",
+    "S. Cherif"
+   ],
+   "away": [
+    "E. Mart\u00ednez",
+    "M. Gusto",
+    "J. Acheampong",
+    "M. Lacroix",
+    "P. Chavarr\u00eda",
+    "J. Henderson",
+    "M. Caicedo",
+    "C. Palmer",
+    "M. Rogers",
+    "P. Neto",
+    "J. Pedro"
+   ]
+  }
+ },
  "premier:pl-Everton-Sunderland": {
   "start": "2026-12-26T15:00:00Z",
   "xi": {
