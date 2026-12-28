@@ -1,34 +1,59 @@
 {
- "updated": "2026-12-27T18:51:20Z",
+ "updated": "2026-12-28T16:41:49Z",
  "weekend": {
-  "saturday": "2026-12-26",
-  "sunday": "2026-12-27"
+  "saturday": "2027-01-02",
+  "sunday": "2027-01-03"
  },
  "bets": [
   {
    "team": "Real Madrid",
-   "match": null,
+   "match": {
+    "id": 564798,
+    "home": "Real Madrid",
+    "away": "Getafe",
+    "start_utc": "2027-01-03T15:15:00Z"
+   },
    "type": "exact",
-   "pick": null,
-   "prob": null,
-   "warning": "No pending LaLiga match this Saturday or Sunday (or it has already been played)"
+   "pick": "3-0",
+   "prob": 0.1265
   },
   {
    "team": "Barcelona",
-   "match": null,
+   "match": {
+    "id": 564805,
+    "home": "Espanyol",
+    "away": "Barcelona",
+    "start_utc": "2027-01-02T20:00:00Z"
+   },
    "type": "exact",
-   "pick": null,
-   "prob": null,
-   "warning": "No pending LaLiga match this Saturday or Sunday (or it has already been played)"
+   "pick": "0-2",
+   "prob": 0.0976
   },
   {
    "team": "Cacereño",
-   "match": null,
+   "match": {
+    "id": "2582048",
+    "home": "Real Avilés Industrial",
+    "away": "Cacereño",
+    "start_utc": "2027-01-03T15:00:00Z"
+   },
    "type": "1X2",
-   "pick": null,
-   "prob": null,
-   "warning": "No match this Saturday or Sunday"
+   "pick": "1",
+   "prob": 0.5939,
+   "prob_1x2": {
+    "1": 0.5939,
+    "X": 0.2233,
+    "2": 0.1827
+   },
+   "historical_accuracy": {
+    "since": "2026-07-01",
+    "n": 169,
+    "model": 0.4615,
+    "model_argmax": 0.4142,
+    "always_home": 0.426,
+    "most_frequent": 0.4083
+   }
   }
  ],
- "joint_prob": null
+ "joint_prob": 0.00733
 }
