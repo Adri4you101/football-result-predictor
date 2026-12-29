@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T16:41:49Z",
+ "updated": "2026-12-29T15:02:47Z",
  "competition": "Copa",
  "matches": [
   {
@@ -9,14 +9,14 @@
    "away": "Atlético de Madrid",
    "matchday": null,
    "prob": {
-    "1": 0.0956,
-    "X": 0.1741,
-    "2": 0.7303
+    "1": 0.0952,
+    "X": 0.1735,
+    "2": 0.7313
    },
    "model_prob": {
-    "1": 0.0956,
-    "X": 0.1741,
-    "2": 0.7303
+    "1": 0.0952,
+    "X": 0.1735,
+    "2": 0.7313
    },
    "top3": [
     {
@@ -25,11 +25,11 @@
     },
     {
      "score": "0-1",
-     "p": 0.1084
+     "p": 0.1082
     },
     {
      "score": "0-3",
-     "p": 0.0997
+     "p": 0.0998
     }
    ],
    "best": {
@@ -44,9 +44,9 @@
    "split": [],
    "lambda": {
     "home": 0.718,
-    "away": 2.317
+    "away": 2.322
    },
-   "rho": -0.0369,
+   "rho": -0.0365,
    "model_weight": 0.5,
    "odds": null,
    "profile": {
@@ -355,8 +355,8 @@
      "starters": [
       "J. Oblak",
       "M.Pubill",
-      "D. Hancko",
       "R. Le Normand",
+      "D. Martinez",
       "M. Llorente",
       "A. Grimaldo",
       "Koke",
@@ -368,8 +368,8 @@
      "numbers": [
       13,
       18,
-      17,
       24,
+      30,
       14,
       22,
       6,
@@ -384,7 +384,9 @@
        "A. Baena",
        "J. Cardoso"
       ],
-      "defence": []
+      "defence": [
+       "D. Hancko"
+      ]
      },
      "absences": [
       {
@@ -401,6 +403,11 @@
        "name": "A. Baena",
        "reason": "injury (Groin Injury)",
        "reason_es": "lesión en la ingle"
+      },
+      {
+       "name": "D. Hancko",
+       "reason": "injury (Physical Discomfort)",
+       "reason_es": "molestias físicas"
       },
       {
        "name": "M. Hjulmand",
@@ -436,11 +443,11 @@
      ],
      "probability": "Gana Rayo Majadahonda 10%, empate 17%, gana Atlético de Madrid 73% (a los 90').",
      "news": [
-      "Atlético de Madrid: bajas: A. Lookman (lesión de rodilla), A. Sørloth (lesión muscular), A. Baena (lesión en la ingle), M. Hjulmand (lesión en el muslo); titulares habituales fuera del once previsto: K. Lee, J. Cardoso."
+      "Atlético de Madrid: bajas: A. Lookman (lesión de rodilla), A. Sørloth (lesión muscular), A. Baena (lesión en la ingle), D. Hancko (molestias físicas), M. Hjulmand (lesión en el muslo); titulares habituales fuera del once previsto: K. Lee, J. Cardoso."
      ]
     },
     "news": [
-     "Atlético de Madrid: out: A. Lookman (knee injury), A. Sørloth (muscle injury), A. Baena (groin injury), M. Hjulmand (thigh injury); usual starters not in the predicted XI: K. Lee, J. Cardoso."
+     "Atlético de Madrid: out: A. Lookman (knee injury), A. Sørloth (muscle injury), A. Baena (groin injury), D. Hancko (physical discomfort), M. Hjulmand (thigh injury); usual starters not in the predicted XI: K. Lee, J. Cardoso."
     ]
    },
    "europe": {
@@ -509,19 +516,19 @@
    "away": "Real Sociedad",
    "matchday": null,
    "prob": {
-    "1": 0.249,
-    "X": 0.2555,
-    "2": 0.4955
+    "1": 0.2484,
+    "X": 0.2552,
+    "2": 0.4964
    },
    "model_prob": {
-    "1": 0.249,
-    "X": 0.2555,
-    "2": 0.4955
+    "1": 0.2484,
+    "X": 0.2552,
+    "2": 0.4964
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1216
+     "p": 0.1215
     },
     {
      "score": "0-1",
@@ -529,12 +536,12 @@
     },
     {
      "score": "1-2",
-     "p": 0.0953
+     "p": 0.0954
     }
    ],
    "best": {
     "score": "0-1",
-    "expected_points": 1.53,
+    "expected_points": 1.54,
     "most_likely": "1-1"
    },
    "partner": {
@@ -543,10 +550,10 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.083,
-    "away": 1.626
+    "home": 1.082,
+    "away": 1.628
    },
-   "rho": -0.0369,
+   "rho": -0.0365,
    "model_weight": 0.5,
    "odds": null,
    "profile": {
@@ -1023,19 +1030,19 @@
    "away": "Deportivo de La Coruña",
    "matchday": null,
    "prob": {
-    "1": 0.5842,
-    "X": 0.2239,
-    "2": 0.1919
+    "1": 0.5836,
+    "X": 0.224,
+    "2": 0.1924
    },
    "model_prob": {
-    "1": 0.5842,
-    "X": 0.2239,
-    "2": 0.1919
+    "1": 0.5836,
+    "X": 0.224,
+    "2": 0.1924
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1053
+     "p": 0.1054
     },
     {
      "score": "2-1",
@@ -1043,7 +1050,7 @@
     },
     {
      "score": "2-0",
-     "p": 0.0959
+     "p": 0.0958
     }
    ],
    "best": {
@@ -1057,10 +1064,10 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.958,
-    "away": 1.037
+    "home": 1.957,
+    "away": 1.038
    },
-   "rho": -0.0369,
+   "rho": -0.0365,
    "model_weight": 0.5,
    "odds": null,
    "profile": {
@@ -1619,11 +1626,11 @@
    "top3": [
     {
      "score": "0-4",
-     "p": 0.0756
+     "p": 0.0757
     },
     {
      "score": "0-3",
-     "p": 0.0751
+     "p": 0.0752
     },
     {
      "score": "1-4",
@@ -1637,14 +1644,14 @@
    },
    "partner": {
     "score": "1-4",
-    "expected_points": 2.16
+    "expected_points": 2.17
    },
    "split": [],
    "lambda": {
-    "home": 0.952,
+    "home": 0.951,
     "away": 4.029
    },
-   "rho": -0.0369,
+   "rho": -0.0365,
    "model_weight": 0.5,
    "odds": null,
    "profile": {
@@ -2128,6 +2135,2242 @@
       {
        "score": "1-3",
        "share": 0.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401945485",
+   "start_utc": "2027-01-07T18:00:00Z",
+   "home": "Castellón",
+   "away": "Betis",
+   "matchday": null,
+   "prob": {
+    "1": 0.4002,
+    "X": 0.2401,
+    "2": 0.3597
+   },
+   "model_prob": {
+    "1": 0.4002,
+    "X": 0.2401,
+    "2": 0.3597
+   },
+   "top3": [
+    {
+     "score": "1-1",
+     "p": 0.1067
+    },
+    {
+     "score": "2-1",
+     "p": 0.0857
+    },
+    {
+     "score": "1-2",
+     "p": 0.0808
+    }
+   ],
+   "best": {
+    "score": "2-1",
+    "expected_points": 1.25,
+    "most_likely": "1-1"
+   },
+   "partner": {
+    "score": "1-0",
+    "expected_points": 1.18
+   },
+   "split": [],
+   "lambda": {
+    "home": 1.665,
+    "away": 1.57
+   },
+   "rho": -0.0365,
+   "model_weight": 0.5,
+   "odds": null,
+   "profile": {
+    "home": {
+     "gf_home": 1.67,
+     "ga_home": 0.67,
+     "last5_home": "WDW",
+     "last5": "DLWWW",
+     "last10": "DWDWDLWWW",
+     "streaks": [
+      {
+       "label": "Last 5 home",
+       "form": "WDW",
+       "gf": 1.67,
+       "ga": 0.67,
+       "games": [
+        {
+         "date": "2023-12-05",
+         "opponent": "Oviedo",
+         "venue": "H",
+         "score": "2-1"
+        },
+        {
+         "date": "2024-01-07",
+         "opponent": "Osasuna",
+         "venue": "H",
+         "score": "0-0"
+        },
+        {
+         "date": "2026-12-16",
+         "opponent": "Albacete",
+         "venue": "H",
+         "score": "3-1"
+        }
+       ]
+      },
+      {
+       "label": "Last 5",
+       "form": "DLWWW",
+       "gf": 2.2,
+       "ga": 0.6,
+       "games": [
+        {
+         "date": "2024-12-05",
+         "opponent": "Ponferradina",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2025-10-30",
+         "opponent": "Club Atlético Antoniano",
+         "venue": "A",
+         "score": "0-1"
+        },
+        {
+         "date": "2026-10-29",
+         "opponent": "Conquense",
+         "venue": "A",
+         "score": "3-0"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Cultural Leonesa",
+         "venue": "A",
+         "score": "4-0"
+        },
+        {
+         "date": "2026-12-16",
+         "opponent": "Albacete",
+         "venue": "H",
+         "score": "3-1"
+        }
+       ]
+      },
+      {
+       "label": "Last 10",
+       "form": "DWDWDLWWW",
+       "gf": 1.67,
+       "ga": 0.56,
+       "games": [
+        {
+         "date": "2023-10-31",
+         "opponent": "Cacereno",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2023-12-05",
+         "opponent": "Oviedo",
+         "venue": "H",
+         "score": "2-1"
+        },
+        {
+         "date": "2024-01-07",
+         "opponent": "Osasuna",
+         "venue": "H",
+         "score": "0-0"
+        },
+        {
+         "date": "2024-10-30",
+         "opponent": "Aguilas",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2024-12-05",
+         "opponent": "Ponferradina",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2025-10-30",
+         "opponent": "Club Atlético Antoniano",
+         "venue": "A",
+         "score": "0-1"
+        },
+        {
+         "date": "2026-10-29",
+         "opponent": "Conquense",
+         "venue": "A",
+         "score": "3-0"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Cultural Leonesa",
+         "venue": "A",
+         "score": "4-0"
+        },
+        {
+         "date": "2026-12-16",
+         "opponent": "Albacete",
+         "venue": "H",
+         "score": "3-1"
+        }
+       ]
+      }
+     ]
+    },
+    "away": {
+     "gf_away": 3.2,
+     "ga_away": 1.2,
+     "last5_away": "WWDWW",
+     "last5": "WLDWW",
+     "last10": "WLWWWWLDWW",
+     "streaks": [
+      {
+       "label": "Last 5 away",
+       "form": "WWDWW",
+       "gf": 2.8,
+       "ga": 0.8,
+       "games": [
+        {
+         "date": "2025-12-03",
+         "opponent": "Torrent",
+         "venue": "A",
+         "score": "4-1"
+        },
+        {
+         "date": "2025-12-18",
+         "opponent": "Real Murcia",
+         "venue": "A",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-11-12",
+         "opponent": "CD Artistico Navalcarnero",
+         "venue": "A",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-12-01",
+         "opponent": "CD Extremadura",
+         "venue": "A",
+         "score": "3-1"
+        },
+        {
+         "date": "2026-12-15",
+         "opponent": "Zamora CF",
+         "venue": "A",
+         "score": "3-0"
+        }
+       ]
+      },
+      {
+       "label": "Last 5",
+       "form": "WLDWW",
+       "gf": 2.0,
+       "ga": 1.8,
+       "games": [
+        {
+         "date": "2026-01-14",
+         "opponent": "Elche",
+         "venue": "H",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-02-05",
+         "opponent": "Atlético de Madrid",
+         "venue": "H",
+         "score": "0-5"
+        },
+        {
+         "date": "2026-11-12",
+         "opponent": "CD Artistico Navalcarnero",
+         "venue": "A",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-12-01",
+         "opponent": "CD Extremadura",
+         "venue": "A",
+         "score": "3-1"
+        },
+        {
+         "date": "2026-12-15",
+         "opponent": "Zamora CF",
+         "venue": "A",
+         "score": "3-0"
+        }
+       ]
+      },
+      {
+       "label": "Last 10",
+       "form": "WLWWWWLDWW",
+       "gf": 2.5,
+       "ga": 1.6,
+       "games": [
+        {
+         "date": "2025-01-04",
+         "opponent": "Huesca",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2025-01-15",
+         "opponent": "Barcelona",
+         "venue": "A",
+         "score": "1-5"
+        },
+        {
+         "date": "2025-10-30",
+         "opponent": "Palma del Río",
+         "venue": "A",
+         "score": "7-1"
+        },
+        {
+         "date": "2025-12-03",
+         "opponent": "Torrent",
+         "venue": "A",
+         "score": "4-1"
+        },
+        {
+         "date": "2025-12-18",
+         "opponent": "Real Murcia",
+         "venue": "A",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-01-14",
+         "opponent": "Elche",
+         "venue": "H",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-02-05",
+         "opponent": "Atlético de Madrid",
+         "venue": "H",
+         "score": "0-5"
+        },
+        {
+         "date": "2026-11-12",
+         "opponent": "CD Artistico Navalcarnero",
+         "venue": "A",
+         "score": "2-2"
+        },
+        {
+         "date": "2026-12-01",
+         "opponent": "CD Extremadura",
+         "venue": "A",
+         "score": "3-1"
+        },
+        {
+         "date": "2026-12-15",
+         "opponent": "Zamora CF",
+         "venue": "A",
+         "score": "3-0"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "knockout": {
+    "type": "single",
+    "first_leg": null,
+    "warning": null,
+    "extra_time": null
+   },
+   "scored_after": "90",
+   "draw": null,
+   "goals_source": "model",
+   "goal_markets": [],
+   "trial": null,
+   "lineup": {
+    "status": "predicted",
+    "home": {
+     "formation": "3-4-2-1",
+     "starters": [
+      "R. Matthys",
+      "L. Alcázar",
+      "A. Jiménez",
+      "A. Sienra",
+      "J. Mellot",
+      "I. Cordoba",
+      "D. Barri",
+      "M. Orozco",
+      "P. Santiago",
+      "A. Jakobsen",
+      "O. Camara"
+     ],
+     "numbers": [
+      13,
+      12,
+      5,
+      4,
+      22,
+      14,
+      8,
+      6,
+      18,
+      16,
+      9
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": [
+      {
+       "name": "F. Brignani",
+       "reason": "injury (Cruciate Ligament Injury)",
+       "reason_es": "lesión del ligamento cruzado"
+      },
+      {
+       "name": "R. Rêgo",
+       "reason": "injury (Muscle Injury)",
+       "reason_es": "lesión muscular"
+      }
+     ]
+    },
+    "away": {
+     "formation": "4-2-3-1",
+     "starters": [
+      "Á. Valles",
+      "F. Garcia",
+      "M. Bartra",
+      "D. Llorente",
+      "A. Ruibal",
+      "N. Deossa",
+      "M. Roca",
+      "A. Ezzalzouli",
+      "Isco",
+      "J. Morante",
+      "C. Hernández"
+     ],
+     "numbers": [
+      1,
+      11,
+      5,
+      3,
+      24,
+      18,
+      21,
+      10,
+      22,
+      27,
+      9
+     ],
+     "missing": {
+      "attack": [],
+      "defence": [
+       "H. Bellerín"
+      ]
+     },
+     "absences": [
+      {
+       "name": "Antony",
+       "reason": "injury (Hamstring Injury)",
+       "reason_es": "lesión en los isquiotibiales"
+      },
+      {
+       "name": "D. Ceballos",
+       "reason": "injury (Muscle Injury)",
+       "reason_es": "lesión muscular"
+      },
+      {
+       "name": "G. Lo Celso",
+       "reason": "injury (Ligament Injury)",
+       "reason_es": "lesión de ligamentos"
+      },
+      {
+       "name": "P. Fornals",
+       "reason": "injury (Muscle Injury)",
+       "reason_es": "lesión muscular"
+      },
+      {
+       "name": "V. Gómez",
+       "reason": "injury (Back Injury)",
+       "reason_es": "lesión de espalda"
+      }
+     ]
+    }
+   },
+   "odds_source": null,
+   "preview": {
+    "headline": "Castellón host Betis in the Copa del Rey: Castellón (Segunda División), Betis (LaLiga); a very even match.",
+    "form": [
+     "Castellón are top in Segunda División with 46 points from 19 matches (35 goals scored and 6 conceded). In their last 5 matches they have 5 wins, 0 draws and 0 defeats (WWWWW). They have won 6 in a row. They are unbeaten in 13 matches.",
+     "Betis are 4th in LaLiga with 31 points from 17 matches (29 goals scored and 25 conceded). In their last 5 matches they have 2 wins, 2 draws and 1 defeat (WDDWL)."
+    ],
+    "h2h": null,
+    "stats": [
+     "Castellón, last 10 matches (all competitions): 2.0 goals scored and 0.3 conceded per match, 7 clean sheets.",
+     "Betis, last 10 matches (all competitions): 1.9 goals scored and 1.3 conceded per match, 3 clean sheets."
+    ],
+    "probability": "Castellón win 40%, draw 24%, Betis win 36% (at 90').",
+    "es": {
+     "headline": "Castellón recibe a Betis en la Copa del Rey: Castellón (Segunda División), Betis (LaLiga); un partido muy igualado.",
+     "form": [
+      "Castellón es líder en Segunda División con 46 puntos en 19 partidos (35 goles a favor y 6 en contra). En sus últimos 5 partidos suma 5 victorias, 0 empates y 0 derrotas (VVVVV). Ha ganado 6 partidos seguidos. Lleva 13 partidos sin perder.",
+      "Betis es 4.º en LaLiga con 31 puntos en 17 partidos (29 goles a favor y 25 en contra). En sus últimos 5 partidos suma 2 victorias, 2 empates y 1 derrota (VEEVD)."
+     ],
+     "h2h": null,
+     "stats": [
+      "Castellón, últimos 10 partidos (todas las competiciones): 2,0 goles a favor y 0,3 en contra por partido, 7 porterías a cero.",
+      "Betis, últimos 10 partidos (todas las competiciones): 1,9 goles a favor y 1,3 en contra por partido, 3 porterías a cero."
+     ],
+     "probability": "Gana Castellón 40%, empate 24%, gana Betis 36% (a los 90').",
+     "news": [
+      "Castellón: bajas: F. Brignani (lesión del ligamento cruzado), R. Rêgo (lesión muscular).",
+      "Betis: bajas: Antony (lesión en los isquiotibiales), D. Ceballos (lesión muscular), G. Lo Celso (lesión de ligamentos), P. Fornals (lesión muscular), V. Gómez (lesión de espalda); titulares habituales fuera del once previsto: H. Bellerín."
+     ]
+    },
+    "news": [
+     "Castellón: out: F. Brignani (cruciate ligament injury), R. Rêgo (muscle injury).",
+     "Betis: out: Antony (hamstring injury), D. Ceballos (muscle injury), G. Lo Celso (ligament injury), P. Fornals (muscle injury), V. Gómez (back injury); usual starters not in the predicted XI: H. Bellerín."
+    ]
+   },
+   "europe": {
+    "home": null,
+    "away": null
+   },
+   "rivals": [
+    {
+     "name": "AntiVini",
+     "picks": [
+      {
+       "score": "2-1",
+       "share": 0.5
+      },
+      {
+       "score": "1-1",
+       "share": 0.2
+      }
+     ]
+    },
+    {
+     "name": "ElJeQuEeE",
+     "picks": [
+      {
+       "score": "2-1",
+       "share": 0.5
+      },
+      {
+       "score": "1-1",
+       "share": 0.2
+      }
+     ]
+    },
+    {
+     "name": "RealMarfil",
+     "picks": [
+      {
+       "score": "1-1",
+       "share": 0.45
+      },
+      {
+       "score": "2-1",
+       "share": 0.25
+      }
+     ]
+    },
+    {
+     "name": "Guillem_pedri",
+     "picks": [
+      {
+       "score": "2-1",
+       "share": 0.45
+      },
+      {
+       "score": "1-1",
+       "share": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401945486",
+   "start_utc": "2027-01-07T19:00:00Z",
+   "home": "Tenerife",
+   "away": "Sevilla",
+   "matchday": null,
+   "prob": {
+    "1": 0.2403,
+    "X": 0.2436,
+    "2": 0.5161
+   },
+   "model_prob": {
+    "1": 0.2403,
+    "X": 0.2436,
+    "2": 0.5161
+   },
+   "top3": [
+    {
+     "score": "1-1",
+     "p": 0.115
+    },
+    {
+     "score": "1-2",
+     "p": 0.0972
+    },
+    {
+     "score": "0-1",
+     "p": 0.0944
+    }
+   ],
+   "best": {
+    "score": "1-2",
+    "expected_points": 1.55,
+    "most_likely": "1-1"
+   },
+   "partner": {
+    "score": "0-1",
+    "expected_points": 1.54
+   },
+   "split": [],
+   "lambda": {
+    "home": 1.127,
+    "away": 1.752
+   },
+   "rho": -0.0365,
+   "model_weight": 0.5,
+   "odds": null,
+   "profile": {
+    "home": {
+     "gf_home": 0.75,
+     "ga_home": 0.75,
+     "last5_home": "WDLL",
+     "last5": "WLWWD",
+     "last10": "WDDDLWLWWD",
+     "streaks": [
+      {
+       "label": "Last 5 home",
+       "form": "WDLL",
+       "gf": 0.75,
+       "ga": 0.75,
+       "games": [
+        {
+         "date": "2024-01-07",
+         "opponent": "Las Palmas",
+         "venue": "H",
+         "score": "2-0"
+        },
+        {
+         "date": "2024-01-16",
+         "opponent": "Mallorca",
+         "venue": "H",
+         "score": "0-0"
+        },
+        {
+         "date": "2025-01-04",
+         "opponent": "Osasuna",
+         "venue": "H",
+         "score": "1-2"
+        },
+        {
+         "date": "2025-12-04",
+         "opponent": "Granada",
+         "venue": "H",
+         "score": "0-1"
+        }
+       ]
+      },
+      {
+       "label": "Last 5",
+       "form": "WLWWD",
+       "gf": 2.4,
+       "ga": 1.0,
+       "games": [
+        {
+         "date": "2025-10-28",
+         "opponent": "Alcalá",
+         "venue": "A",
+         "score": "4-0"
+        },
+        {
+         "date": "2025-12-04",
+         "opponent": "Granada",
+         "venue": "H",
+         "score": "0-1"
+        },
+        {
+         "date": "2026-11-18",
+         "opponent": "Badajoz",
+         "venue": "A",
+         "score": "5-2"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Eldense",
+         "venue": "A",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-12-17",
+         "opponent": "FC Andorra",
+         "venue": "A",
+         "score": "1-1"
+        }
+       ]
+      },
+      {
+       "label": "Last 10",
+       "form": "WDDDLWLWWD",
+       "gf": 1.5,
+       "ga": 0.7,
+       "games": [
+        {
+         "date": "2024-01-07",
+         "opponent": "Las Palmas",
+         "venue": "H",
+         "score": "2-0"
+        },
+        {
+         "date": "2024-01-16",
+         "opponent": "Mallorca",
+         "venue": "H",
+         "score": "0-0"
+        },
+        {
+         "date": "2024-10-31",
+         "opponent": "Alfaro",
+         "venue": "A",
+         "score": "0-0"
+        },
+        {
+         "date": "2024-12-04",
+         "opponent": "Zamora CF",
+         "venue": "A",
+         "score": "0-0"
+        },
+        {
+         "date": "2025-01-04",
+         "opponent": "Osasuna",
+         "venue": "H",
+         "score": "1-2"
+        },
+        {
+         "date": "2025-10-28",
+         "opponent": "Alcalá",
+         "venue": "A",
+         "score": "4-0"
+        },
+        {
+         "date": "2025-12-04",
+         "opponent": "Granada",
+         "venue": "H",
+         "score": "0-1"
+        },
+        {
+         "date": "2026-11-18",
+         "opponent": "Badajoz",
+         "venue": "A",
+         "score": "5-2"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "Eldense",
+         "venue": "A",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-12-17",
+         "opponent": "FC Andorra",
+         "venue": "A",
+         "score": "1-1"
+        }
+       ]
+      }
+     ]
+    },
+    "away": {
+     "gf_away": 2.5,
+     "ga_away": 1.1,
+     "last5_away": "WLWWD",
+     "last5": "WLWWD",
+     "last10": "LWWLWWLWWD",
+     "streaks": [
+      {
+       "label": "Last 5 away",
+       "form": "WLWWD",
+       "gf": 2.8,
+       "ga": 0.8,
+       "games": [
+        {
+         "date": "2025-12-04",
+         "opponent": "CD Extremadura",
+         "venue": "A",
+         "score": "2-1"
+        },
+        {
+         "date": "2025-12-17",
+         "opponent": "Alavés",
+         "venue": "A",
+         "score": "0-1"
+        },
+        {
+         "date": "2026-10-29",
+         "opponent": "Sporting Hortaleza",
+         "venue": "A",
+         "score": "3-0"
+        },
+        {
+         "date": "2026-12-03",
+         "opponent": "Atlético Paso",
+         "venue": "A",
+         "score": "8-1"
+        },
+        {
+         "date": "2026-12-15",
+         "opponent": "FC Cartagena",
+         "venue": "A",
+         "score": "1-1"
+        }
+       ]
+      },
+      {
+       "label": "Last 5",
+       "form": "WLWWD",
+       "gf": 2.8,
+       "ga": 0.8,
+       "games": [
+        {
+         "date": "2025-12-04",
+         "opponent": "CD Extremadura",
+         "venue": "A",
+         "score": "2-1"
+        },
+        {
+         "date": "2025-12-17",
+         "opponent": "Alavés",
+         "venue": "A",
+         "score": "0-1"
+        },
+        {
+         "date": "2026-10-29",
+         "opponent": "Sporting Hortaleza",
+         "venue": "A",
+         "score": "3-0"
+        },
+        {
+         "date": "2026-12-03",
+         "opponent": "Atlético Paso",
+         "venue": "A",
+         "score": "8-1"
+        },
+        {
+         "date": "2026-12-15",
+         "opponent": "FC Cartagena",
+         "venue": "A",
+         "score": "1-1"
+        }
+       ]
+      },
+      {
+       "label": "Last 10",
+       "form": "LWWLWWLWWD",
+       "gf": 2.5,
+       "ga": 1.1,
+       "games": [
+        {
+         "date": "2024-01-25",
+         "opponent": "Atlético de Madrid",
+         "venue": "A",
+         "score": "0-1"
+        },
+        {
+         "date": "2024-10-30",
+         "opponent": "Las Rozas CF",
+         "venue": "A",
+         "score": "3-0"
+        },
+        {
+         "date": "2024-12-05",
+         "opponent": "Olot",
+         "venue": "A",
+         "score": "3-1"
+        },
+        {
+         "date": "2025-01-04",
+         "opponent": "Almería",
+         "venue": "A",
+         "score": "1-4"
+        },
+        {
+         "date": "2025-10-28",
+         "opponent": "Toledo",
+         "venue": "A",
+         "score": "4-1"
+        },
+        {
+         "date": "2025-12-04",
+         "opponent": "CD Extremadura",
+         "venue": "A",
+         "score": "2-1"
+        },
+        {
+         "date": "2025-12-17",
+         "opponent": "Alavés",
+         "venue": "A",
+         "score": "0-1"
+        },
+        {
+         "date": "2026-10-29",
+         "opponent": "Sporting Hortaleza",
+         "venue": "A",
+         "score": "3-0"
+        },
+        {
+         "date": "2026-12-03",
+         "opponent": "Atlético Paso",
+         "venue": "A",
+         "score": "8-1"
+        },
+        {
+         "date": "2026-12-15",
+         "opponent": "FC Cartagena",
+         "venue": "A",
+         "score": "1-1"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "knockout": {
+    "type": "single",
+    "first_leg": null,
+    "warning": null,
+    "extra_time": null
+   },
+   "scored_after": "90",
+   "draw": null,
+   "goals_source": "model",
+   "goal_markets": [],
+   "trial": null,
+   "lineup": {
+    "status": "predicted",
+    "home": {
+     "formation": "4-4-2",
+     "starters": [
+      "D. Martín",
+      "D. R. Ramos",
+      "A. Landázuri",
+      "J. Moreno",
+      "C. Álvarez",
+      "N. Gil",
+      "F. Assis",
+      "Juanjo",
+      "J. Álvarez",
+      "E. Gallego",
+      "C. Gomis"
+     ],
+     "numbers": [
+      1,
+      2,
+      12,
+      5,
+      19,
+      10,
+      15,
+      6,
+      16,
+      18,
+      17
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": [
+      {
+       "name": "B. Diocou",
+       "reason": "injury (Muscle Injury)",
+       "reason_es": "lesión muscular"
+      },
+      {
+       "name": "R. Jureškin",
+       "reason": "injury (Muscle Injury)",
+       "reason_es": "lesión muscular"
+      }
+     ]
+    },
+    "away": {
+     "formation": "4-2-3-1",
+     "starters": [
+      "O. Vlachodimos",
+      "G. Suazo",
+      "K. Salas",
+      "A. Castrin",
+      "J. Iglesias",
+      "L. Agoumé",
+      "Y. Fofana",
+      "F. Correia",
+      "J. Guridi",
+      "R. Vargas",
+      "L. Stassin"
+     ],
+     "numbers": [
+      1,
+      17,
+      4,
+      5,
+      2,
+      6,
+      24,
+      20,
+      18,
+      11,
+      19
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": [
+      {
+       "name": "A. González",
+       "reason": "injury (Cruciate Ligament Injury)",
+       "reason_es": "lesión del ligamento cruzado"
+      },
+      {
+       "name": "J. Á. Carmona",
+       "reason": "injury (Broken Leg)",
+       "reason_es": "pierna rota"
+      },
+      {
+       "name": "Miguel Sierra",
+       "reason": "injury (Collarbone Injury)",
+       "reason_es": "lesión de clavícula"
+      },
+      {
+       "name": "P. Fernández",
+       "reason": "injury (Cruciate Ligament Injury)",
+       "reason_es": "lesión del ligamento cruzado"
+      }
+     ]
+    }
+   },
+   "odds_source": null,
+   "preview": {
+    "headline": "Tenerife host Sevilla in the Copa del Rey: Tenerife (Segunda División), Sevilla (LaLiga); Sevilla start as favourites.",
+    "form": [
+     "Tenerife are 14th in Segunda División with 24 points from 19 matches (21 goals scored and 24 conceded). In their last 5 matches they have 1 win, 3 draws and 1 defeat (DWLDD). They are 3 matches without a win.",
+     "Sevilla are 5th in LaLiga with 29 points from 17 matches (32 goals scored and 23 conceded). In their last 5 matches they have 3 wins, 2 draws and 0 defeats (WWDDW). They are unbeaten in 8 matches."
+    ],
+    "h2h": null,
+    "stats": [
+     "Tenerife, last 10 matches (all competitions): 1.4 goals scored and 1.1 conceded per match, 4 clean sheets.",
+     "Sevilla, last 10 matches (all competitions): 2.8 goals scored and 0.9 conceded per match, 4 clean sheets."
+    ],
+    "probability": "Tenerife win 24%, draw 24%, Sevilla win 52% (at 90').",
+    "es": {
+     "headline": "Tenerife recibe a Sevilla en la Copa del Rey: Tenerife (Segunda División), Sevilla (LaLiga); Sevilla parte como favorito.",
+     "form": [
+      "Tenerife es 14.º en Segunda División con 24 puntos en 19 partidos (21 goles a favor y 24 en contra). En sus últimos 5 partidos suma 1 victoria, 3 empates y 1 derrota (EVDEE). Lleva 3 partidos sin ganar.",
+      "Sevilla es 5.º en LaLiga con 29 puntos en 17 partidos (32 goles a favor y 23 en contra). En sus últimos 5 partidos suma 3 victorias, 2 empates y 0 derrotas (VVEEV). Lleva 8 partidos sin perder."
+     ],
+     "h2h": null,
+     "stats": [
+      "Tenerife, últimos 10 partidos (todas las competiciones): 1,4 goles a favor y 1,1 en contra por partido, 4 porterías a cero.",
+      "Sevilla, últimos 10 partidos (todas las competiciones): 2,8 goles a favor y 0,9 en contra por partido, 4 porterías a cero."
+     ],
+     "probability": "Gana Tenerife 24%, empate 24%, gana Sevilla 52% (a los 90').",
+     "news": [
+      "Tenerife: bajas: B. Diocou (lesión muscular), R. Jureškin (lesión muscular).",
+      "Sevilla: bajas: A. González (lesión del ligamento cruzado), J. Á. Carmona (pierna rota), Miguel Sierra (lesión de clavícula), P. Fernández (lesión del ligamento cruzado)."
+     ]
+    },
+    "news": [
+     "Tenerife: out: B. Diocou (muscle injury), R. Jureškin (muscle injury).",
+     "Sevilla: out: A. González (cruciate ligament injury), J. Á. Carmona (broken leg), Miguel Sierra (collarbone injury), P. Fernández (cruciate ligament injury)."
+    ]
+   },
+   "europe": {
+    "home": null,
+    "away": null
+   },
+   "rivals": [
+    {
+     "name": "AntiVini",
+     "picks": [
+      {
+       "score": "1-2",
+       "share": 0.55
+      },
+      {
+       "score": "0-1",
+       "share": 0.3
+      }
+     ]
+    },
+    {
+     "name": "ElJeQuEeE",
+     "picks": [
+      {
+       "score": "1-2",
+       "share": 0.8
+      },
+      {
+       "score": "1-3",
+       "share": 0.05
+      }
+     ]
+    },
+    {
+     "name": "RealMarfil",
+     "picks": [
+      {
+       "score": "1-2",
+       "share": 0.45
+      },
+      {
+       "score": "1-3",
+       "share": 0.15
+      }
+     ]
+    },
+    {
+     "name": "Guillem_pedri",
+     "picks": [
+      {
+       "score": "1-2",
+       "share": 0.3
+      },
+      {
+       "score": "1-3",
+       "share": 0.25
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401945504",
+   "start_utc": "2027-01-07T20:00:00Z",
+   "home": "Sporting Gijón",
+   "away": "Barcelona",
+   "matchday": null,
+   "prob": {
+    "1": 0.0775,
+    "X": 0.1183,
+    "2": 0.8042
+   },
+   "model_prob": {
+    "1": 0.0775,
+    "X": 0.1183,
+    "2": 0.8042
+   },
+   "top3": [
+    {
+     "score": "1-3",
+     "p": 0.0816
+    },
+    {
+     "score": "0-3",
+     "p": 0.0815
+    },
+    {
+     "score": "1-2",
+     "p": 0.0752
+    }
+   ],
+   "best": {
+    "score": "1-3",
+    "expected_points": 2.05,
+    "most_likely": "1-3"
+   },
+   "partner": {
+    "score": "0-2",
+    "expected_points": 2.03
+   },
+   "split": [],
+   "lambda": {
+    "home": 1.002,
+    "away": 3.255
+   },
+   "rho": -0.0365,
+   "model_weight": 0.5,
+   "odds": null,
+   "profile": {
+    "home": {
+     "gf_home": 0.0,
+     "ga_home": 2.0,
+     "last5_home": "L",
+     "last5": "WLWWD",
+     "last10": "WLWLWWLWWD",
+     "streaks": [
+      {
+       "label": "Last 5 home",
+       "form": "L",
+       "gf": 0.0,
+       "ga": 2.0,
+       "games": [
+        {
+         "date": "2025-12-16",
+         "opponent": "Valencia",
+         "venue": "H",
+         "score": "0-2"
+        }
+       ]
+      },
+      {
+       "label": "Last 5",
+       "form": "WLWWD",
+       "gf": 1.8,
+       "ga": 0.8,
+       "games": [
+        {
+         "date": "2025-12-03",
+         "opponent": "Mirandés",
+         "venue": "A",
+         "score": "2-0"
+        },
+        {
+         "date": "2025-12-16",
+         "opponent": "Valencia",
+         "venue": "H",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-10-29",
+         "opponent": "Guijuelo",
+         "venue": "A",
+         "score": "3-1"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "CD Sabadell",
+         "venue": "A",
+         "score": "3-0"
+        },
+        {
+         "date": "2026-12-17",
+         "opponent": "Cádiz",
+         "venue": "A",
+         "score": "1-1"
+        }
+       ]
+      },
+      {
+       "label": "Last 10",
+       "form": "WLWLWWLWWD",
+       "gf": 1.4,
+       "ga": 0.7,
+       "games": [
+        {
+         "date": "2023-11-01",
+         "opponent": "Guijuelo",
+         "venue": "A",
+         "score": "3-0"
+        },
+        {
+         "date": "2023-12-06",
+         "opponent": "Unionistas de Salamanca",
+         "venue": "A",
+         "score": "0-2"
+        },
+        {
+         "date": "2024-10-30",
+         "opponent": "Numancia",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2024-12-04",
+         "opponent": "Racing de Santander",
+         "venue": "A",
+         "score": "0-1"
+        },
+        {
+         "date": "2025-10-29",
+         "opponent": "Caudal Deportivo",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2025-12-03",
+         "opponent": "Mirandés",
+         "venue": "A",
+         "score": "2-0"
+        },
+        {
+         "date": "2025-12-16",
+         "opponent": "Valencia",
+         "venue": "H",
+         "score": "0-2"
+        },
+        {
+         "date": "2026-10-29",
+         "opponent": "Guijuelo",
+         "venue": "A",
+         "score": "3-1"
+        },
+        {
+         "date": "2026-12-02",
+         "opponent": "CD Sabadell",
+         "venue": "A",
+         "score": "3-0"
+        },
+        {
+         "date": "2026-12-17",
+         "opponent": "Cádiz",
+         "venue": "A",
+         "score": "1-1"
+        }
+       ]
+      }
+     ]
+    },
+    "away": {
+     "gf_away": 2.4,
+     "ga_away": 0.8,
+     "last5_away": "WWWLW",
+     "last5": "WWLWW",
+     "last10": "WDWDWWWLWW",
+     "streaks": [
+      {
+       "label": "Last 5 away",
+       "form": "WWWLW",
+       "gf": 1.8,
+       "ga": 1.0,
+       "games": [
+        {
+         "date": "2025-12-16",
+         "opponent": "CD Guadalajara",
+         "venue": "A",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-01-15",
+         "opponent": "Racing de Santander",
+         "venue": "A",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-02-03",
+         "opponent": "Albacete",
+         "venue": "A",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-02-12",
+         "opponent": "Atlético de Madrid",
+         "venue": "A",
+         "score": "0-4"
+        },
+        {
+         "date": "2026-12-15",
+         "opponent": "Real Zaragoza",
+         "venue": "A",
+         "score": "3-0"
+        }
+       ]
+      },
+      {
+       "label": "Last 5",
+       "form": "WWLWW",
+       "gf": 2.0,
+       "ga": 1.0,
+       "games": [
+        {
+         "date": "2026-01-15",
+         "opponent": "Racing de Santander",
+         "venue": "A",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-02-03",
+         "opponent": "Albacete",
+         "venue": "A",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-02-12",
+         "opponent": "Atlético de Madrid",
+         "venue": "A",
+         "score": "0-4"
+        },
+        {
+         "date": "2026-03-03",
+         "opponent": "Atlético de Madrid",
+         "venue": "H",
+         "score": "3-0"
+        },
+        {
+         "date": "2026-12-15",
+         "opponent": "Real Zaragoza",
+         "venue": "A",
+         "score": "3-0"
+        }
+       ]
+      },
+      {
+       "label": "Last 10",
+       "form": "WDWDWWWLWW",
+       "gf": 2.4,
+       "ga": 1.1,
+       "games": [
+        {
+         "date": "2025-02-06",
+         "opponent": "Valencia",
+         "venue": "A",
+         "score": "5-0"
+        },
+        {
+         "date": "2025-02-25",
+         "opponent": "Atlético de Madrid",
+         "venue": "H",
+         "score": "4-4"
+        },
+        {
+         "date": "2025-04-02",
+         "opponent": "Atlético de Madrid",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2025-04-26",
+         "opponent": "Real Madrid",
+         "venue": "H",
+         "score": "2-2"
+        },
+        {
+         "date": "2025-12-16",
+         "opponent": "CD Guadalajara",
+         "venue": "A",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-01-15",
+         "opponent": "Racing de Santander",
+         "venue": "A",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-02-03",
+         "opponent": "Albacete",
+         "venue": "A",
+         "score": "2-1"
+        },
+        {
+         "date": "2026-02-12",
+         "opponent": "Atlético de Madrid",
+         "venue": "A",
+         "score": "0-4"
+        },
+        {
+         "date": "2026-03-03",
+         "opponent": "Atlético de Madrid",
+         "venue": "H",
+         "score": "3-0"
+        },
+        {
+         "date": "2026-12-15",
+         "opponent": "Real Zaragoza",
+         "venue": "A",
+         "score": "3-0"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "knockout": {
+    "type": "single",
+    "first_leg": null,
+    "warning": null,
+    "extra_time": null
+   },
+   "scored_after": "90",
+   "draw": null,
+   "goals_source": "model",
+   "goal_markets": [],
+   "trial": null,
+   "lineup": {
+    "status": "predicted",
+    "home": {
+     "formation": "4-4-2",
+     "starters": [
+      "R. Yáñez",
+      "P. García",
+      "J. Sáenz",
+      "A. Cuenca",
+      "G. Rosas",
+      "G. Campos",
+      "I. Martín",
+      "H. Guillamón",
+      "N. Iosifov",
+      "J. Otero",
+      "A. Ferrari"
+     ],
+     "numbers": [
+      1,
+      3,
+      23,
+      44,
+      2,
+      7,
+      6,
+      22,
+      20,
+      19,
+      9
+     ],
+     "missing": {
+      "attack": [],
+      "defence": []
+     },
+     "absences": [
+      {
+       "name": "A. Sarco",
+       "reason": "injury (Muscle Injury)",
+       "reason_es": "lesión muscular"
+      },
+      {
+       "name": "Á. Corredera",
+       "reason": "injury (Muscle Injury)",
+       "reason_es": "lesión muscular"
+      },
+      {
+       "name": "E. Gularte",
+       "reason": "injury (Muscle Injury)",
+       "reason_es": "lesión muscular"
+      },
+      {
+       "name": "M. Rodriguez",
+       "reason": "injury (Muscle Injury)",
+       "reason_es": "lesión muscular"
+      },
+      {
+       "name": "P. Vázquez",
+       "reason": "injury (Muscle Injury)",
+       "reason_es": "lesión muscular"
+      }
+     ]
+    },
+    "away": {
+     "formation": "4-3-3",
+     "starters": [
+      "J. García",
+      "A. Balde",
+      "E. García",
+      "P. Cubarsí",
+      "J. Koundé",
+      "Rodri",
+      "Pedri",
+      "M. Bernal",
+      "Raphinha",
+      "G. Jesus",
+      "K. Adeyemi"
+     ],
+     "numbers": [
+      1,
+      3,
+      24,
+      5,
+      23,
+      16,
+      8,
+      22,
+      11,
+      9,
+      14
+     ],
+     "missing": {
+      "attack": [
+       "A. Gordon",
+       "F. López",
+       "D. Olmo"
+      ],
+      "defence": [
+       "G. Martín"
+      ]
+     },
+     "absences": [
+      {
+       "name": "A. Christensen",
+       "reason": "injury (Physical Discomfort)",
+       "reason_es": "molestias físicas"
+      },
+      {
+       "name": "F. de Jong",
+       "reason": "injury (Calf Injury)",
+       "reason_es": "lesión en el gemelo"
+      },
+      {
+       "name": "H. Abdelkarim",
+       "reason": "injury (Thigh Injury)",
+       "reason_es": "lesión en el muslo"
+      },
+      {
+       "name": "L. Yamal",
+       "reason": "injury (Muscle Injury)",
+       "reason_es": "lesión muscular"
+      },
+      {
+       "name": "R. Bardghji",
+       "reason": "injury (Cruciate Ligament Injury)",
+       "reason_es": "lesión del ligamento cruzado"
+      }
+     ]
+    }
+   },
+   "odds_source": null,
+   "preview": {
+    "headline": "Sporting Gijón host Barcelona in the Copa del Rey: Sporting Gijón (Segunda División), Barcelona (LaLiga); Barcelona start as favourites.",
+    "form": [
+     "Sporting Gijón are 10th in Segunda División with 28 points from 19 matches (19 goals scored and 20 conceded). In their last 5 matches they have 2 wins, 3 draws and 0 defeats (WDDDW). They are unbeaten in 5 matches.",
+     "Barcelona are top in LaLiga with 51 points from 18 matches (71 goals scored and 18 conceded). In their last 5 matches they have 5 wins, 0 draws and 0 defeats (WWWWW). They have won 12 in a row."
+    ],
+    "h2h": null,
+    "stats": [
+     "Sporting Gijón, last 10 matches (all competitions): 1.2 goals scored and 0.8 conceded per match, 5 clean sheets.",
+     "Barcelona, last 10 matches (all competitions): 3.4 goals scored and 0.8 conceded per match, 3 clean sheets."
+    ],
+    "probability": "Sporting Gijón win 8%, draw 12%, Barcelona win 80% (at 90').",
+    "es": {
+     "headline": "Sporting Gijón recibe a Barcelona en la Copa del Rey: Sporting Gijón (Segunda División), Barcelona (LaLiga); Barcelona parte como favorito.",
+     "form": [
+      "Sporting Gijón es 10.º en Segunda División con 28 puntos en 19 partidos (19 goles a favor y 20 en contra). En sus últimos 5 partidos suma 2 victorias, 3 empates y 0 derrotas (VEEEV). Lleva 5 partidos sin perder.",
+      "Barcelona es líder en LaLiga con 51 puntos en 18 partidos (71 goles a favor y 18 en contra). En sus últimos 5 partidos suma 5 victorias, 0 empates y 0 derrotas (VVVVV). Ha ganado 12 partidos seguidos."
+     ],
+     "h2h": null,
+     "stats": [
+      "Sporting Gijón, últimos 10 partidos (todas las competiciones): 1,2 goles a favor y 0,8 en contra por partido, 5 porterías a cero.",
+      "Barcelona, últimos 10 partidos (todas las competiciones): 3,4 goles a favor y 0,8 en contra por partido, 3 porterías a cero."
+     ],
+     "probability": "Gana Sporting Gijón 8%, empate 12%, gana Barcelona 80% (a los 90').",
+     "news": [
+      "Sporting Gijón: bajas: A. Sarco (lesión muscular), Á. Corredera (lesión muscular), E. Gularte (lesión muscular), M. Rodriguez (lesión muscular), P. Vázquez (lesión muscular).",
+      "Barcelona: bajas: A. Christensen (molestias físicas), F. de Jong (lesión en el gemelo), H. Abdelkarim (lesión en el muslo), L. Yamal (lesión muscular), R. Bardghji (lesión del ligamento cruzado); titulares habituales fuera del once previsto: A. Gordon, F. López, D. Olmo, G. Martín."
+     ]
+    },
+    "news": [
+     "Sporting Gijón: out: A. Sarco (muscle injury), Á. Corredera (muscle injury), E. Gularte (muscle injury), M. Rodriguez (muscle injury), P. Vázquez (muscle injury).",
+     "Barcelona: out: A. Christensen (physical discomfort), F. de Jong (calf injury), H. Abdelkarim (thigh injury), L. Yamal (muscle injury), R. Bardghji (cruciate ligament injury); usual starters not in the predicted XI: A. Gordon, F. López, D. Olmo, G. Martín."
+    ]
+   },
+   "europe": {
+    "home": null,
+    "away": null
+   },
+   "rivals": [
+    {
+     "name": "AntiVini",
+     "picks": [
+      {
+       "score": "1-3",
+       "share": 0.42
+      },
+      {
+       "score": "1-4",
+       "share": 0.16
+      }
+     ]
+    },
+    {
+     "name": "ElJeQuEeE",
+     "picks": [
+      {
+       "score": "1-3",
+       "share": 0.35
+      },
+      {
+       "score": "1-4",
+       "share": 0.2
+      }
+     ]
+    },
+    {
+     "name": "RealMarfil",
+     "picks": [
+      {
+       "score": "1-2",
+       "share": 0.25
+      },
+      {
+       "score": "1-4",
+       "share": 0.2
+      }
+     ]
+    },
+    {
+     "name": "Guillem_pedri",
+     "picks": [
+      {
+       "score": "1-2",
+       "share": 0.45
+      },
+      {
+       "score": "1-3",
+       "share": 0.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401945505",
+   "start_utc": "2027-01-07T20:00:00Z",
+   "home": "Valencia",
+   "away": "Alavés",
+   "matchday": null,
+   "prob": {
+    "1": 0.3889,
+    "X": 0.2636,
+    "2": 0.3475
+   },
+   "model_prob": {
+    "1": 0.3889,
+    "X": 0.2636,
+    "2": 0.3475
+   },
+   "top3": [
+    {
+     "score": "1-1",
+     "p": 0.1249
+    },
+    {
+     "score": "1-0",
+     "p": 0.086
+    },
+    {
+     "score": "2-1",
+     "p": 0.0858
+    }
+   ],
+   "best": {
+    "score": "1-0",
+    "expected_points": 1.24,
+    "most_likely": "1-1"
+   },
+   "partner": {
+    "score": "2-1",
+    "expected_points": 1.24
+   },
+   "split": [],
+   "lambda": {
+    "home": 1.424,
+    "away": 1.333
+   },
+   "rho": -0.0365,
+   "model_weight": 0.5,
+   "odds": null,
+   "profile": {
+    "home": {
+     "gf_home": 0.67,
+     "ga_home": 3.33,
+     "last5_home": "LLL",
+     "last5": "WLWWW",
+     "last10": "WLWDWWLWWW",
+     "streaks": [
+      {
+       "label": "Last 5 home",
+       "form": "LLL",
+       "gf": 0.67,
+       "ga": 3.33,
+       "games": [
+        {
+         "date": "2024-01-17",
+         "opponent": "Celta",
+         "venue": "H",
+         "score": "1-3"
+        },
+        {
+         "date": "2025-02-06",
+         "opponent": "Barcelona",
+         "venue": "H",
+         "score": "0-5"
+        },
+        {
+         "date": "2026-02-04",
+         "opponent": "Athletic Club",
+         "venue": "H",
+         "score": "1-2"
+        }
+       ]
+      },
+      {
+       "label": "Last 5",
+       "form": "WLWWW",
+       "gf": 2.6,
+       "ga": 0.6,
+       "games": [
+        {
+         "date": "2026-01-15",
+         "opponent": "Burgos",
+         "venue": "A",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-02-04",
+         "opponent": "Athletic Club",
+         "venue": "H",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-11-10",
+         "opponent": "Tavernes de la Valldigna",
+         "venue": "A",
+         "score": "6-0"
+        },
+        {
+         "date": "2026-12-03",
+         "opponent": "Real Jaen CF",
+         "venue": "A",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-12-16",
+         "opponent": "Sant Andreu",
+         "venue": "A",
+         "score": "2-1"
+        }
+       ]
+      },
+      {
+       "label": "Last 10",
+       "form": "WLWDWWLWWW",
+       "gf": 2.3,
+       "ga": 0.9,
+       "games": [
+        {
+         "date": "2025-01-14",
+         "opponent": "Ourense CF",
+         "venue": "A",
+         "score": "2-0"
+        },
+        {
+         "date": "2025-02-06",
+         "opponent": "Barcelona",
+         "venue": "H",
+         "score": "0-5"
+        },
+        {
+         "date": "2025-10-28",
+         "opponent": "Maracena",
+         "venue": "A",
+         "score": "5-0"
+        },
+        {
+         "date": "2025-12-04",
+         "opponent": "FC Cartagena",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2025-12-16",
+         "opponent": "Sporting Gijón",
+         "venue": "A",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-01-15",
+         "opponent": "Burgos",
+         "venue": "A",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-02-04",
+         "opponent": "Athletic Club",
+         "venue": "H",
+         "score": "1-2"
+        },
+        {
+         "date": "2026-11-10",
+         "opponent": "Tavernes de la Valldigna",
+         "venue": "A",
+         "score": "6-0"
+        },
+        {
+         "date": "2026-12-03",
+         "opponent": "Real Jaen CF",
+         "venue": "A",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-12-16",
+         "opponent": "Sant Andreu",
+         "venue": "A",
+         "score": "2-1"
+        }
+       ]
+      }
+     ]
+    },
+    "away": {
+     "gf_away": 3.4,
+     "ga_away": 0.4,
+     "last5_away": "WWWWW",
+     "last5": "WLWWW",
+     "last10": "WDWWWWLWWW",
+     "streaks": [
+      {
+       "label": "Last 5 away",
+       "form": "WWWWW",
+       "gf": 4.2,
+       "ga": 0.2,
+       "games": [
+        {
+         "date": "2025-10-30",
+         "opponent": "Getxo",
+         "venue": "A",
+         "score": "7-0"
+        },
+        {
+         "date": "2025-12-02",
+         "opponent": "Portugalete",
+         "venue": "A",
+         "score": "3-0"
+        },
+        {
+         "date": "2026-11-10",
+         "opponent": "Anaitasuna",
+         "venue": "A",
+         "score": "6-1"
+        },
+        {
+         "date": "2026-12-01",
+         "opponent": "Gimnástica Torrelavega",
+         "venue": "A",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-12-16",
+         "opponent": "Girona",
+         "venue": "A",
+         "score": "3-0"
+        }
+       ]
+      },
+      {
+       "label": "Last 5",
+       "form": "WLWWW",
+       "gf": 3.0,
+       "ga": 0.8,
+       "games": [
+        {
+         "date": "2026-01-14",
+         "opponent": "Rayo Vallecano",
+         "venue": "H",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-02-04",
+         "opponent": "Real Sociedad",
+         "venue": "H",
+         "score": "2-3"
+        },
+        {
+         "date": "2026-11-10",
+         "opponent": "Anaitasuna",
+         "venue": "A",
+         "score": "6-1"
+        },
+        {
+         "date": "2026-12-01",
+         "opponent": "Gimnástica Torrelavega",
+         "venue": "A",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-12-16",
+         "opponent": "Girona",
+         "venue": "A",
+         "score": "3-0"
+        }
+       ]
+      },
+      {
+       "label": "Last 10",
+       "form": "WDWWWWLWWW",
+       "gf": 2.8,
+       "ga": 0.5,
+       "games": [
+        {
+         "date": "2024-10-29",
+         "opponent": "SD Compostela",
+         "venue": "A",
+         "score": "1-0"
+        },
+        {
+         "date": "2024-12-05",
+         "opponent": "CD Minera",
+         "venue": "A",
+         "score": "1-1"
+        },
+        {
+         "date": "2025-10-30",
+         "opponent": "Getxo",
+         "venue": "A",
+         "score": "7-0"
+        },
+        {
+         "date": "2025-12-02",
+         "opponent": "Portugalete",
+         "venue": "A",
+         "score": "3-0"
+        },
+        {
+         "date": "2025-12-17",
+         "opponent": "Sevilla",
+         "venue": "H",
+         "score": "1-0"
+        },
+        {
+         "date": "2026-01-14",
+         "opponent": "Rayo Vallecano",
+         "venue": "H",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-02-04",
+         "opponent": "Real Sociedad",
+         "venue": "H",
+         "score": "2-3"
+        },
+        {
+         "date": "2026-11-10",
+         "opponent": "Anaitasuna",
+         "venue": "A",
+         "score": "6-1"
+        },
+        {
+         "date": "2026-12-01",
+         "opponent": "Gimnástica Torrelavega",
+         "venue": "A",
+         "score": "2-0"
+        },
+        {
+         "date": "2026-12-16",
+         "opponent": "Girona",
+         "venue": "A",
+         "score": "3-0"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "knockout": {
+    "type": "single",
+    "first_leg": null,
+    "warning": null,
+    "extra_time": null
+   },
+   "scored_after": "90",
+   "draw": null,
+   "goals_source": "model",
+   "goal_markets": [],
+   "trial": null,
+   "lineup": {
+    "status": "predicted",
+    "home": {
+     "formation": "4-4-2",
+     "starters": [
+      "S. Dimitrievski",
+      "J. L. Gayà",
+      "C. Tárrega",
+      "J. Copete",
+      "A. Martínez",
+      "R. Sato",
+      "J. Guerra",
+      "G. Rodríguez",
+      "L. Rioja",
+      "A. Danjuma",
+      "U. Sadiq"
+     ],
+     "numbers": [
+      1,
+      14,
+      5,
+      3,
+      22,
+      39,
+      8,
+      2,
+      11,
+      7,
+      6
+     ],
+     "missing": {
+      "attack": [
+       "P. Maffeo"
+      ],
+      "defence": [
+       "Pepelu"
+      ]
+     },
+     "absences": [
+      {
+       "name": "A. Dieng",
+       "reason": "injury (Hamstring Injury)",
+       "reason_es": "lesión en los isquiotibiales"
+      },
+      {
+       "name": "D. López",
+       "reason": "injury (Cruciate Ligament Injury)",
+       "reason_es": "lesión del ligamento cruzado"
+      },
+      {
+       "name": "J. Vázquez",
+       "reason": "injury (Muscle Injury)",
+       "reason_es": "lesión muscular"
+      }
+     ]
+    },
+    "away": {
+     "formation": "3-5-2",
+     "starters": [
+      "A. Sivera",
+      "V. Koski",
+      "N. Tenaglia",
+      "X. Olaiz",
+      "A. Rebbach",
+      "Á. Pérez",
+      "A. Blanco",
+      "P. Ibáñez",
+      "D. Suárez",
+      "T. Martínez",
+      "L. Boyé"
+     ],
+     "numbers": [
+      1,
+      16,
+      14,
+      27,
+      21,
+      7,
+      8,
+      19,
+      4,
+      11,
+      15
+     ],
+     "missing": {
+      "attack": [],
+      "defence": [
+       "J. Otto"
+      ]
+     },
+     "absences": [
+      {
+       "name": "A. Guevara",
+       "reason": "injury (Head Injury)",
+       "reason_es": "lesión en la cabeza"
+      },
+      {
+       "name": "F. Garcés",
+       "reason": "injury (Cruciate Ligament Injury)",
+       "reason_es": "lesión del ligamento cruzado"
+      },
+      {
+       "name": "H. N. Ramos",
+       "reason": "injury (Cruciate Ligament Injury)",
+       "reason_es": "lesión del ligamento cruzado"
+      },
+      {
+       "name": "M. Rodriguez",
+       "reason": "injury (Cruciate Ligament Injury)",
+       "reason_es": "lesión del ligamento cruzado"
+      }
+     ]
+    }
+   },
+   "odds_source": null,
+   "preview": {
+    "headline": "Valencia host Alavés in the Copa del Rey; a very even match.",
+    "form": [
+     "Valencia are 15th in LaLiga with 17 points from 17 matches (15 goals scored and 25 conceded). In their last 5 matches they have 3 wins, 1 draw and 1 defeat (WWDWL). They are 9 matches without a win at home.",
+     "Alavés are 9th in LaLiga with 24 points from 17 matches (27 goals scored and 24 conceded). In their last 5 matches they have 3 wins, 2 draws and 0 defeats (WDDWW). They are unbeaten in 9 matches."
+    ],
+    "h2h": "In their last 5 meetings, Valencia won 2, Alavés 1 and there were 2 draws. The most recent: Alavés 0-1 Valencia.",
+    "stats": [
+     "Valencia, last 10 matches (all competitions): 1.8 goals scored and 0.9 conceded per match, 5 clean sheets.",
+     "Alavés, last 10 matches (all competitions): 2.4 goals scored and 1.4 conceded per match, 4 clean sheets."
+    ],
+    "probability": "Valencia win 39%, draw 26%, Alavés win 35% (at 90').",
+    "es": {
+     "headline": "Valencia recibe a Alavés en la Copa del Rey; un partido muy igualado.",
+     "form": [
+      "Valencia es 15.º en LaLiga con 17 puntos en 17 partidos (15 goles a favor y 25 en contra). En sus últimos 5 partidos suma 3 victorias, 1 empate y 1 derrota (VVEVD). Lleva 9 partidos sin ganar en casa.",
+      "Alavés es 9.º en LaLiga con 24 puntos en 17 partidos (27 goles a favor y 24 en contra). En sus últimos 5 partidos suma 3 victorias, 2 empates y 0 derrotas (VEEVV). Lleva 9 partidos sin perder."
+     ],
+     "h2h": "En sus últimos 5 enfrentamientos, Valencia ganó 2, Alavés 1 y hubo 2 empates. El más reciente: Alavés 0-1 Valencia.",
+     "stats": [
+      "Valencia, últimos 10 partidos (todas las competiciones): 1,8 goles a favor y 0,9 en contra por partido, 5 porterías a cero.",
+      "Alavés, últimos 10 partidos (todas las competiciones): 2,4 goles a favor y 1,4 en contra por partido, 4 porterías a cero."
+     ],
+     "probability": "Gana Valencia 39%, empate 26%, gana Alavés 35% (a los 90').",
+     "news": [
+      "Valencia: bajas: A. Dieng (lesión en los isquiotibiales), D. López (lesión del ligamento cruzado), J. Vázquez (lesión muscular); titulares habituales fuera del once previsto: P. Maffeo, Pepelu.",
+      "Alavés: bajas: A. Guevara (lesión en la cabeza), F. Garcés (lesión del ligamento cruzado), H. N. Ramos (lesión del ligamento cruzado), M. Rodriguez (lesión del ligamento cruzado); titulares habituales fuera del once previsto: J. Otto."
+     ]
+    },
+    "news": [
+     "Valencia: out: A. Dieng (hamstring injury), D. López (cruciate ligament injury), J. Vázquez (muscle injury); usual starters not in the predicted XI: P. Maffeo, Pepelu.",
+     "Alavés: out: A. Guevara (head injury), F. Garcés (cruciate ligament injury), H. N. Ramos (cruciate ligament injury), M. Rodriguez (cruciate ligament injury); usual starters not in the predicted XI: J. Otto."
+    ]
+   },
+   "europe": {
+    "home": null,
+    "away": null
+   },
+   "rivals": [
+    {
+     "name": "AntiVini",
+     "picks": [
+      {
+       "score": "2-1",
+       "share": 0.5
+      },
+      {
+       "score": "1-1",
+       "share": 0.2
+      }
+     ]
+    },
+    {
+     "name": "ElJeQuEeE",
+     "picks": [
+      {
+       "score": "2-1",
+       "share": 0.5
+      },
+      {
+       "score": "1-1",
+       "share": 0.2
+      }
+     ]
+    },
+    {
+     "name": "RealMarfil",
+     "picks": [
+      {
+       "score": "1-1",
+       "share": 0.45
+      },
+      {
+       "score": "2-1",
+       "share": 0.25
+      }
+     ]
+    },
+    {
+     "name": "Guillem_pedri",
+     "picks": [
+      {
+       "score": "2-1",
+       "share": 0.45
+      },
+      {
+       "score": "1-1",
+       "share": 0.3
       }
      ]
     }

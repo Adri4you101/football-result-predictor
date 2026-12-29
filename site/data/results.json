@@ -1,6 +1,387 @@
 {
- "updated": "2026-12-28T16:41:49Z",
+ "updated": "2026-12-29T15:02:47Z",
  "rounds": [
+  {
+   "key": "Premier · 17",
+   "competition": "Premier",
+   "round": 17,
+   "date": "2026-12-26",
+   "matches": [
+    {
+     "id": "pl-Aston Villa-Leeds",
+     "competition": "Premier",
+     "start_utc": "2026-12-26T12:30:00Z",
+     "home": "Aston Villa",
+     "away": "Leeds",
+     "mine": null,
+     "mine_points": null,
+     "pick": "2-1",
+     "points": 2,
+     "verdict": "hit",
+     "p": [
+      0.4438,
+      0.274,
+      0.2822
+     ],
+     "result": "2-0",
+     "stats": {
+      "xg": [
+       1.66,
+       0.76
+      ],
+      "shots": [
+       19,
+       9
+      ],
+      "on_target": [
+       6,
+       4
+      ],
+      "corners": [
+       5,
+       5
+      ]
+     },
+     "double": false
+    },
+    {
+     "id": "pl-Everton-Sunderland",
+     "competition": "Premier",
+     "start_utc": "2026-12-26T15:00:00Z",
+     "home": "Everton",
+     "away": "Sunderland",
+     "mine": null,
+     "mine_points": null,
+     "pick": "1-0",
+     "points": 0,
+     "verdict": "tight",
+     "p": [
+      0.5137,
+      0.274,
+      0.2123
+     ],
+     "result": "0-2",
+     "stats": {
+      "xg": [
+       1.41,
+       1.04
+      ],
+      "shots": [
+       18,
+       11
+      ],
+      "on_target": [
+       2,
+       5
+      ],
+      "corners": [
+       11,
+       4
+      ]
+     },
+     "double": false
+    },
+    {
+     "id": "pl-Fulham-Brighton",
+     "competition": "Premier",
+     "start_utc": "2026-12-26T15:00:00Z",
+     "home": "Fulham",
+     "away": "Brighton",
+     "mine": null,
+     "mine_points": null,
+     "pick": "1-2",
+     "points": 2,
+     "verdict": "hit",
+     "p": [
+      0.2087,
+      0.2541,
+      0.5372
+     ],
+     "result": "0-4",
+     "stats": {
+      "xg": [
+       0.31,
+       3.49
+      ],
+      "shots": [
+       4,
+       21
+      ],
+      "on_target": [
+       3,
+       8
+      ],
+      "corners": [
+       4,
+       11
+      ]
+     },
+     "double": false
+    },
+    {
+     "id": "pl-Ipswich-Brentford",
+     "competition": "Premier",
+     "start_utc": "2026-12-26T15:00:00Z",
+     "home": "Ipswich",
+     "away": "Brentford",
+     "mine": null,
+     "mine_points": null,
+     "pick": "1-2",
+     "points": 0,
+     "verdict": "tight",
+     "p": [
+      0.2114,
+      0.2306,
+      0.558
+     ],
+     "result": "0-0",
+     "stats": {
+      "xg": [
+       1.26,
+       1.05
+      ],
+      "shots": [
+       11,
+       13
+      ],
+      "on_target": [
+       1,
+       1
+      ],
+      "corners": [
+       2,
+       3
+      ]
+     },
+     "double": false
+    },
+    {
+     "id": "pl-Tottenham-Bournemouth",
+     "competition": "Premier",
+     "start_utc": "2026-12-26T15:00:00Z",
+     "home": "Tottenham",
+     "away": "Bournemouth",
+     "mine": null,
+     "mine_points": null,
+     "pick": "2-1",
+     "points": 3,
+     "verdict": "hit",
+     "p": [
+      0.4272,
+      0.2721,
+      0.3007
+     ],
+     "result": "1-0",
+     "stats": {
+      "xg": [
+       1.34,
+       0.96
+      ],
+      "shots": [
+       14,
+       11
+      ],
+      "on_target": [
+       4,
+       3
+      ],
+      "corners": [
+       5,
+       4
+      ]
+     },
+     "double": false
+    },
+    {
+     "id": "pl-Hull-Liverpool",
+     "competition": "Premier",
+     "start_utc": "2026-12-26T17:30:00Z",
+     "home": "Hull",
+     "away": "Liverpool",
+     "mine": null,
+     "mine_points": null,
+     "pick": "1-2",
+     "points": 0,
+     "verdict": "unlucky",
+     "p": [
+      0.1768,
+      0.212,
+      0.6112
+     ],
+     "result": "1-1",
+     "stats": {
+      "xg": [
+       1.56,
+       2.91
+      ],
+      "shots": [
+       11,
+       21
+      ],
+      "on_target": [
+       3,
+       7
+      ],
+      "corners": [
+       2,
+       8
+      ]
+     },
+     "double": false
+    },
+    {
+     "id": "pl-Newcastle-Man City",
+     "competition": "Premier",
+     "start_utc": "2026-12-26T20:00:00Z",
+     "home": "Newcastle",
+     "away": "Man City",
+     "mine": null,
+     "mine_points": null,
+     "pick": "1-2",
+     "points": 12,
+     "verdict": "exact",
+     "p": [
+      0.261,
+      0.2493,
+      0.4897
+     ],
+     "result": "1-2",
+     "stats": {
+      "xg": [
+       0.97,
+       2.16
+      ],
+      "shots": [
+       12,
+       12
+      ],
+      "on_target": [
+       5,
+       6
+      ],
+      "corners": [
+       6,
+       4
+      ]
+     },
+     "double": true
+    },
+    {
+     "id": "pl-Coventry-Chelsea",
+     "competition": "Premier",
+     "start_utc": "2026-12-27T14:00:00Z",
+     "home": "Coventry",
+     "away": "Chelsea",
+     "mine": null,
+     "mine_points": null,
+     "pick": "1-2",
+     "points": 2,
+     "verdict": "hit",
+     "p": [
+      0.1921,
+      0.2304,
+      0.5775
+     ],
+     "result": "1-3",
+     "stats": {
+      "xg": [
+       1.35,
+       1.99
+      ],
+      "shots": [
+       11,
+       13
+      ],
+      "on_target": [
+       4,
+       4
+      ],
+      "corners": [
+       5,
+       1
+      ]
+     },
+     "double": false
+    },
+    {
+     "id": "pl-Man United-Nott'm Forest",
+     "competition": "Premier",
+     "start_utc": "2026-12-27T16:30:00Z",
+     "home": "Man United",
+     "away": "Nott'm Forest",
+     "mine": null,
+     "mine_points": null,
+     "pick": "2-1",
+     "points": 2,
+     "verdict": "hit",
+     "p": [
+      0.4679,
+      0.2582,
+      0.2739
+     ],
+     "result": "2-0",
+     "stats": {
+      "xg": [
+       0.62,
+       1.07
+      ],
+      "shots": [
+       16,
+       13
+      ],
+      "on_target": [
+       3,
+       4
+      ],
+      "corners": [
+       7,
+       2
+      ]
+     },
+     "double": false
+    },
+    {
+     "id": "pl-Crystal Palace-Arsenal",
+     "competition": "Premier",
+     "start_utc": "2026-12-27T19:00:00Z",
+     "home": "Crystal Palace",
+     "away": "Arsenal",
+     "mine": null,
+     "mine_points": null,
+     "pick": "0-2",
+     "points": 0,
+     "verdict": "unlucky",
+     "p": [
+      0.1313,
+      0.2019,
+      0.6668
+     ],
+     "result": "1-1",
+     "stats": {
+      "xg": [
+       0.55,
+       1.33
+      ],
+      "shots": [
+       6,
+       9
+      ],
+      "on_target": [
+       1,
+       7
+      ],
+      "corners": [
+       1,
+       9
+      ]
+     },
+     "double": false
+    }
+   ],
+   "model_points": 23,
+   "mine_points": 0,
+   "points": 23
+  },
   {
    "key": "LaLiga · 17",
    "competition": "LaLiga",
@@ -10266,17 +10647,17 @@
   }
  ],
  "season": {
-  "matches": 55,
-  "points": 102,
-  "per_match": 1.85,
-  "hits": 31,
-  "exact": 8,
+  "matches": 65,
+  "points": 125,
+  "per_match": 1.92,
+  "hits": 37,
+  "exact": 9,
   "model": {
-   "matches": 55,
-   "points": 102,
-   "per_match": 1.85,
-   "hits": 31,
-   "exact": 8
+   "matches": 65,
+   "points": 125,
+   "per_match": 1.92,
+   "hits": 37,
+   "exact": 9
   },
   "mine": {
    "matches": 296,
