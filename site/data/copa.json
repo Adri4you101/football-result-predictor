@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T15:02:47Z",
+ "updated": "2026-12-30T14:21:55Z",
  "competition": "Copa",
  "matches": [
   {
@@ -356,7 +356,7 @@
       "J. Oblak",
       "M.Pubill",
       "R. Le Normand",
-      "D. Martinez",
+      "D. Hancko",
       "M. Llorente",
       "A. Grimaldo",
       "Koke",
@@ -369,7 +369,7 @@
       13,
       18,
       24,
-      30,
+      17,
       14,
       22,
       6,
@@ -384,9 +384,7 @@
        "A. Baena",
        "J. Cardoso"
       ],
-      "defence": [
-       "D. Hancko"
-      ]
+      "defence": []
      },
      "absences": [
       {
@@ -403,11 +401,6 @@
        "name": "A. Baena",
        "reason": "injury (Groin Injury)",
        "reason_es": "lesión en la ingle"
-      },
-      {
-       "name": "D. Hancko",
-       "reason": "injury (Physical Discomfort)",
-       "reason_es": "molestias físicas"
       },
       {
        "name": "M. Hjulmand",
@@ -443,11 +436,11 @@
      ],
      "probability": "Gana Rayo Majadahonda 10%, empate 17%, gana Atlético de Madrid 73% (a los 90').",
      "news": [
-      "Atlético de Madrid: bajas: A. Lookman (lesión de rodilla), A. Sørloth (lesión muscular), A. Baena (lesión en la ingle), D. Hancko (molestias físicas), M. Hjulmand (lesión en el muslo); titulares habituales fuera del once previsto: K. Lee, J. Cardoso."
+      "Atlético de Madrid: bajas: A. Lookman (lesión de rodilla), A. Sørloth (lesión muscular), A. Baena (lesión en la ingle), M. Hjulmand (lesión en el muslo); titulares habituales fuera del once previsto: K. Lee, J. Cardoso."
      ]
     },
     "news": [
-     "Atlético de Madrid: out: A. Lookman (knee injury), A. Sørloth (muscle injury), A. Baena (groin injury), D. Hancko (physical discomfort), M. Hjulmand (thigh injury); usual starters not in the predicted XI: K. Lee, J. Cardoso."
+     "Atlético de Madrid: out: A. Lookman (knee injury), A. Sørloth (muscle injury), A. Baena (groin injury), M. Hjulmand (thigh injury); usual starters not in the predicted XI: K. Lee, J. Cardoso."
     ]
    },
    "europe": {
@@ -516,14 +509,14 @@
    "away": "Real Sociedad",
    "matchday": null,
    "prob": {
-    "1": 0.2484,
+    "1": 0.2483,
     "X": 0.2552,
-    "2": 0.4964
+    "2": 0.4965
    },
    "model_prob": {
-    "1": 0.2484,
+    "1": 0.2483,
     "X": 0.2552,
-    "2": 0.4964
+    "2": 0.4965
    },
    "top3": [
     {
@@ -551,7 +544,7 @@
    "split": [],
    "lambda": {
     "home": 1.082,
-    "away": 1.628
+    "away": 1.629
    },
    "rho": -0.0365,
    "model_weight": 0.5,
@@ -1614,14 +1607,14 @@
    "away": "Real Madrid",
    "matchday": null,
    "prob": {
-    "1": 0.0419,
-    "X": 0.0744,
-    "2": 0.8837
+    "1": 0.0418,
+    "X": 0.0743,
+    "2": 0.8839
    },
    "model_prob": {
-    "1": 0.0419,
-    "X": 0.0744,
-    "2": 0.8837
+    "1": 0.0418,
+    "X": 0.0743,
+    "2": 0.8839
    },
    "top3": [
     {
@@ -1630,7 +1623,7 @@
     },
     {
      "score": "0-3",
-     "p": 0.0752
+     "p": 0.0751
     },
     {
      "score": "1-4",
@@ -2699,14 +2692,14 @@
    "away": "Sevilla",
    "matchday": null,
    "prob": {
-    "1": 0.2403,
+    "1": 0.2404,
     "X": 0.2436,
-    "2": 0.5161
+    "2": 0.516
    },
    "model_prob": {
-    "1": 0.2403,
+    "1": 0.2404,
     "X": 0.2436,
-    "2": 0.5161
+    "2": 0.516
    },
    "top3": [
     {
@@ -4219,8 +4212,8 @@
       },
       {
        "name": "J. Vázquez",
-       "reason": "injury (Muscle Injury)",
-       "reason_es": "lesión muscular"
+       "reason": "injury (Thigh Injury)",
+       "reason_es": "lesión en el muslo"
       }
      ]
     },
@@ -4308,12 +4301,12 @@
      ],
      "probability": "Gana Valencia 39%, empate 26%, gana Alavés 35% (a los 90').",
      "news": [
-      "Valencia: bajas: A. Dieng (lesión en los isquiotibiales), D. López (lesión del ligamento cruzado), J. Vázquez (lesión muscular); titulares habituales fuera del once previsto: P. Maffeo, Pepelu.",
+      "Valencia: bajas: A. Dieng (lesión en los isquiotibiales), D. López (lesión del ligamento cruzado), J. Vázquez (lesión en el muslo); titulares habituales fuera del once previsto: P. Maffeo, Pepelu.",
       "Alavés: bajas: A. Guevara (lesión en la cabeza), F. Garcés (lesión del ligamento cruzado), H. N. Ramos (lesión del ligamento cruzado), M. Rodriguez (lesión del ligamento cruzado); titulares habituales fuera del once previsto: J. Otto."
      ]
     },
     "news": [
-     "Valencia: out: A. Dieng (hamstring injury), D. López (cruciate ligament injury), J. Vázquez (muscle injury); usual starters not in the predicted XI: P. Maffeo, Pepelu.",
+     "Valencia: out: A. Dieng (hamstring injury), D. López (cruciate ligament injury), J. Vázquez (thigh injury); usual starters not in the predicted XI: P. Maffeo, Pepelu.",
      "Alavés: out: A. Guevara (head injury), F. Garcés (cruciate ligament injury), H. N. Ramos (cruciate ligament injury), M. Rodriguez (cruciate ligament injury); usual starters not in the predicted XI: J. Otto."
     ]
    },
