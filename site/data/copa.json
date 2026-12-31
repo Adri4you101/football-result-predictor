@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T14:21:55Z",
+ "updated": "2026-12-31T14:34:22Z",
  "competition": "Copa",
  "matches": [
   {
@@ -9,14 +9,14 @@
    "away": "Atlético de Madrid",
    "matchday": null,
    "prob": {
-    "1": 0.0952,
-    "X": 0.1735,
-    "2": 0.7313
+    "1": 0.0947,
+    "X": 0.1733,
+    "2": 0.732
    },
    "model_prob": {
-    "1": 0.0952,
-    "X": 0.1735,
-    "2": 0.7313
+    "1": 0.0947,
+    "X": 0.1733,
+    "2": 0.732
    },
    "top3": [
     {
@@ -25,11 +25,11 @@
     },
     {
      "score": "0-1",
-     "p": 0.1082
+     "p": 0.1078
     },
     {
      "score": "0-3",
-     "p": 0.0998
+     "p": 0.1
     }
    ],
    "best": {
@@ -43,10 +43,10 @@
    },
    "split": [],
    "lambda": {
-    "home": 0.718,
-    "away": 2.322
+    "home": 0.717,
+    "away": 2.327
    },
-   "rho": -0.0365,
+   "rho": -0.0386,
    "model_weight": 0.5,
    "odds": null,
    "profile": {
@@ -422,7 +422,7 @@
      "Rayo Majadahonda, last 3 matches (all competitions): 1.0 goals scored and 0.3 conceded per match, 2 clean sheets.",
      "Atlético de Madrid, last 10 matches (all competitions): 2.5 goals scored and 1.5 conceded per match, 4 clean sheets."
     ],
-    "probability": "Rayo Majadahonda win 10%, draw 17%, Atlético de Madrid win 73% (at 90').",
+    "probability": "Rayo Majadahonda win 9%, draw 17%, Atlético de Madrid win 73% (at 90').",
     "es": {
      "headline": "Rayo Majadahonda recibe a Atlético de Madrid en la Copa del Rey: Rayo Majadahonda (categoría inferior), Atlético de Madrid (LaLiga); Atlético de Madrid parte como favorito.",
      "form": [
@@ -434,7 +434,7 @@
       "Rayo Majadahonda, últimos 3 partidos (todas las competiciones): 1,0 goles a favor y 0,3 en contra por partido, 2 porterías a cero.",
       "Atlético de Madrid, últimos 10 partidos (todas las competiciones): 2,5 goles a favor y 1,5 en contra por partido, 4 porterías a cero."
      ],
-     "probability": "Gana Rayo Majadahonda 10%, empate 17%, gana Atlético de Madrid 73% (a los 90').",
+     "probability": "Gana Rayo Majadahonda 9%, empate 17%, gana Atlético de Madrid 73% (a los 90').",
      "news": [
       "Atlético de Madrid: bajas: A. Lookman (lesión de rodilla), A. Sørloth (lesión muscular), A. Baena (lesión en la ingle), M. Hjulmand (lesión en el muslo); titulares habituales fuera del once previsto: K. Lee, J. Cardoso."
      ]
@@ -509,27 +509,27 @@
    "away": "Real Sociedad",
    "matchday": null,
    "prob": {
-    "1": 0.2483,
-    "X": 0.2552,
-    "2": 0.4965
+    "1": 0.2475,
+    "X": 0.2555,
+    "2": 0.497
    },
    "model_prob": {
-    "1": 0.2483,
-    "X": 0.2552,
-    "2": 0.4965
+    "1": 0.2475,
+    "X": 0.2555,
+    "2": 0.497
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1215
+     "p": 0.1216
     },
     {
      "score": "0-1",
-     "p": 0.104
+     "p": 0.1038
     },
     {
      "score": "1-2",
-     "p": 0.0954
+     "p": 0.0955
     }
    ],
    "best": {
@@ -543,10 +543,10 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.082,
-    "away": 1.629
+    "home": 1.081,
+    "away": 1.631
    },
-   "rho": -0.0365,
+   "rho": -0.0386,
    "model_weight": 0.5,
    "odds": null,
    "profile": {
@@ -917,6 +917,11 @@
        "reason_es": "lesión del ligamento cruzado"
       },
       {
+       "name": "C. Soler",
+       "reason": "injury (Muscle Injury)",
+       "reason_es": "lesión muscular"
+      },
+      {
        "name": "J. Ochieng",
        "reason": "injury (Ankle Injury)",
        "reason_es": "lesión de tobillo"
@@ -950,11 +955,11 @@
      ],
      "probability": "Gana Antequera CF 25%, empate 26%, gana Real Sociedad 50% (a los 90').",
      "news": [
-      "Real Sociedad: bajas: Á. Odriozola (lesión del ligamento cruzado), J. Ochieng (lesión de tobillo); titulares habituales fuera del once previsto: O. S. Óskarsson, G. Guedes, C. Soler."
+      "Real Sociedad: bajas: Á. Odriozola (lesión del ligamento cruzado), C. Soler (lesión muscular), J. Ochieng (lesión de tobillo); titulares habituales fuera del once previsto: O. S. Óskarsson, G. Guedes."
      ]
     },
     "news": [
-     "Real Sociedad: out: Á. Odriozola (cruciate ligament injury), J. Ochieng (ankle injury); usual starters not in the predicted XI: O. S. Óskarsson, G. Guedes, C. Soler."
+     "Real Sociedad: out: Á. Odriozola (cruciate ligament injury), C. Soler (muscle injury), J. Ochieng (ankle injury); usual starters not in the predicted XI: O. S. Óskarsson, G. Guedes."
     ]
    },
    "europe": {
@@ -983,7 +988,7 @@
        "share": 0.8
       },
       {
-       "score": "1-1",
+       "score": "1-3",
        "share": 0.05
       }
      ]
@@ -1023,19 +1028,19 @@
    "away": "Deportivo de La Coruña",
    "matchday": null,
    "prob": {
-    "1": 0.5836,
-    "X": 0.224,
-    "2": 0.1924
+    "1": 0.5832,
+    "X": 0.2245,
+    "2": 0.1923
    },
    "model_prob": {
-    "1": 0.5836,
-    "X": 0.224,
-    "2": 0.1924
+    "1": 0.5832,
+    "X": 0.2245,
+    "2": 0.1923
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1054
+     "p": 0.1056
     },
     {
      "score": "2-1",
@@ -1057,10 +1062,10 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.957,
-    "away": 1.038
+    "home": 1.956,
+    "away": 1.039
    },
-   "rho": -0.0365,
+   "rho": -0.0386,
    "model_weight": 0.5,
    "odds": null,
    "profile": {
@@ -1607,23 +1612,23 @@
    "away": "Real Madrid",
    "matchday": null,
    "prob": {
-    "1": 0.0418,
+    "1": 0.0417,
     "X": 0.0743,
-    "2": 0.8839
+    "2": 0.884
    },
    "model_prob": {
-    "1": 0.0418,
+    "1": 0.0417,
     "X": 0.0743,
-    "2": 0.8839
+    "2": 0.884
    },
    "top3": [
     {
      "score": "0-4",
-     "p": 0.0757
+     "p": 0.0758
     },
     {
      "score": "0-3",
-     "p": 0.0751
+     "p": 0.0752
     },
     {
      "score": "1-4",
@@ -1632,7 +1637,7 @@
    ],
    "best": {
     "score": "0-3",
-    "expected_points": 2.17,
+    "expected_points": 2.18,
     "most_likely": "0-4"
    },
    "partner": {
@@ -1641,10 +1646,10 @@
    },
    "split": [],
    "lambda": {
-    "home": 0.951,
-    "away": 4.029
+    "home": 0.95,
+    "away": 4.03
    },
-   "rho": -0.0365,
+   "rho": -0.0386,
    "model_weight": 0.5,
    "odds": null,
    "profile": {
@@ -2140,23 +2145,23 @@
    "away": "Betis",
    "matchday": null,
    "prob": {
-    "1": 0.4002,
-    "X": 0.2401,
-    "2": 0.3597
+    "1": 0.3996,
+    "X": 0.2405,
+    "2": 0.3599
    },
    "model_prob": {
-    "1": 0.4002,
-    "X": 0.2401,
-    "2": 0.3597
+    "1": 0.3996,
+    "X": 0.2405,
+    "2": 0.3599
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1067
+     "p": 0.1069
     },
     {
      "score": "2-1",
-     "p": 0.0857
+     "p": 0.0856
     },
     {
      "score": "1-2",
@@ -2174,10 +2179,10 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.665,
-    "away": 1.57
+    "home": 1.664,
+    "away": 1.571
    },
-   "rho": -0.0365,
+   "rho": -0.0386,
    "model_weight": 0.5,
    "odds": null,
    "profile": {
@@ -2692,19 +2697,19 @@
    "away": "Sevilla",
    "matchday": null,
    "prob": {
-    "1": 0.2404,
-    "X": 0.2436,
-    "2": 0.516
+    "1": 0.2398,
+    "X": 0.244,
+    "2": 0.5162
    },
    "model_prob": {
-    "1": 0.2404,
-    "X": 0.2436,
-    "2": 0.516
+    "1": 0.2398,
+    "X": 0.244,
+    "2": 0.5162
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.115
+     "p": 0.1152
     },
     {
      "score": "1-2",
@@ -2712,7 +2717,7 @@
     },
     {
      "score": "0-1",
-     "p": 0.0944
+     "p": 0.0941
     }
    ],
    "best": {
@@ -2727,9 +2732,9 @@
    "split": [],
    "lambda": {
     "home": 1.127,
-    "away": 1.752
+    "away": 1.753
    },
-   "rho": -0.0365,
+   "rho": -0.0386,
    "model_weight": 0.5,
    "odds": null,
    "profile": {
@@ -3249,14 +3254,14 @@
    "away": "Barcelona",
    "matchday": null,
    "prob": {
-    "1": 0.0775,
-    "X": 0.1183,
-    "2": 0.8042
+    "1": 0.0773,
+    "X": 0.1184,
+    "2": 0.8043
    },
    "model_prob": {
-    "1": 0.0775,
-    "X": 0.1183,
-    "2": 0.8042
+    "1": 0.0773,
+    "X": 0.1184,
+    "2": 0.8043
    },
    "top3": [
     {
@@ -3283,10 +3288,10 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.002,
-    "away": 3.255
+    "home": 1.001,
+    "away": 3.256
    },
-   "rho": -0.0365,
+   "rho": -0.0386,
    "model_weight": 0.5,
    "odds": null,
    "profile": {
@@ -3814,44 +3819,44 @@
    "away": "Alavés",
    "matchday": null,
    "prob": {
-    "1": 0.3889,
-    "X": 0.2636,
+    "1": 0.3884,
+    "X": 0.2641,
     "2": 0.3475
    },
    "model_prob": {
-    "1": 0.3889,
-    "X": 0.2636,
+    "1": 0.3884,
+    "X": 0.2641,
     "2": 0.3475
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1249
-    },
-    {
-     "score": "1-0",
-     "p": 0.086
+     "p": 0.1252
     },
     {
      "score": "2-1",
      "p": 0.0858
+    },
+    {
+     "score": "1-0",
+     "p": 0.0857
     }
    ],
    "best": {
-    "score": "1-0",
+    "score": "2-1",
     "expected_points": 1.24,
     "most_likely": "1-1"
    },
    "partner": {
-    "score": "2-1",
+    "score": "1-0",
     "expected_points": 1.24
    },
    "split": [],
    "lambda": {
-    "home": 1.424,
-    "away": 1.333
+    "home": 1.423,
+    "away": 1.334
    },
-   "rho": -0.0365,
+   "rho": -0.0386,
    "model_weight": 0.5,
    "odds": null,
    "profile": {
@@ -4224,7 +4229,7 @@
       "V. Koski",
       "N. Tenaglia",
       "X. Olaiz",
-      "A. Rebbach",
+      "J. Otto",
       "Á. Pérez",
       "A. Blanco",
       "P. Ibáñez",
@@ -4237,7 +4242,7 @@
       16,
       14,
       27,
-      21,
+      17,
       7,
       8,
       19,
@@ -4246,10 +4251,10 @@
       15
      ],
      "missing": {
-      "attack": [],
-      "defence": [
-       "J. Otto"
-      ]
+      "attack": [
+       "A. Rebbach"
+      ],
+      "defence": []
      },
      "absences": [
       {
@@ -4302,12 +4307,12 @@
      "probability": "Gana Valencia 39%, empate 26%, gana Alavés 35% (a los 90').",
      "news": [
       "Valencia: bajas: A. Dieng (lesión en los isquiotibiales), D. López (lesión del ligamento cruzado), J. Vázquez (lesión en el muslo); titulares habituales fuera del once previsto: P. Maffeo, Pepelu.",
-      "Alavés: bajas: A. Guevara (lesión en la cabeza), F. Garcés (lesión del ligamento cruzado), H. N. Ramos (lesión del ligamento cruzado), M. Rodriguez (lesión del ligamento cruzado); titulares habituales fuera del once previsto: J. Otto."
+      "Alavés: bajas: A. Guevara (lesión en la cabeza), F. Garcés (lesión del ligamento cruzado), H. N. Ramos (lesión del ligamento cruzado), M. Rodriguez (lesión del ligamento cruzado); titulares habituales fuera del once previsto: A. Rebbach."
      ]
     },
     "news": [
      "Valencia: out: A. Dieng (hamstring injury), D. López (cruciate ligament injury), J. Vázquez (thigh injury); usual starters not in the predicted XI: P. Maffeo, Pepelu.",
-     "Alavés: out: A. Guevara (head injury), F. Garcés (cruciate ligament injury), H. N. Ramos (cruciate ligament injury), M. Rodriguez (cruciate ligament injury); usual starters not in the predicted XI: J. Otto."
+     "Alavés: out: A. Guevara (head injury), F. Garcés (cruciate ligament injury), H. N. Ramos (cruciate ligament injury), M. Rodriguez (cruciate ligament injury); usual starters not in the predicted XI: A. Rebbach."
     ]
    },
    "europe": {
