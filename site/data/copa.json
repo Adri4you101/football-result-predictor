@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T14:34:22Z",
+ "updated": "2027-01-01T14:59:38Z",
  "competition": "Copa",
  "matches": [
   {
@@ -9,23 +9,23 @@
    "away": "Atlético de Madrid",
    "matchday": null,
    "prob": {
-    "1": 0.0947,
-    "X": 0.1733,
-    "2": 0.732
+    "1": 0.0946,
+    "X": 0.1732,
+    "2": 0.7322
    },
    "model_prob": {
-    "1": 0.0947,
-    "X": 0.1733,
-    "2": 0.732
+    "1": 0.0946,
+    "X": 0.1732,
+    "2": 0.7322
    },
    "top3": [
     {
      "score": "0-2",
-     "p": 0.129
+     "p": 0.1289
     },
     {
      "score": "0-1",
-     "p": 0.1078
+     "p": 0.1077
     },
     {
      "score": "0-3",
@@ -44,7 +44,7 @@
    "split": [],
    "lambda": {
     "home": 0.717,
-    "away": 2.327
+    "away": 2.328
    },
    "rho": -0.0386,
    "model_weight": 0.5,
@@ -339,7 +339,7 @@
       5,
       22,
       8,
-      10,
+      23,
       11,
       19,
       21
@@ -393,11 +393,6 @@
        "reason_es": "lesión de rodilla"
       },
       {
-       "name": "A. Sørloth",
-       "reason": "injury (Muscle Injury)",
-       "reason_es": "lesión muscular"
-      },
-      {
        "name": "A. Baena",
        "reason": "injury (Groin Injury)",
        "reason_es": "lesión en la ingle"
@@ -436,11 +431,11 @@
      ],
      "probability": "Gana Rayo Majadahonda 9%, empate 17%, gana Atlético de Madrid 73% (a los 90').",
      "news": [
-      "Atlético de Madrid: bajas: A. Lookman (lesión de rodilla), A. Sørloth (lesión muscular), A. Baena (lesión en la ingle), M. Hjulmand (lesión en el muslo); titulares habituales fuera del once previsto: K. Lee, J. Cardoso."
+      "Atlético de Madrid: bajas: A. Lookman (lesión de rodilla), A. Baena (lesión en la ingle), M. Hjulmand (lesión en el muslo); titulares habituales fuera del once previsto: K. Lee, J. Cardoso."
      ]
     },
     "news": [
-     "Atlético de Madrid: out: A. Lookman (knee injury), A. Sørloth (muscle injury), A. Baena (groin injury), M. Hjulmand (thigh injury); usual starters not in the predicted XI: K. Lee, J. Cardoso."
+     "Atlético de Madrid: out: A. Lookman (knee injury), A. Baena (groin injury), M. Hjulmand (thigh injury); usual starters not in the predicted XI: K. Lee, J. Cardoso."
     ]
    },
    "europe": {
@@ -509,14 +504,14 @@
    "away": "Real Sociedad",
    "matchday": null,
    "prob": {
-    "1": 0.2475,
-    "X": 0.2555,
-    "2": 0.497
+    "1": 0.2474,
+    "X": 0.2554,
+    "2": 0.4972
    },
    "model_prob": {
-    "1": 0.2475,
-    "X": 0.2555,
-    "2": 0.497
+    "1": 0.2474,
+    "X": 0.2554,
+    "2": 0.4972
    },
    "top3": [
     {
@@ -880,7 +875,7 @@
       "Á. Remiro",
       "S. Gómez",
       "J. Martin",
-      "M. Sarr",
+      "I. Zubeldia",
       "J. Aramburu",
       "B. Turrientes",
       "J. Gorrotxategi",
@@ -893,7 +888,7 @@
       1,
       17,
       6,
-      19,
+      5,
       2,
       8,
       4,
@@ -908,14 +903,11 @@
        "G. Guedes",
        "C. Soler"
       ],
-      "defence": []
+      "defence": [
+       "M. Sarr"
+      ]
      },
      "absences": [
-      {
-       "name": "Á. Odriozola",
-       "reason": "injury (Cruciate Ligament Injury)",
-       "reason_es": "lesión del ligamento cruzado"
-      },
       {
        "name": "C. Soler",
        "reason": "injury (Muscle Injury)",
@@ -955,11 +947,11 @@
      ],
      "probability": "Gana Antequera CF 25%, empate 26%, gana Real Sociedad 50% (a los 90').",
      "news": [
-      "Real Sociedad: bajas: Á. Odriozola (lesión del ligamento cruzado), C. Soler (lesión muscular), J. Ochieng (lesión de tobillo); titulares habituales fuera del once previsto: O. S. Óskarsson, G. Guedes."
+      "Real Sociedad: bajas: C. Soler (lesión muscular), J. Ochieng (lesión de tobillo); titulares habituales fuera del once previsto: O. S. Óskarsson, G. Guedes, M. Sarr."
      ]
     },
     "news": [
-     "Real Sociedad: out: Á. Odriozola (cruciate ligament injury), C. Soler (muscle injury), J. Ochieng (ankle injury); usual starters not in the predicted XI: O. S. Óskarsson, G. Guedes."
+     "Real Sociedad: out: C. Soler (muscle injury), J. Ochieng (ankle injury); usual starters not in the predicted XI: O. S. Óskarsson, G. Guedes, M. Sarr."
     ]
    },
    "europe": {
@@ -1028,14 +1020,14 @@
    "away": "Deportivo de La Coruña",
    "matchday": null,
    "prob": {
-    "1": 0.5832,
+    "1": 0.5831,
     "X": 0.2245,
-    "2": 0.1923
+    "2": 0.1924
    },
    "model_prob": {
-    "1": 0.5832,
+    "1": 0.5831,
     "X": 0.2245,
-    "2": 0.1923
+    "2": 0.1924
    },
    "top3": [
     {
@@ -1048,7 +1040,7 @@
     },
     {
      "score": "2-0",
-     "p": 0.0958
+     "p": 0.0957
     }
    ],
    "best": {
@@ -1402,7 +1394,7 @@
       "N. Williams",
       "O. Sancet",
       "I. Williams",
-      "Á. Berenguer"
+      "N. Serrano"
      ],
      "numbers": [
       1,
@@ -1415,17 +1407,23 @@
       10,
       8,
       9,
-      7
+      22
      ],
      "missing": {
       "attack": [
-       "B. Gerenabarrena"
+       "B. Gerenabarrena",
+       "Á. Berenguer"
       ],
       "defence": [
        "A. Laporte"
       ]
      },
      "absences": [
+      {
+       "name": "Á. Berenguer",
+       "reason": "injury (Muscle Injury)",
+       "reason_es": "lesión muscular"
+      },
       {
        "name": "A. Laporte",
        "reason": "injury (Knee Injury)",
@@ -1505,8 +1503,8 @@
       },
       {
        "name": "Z. Eddahchouri",
-       "reason": "injury (Hamstring Injury)",
-       "reason_es": "lesión en los isquiotibiales"
+       "reason": "injury (Muscle Injury)",
+       "reason_es": "lesión muscular"
       }
      ]
     }
@@ -1537,13 +1535,13 @@
      ],
      "probability": "Gana Athletic Club 58%, empate 22%, gana Deportivo de La Coruña 19% (a los 90').",
      "news": [
-      "Athletic Club: bajas: A. Laporte (lesión de rodilla), B. Gerenabarrena (lesión de ligamentos), B. Prados (lesión del ligamento cruzado), G. Guruzeta (lesión del ligamento cruzado), I. R. d. Galarreta (lesión en los isquiotibiales), U. Eguíluz (lesión del ligamento cruzado), Y. Álvarez (lesión en el gemelo).",
-      "Deportivo de La Coruña: bajas: N. Carrillo (lesión muscular), Z. Eddahchouri (lesión en los isquiotibiales); titulares habituales fuera del once previsto: D. Mella."
+      "Athletic Club: bajas: Á. Berenguer (lesión muscular), A. Laporte (lesión de rodilla), B. Gerenabarrena (lesión de ligamentos), B. Prados (lesión del ligamento cruzado), G. Guruzeta (lesión del ligamento cruzado), I. R. d. Galarreta (lesión en los isquiotibiales), U. Eguíluz (lesión del ligamento cruzado), Y. Álvarez (lesión en el gemelo).",
+      "Deportivo de La Coruña: bajas: N. Carrillo (lesión muscular), Z. Eddahchouri (lesión muscular); titulares habituales fuera del once previsto: D. Mella."
      ]
     },
     "news": [
-     "Athletic Club: out: A. Laporte (knee injury), B. Gerenabarrena (ligament injury), B. Prados (cruciate ligament injury), G. Guruzeta (cruciate ligament injury), I. R. d. Galarreta (hamstring injury), U. Eguíluz (cruciate ligament injury), Y. Álvarez (calf injury).",
-     "Deportivo de La Coruña: out: N. Carrillo (muscle injury), Z. Eddahchouri (hamstring injury); usual starters not in the predicted XI: D. Mella."
+     "Athletic Club: out: Á. Berenguer (muscle injury), A. Laporte (knee injury), B. Gerenabarrena (ligament injury), B. Prados (cruciate ligament injury), G. Guruzeta (cruciate ligament injury), I. R. d. Galarreta (hamstring injury), U. Eguíluz (cruciate ligament injury), Y. Álvarez (calf injury).",
+     "Deportivo de La Coruña: out: N. Carrillo (muscle injury), Z. Eddahchouri (muscle injury); usual starters not in the predicted XI: D. Mella."
     ]
    },
    "europe": {
@@ -1647,7 +1645,7 @@
    "split": [],
    "lambda": {
     "home": 0.95,
-    "away": 4.03
+    "away": 4.031
    },
    "rho": -0.0386,
    "model_weight": 0.5,
@@ -1992,26 +1990,26 @@
     "away": {
      "formation": "4-2-3-1",
      "starters": [
-      "T. Courtois",
+      "A. Lunin",
       "M. Cucurella",
       "I. Konaté",
       "A. Rüdiger",
-      "T. Alexander-Arnold",
       "F. Valverde",
       "J. Bellingham",
+      "E. Camavinga",
       "Y. Diomande",
       "A. Güler",
       "B. Díaz",
       "K. Mbappé"
      ],
      "numbers": [
-      1,
+      13,
       17,
       16,
       22,
-      12,
       8,
       5,
+      6,
       25,
       15,
       21,
@@ -2020,10 +2018,10 @@
      "missing": {
       "attack": [
        "A. Tchouaméni",
-       "Vinícius Jr.",
-       "E. Camavinga"
+       "Vinícius Jr."
       ],
       "defence": [
+       "T. Courtois",
        "D. Huijsen"
       ]
      },
@@ -2034,6 +2032,11 @@
        "reason_es": "lesión de ligamentos"
       },
       {
+       "name": "Endrick",
+       "reason": "injury (Broken Foot)",
+       "reason_es": "pie roto"
+      },
+      {
        "name": "R. Asencio",
        "reason": "injury (Leg Injury)",
        "reason_es": "lesión en la pierna"
@@ -2042,6 +2045,11 @@
        "name": "Rodrygo",
        "reason": "injury (Cruciate Ligament Injury)",
        "reason_es": "lesión del ligamento cruzado"
+      },
+      {
+       "name": "T. Courtois",
+       "reason": "injury (Ankle Injury)",
+       "reason_es": "lesión de tobillo"
       }
      ]
     }
@@ -2072,11 +2080,11 @@
      ],
      "probability": "Gana CE Europa 4%, empate 7%, gana Real Madrid 88% (a los 90').",
      "news": [
-      "Real Madrid: bajas: D. Huijsen (lesión de ligamentos), R. Asencio (lesión en la pierna), Rodrygo (lesión del ligamento cruzado); titulares habituales fuera del once previsto: A. Tchouaméni, Vinícius Jr., E. Camavinga."
+      "Real Madrid: bajas: D. Huijsen (lesión de ligamentos), Endrick (pie roto), R. Asencio (lesión en la pierna), Rodrygo (lesión del ligamento cruzado), T. Courtois (lesión de tobillo); titulares habituales fuera del once previsto: A. Tchouaméni, Vinícius Jr.."
      ]
     },
     "news": [
-     "Real Madrid: out: D. Huijsen (ligament injury), R. Asencio (leg injury), Rodrygo (cruciate ligament injury); usual starters not in the predicted XI: A. Tchouaméni, Vinícius Jr., E. Camavinga."
+     "Real Madrid: out: D. Huijsen (ligament injury), Endrick (broken foot), R. Asencio (leg injury), Rodrygo (cruciate ligament injury), T. Courtois (ankle injury); usual starters not in the predicted XI: A. Tchouaméni, Vinícius Jr.."
     ]
    },
    "europe": {
@@ -2697,14 +2705,14 @@
    "away": "Sevilla",
    "matchday": null,
    "prob": {
-    "1": 0.2398,
+    "1": 0.2399,
     "X": 0.244,
-    "2": 0.5162
+    "2": 0.5161
    },
    "model_prob": {
-    "1": 0.2398,
+    "1": 0.2399,
     "X": 0.244,
-    "2": 0.5162
+    "2": 0.5161
    },
    "top3": [
     {
@@ -2717,7 +2725,7 @@
     },
     {
      "score": "0-1",
-     "p": 0.0941
+     "p": 0.0942
     }
    ],
    "best": {
@@ -3289,7 +3297,7 @@
    "split": [],
    "lambda": {
     "home": 1.001,
-    "away": 3.256
+    "away": 3.257
    },
    "rho": -0.0386,
    "model_weight": 0.5,
@@ -3831,7 +3839,7 @@
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1252
+     "p": 0.1251
     },
     {
      "score": "2-1",
@@ -4180,8 +4188,8 @@
       "J. Guerra",
       "G. Rodríguez",
       "L. Rioja",
-      "A. Danjuma",
-      "U. Sadiq"
+      "U. Sadiq",
+      "H. Duro"
      ],
      "numbers": [
       1,
@@ -4193,8 +4201,8 @@
       8,
       2,
       11,
-      7,
-      6
+      6,
+      9
      ],
      "missing": {
       "attack": [
