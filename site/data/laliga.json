@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T14:41:35Z",
+ "updated": "2027-01-02T14:51:05Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -9,27 +9,27 @@
    "away": "Valencia",
    "matchday": 18,
    "prob": {
-    "1": 0.3548,
-    "X": 0.2931,
-    "2": 0.3521
+    "1": 0.3552,
+    "X": 0.2935,
+    "2": 0.3513
    },
    "model_prob": {
-    "1": 0.3547,
-    "X": 0.2932,
-    "2": 0.3521
+    "1": 0.3552,
+    "X": 0.2936,
+    "2": 0.3512
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.14
+     "p": 0.1402
     },
     {
      "score": "0-0",
-     "p": 0.092
+     "p": 0.0922
     },
     {
      "score": "1-0",
-     "p": 0.0881
+     "p": 0.088
     }
    ],
    "best": {
@@ -43,15 +43,15 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.27,
-    "away": 1.264
+    "home": 1.271,
+    "away": 1.263
    },
-   "rho": -0.0997,
+   "rho": -0.101,
    "model_weight": 0.5,
    "odds": {
     "1": 2.66,
     "X": 3.22,
-    "2": 2.68
+    "2": 2.69
    },
    "profile": {
     "home": {
@@ -364,7 +364,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2932,
+    "prob": 0.2936,
     "level": "high",
     "points_1_1": 1.3,
     "gap_1_1": 0.0
@@ -392,7 +392,7 @@
      "Valencia average 2.5 shots on target per match away from home (away sides' average: 4.2).",
      "Both teams scored in 3 of Valencia's 8 matches away from home."
     ],
-    "probability": "Levante win 35%, draw 29%, Valencia win 35%.",
+    "probability": "Levante win 36%, draw 29%, Valencia win 35%.",
     "es": {
      "headline": "Levante (18.º) recibe a Valencia (15.º); un partido muy igualado.",
      "form": [
@@ -406,7 +406,7 @@
       "Valencia promedia 2,5 tiros a puerta por partido fuera de casa (media de los visitantes: 4,2).",
       "Marcaron los dos equipos en 3 de los 8 partidos de Valencia fuera de casa."
      ],
-     "probability": "Gana Levante 35%, empate 29%, gana Valencia 35%.",
+     "probability": "Gana Levante 36%, empate 29%, gana Valencia 35%.",
      "news": [
       "Levante: bajas: J. Toljan (lesión en los isquiotibiales), M. Sánchez (lesión del ligamento cruzado), N. Pérez (sancionado); titulares habituales fuera del once: T. Fernández.",
       "Valencia: bajas: A. Dieng (lesión en los isquiotibiales), D. López (lesión del ligamento cruzado), J. Vázquez (lesión en el muslo), M. Diakhaby (enfermedad); titulares habituales fuera del once: P. Maffeo."
@@ -542,11 +542,11 @@
      "picks": [
       {
        "score": "2-1",
-       "share": 0.35
+       "share": 0.4
       },
       {
        "score": "1-2",
-       "share": 0.3
+       "share": 0.25
       }
      ]
     },
@@ -555,7 +555,7 @@
      "picks": [
       {
        "score": "2-1",
-       "share": 0.35
+       "share": 0.4
       },
       {
        "score": "1-1",
@@ -571,8 +571,8 @@
        "share": 0.4
       },
       {
-       "score": "2-1",
-       "share": 0.2
+       "score": "1-2",
+       "share": 0.25
       }
      ]
     },
@@ -585,7 +585,7 @@
       },
       {
        "score": "1-1",
-       "share": 0.2
+       "share": 0.25
       }
      ]
     }
@@ -599,26 +599,26 @@
    "matchday": 18,
    "prob": {
     "1": 0.5792,
-    "X": 0.2281,
-    "2": 0.1927
+    "X": 0.2286,
+    "2": 0.1922
    },
    "model_prob": {
-    "1": 0.5788,
-    "X": 0.2285,
-    "2": 0.1927
+    "1": 0.5786,
+    "X": 0.2291,
+    "2": 0.1923
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1068
+     "p": 0.107
     },
     {
      "score": "2-1",
-     "p": 0.0993
+     "p": 0.0994
     },
     {
      "score": "2-0",
-     "p": 0.092
+     "p": 0.0919
     }
    ],
    "best": {
@@ -632,15 +632,15 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.996,
-    "away": 1.08
+    "home": 1.997,
+    "away": 1.081
    },
-   "rho": -0.075,
+   "rho": -0.0789,
    "model_weight": 0.5,
    "odds": {
     "1": 1.63,
-    "X": 4.14,
-    "2": 4.9
+    "X": 4.13,
+    "2": 4.91
    },
    "profile": {
     "home": {
@@ -953,10 +953,10 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2285,
+    "prob": 0.2291,
     "level": "low",
     "points_1_1": 1.01,
-    "gap_1_1": 0.68
+    "gap_1_1": 0.67
    },
    "goals_source": "market",
    "goal_markets": [
@@ -1186,23 +1186,23 @@
    "away": "Barcelona",
    "matchday": 18,
    "prob": {
-    "1": 0.0768,
-    "X": 0.1221,
-    "2": 0.8011
+    "1": 0.0762,
+    "X": 0.1217,
+    "2": 0.8021
    },
    "model_prob": {
-    "1": 0.077,
-    "X": 0.1223,
-    "2": 0.8007
+    "1": 0.0764,
+    "X": 0.1218,
+    "2": 0.8018
    },
    "top3": [
     {
      "score": "0-3",
-     "p": 0.0921
+     "p": 0.0925
     },
     {
      "score": "0-2",
-     "p": 0.091
+     "p": 0.0912
     },
     {
      "score": "1-3",
@@ -1216,18 +1216,18 @@
    },
    "partner": {
     "score": "1-3",
-    "expected_points": 2.05
+    "expected_points": 2.06
    },
    "split": [],
    "lambda": {
-    "home": 0.889,
-    "away": 3.038
+    "home": 0.886,
+    "away": 3.042
    },
-   "rho": -0.0069,
+   "rho": -0.0074,
    "model_weight": 0.5,
    "odds": {
-    "1": 12.3,
-    "X": 7.74,
+    "1": 12.43,
+    "X": 7.78,
     "2": 1.18
    },
    "profile": {
@@ -1541,10 +1541,10 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.1223,
+    "prob": 0.1218,
     "level": "low",
     "points_1_1": 0.53,
-    "gap_1_1": 1.55
+    "gap_1_1": 1.56
    },
    "goals_source": "market",
    "goal_markets": [
@@ -2387,13 +2387,13 @@
    "away": "Getafe",
    "matchday": 18,
    "prob": {
-    "1": 0.8762,
-    "X": 0.0832,
+    "1": 0.8763,
+    "X": 0.0831,
     "2": 0.0406
    },
    "model_prob": {
-    "1": 0.8784,
-    "X": 0.0827,
+    "1": 0.8785,
+    "X": 0.0826,
     "2": 0.0389
    },
    "top3": [
@@ -2424,11 +2424,11 @@
     "home": 3.168,
     "away": 0.529
    },
-   "rho": 0.0626,
+   "rho": 0.0639,
    "model_weight": 0.5,
    "odds": {
     "1": 1.08,
-    "X": 11.37,
+    "X": 11.39,
     "2": 23.3
    },
    "profile": {
@@ -2742,7 +2742,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.0827,
+    "prob": 0.0826,
     "level": "low",
     "points_1_1": 0.37,
     "gap_1_1": 1.98
@@ -4234,23 +4234,23 @@
    "away": "Deportivo de La Coruña",
    "matchday": 18,
    "prob": {
-    "1": 0.4958,
-    "X": 0.2722,
-    "2": 0.232
+    "1": 0.4954,
+    "X": 0.2728,
+    "2": 0.2318
    },
    "model_prob": {
-    "1": 0.4957,
-    "X": 0.2723,
-    "2": 0.232
+    "1": 0.4954,
+    "X": 0.2728,
+    "2": 0.2318
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1297
+     "p": 0.13
     },
     {
      "score": "1-0",
-     "p": 0.1129
+     "p": 0.1127
     },
     {
      "score": "2-0",
@@ -4271,11 +4271,11 @@
     "home": 1.556,
     "away": 0.991
    },
-   "rho": -0.0743,
+   "rho": -0.0762,
    "model_weight": 0.5,
    "odds": {
     "1": 1.9,
-    "X": 3.46,
+    "X": 3.45,
     "2": 4.06
    },
    "profile": {
@@ -4589,10 +4589,10 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2723,
+    "prob": 0.2728,
     "level": "medium",
     "points_1_1": 1.21,
-    "gap_1_1": 0.36
+    "gap_1_1": 0.35
    },
    "goals_source": "market",
    "goal_markets": [
@@ -4809,7 +4809,7 @@
        "share": 0.25
       },
       {
-       "score": "3-1",
+       "score": "2-1",
        "share": 0.2
       }
      ]
@@ -9363,12 +9363,12 @@
      ],
      "probability": "Gana Valencia 67%, empate 20%, gana Málaga 13%.",
      "news": [
-      "Valencia: bajas: A. Dieng (lesión en los isquiotibiales), D. López (lesión del ligamento cruzado), J. Vázquez (lesión en el muslo); titulares habituales fuera del once previsto: P. Maffeo, Pepelu.",
+      "Valencia: bajas: A. Dieng (lesión en los isquiotibiales), D. López (lesión del ligamento cruzado), J. Vázquez (lesión en el muslo), M. Diakhaby (enfermedad); titulares habituales fuera del once previsto: P. Maffeo, Pepelu.",
       "Málaga: bajas: A. Ochoa (lesión de menisco), C. Dotor (lesión muscular), D. Lorenzo (lesión en el gemelo), J. Salinas (nariz rota), J. Lobete (lesión del ligamento cruzado), R. Garrido (lesión en los isquiotibiales), R. Enríquez (lesión de rodilla)."
      ]
     },
     "news": [
-     "Valencia: out: A. Dieng (hamstring injury), D. López (cruciate ligament injury), J. Vázquez (thigh injury); usual starters not in the predicted XI: P. Maffeo, Pepelu.",
+     "Valencia: out: A. Dieng (hamstring injury), D. López (cruciate ligament injury), J. Vázquez (thigh injury), M. Diakhaby (illness); usual starters not in the predicted XI: P. Maffeo, Pepelu.",
      "Málaga: out: A. Ochoa (meniscus injury), C. Dotor (muscle injury), D. Lorenzo (calf injury), J. Salinas (broken nose), J. Lobete (cruciate ligament injury), R. Garrido (hamstring injury), R. Enríquez (knee injury)."
     ]
    },
@@ -9425,6 +9425,11 @@
        "name": "J. Vázquez",
        "reason": "injury (Thigh Injury)",
        "reason_es": "lesión en el muslo"
+      },
+      {
+       "name": "M. Diakhaby",
+       "reason": "injury (Illness)",
+       "reason_es": "enfermedad"
       }
      ]
     },
