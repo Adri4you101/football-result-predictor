@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T14:59:38Z",
+ "updated": "2027-01-02T12:01:35Z",
  "weekend": {
   "saturday": "2027-01-02",
   "sunday": "2027-01-03"
@@ -15,7 +15,7 @@
    },
    "type": "exact",
    "pick": "3-0",
-   "prob": 0.1301
+   "prob": 0.1315
   },
   {
    "team": "Barcelona",
@@ -27,7 +27,7 @@
    },
    "type": "exact",
    "pick": "0-3",
-   "prob": 0.0985
+   "prob": 0.0931
   },
   {
    "team": "Cacereño",
@@ -55,5 +55,5 @@
    }
   }
  ],
- "joint_prob": 0.00761
+ "joint_prob": 0.00727
 }
