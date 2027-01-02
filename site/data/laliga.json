@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T13:45:38Z",
+ "updated": "2027-01-02T14:21:09Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -9,14 +9,14 @@
    "away": "Valencia",
    "matchday": 18,
    "prob": {
-    "1": 0.3574,
+    "1": 0.3548,
     "X": 0.2931,
-    "2": 0.3495
+    "2": 0.3521
    },
    "model_prob": {
-    "1": 0.3574,
+    "1": 0.3547,
     "X": 0.2932,
-    "2": 0.3494
+    "2": 0.3521
    },
    "top3": [
     {
@@ -29,7 +29,7 @@
     },
     {
      "score": "1-0",
-     "p": 0.0885
+     "p": 0.0881
     }
    ],
    "best": {
@@ -43,15 +43,15 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.275,
-    "away": 1.259
+    "home": 1.27,
+    "away": 1.264
    },
    "rho": -0.0997,
    "model_weight": 0.5,
    "odds": {
-    "1": 2.64,
+    "1": 2.66,
     "X": 3.22,
-    "2": 2.7
+    "2": 2.68
    },
    "profile": {
     "home": {
@@ -392,7 +392,7 @@
      "Valencia average 2.5 shots on target per match away from home (away sides' average: 4.2).",
      "Both teams scored in 3 of Valencia's 8 matches away from home."
     ],
-    "probability": "Levante win 36%, draw 29%, Valencia win 35%.",
+    "probability": "Levante win 35%, draw 29%, Valencia win 35%.",
     "es": {
      "headline": "Levante (18.º) recibe a Valencia (15.º); un partido muy igualado.",
      "form": [
@@ -406,50 +406,50 @@
       "Valencia promedia 2,5 tiros a puerta por partido fuera de casa (media de los visitantes: 4,2).",
       "Marcaron los dos equipos en 3 de los 8 partidos de Valencia fuera de casa."
      ],
-     "probability": "Gana Levante 36%, empate 29%, gana Valencia 35%.",
+     "probability": "Gana Levante 35%, empate 29%, gana Valencia 35%.",
      "news": [
-      "Levante: bajas: J. Toljan (lesión en los isquiotibiales), M. Sánchez (lesión del ligamento cruzado), N. Pérez (sancionado), O. Rey (lesión muscular); titulares habituales fuera del once previsto: I. Romero.",
-      "Valencia: bajas: A. Dieng (lesión en los isquiotibiales), D. López (lesión del ligamento cruzado), J. Vázquez (lesión en el muslo); titulares habituales fuera del once previsto: P. Maffeo, Pepelu."
+      "Levante: bajas: J. Toljan (lesión en los isquiotibiales), M. Sánchez (lesión del ligamento cruzado), N. Pérez (sancionado); titulares habituales fuera del once: T. Fernández.",
+      "Valencia: bajas: A. Dieng (lesión en los isquiotibiales), D. López (lesión del ligamento cruzado), J. Vázquez (lesión en el muslo); titulares habituales fuera del once: P. Maffeo."
      ]
     },
     "news": [
-     "Levante: out: J. Toljan (hamstring injury), M. Sánchez (cruciate ligament injury), N. Pérez (suspended), O. Rey (muscle injury); usual starters not in the predicted XI: I. Romero.",
-     "Valencia: out: A. Dieng (hamstring injury), D. López (cruciate ligament injury), J. Vázquez (thigh injury); usual starters not in the predicted XI: P. Maffeo, Pepelu."
+     "Levante: out: J. Toljan (hamstring injury), M. Sánchez (cruciate ligament injury), N. Pérez (suspended); usual starters not in the XI: T. Fernández.",
+     "Valencia: out: A. Dieng (hamstring injury), D. López (cruciate ligament injury), J. Vázquez (thigh injury); usual starters not in the XI: P. Maffeo."
     ]
    },
    "lineup": {
-    "status": "predicted",
+    "status": "confirmed",
     "home": {
-     "formation": "4-3-3",
+     "formation": "4-4-2",
      "starters": [
       "M. Ryan",
-      "M. Santos",
-      "A. Mandi",
       "Adri",
-      "V. García",
-      "H. Sotelo",
-      "J. A. Olasagasti",
-      "D. Requena",
-      "T. Fernández",
+      "A. Mandi",
+      "D. Prpić",
+      "M. Santos",
       "R. Brugué",
-      "E. Bardeli"
+      "J. A. Olasagasti",
+      "O. Rey",
+      "D. Requena",
+      "I. Romero",
+      "E. Eyong"
      ],
      "numbers": [
       13,
-      33,
-      2,
       4,
-      17,
-      5,
-      8,
-      6,
-      24,
+      2,
+      19,
+      33,
       7,
-      18
+      8,
+      20,
+      6,
+      9,
+      21
      ],
      "missing": {
       "attack": [
-       "I. Romero"
+       "T. Fernández"
       ],
       "defence": [
        "N. Pérez"
@@ -470,11 +470,6 @@
        "name": "N. Pérez",
        "reason": "suspension (yellow_or_red_card_suspension)",
        "reason_es": "sancionado"
-      },
-      {
-       "name": "O. Rey",
-       "reason": "injury (Muscle Injury)",
-       "reason_es": "lesión muscular"
       }
      ]
     },
@@ -482,37 +477,35 @@
      "formation": "4-4-2",
      "starters": [
       "S. Dimitrievski",
-      "J. L. Gayà",
+      "A. Martínez",
       "C. Tárrega",
       "J. Copete",
-      "A. Martínez",
-      "R. Sato",
-      "J. Guerra",
+      "J. L. Gayà",
+      "D. Raba",
       "G. Rodríguez",
+      "Pepelu",
       "L. Rioja",
-      "U. Sadiq",
-      "H. Duro"
+      "J. Guerra",
+      "U. Sadiq"
      ],
      "numbers": [
       1,
-      14,
+      22,
       5,
       3,
-      22,
-      39,
-      8,
+      14,
+      19,
       2,
+      18,
       11,
-      6,
-      9
+      8,
+      6
      ],
      "missing": {
       "attack": [
        "P. Maffeo"
       ],
-      "defence": [
-       "Pepelu"
-      ]
+      "defence": []
      },
      "absences": [
       {
@@ -544,11 +537,11 @@
      "picks": [
       {
        "score": "2-1",
-       "share": 0.4
+       "share": 0.35
       },
       {
-       "score": "1-1",
-       "share": 0.2
+       "score": "1-2",
+       "share": 0.3
       }
      ]
     },
@@ -557,7 +550,7 @@
      "picks": [
       {
        "score": "2-1",
-       "share": 0.4
+       "share": 0.35
       },
       {
        "score": "1-1",
@@ -574,7 +567,7 @@
       },
       {
        "score": "2-1",
-       "share": 0.25
+       "share": 0.2
       }
      ]
     },
@@ -583,11 +576,11 @@
      "picks": [
       {
        "score": "2-1",
-       "share": 0.5
+       "share": 0.45
       },
       {
        "score": "1-1",
-       "share": 0.25
+       "share": 0.2
       }
      ]
     }
@@ -1188,19 +1181,19 @@
    "away": "Barcelona",
    "matchday": 18,
    "prob": {
-    "1": 0.0753,
-    "X": 0.1216,
-    "2": 0.8031
+    "1": 0.0769,
+    "X": 0.1221,
+    "2": 0.801
    },
    "model_prob": {
-    "1": 0.0757,
-    "X": 0.1219,
-    "2": 0.8024
+    "1": 0.0771,
+    "X": 0.1223,
+    "2": 0.8006
    },
    "top3": [
     {
      "score": "0-3",
-     "p": 0.0925
+     "p": 0.0921
     },
     {
      "score": "0-2",
@@ -1217,19 +1210,19 @@
     "most_likely": "0-3"
    },
    "partner": {
-    "score": "0-3",
-    "expected_points": 2.06
+    "score": "1-3",
+    "expected_points": 2.05
    },
    "split": [],
    "lambda": {
-    "home": 0.886,
-    "away": 3.047
+    "home": 0.889,
+    "away": 3.038
    },
-   "rho": -0.0124,
+   "rho": -0.0065,
    "model_weight": 0.5,
    "odds": {
-    "1": 12.58,
-    "X": 7.79,
+    "1": 12.29,
+    "X": 7.74,
     "2": 1.18
    },
    "profile": {
@@ -1543,10 +1536,10 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.1219,
+    "prob": 0.1223,
     "level": "low",
     "points_1_1": 0.53,
-    "gap_1_1": 1.56
+    "gap_1_1": 1.55
    },
    "goals_source": "market",
    "goal_markets": [
@@ -4825,27 +4818,27 @@
    "away": "Alavés",
    "matchday": 18,
    "prob": {
-    "1": 0.562,
-    "X": 0.2317,
-    "2": 0.2063
+    "1": 0.5622,
+    "X": 0.2318,
+    "2": 0.206
    },
    "model_prob": {
-    "1": 0.5619,
-    "X": 0.2318,
-    "2": 0.2063
+    "1": 0.5622,
+    "X": 0.2319,
+    "2": 0.2059
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1086
+     "p": 0.1087
     },
     {
      "score": "2-1",
-     "p": 0.099
+     "p": 0.0991
     },
     {
      "score": "2-0",
-     "p": 0.0908
+     "p": 0.0909
     }
    ],
    "best": {
@@ -4859,15 +4852,15 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.923,
-    "away": 1.091
+    "home": 1.924,
+    "away": 1.09
    },
-   "rho": -0.055,
+   "rho": -0.0559,
    "model_weight": 0.5,
    "odds": {
     "1": 1.67,
     "X": 4.05,
-    "2": 4.55
+    "2": 4.56
    },
    "profile": {
     "home": {
@@ -5180,7 +5173,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2318,
+    "prob": 0.2319,
     "level": "medium",
     "points_1_1": 1.02,
     "gap_1_1": 0.63
