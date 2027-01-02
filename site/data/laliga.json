@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T17:01:37Z",
+ "updated": "2027-01-02T17:11:09Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -1199,18 +1199,18 @@
    "matchday": 18,
    "prob": {
     "1": 0.4982,
-    "X": 0.2446,
-    "2": 0.2572
+    "X": 0.2452,
+    "2": 0.2566
    },
    "model_prob": {
     "1": 0.4979,
-    "X": 0.2449,
-    "2": 0.2572
+    "X": 0.2455,
+    "2": 0.2566
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1126
+     "p": 0.1129
     },
     {
      "score": "2-1",
@@ -1218,7 +1218,7 @@
     },
     {
      "score": "2-0",
-     "p": 0.0751
+     "p": 0.0752
     }
    ],
    "best": {
@@ -1232,15 +1232,15 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.838,
-    "away": 1.276
+    "home": 1.839,
+    "away": 1.275
    },
-   "rho": -0.0821,
+   "rho": -0.0852,
    "model_weight": 0.5,
    "odds": {
     "1": 1.89,
-    "X": 3.85,
-    "2": 3.66
+    "X": 3.84,
+    "2": 3.67
    },
    "profile": {
     "home": {
@@ -1553,10 +1553,10 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2449,
+    "prob": 0.2455,
     "level": "medium",
-    "points_1_1": 1.07,
-    "gap_1_1": 0.43
+    "points_1_1": 1.08,
+    "gap_1_1": 0.42
    },
    "goals_source": "market",
    "goal_markets": [
@@ -1581,7 +1581,7 @@
      "Sevilla average 2.6 corners per match away from home (away sides' average: 4.4).",
      "In Sevilla's matches away from home, 75% of the goals come in the second half (league: 57%)."
     ],
-    "probability": "Villarreal win 50%, draw 24%, Sevilla win 26%.",
+    "probability": "Villarreal win 50%, draw 25%, Sevilla win 26%.",
     "es": {
      "headline": "Villarreal (7.º) recibe a Sevilla (5.º); Villarreal parte como favorito.",
      "form": [
@@ -1595,7 +1595,7 @@
       "Sevilla promedia 2,6 córners por partido fuera de casa (media de los visitantes: 4,4).",
       "En los partidos de Sevilla fuera de casa, el 75% de los goles llega en la segunda parte (liga: 57%)."
      ],
-     "probability": "Gana Villarreal 50%, empate 24%, gana Sevilla 26%.",
+     "probability": "Gana Villarreal 50%, empate 25%, gana Sevilla 26%.",
      "news": [
       "Villarreal: bajas: N. Saliba (lesión de tobillo), R. Veiga (lesión de rodilla), S. Comesaña (sancionado), T. Buchanan (lesión en los isquiotibiales); titulares habituales fuera del once previsto: S. Mouriño.",
       "Sevilla: bajas: A. González (lesión del ligamento cruzado), J. Á. Carmona (pierna rota), L. Agoumé (sancionado), Miguel Sierra (lesión de clavícula), P. Fernández (lesión del ligamento cruzado)."
