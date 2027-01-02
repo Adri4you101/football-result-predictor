@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T14:31:20Z",
+ "updated": "2027-01-02T14:41:35Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -409,12 +409,12 @@
      "probability": "Gana Levante 35%, empate 29%, gana Valencia 35%.",
      "news": [
       "Levante: bajas: J. Toljan (lesión en los isquiotibiales), M. Sánchez (lesión del ligamento cruzado), N. Pérez (sancionado); titulares habituales fuera del once: T. Fernández.",
-      "Valencia: bajas: A. Dieng (lesión en los isquiotibiales), D. López (lesión del ligamento cruzado), J. Vázquez (lesión en el muslo); titulares habituales fuera del once: P. Maffeo."
+      "Valencia: bajas: A. Dieng (lesión en los isquiotibiales), D. López (lesión del ligamento cruzado), J. Vázquez (lesión en el muslo), M. Diakhaby (enfermedad); titulares habituales fuera del once: P. Maffeo."
      ]
     },
     "news": [
      "Levante: out: J. Toljan (hamstring injury), M. Sánchez (cruciate ligament injury), N. Pérez (suspended); usual starters not in the XI: T. Fernández.",
-     "Valencia: out: A. Dieng (hamstring injury), D. López (cruciate ligament injury), J. Vázquez (thigh injury); usual starters not in the XI: P. Maffeo."
+     "Valencia: out: A. Dieng (hamstring injury), D. López (cruciate ligament injury), J. Vázquez (thigh injury), M. Diakhaby (illness); usual starters not in the XI: P. Maffeo."
     ]
    },
    "lineup": {
@@ -522,6 +522,11 @@
        "name": "J. Vázquez",
        "reason": "injury (Thigh Injury)",
        "reason_es": "lesión en el muslo"
+      },
+      {
+       "name": "M. Diakhaby",
+       "reason": "injury (Illness)",
+       "reason_es": "enfermedad"
       }
      ]
     }
@@ -1181,14 +1186,14 @@
    "away": "Barcelona",
    "matchday": 18,
    "prob": {
-    "1": 0.0769,
+    "1": 0.0768,
     "X": 0.1221,
-    "2": 0.801
+    "2": 0.8011
    },
    "model_prob": {
-    "1": 0.0771,
+    "1": 0.077,
     "X": 0.1223,
-    "2": 0.8006
+    "2": 0.8007
    },
    "top3": [
     {
@@ -1218,10 +1223,10 @@
     "home": 0.889,
     "away": 3.038
    },
-   "rho": -0.0065,
+   "rho": -0.0069,
    "model_weight": 0.5,
    "odds": {
-    "1": 12.29,
+    "1": 12.3,
     "X": 7.74,
     "2": 1.18
    },
@@ -4229,27 +4234,27 @@
    "away": "Deportivo de La Coruña",
    "matchday": 18,
    "prob": {
-    "1": 0.496,
-    "X": 0.2724,
-    "2": 0.2316
+    "1": 0.4958,
+    "X": 0.2722,
+    "2": 0.232
    },
    "model_prob": {
-    "1": 0.496,
-    "X": 0.2724,
-    "2": 0.2316
+    "1": 0.4957,
+    "X": 0.2723,
+    "2": 0.232
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1298
+     "p": 0.1297
     },
     {
      "score": "1-0",
-     "p": 0.1128
+     "p": 0.1129
     },
     {
      "score": "2-0",
-     "p": 0.0949
+     "p": 0.0948
     }
    ],
    "best": {
@@ -4263,15 +4268,15 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.557,
-    "away": 0.99
+    "home": 1.556,
+    "away": 0.991
    },
-   "rho": -0.0752,
+   "rho": -0.0743,
    "model_weight": 0.5,
    "odds": {
     "1": 1.9,
     "X": 3.46,
-    "2": 4.07
+    "2": 4.06
    },
    "profile": {
     "home": {
@@ -4584,7 +4589,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2724,
+    "prob": 0.2723,
     "level": "medium",
     "points_1_1": 1.21,
     "gap_1_1": 0.36

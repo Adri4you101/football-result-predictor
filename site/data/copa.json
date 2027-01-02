@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T14:31:20Z",
+ "updated": "2027-01-02T14:41:35Z",
  "competition": "Copa",
  "matches": [
   {
@@ -4227,6 +4227,11 @@
        "name": "J. Vázquez",
        "reason": "injury (Thigh Injury)",
        "reason_es": "lesión en el muslo"
+      },
+      {
+       "name": "M. Diakhaby",
+       "reason": "injury (Illness)",
+       "reason_es": "enfermedad"
       }
      ]
     },
@@ -4314,12 +4319,12 @@
      ],
      "probability": "Gana Valencia 39%, empate 26%, gana Alavés 35% (a los 90').",
      "news": [
-      "Valencia: bajas: A. Dieng (lesión en los isquiotibiales), D. López (lesión del ligamento cruzado), J. Vázquez (lesión en el muslo); titulares habituales fuera del once previsto: P. Maffeo, Pepelu.",
+      "Valencia: bajas: A. Dieng (lesión en los isquiotibiales), D. López (lesión del ligamento cruzado), J. Vázquez (lesión en el muslo), M. Diakhaby (enfermedad); titulares habituales fuera del once previsto: P. Maffeo, Pepelu.",
       "Alavés: bajas: A. Guevara (lesión en la cabeza), F. Garcés (lesión del ligamento cruzado), H. N. Ramos (lesión del ligamento cruzado), M. Rodriguez (lesión del ligamento cruzado); titulares habituales fuera del once previsto: A. Rebbach."
      ]
     },
     "news": [
-     "Valencia: out: A. Dieng (hamstring injury), D. López (cruciate ligament injury), J. Vázquez (thigh injury); usual starters not in the predicted XI: P. Maffeo, Pepelu.",
+     "Valencia: out: A. Dieng (hamstring injury), D. López (cruciate ligament injury), J. Vázquez (thigh injury), M. Diakhaby (illness); usual starters not in the predicted XI: P. Maffeo, Pepelu.",
      "Alavés: out: A. Guevara (head injury), F. Garcés (cruciate ligament injury), H. N. Ramos (cruciate ligament injury), M. Rodriguez (cruciate ligament injury); usual starters not in the predicted XI: A. Rebbach."
     ]
    },
