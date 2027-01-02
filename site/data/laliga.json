@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T12:41:04Z",
+ "updated": "2027-01-02T12:51:05Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -9,27 +9,27 @@
    "away": "Atlético de Madrid",
    "matchday": 18,
    "prob": {
-    "1": 0.1914,
-    "X": 0.2365,
-    "2": 0.5721
+    "1": 0.1926,
+    "X": 0.2376,
+    "2": 0.5698
    },
    "model_prob": {
-    "1": 0.1914,
-    "X": 0.2365,
-    "2": 0.5721
+    "1": 0.1926,
+    "X": 0.2375,
+    "2": 0.5699
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1121
+     "p": 0.1126
     },
     {
      "score": "1-2",
-     "p": 0.0993
+     "p": 0.0992
     },
     {
      "score": "0-2",
-     "p": 0.0976
+     "p": 0.0972
     }
    ],
    "best": {
@@ -43,15 +43,15 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.018,
-    "away": 1.899
+    "home": 1.021,
+    "away": 1.894
    },
-   "rho": -0.072,
+   "rho": -0.0734,
    "model_weight": 0.5,
    "odds": {
-    "1": 4.93,
-    "X": 3.99,
-    "2": 1.65
+    "1": 4.91,
+    "X": 3.98,
+    "2": 1.66
    },
    "profile": {
     "home": {
@@ -364,10 +364,10 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2365,
+    "prob": 0.2375,
     "level": "medium",
     "points_1_1": 1.05,
-    "gap_1_1": 0.63
+    "gap_1_1": 0.62
    },
    "goals_source": "market",
    "goal_markets": [
@@ -377,7 +377,7 @@
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
     "score": "0-1",
-    "expected_points": 1.69
+    "expected_points": 1.68
    },
    "preview": {
     "headline": "Rayo Vallecano (11th) host Atlético de Madrid (3rd); Atlético de Madrid start as favourites.",
@@ -1781,9 +1781,9 @@
     "2": 0.804
    },
    "model_prob": {
-    "1": 0.0753,
+    "1": 0.0752,
     "X": 0.1215,
-    "2": 0.8032
+    "2": 0.8033
    },
    "top3": [
     {
@@ -1813,10 +1813,10 @@
     "home": 0.885,
     "away": 3.051
    },
-   "rho": -0.0122,
+   "rho": -0.0126,
    "model_weight": 0.5,
    "odds": {
-    "1": 12.68,
+    "1": 12.69,
     "X": 7.83,
     "2": 1.18
    },
@@ -5413,27 +5413,27 @@
    "away": "Alavés",
    "matchday": 18,
    "prob": {
-    "1": 0.562,
-    "X": 0.2317,
-    "2": 0.2063
+    "1": 0.5622,
+    "X": 0.2318,
+    "2": 0.206
    },
    "model_prob": {
-    "1": 0.5619,
-    "X": 0.2318,
-    "2": 0.2063
+    "1": 0.5622,
+    "X": 0.2319,
+    "2": 0.2059
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1086
+     "p": 0.1087
     },
     {
      "score": "2-1",
-     "p": 0.099
+     "p": 0.0991
     },
     {
      "score": "2-0",
-     "p": 0.0908
+     "p": 0.0909
     }
    ],
    "best": {
@@ -5447,15 +5447,15 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.923,
-    "away": 1.091
+    "home": 1.924,
+    "away": 1.09
    },
-   "rho": -0.055,
+   "rho": -0.0559,
    "model_weight": 0.5,
    "odds": {
     "1": 1.67,
     "X": 4.05,
-    "2": 4.55
+    "2": 4.56
    },
    "profile": {
     "home": {
@@ -5768,7 +5768,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2318,
+    "prob": 0.2319,
     "level": "medium",
     "points_1_1": 1.02,
     "gap_1_1": 0.63
@@ -6015,49 +6015,49 @@
    "away": "Getafe",
    "matchday": 19,
    "prob": {
-    "1": 0.3719,
-    "X": 0.3114,
-    "2": 0.3167
+    "1": 0.3729,
+    "X": 0.3099,
+    "2": 0.3172
    },
    "model_prob": {
-    "1": 0.372,
-    "X": 0.3112,
-    "2": 0.3168
+    "1": 0.3729,
+    "X": 0.3098,
+    "2": 0.3173
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1451
+     "p": 0.1445
     },
     {
      "score": "0-0",
-     "p": 0.1179
+     "p": 0.1171
     },
     {
      "score": "1-0",
-     "p": 0.1128
+     "p": 0.1134
     }
    ],
    "best": {
     "score": "1-1",
-    "expected_points": 1.37,
+    "expected_points": 1.36,
     "most_likely": "1-1"
    },
    "partner": {
     "score": "0-0",
-    "expected_points": 1.29
+    "expected_points": 1.28
    },
    "split": [],
    "lambda": {
-    "home": 1.178,
-    "away": 1.067
+    "home": 1.179,
+    "away": 1.068
    },
-   "rho": -0.0896,
+   "rho": -0.0849,
    "model_weight": 0.5,
    "odds": {
-    "1": 2.52,
-    "X": 3.01,
-    "2": 2.96
+    "1": 2.51,
+    "X": 3.02,
+    "2": 2.95
    },
    "profile": {
     "home": {
@@ -6370,9 +6370,9 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.3112,
+    "prob": 0.3098,
     "level": "high",
-    "points_1_1": 1.37,
+    "points_1_1": 1.36,
     "gap_1_1": 0.0
    },
    "goals_source": "market",
@@ -7786,23 +7786,23 @@
    "away": "Levante",
    "matchday": 19,
    "prob": {
-    "1": 0.8881,
-    "X": 0.0729,
-    "2": 0.039
+    "1": 0.8884,
+    "X": 0.0725,
+    "2": 0.0391
    },
    "model_prob": {
-    "1": 0.8881,
-    "X": 0.0729,
-    "2": 0.039
+    "1": 0.8884,
+    "X": 0.0725,
+    "2": 0.0391
    },
    "top3": [
     {
      "score": "3-0",
-     "p": 0.0932
+     "p": 0.0933
     },
     {
      "score": "4-0",
-     "p": 0.088
+     "p": 0.0881
     },
     {
      "score": "2-0",
@@ -7820,14 +7820,14 @@
    },
    "split": [],
    "lambda": {
-    "home": 3.78,
-    "away": 0.793
+    "home": 3.781,
+    "away": 0.792
    },
-   "rho": 0.0178,
+   "rho": 0.0213,
    "model_weight": 0.5,
    "odds": {
     "1": 1.06,
-    "X": 12.92,
+    "X": 12.98,
     "2": 24.11
    },
    "profile": {
@@ -8141,10 +8141,10 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.0729,
+    "prob": 0.0725,
     "level": "low",
     "points_1_1": 0.31,
-    "gap_1_1": 1.93
+    "gap_1_1": 1.94
    },
    "goals_source": "market",
    "goal_markets": [
