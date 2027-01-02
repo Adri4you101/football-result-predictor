@@ -1,6 +1,6 @@
 # Model evaluation (LaLiga)
 
-Generated on 2027-01-01 with `python -m frp backtest`. Temporal validation: each week the model is fitted only with earlier matches. Prediction = score with maximum expected points (win 2/3/6, draw 3/6). Odds: pre-match average (`Avg`), the same ones available in production.
+Generated on 2027-01-02 with `python -m frp backtest`. Temporal validation: each week the model is fitted only with earlier matches. Prediction = score with maximum expected points (win 2/3/6, draw 3/6). Odds: pre-match average (`Avg`), the same ones available in production.
 
 - **Weight selection** model/market: 2025/26 season (380 matches) → model weight **0.5** (used when a match has no goal odds).
 - **Measurement** (out of sample): 2026/27 season to date (172 matches), not used to choose anything.
@@ -65,11 +65,11 @@ Since 2024-07-01, 82 matches (round of 32 onwards only). Model only: ESPN doesn'
 
 ## Bar pool: Primera RFEF group 1 1X2
 
-Temporal validation since 2026-07-01 (169 matches). Dixon-Coles model with that league only (no odds). Rule used: home side unless the model makes the away side a clear favourite (P(2) − P(1) > 0.10); never a draw. With this sample ±4 points are noise.
+Temporal validation since 2026-07-01 (170 matches). Dixon-Coles model with that league only (no odds). Rule used: home side unless the model makes the away side a clear favourite (P(2) − P(1) > 0.10); never a draw. With this sample ±4 points are noise.
 
 | Strategy | 1X2 accuracy |
 |---|---|
-| **Rule used** (model, home unless clear away favourite) | 46.2% |
-| Model, most likely outcome | 41.4% |
-| Home side always wins | 42.6% |
-| Most frequent outcome to date | 40.8% |
+| **Rule used** (model, home unless clear away favourite) | 46.5% |
+| Model, most likely outcome | 41.8% |
+| Home side always wins | 42.9% |
+| Most frequent outcome to date | 41.2% |

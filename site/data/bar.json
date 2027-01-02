@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T12:51:05Z",
+ "updated": "2027-01-02T13:45:38Z",
  "weekend": {
   "saturday": "2027-01-02",
   "sunday": "2027-01-03"
@@ -27,7 +27,7 @@
    },
    "type": "exact",
    "pick": "0-3",
-   "prob": 0.0925
+   "prob": 0.0924
   },
   {
    "team": "Cacereño",
@@ -47,13 +47,13 @@
    },
    "historical_accuracy": {
     "since": "2026-07-01",
-    "n": 169,
-    "model": 0.4615,
-    "model_argmax": 0.4142,
-    "always_home": 0.426,
-    "most_frequent": 0.4083
+    "n": 170,
+    "model": 0.4647,
+    "model_argmax": 0.4176,
+    "always_home": 0.4294,
+    "most_frequent": 0.4118
    }
   }
  ],
- "joint_prob": 0.00722
+ "joint_prob": 0.00721
 }
