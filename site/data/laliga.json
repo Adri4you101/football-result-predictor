@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T16:41:12Z",
+ "updated": "2027-01-02T16:51:11Z",
  "competition": "LaLiga",
  "matches": [
   {
@@ -597,19 +597,19 @@
    "away": "Barcelona",
    "matchday": 18,
    "prob": {
-    "1": 0.0768,
+    "1": 0.0767,
     "X": 0.1231,
-    "2": 0.8001
+    "2": 0.8002
    },
    "model_prob": {
-    "1": 0.0772,
+    "1": 0.0771,
     "X": 0.1234,
-    "2": 0.7994
+    "2": 0.7995
    },
    "top3": [
     {
      "score": "0-3",
-     "p": 0.0915
+     "p": 0.0916
     },
     {
      "score": "0-2",
@@ -632,12 +632,12 @@
    "split": [],
    "lambda": {
     "home": 0.896,
-    "away": 3.04
+    "away": 3.041
    },
-   "rho": -0.0152,
+   "rho": -0.016,
    "model_weight": 0.5,
    "odds": {
-    "1": 12.29,
+    "1": 12.31,
     "X": 7.67,
     "2": 1.18
    },
@@ -1798,32 +1798,32 @@
    "away": "Getafe",
    "matchday": 18,
    "prob": {
-    "1": 0.8767,
-    "X": 0.0829,
-    "2": 0.0404
+    "1": 0.8761,
+    "X": 0.0831,
+    "2": 0.0408
    },
    "model_prob": {
-    "1": 0.8788,
-    "X": 0.0824,
-    "2": 0.0388
+    "1": 0.8782,
+    "X": 0.0827,
+    "2": 0.0391
    },
    "top3": [
     {
      "score": "3-0",
-     "p": 0.1312
+     "p": 0.1306
     },
     {
      "score": "2-0",
-     "p": 0.1242
+     "p": 0.1237
     },
     {
      "score": "4-0",
-     "p": 0.1039
+     "p": 0.1035
     }
    ],
    "best": {
     "score": "3-0",
-    "expected_points": 2.35,
+    "expected_points": 2.34,
     "most_likely": "3-0"
    },
    "partner": {
@@ -1833,14 +1833,14 @@
    "split": [],
    "lambda": {
     "home": 3.169,
-    "away": 0.529
+    "away": 0.533
    },
-   "rho": 0.0645,
+   "rho": 0.0652,
    "model_weight": 0.5,
    "odds": {
     "1": 1.08,
-    "X": 11.42,
-    "2": 23.42
+    "X": 11.38,
+    "2": 23.24
    },
    "profile": {
     "home": {
@@ -2153,9 +2153,9 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.0824,
+    "prob": 0.0827,
     "level": "low",
-    "points_1_1": 0.36,
+    "points_1_1": 0.37,
     "gap_1_1": 1.98
    },
    "goals_source": "market",
@@ -2397,27 +2397,27 @@
    "away": "Athletic Club",
    "matchday": 18,
    "prob": {
-    "1": 0.2232,
-    "X": 0.2206,
-    "2": 0.5562
+    "1": 0.2247,
+    "X": 0.2215,
+    "2": 0.5538
    },
    "model_prob": {
-    "1": 0.2232,
-    "X": 0.2215,
-    "2": 0.5553
+    "1": 0.2246,
+    "X": 0.2223,
+    "2": 0.5531
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.0978
+     "p": 0.0982
     },
     {
      "score": "1-2",
-     "p": 0.0962
+     "p": 0.0961
     },
     {
      "score": "0-2",
-     "p": 0.0749
+     "p": 0.0746
     }
    ],
    "best": {
@@ -2427,19 +2427,19 @@
    },
    "partner": {
     "score": "0-1",
-    "expected_points": 1.52
+    "expected_points": 1.51
    },
    "split": [],
    "lambda": {
-    "home": 1.284,
-    "away": 2.098
+    "home": 1.287,
+    "away": 2.092
    },
-   "rho": -0.0727,
+   "rho": -0.0739,
    "model_weight": 0.5,
    "odds": {
-    "1": 4.21,
-    "X": 4.26,
-    "2": 1.69
+    "1": 4.19,
+    "X": 4.25,
+    "2": 1.7
    },
    "profile": {
     "home": {
@@ -2752,10 +2752,10 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2215,
+    "prob": 0.2223,
     "level": "low",
     "points_1_1": 0.96,
-    "gap_1_1": 0.66
+    "gap_1_1": 0.65
    },
    "goals_source": "market",
    "goal_markets": [
@@ -2780,7 +2780,7 @@
      "Athletic Club average 6.4 corners per match away from home (away sides' average: 4.4).",
      "Athletic Club: 3 of their 8 matches away from home had over 2.5 goals."
     ],
-    "probability": "Racing de Santander win 22%, draw 22%, Athletic Club win 56%.",
+    "probability": "Racing de Santander win 22%, draw 22%, Athletic Club win 55%.",
     "es": {
      "headline": "Racing de Santander (12.º) recibe a Athletic Club (6.º); Athletic Club parte como favorito.",
      "form": [
@@ -2794,7 +2794,7 @@
       "Athletic Club promedia 6,4 córners por partido fuera de casa (media de los visitantes: 4,4).",
       "Athletic Club: 3 de sus 8 partidos fuera de casa tuvieron más de 2,5 goles."
      ],
-     "probability": "Gana Racing de Santander 22%, empate 22%, gana Athletic Club 56%.",
+     "probability": "Gana Racing de Santander 22%, empate 22%, gana Athletic Club 55%.",
      "news": [
       "Racing de Santander: bajas: A. Mantilla (lesión del ligamento cruzado), A. Martín (lesión en los isquiotibiales), I. Vicente (sancionado), M. Gueye (lesión en los isquiotibiales), P. García (lesión en los isquiotibiales), P. Ramón (lesión de tobillo).",
       "Athletic Club: bajas: Á. Berenguer (lesión muscular), A. Laporte (lesión de rodilla), B. Gerenabarrena (lesión de ligamentos), B. Prados (lesión del ligamento cruzado), G. Guruzeta (lesión del ligamento cruzado), I. Williams (sancionado), I. R. d. Galarreta (lesión en los isquiotibiales), U. Eguíluz (lesión del ligamento cruzado), Y. Álvarez (lesión en el gemelo)."
@@ -3645,27 +3645,27 @@
    "away": "Deportivo de La Coruña",
    "matchday": 18,
    "prob": {
-    "1": 0.4958,
-    "X": 0.2722,
-    "2": 0.232
+    "1": 0.4942,
+    "X": 0.2728,
+    "2": 0.233
    },
    "model_prob": {
-    "1": 0.4957,
-    "X": 0.2723,
-    "2": 0.232
+    "1": 0.4942,
+    "X": 0.2728,
+    "2": 0.233
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1297
+     "p": 0.1299
     },
     {
      "score": "1-0",
-     "p": 0.1129
+     "p": 0.1127
     },
     {
      "score": "2-0",
-     "p": 0.0948
+     "p": 0.0945
     }
    ],
    "best": {
@@ -3675,19 +3675,19 @@
    },
    "partner": {
     "score": "2-1",
-    "expected_points": 1.51
+    "expected_points": 1.5
    },
    "split": [],
    "lambda": {
-    "home": 1.556,
-    "away": 0.991
+    "home": 1.553,
+    "away": 0.993
    },
-   "rho": -0.0743,
+   "rho": -0.0747,
    "model_weight": 0.5,
    "odds": {
-    "1": 1.9,
+    "1": 1.91,
     "X": 3.46,
-    "2": 4.06
+    "2": 4.05
    },
    "profile": {
     "home": {
@@ -4000,10 +4000,10 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2723,
+    "prob": 0.2728,
     "level": "medium",
     "points_1_1": 1.21,
-    "gap_1_1": 0.36
+    "gap_1_1": 0.35
    },
    "goals_source": "market",
    "goal_markets": [
@@ -4013,7 +4013,7 @@
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
     "score": "1-0",
-    "expected_points": 1.6
+    "expected_points": 1.59
    },
    "preview": {
     "headline": "Celta (17th) host Deportivo de La Coruña (13th); Celta start as favourites.",
@@ -4028,7 +4028,7 @@
      "Deportivo de La Coruña average 5.5 corners per match away from home (away sides' average: 4.4).",
      "Both teams scored in 6 of Deportivo de La Coruña's 8 matches away from home."
     ],
-    "probability": "Celta win 50%, draw 27%, Deportivo de La Coruña win 23%.",
+    "probability": "Celta win 49%, draw 27%, Deportivo de La Coruña win 23%.",
     "es": {
      "headline": "Celta (17.º) recibe a Deportivo de La Coruña (13.º); Celta parte como favorito.",
      "form": [
@@ -4042,7 +4042,7 @@
       "Deportivo de La Coruña promedia 5,5 córners por partido fuera de casa (media de los visitantes: 4,4).",
       "Marcaron los dos equipos en 6 de los 8 partidos de Deportivo de La Coruña fuera de casa."
      ],
-     "probability": "Gana Celta 50%, empate 27%, gana Deportivo de La Coruña 23%.",
+     "probability": "Gana Celta 49%, empate 27%, gana Deportivo de La Coruña 23%.",
      "news": [
       "Celta: bajas: A. Núñez (apendicitis), B. Iglesias (lesión muscular), C. Starfelt (lesión en los isquiotibiales), I. Aspas (lesión en los isquiotibiales), S. Cáceres (lesión en el muslo); titulares habituales fuera del once previsto: J. Rueda, J. Galán, H. Álvarez.",
       "Deportivo de La Coruña: bajas: N. Carrillo (lesión muscular), Z. Eddahchouri (lesión muscular); titulares habituales fuera del once previsto: D. Mella."
@@ -4178,11 +4178,11 @@
      "picks": [
       {
        "score": "2-1",
-       "share": 0.6
+       "share": 0.55
       },
       {
        "score": "1-0",
-       "share": 0.3
+       "share": 0.35
       }
      ]
     },
@@ -4204,10 +4204,10 @@
      "picks": [
       {
        "score": "2-1",
-       "share": 0.45
+       "share": 0.4
       },
       {
-       "score": "1-0",
+       "score": "1-1",
        "share": 0.25
       }
      ]
@@ -4217,10 +4217,10 @@
      "picks": [
       {
        "score": "2-0",
-       "share": 0.25
+       "share": 0.3
       },
       {
-       "score": "3-1",
+       "score": "2-1",
        "share": 0.2
       }
      ]
@@ -4841,8 +4841,8 @@
     "2": 0.3172
    },
    "model_prob": {
-    "1": 0.3729,
-    "X": 0.3098,
+    "1": 0.373,
+    "X": 0.3097,
     "2": 0.3173
    },
    "top3": [
@@ -4852,11 +4852,11 @@
     },
     {
      "score": "0-0",
-     "p": 0.1171
+     "p": 0.1169
     },
     {
      "score": "1-0",
-     "p": 0.1134
+     "p": 0.1132
     }
    ],
    "best": {
@@ -4870,7 +4870,7 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.179,
+    "home": 1.18,
     "away": 1.068
    },
    "rho": -0.0849,
@@ -5191,7 +5191,7 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.3098,
+    "prob": 0.3097,
     "level": "high",
     "points_1_1": 1.36,
     "gap_1_1": 0.0
@@ -5431,14 +5431,14 @@
    "away": "Racing de Santander",
    "matchday": 19,
    "prob": {
-    "1": 0.7846,
-    "X": 0.1313,
-    "2": 0.0841
+    "1": 0.7836,
+    "X": 0.133,
+    "2": 0.0834
    },
    "model_prob": {
-    "1": 0.7838,
-    "X": 0.1317,
-    "2": 0.0845
+    "1": 0.783,
+    "X": 0.1333,
+    "2": 0.0837
    },
    "top3": [
     {
@@ -5447,7 +5447,7 @@
     },
     {
      "score": "3-0",
-     "p": 0.0936
+     "p": 0.0937
     },
     {
      "score": "2-1",
@@ -5465,15 +5465,15 @@
    },
    "split": [],
    "lambda": {
-    "home": 2.87,
-    "away": 0.871
+    "home": 2.871,
+    "away": 0.87
    },
-   "rho": 0.0014,
+   "rho": -0.0125,
    "model_weight": 0.5,
    "odds": {
     "1": 1.19,
-    "X": 7.11,
-    "2": 11.1
+    "X": 7.01,
+    "2": 11.19
    },
    "profile": {
     "home": {
@@ -5786,10 +5786,10 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.1317,
+    "prob": 0.1333,
     "level": "low",
-    "points_1_1": 0.57,
-    "gap_1_1": 1.5
+    "points_1_1": 0.58,
+    "gap_1_1": 1.49
    },
    "goals_source": "market",
    "goal_markets": [
@@ -5799,7 +5799,7 @@
    "trial": {
     "model": "Dixon-Coles + 1X2 odds (previous model)",
     "score": "3-1",
-    "expected_points": 2.03
+    "expected_points": 2.02
    },
    "preview": {
     "headline": "Atlético de Madrid (3rd) host Racing de Santander (12th); Atlético de Madrid start as favourites.",
@@ -6032,23 +6032,23 @@
    "away": "Rayo Vallecano",
    "matchday": 19,
    "prob": {
-    "1": 0.3996,
-    "X": 0.2791,
-    "2": 0.3213
+    "1": 0.4,
+    "X": 0.2794,
+    "2": 0.3206
    },
    "model_prob": {
-    "1": 0.3996,
-    "X": 0.2791,
-    "2": 0.3213
+    "1": 0.4,
+    "X": 0.2794,
+    "2": 0.3206
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1331
+     "p": 0.1333
     },
     {
      "score": "1-0",
-     "p": 0.0947
+     "p": 0.0946
     },
     {
      "score": "2-1",
@@ -6066,15 +6066,15 @@
    },
    "split": [],
    "lambda": {
-    "home": 1.383,
-    "away": 1.216
+    "home": 1.385,
+    "away": 1.215
    },
-   "rho": -0.065,
+   "rho": -0.0664,
    "model_weight": 0.5,
    "odds": {
     "1": 2.34,
     "X": 3.35,
-    "2": 2.91
+    "2": 2.92
    },
    "profile": {
     "home": {
@@ -6387,10 +6387,10 @@
    "knockout": null,
    "scored_after": "90",
    "draw": {
-    "prob": 0.2791,
+    "prob": 0.2794,
     "level": "medium",
     "points_1_1": 1.24,
-    "gap_1_1": 0.06
+    "gap_1_1": 0.05
    },
    "goals_source": "market",
    "goal_markets": [
