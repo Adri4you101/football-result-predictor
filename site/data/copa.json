@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T14:51:05Z",
+ "updated": "2027-01-02T15:01:34Z",
  "competition": "Copa",
  "matches": [
   {
@@ -1610,46 +1610,50 @@
    "away": "Real Madrid",
    "matchday": null,
    "prob": {
-    "1": 0.0417,
-    "X": 0.0744,
-    "2": 0.8839
+    "1": 0.0386,
+    "X": 0.0816,
+    "2": 0.8798
    },
    "model_prob": {
-    "1": 0.0417,
-    "X": 0.0744,
-    "2": 0.8839
+    "1": 0.0386,
+    "X": 0.0816,
+    "2": 0.8798
    },
    "top3": [
     {
-     "score": "0-4",
-     "p": 0.0758
-    },
-    {
      "score": "0-3",
-     "p": 0.0752
+     "p": 0.1101
     },
     {
-     "score": "1-4",
-     "p": 0.072
+     "score": "0-4",
+     "p": 0.0955
+    },
+    {
+     "score": "0-2",
+     "p": 0.0953
     }
    ],
    "best": {
     "score": "0-3",
-    "expected_points": 2.18,
-    "most_likely": "0-4"
+    "expected_points": 2.28,
+    "most_likely": "0-3"
    },
    "partner": {
-    "score": "1-4",
-    "expected_points": 2.17
+    "score": "0-2",
+    "expected_points": 2.24
    },
    "split": [],
    "lambda": {
-    "home": 0.95,
-    "away": 4.03
+    "home": 0.678,
+    "away": 3.468
    },
-   "rho": -0.0386,
+   "rho": 0.001,
    "model_weight": 0.5,
-   "odds": null,
+   "odds": {
+    "1": 24.14,
+    "X": 11.43,
+    "2": 1.06
+   },
    "profile": {
     "home": {
      "gf_home": 1.6,
@@ -1948,9 +1952,15 @@
    },
    "scored_after": "90",
    "draw": null,
-   "goals_source": "model",
-   "goal_markets": [],
-   "trial": null,
+   "goals_source": "market",
+   "goal_markets": [
+    "over/under 2.5"
+   ],
+   "trial": {
+    "model": "Dixon-Coles + 1X2 odds (previous model)",
+    "score": "0-3",
+    "expected_points": 2.17
+   },
    "lineup": {
     "status": "predicted",
     "home": {
@@ -2054,7 +2064,7 @@
      ]
     }
    },
-   "odds_source": null,
+   "odds_source": "bsd",
    "preview": {
     "headline": "CE Europa host Real Madrid in the Copa del Rey: CE Europa (lower division), Real Madrid (LaLiga); Real Madrid start as favourites.",
     "form": [
@@ -2066,7 +2076,7 @@
      "CE Europa, last 3 matches (all competitions): 2.7 goals scored and 1.3 conceded per match, 2 clean sheets.",
      "Real Madrid, last 10 matches (all competitions): 3.1 goals scored and 0.8 conceded per match, 4 clean sheets."
     ],
-    "probability": "CE Europa win 4%, draw 7%, Real Madrid win 88% (at 90').",
+    "probability": "CE Europa win 4%, draw 8%, Real Madrid win 88% (at 90').",
     "es": {
      "headline": "CE Europa recibe a Real Madrid en la Copa del Rey: CE Europa (categoría inferior), Real Madrid (LaLiga); Real Madrid parte como favorito.",
      "form": [
@@ -2078,7 +2088,7 @@
       "CE Europa, últimos 3 partidos (todas las competiciones): 2,7 goles a favor y 1,3 en contra por partido, 2 porterías a cero.",
       "Real Madrid, últimos 10 partidos (todas las competiciones): 3,1 goles a favor y 0,8 en contra por partido, 4 porterías a cero."
      ],
-     "probability": "Gana CE Europa 4%, empate 7%, gana Real Madrid 88% (a los 90').",
+     "probability": "Gana CE Europa 4%, empate 8%, gana Real Madrid 88% (a los 90').",
      "news": [
       "Real Madrid: bajas: D. Huijsen (lesión de ligamentos), Endrick (pie roto), R. Asencio (lesión en la pierna), Rodrygo (lesión del ligamento cruzado), T. Courtois (lesión de tobillo); titulares habituales fuera del once previsto: A. Tchouaméni, Vinícius Jr.."
      ]
@@ -3827,46 +3837,55 @@
    "away": "Alavés",
    "matchday": null,
    "prob": {
-    "1": 0.3884,
-    "X": 0.2641,
-    "2": 0.3475
+    "1": 0.4043,
+    "X": 0.2888,
+    "2": 0.3069
    },
    "model_prob": {
-    "1": 0.3884,
-    "X": 0.2641,
-    "2": 0.3475
+    "1": 0.3964,
+    "X": 0.2764,
+    "2": 0.3272
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1252
+     "p": 0.131
     },
     {
      "score": "2-1",
-     "p": 0.0858
+     "p": 0.0875
     },
     {
      "score": "1-0",
-     "p": 0.0857
+     "p": 0.0875
     }
    ],
    "best": {
     "score": "2-1",
-    "expected_points": 1.24,
+    "expected_points": 1.26,
     "most_likely": "1-1"
    },
    "partner": {
     "score": "1-0",
-    "expected_points": 1.24
+    "expected_points": 1.26
    },
-   "split": [],
+   "split": [
+    {
+     "score": "1-1",
+     "expected_points": 1.22
+    }
+   ],
    "lambda": {
     "home": 1.423,
     "away": 1.334
    },
    "rho": -0.0386,
    "model_weight": 0.5,
-   "odds": null,
+   "odds": {
+    "1": 2.3,
+    "X": 3.22,
+    "2": 3.03
+   },
    "profile": {
     "home": {
      "gf_home": 0.67,
@@ -4293,7 +4312,7 @@
      ]
     }
    },
-   "odds_source": null,
+   "odds_source": "bsd",
    "preview": {
     "headline": "Valencia host Alavés in the Copa del Rey; a very even match.",
     "form": [
@@ -4305,7 +4324,7 @@
      "Valencia, last 10 matches (all competitions): 1.8 goals scored and 0.9 conceded per match, 5 clean sheets.",
      "Alavés, last 10 matches (all competitions): 2.4 goals scored and 1.4 conceded per match, 4 clean sheets."
     ],
-    "probability": "Valencia win 39%, draw 26%, Alavés win 35% (at 90').",
+    "probability": "Valencia win 40%, draw 29%, Alavés win 31% (at 90').",
     "es": {
      "headline": "Valencia recibe a Alavés en la Copa del Rey; un partido muy igualado.",
      "form": [
@@ -4317,7 +4336,7 @@
       "Valencia, últimos 10 partidos (todas las competiciones): 1,8 goles a favor y 0,9 en contra por partido, 5 porterías a cero.",
       "Alavés, últimos 10 partidos (todas las competiciones): 2,4 goles a favor y 1,4 en contra por partido, 4 porterías a cero."
      ],
-     "probability": "Gana Valencia 39%, empate 26%, gana Alavés 35% (a los 90').",
+     "probability": "Gana Valencia 40%, empate 29%, gana Alavés 31% (a los 90').",
      "news": [
       "Valencia: bajas: A. Dieng (lesión en los isquiotibiales), D. López (lesión del ligamento cruzado), J. Vázquez (lesión en el muslo), M. Diakhaby (enfermedad); titulares habituales fuera del once previsto: P. Maffeo, Pepelu.",
       "Alavés: bajas: A. Guevara (lesión en la cabeza), F. Garcés (lesión del ligamento cruzado), H. N. Ramos (lesión del ligamento cruzado), M. Rodriguez (lesión del ligamento cruzado); titulares habituales fuera del once previsto: A. Rebbach."
@@ -4338,11 +4357,11 @@
      "picks": [
       {
        "score": "2-1",
-       "share": 0.5
+       "share": 0.55
       },
       {
-       "score": "1-1",
-       "share": 0.2
+       "score": "1-0",
+       "share": 0.35
       }
      ]
     },
@@ -4351,11 +4370,11 @@
      "picks": [
       {
        "score": "2-1",
-       "share": 0.5
+       "share": 0.55
       },
       {
        "score": "1-1",
-       "share": 0.2
+       "share": 0.25
       }
      ]
     },
@@ -4364,10 +4383,10 @@
      "picks": [
       {
        "score": "1-1",
-       "share": 0.45
+       "share": 0.35
       },
       {
-       "score": "2-1",
+       "score": "1-0",
        "share": 0.25
       }
      ]
@@ -4381,7 +4400,7 @@
       },
       {
        "score": "1-1",
-       "share": 0.3
+       "share": 0.35
       }
      ]
     }
