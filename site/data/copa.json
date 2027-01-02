@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T15:11:25Z",
+ "updated": "2027-01-02T16:31:44Z",
  "competition": "Copa",
  "matches": [
   {
@@ -2163,37 +2163,37 @@
    "away": "Betis",
    "matchday": null,
    "prob": {
-    "1": 0.3996,
-    "X": 0.2406,
-    "2": 0.3598
+    "1": 0.2655,
+    "X": 0.2581,
+    "2": 0.4764
    },
    "model_prob": {
-    "1": 0.3996,
-    "X": 0.2406,
-    "2": 0.3598
+    "1": 0.3325,
+    "X": 0.2493,
+    "2": 0.4182
    },
    "top3": [
     {
      "score": "1-1",
-     "p": 0.1069
-    },
-    {
-     "score": "2-1",
-     "p": 0.0856
+     "p": 0.1108
     },
     {
      "score": "1-2",
-     "p": 0.0808
+     "p": 0.0939
+    },
+    {
+     "score": "2-1",
+     "p": 0.0713
     }
    ],
    "best": {
-    "score": "2-1",
-    "expected_points": 1.25,
+    "score": "1-2",
+    "expected_points": 1.33,
     "most_likely": "1-1"
    },
    "partner": {
-    "score": "1-0",
-    "expected_points": 1.18
+    "score": "0-1",
+    "expected_points": 1.25
    },
    "split": [],
    "lambda": {
@@ -2202,7 +2202,11 @@
    },
    "rho": -0.0386,
    "model_weight": 0.5,
-   "odds": null,
+   "odds": {
+    "1": 3.5,
+    "X": 3.6,
+    "2": 1.95
+   },
    "profile": {
     "home": {
      "gf_home": 1.67,
@@ -2614,9 +2618,9 @@
      ]
     }
    },
-   "odds_source": null,
+   "odds_source": "bsd",
    "preview": {
-    "headline": "Castellón host Betis in the Copa del Rey: Castellón (Segunda División), Betis (LaLiga); a very even match.",
+    "headline": "Castellón host Betis in the Copa del Rey: Castellón (Segunda División), Betis (LaLiga); Betis start as favourites.",
     "form": [
      "Castellón are top in Segunda División with 46 points from 19 matches (35 goals scored and 6 conceded). In their last 5 matches they have 5 wins, 0 draws and 0 defeats (WWWWW). They have won 6 in a row. They are unbeaten in 13 matches.",
      "Betis are 4th in LaLiga with 31 points from 17 matches (29 goals scored and 25 conceded). In their last 5 matches they have 2 wins, 2 draws and 1 defeat (WDDWL)."
@@ -2626,9 +2630,9 @@
      "Castellón, last 10 matches (all competitions): 2.0 goals scored and 0.3 conceded per match, 7 clean sheets.",
      "Betis, last 10 matches (all competitions): 1.9 goals scored and 1.3 conceded per match, 3 clean sheets."
     ],
-    "probability": "Castellón win 40%, draw 24%, Betis win 36% (at 90').",
+    "probability": "Castellón win 27%, draw 26%, Betis win 48% (at 90').",
     "es": {
-     "headline": "Castellón recibe a Betis en la Copa del Rey: Castellón (Segunda División), Betis (LaLiga); un partido muy igualado.",
+     "headline": "Castellón recibe a Betis en la Copa del Rey: Castellón (Segunda División), Betis (LaLiga); Betis parte como favorito.",
      "form": [
       "Castellón es líder en Segunda División con 46 puntos en 19 partidos (35 goles a favor y 6 en contra). En sus últimos 5 partidos suma 5 victorias, 0 empates y 0 derrotas (VVVVV). Ha ganado 6 partidos seguidos. Lleva 13 partidos sin perder.",
       "Betis es 4.º en LaLiga con 31 puntos en 17 partidos (29 goles a favor y 25 en contra). En sus últimos 5 partidos suma 2 victorias, 2 empates y 1 derrota (VEEVD)."
@@ -2638,7 +2642,7 @@
       "Castellón, últimos 10 partidos (todas las competiciones): 2,0 goles a favor y 0,3 en contra por partido, 7 porterías a cero.",
       "Betis, últimos 10 partidos (todas las competiciones): 1,9 goles a favor y 1,3 en contra por partido, 3 porterías a cero."
      ],
-     "probability": "Gana Castellón 40%, empate 24%, gana Betis 36% (a los 90').",
+     "probability": "Gana Castellón 27%, empate 26%, gana Betis 48% (a los 90').",
      "news": [
       "Castellón: bajas: F. Brignani (lesión del ligamento cruzado), R. Rêgo (lesión muscular).",
       "Betis: bajas: Antony (lesión en los isquiotibiales), D. Ceballos (lesión muscular), G. Lo Celso (lesión de ligamentos), P. Fornals (lesión muscular), V. Gómez (lesión de espalda); titulares habituales fuera del once previsto: H. Bellerín."
@@ -2658,12 +2662,12 @@
      "name": "AntiVini",
      "picks": [
       {
-       "score": "2-1",
-       "share": 0.5
+       "score": "1-2",
+       "share": 0.65
       },
       {
-       "score": "1-1",
-       "share": 0.2
+       "score": "0-1",
+       "share": 0.25
       }
      ]
     },
@@ -2671,12 +2675,12 @@
      "name": "ElJeQuEeE",
      "picks": [
       {
-       "score": "2-1",
-       "share": 0.5
+       "score": "1-2",
+       "share": 0.85
       },
       {
        "score": "1-1",
-       "share": 0.2
+       "share": 0.05
       }
      ]
     },
@@ -2684,12 +2688,12 @@
      "name": "RealMarfil",
      "picks": [
       {
-       "score": "1-1",
+       "score": "1-2",
        "share": 0.45
       },
       {
-       "score": "2-1",
-       "share": 0.25
+       "score": "1-3",
+       "share": 0.15
       }
      ]
     },
@@ -2697,12 +2701,12 @@
      "name": "Guillem_pedri",
      "picks": [
       {
-       "score": "2-1",
-       "share": 0.45
+       "score": "1-2",
+       "share": 0.35
       },
       {
-       "score": "1-1",
-       "share": 0.3
+       "score": "1-3",
+       "share": 0.25
       }
      ]
     }

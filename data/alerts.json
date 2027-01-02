@@ -1,4 +1,35 @@
 {
+ "laliga:564799": {
+  "start": "2027-01-02T17:30:00Z",
+  "xi": {
+   "home": [
+    "\u00c1. Remiro",
+    "J. Aramburu",
+    "J. Martin",
+    "I. Zubeldia",
+    "S. G\u00f3mez",
+    "Y. Herrera",
+    "J. Gorrotxategi",
+    "T. Kubo",
+    "L. Su\u010di\u0107",
+    "M. Oyarzabal",
+    "O. S. \u00d3skarsson"
+   ],
+   "away": [
+    "S. Herrera",
+    "V. Rosier",
+    "A. Catena",
+    "J. Herrando",
+    "D. Rico",
+    "M. G\u00f3mez",
+    "L. Torr\u00f3",
+    "R. Garc\u00eda",
+    "A. Oroz",
+    "R. Moro",
+    "A. Budimir"
+   ]
+  }
+ },
  "laliga:564800": {
   "start": "2027-01-02T15:15:00Z",
   "xi": {
