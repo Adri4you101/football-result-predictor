@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T12:11:03Z",
+ "updated": "2027-01-02T12:21:07Z",
  "weekend": {
   "saturday": "2027-01-02",
   "sunday": "2027-01-03"
@@ -27,7 +27,7 @@
    },
    "type": "exact",
    "pick": "0-3",
-   "prob": 0.0931
+   "prob": 0.0925
   },
   {
    "team": "Cacereño",
@@ -55,5 +55,5 @@
    }
   }
  ],
- "joint_prob": 0.00727
+ "joint_prob": 0.00722
 }
